@@ -1,0 +1,32 @@
+{
+  "group": "sanctuary_gate",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [
+    192,
+    160
+  ],
+  "pivot": [
+    96,
+    132
+  ],
+  "footprint": [
+    -46,
+    -23,
+    92,
+    46
+  ],
+  "clips": {
+    "idle_closed": {
+      "loop": true
+    },
+    "to_open_from_closed": {
+      "loop": false,
+      "next": "idle_open",
+      "reverse": true
+    },
+    "idle_open": {
+      "loop": true
+    }
+  }
+}

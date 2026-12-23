@@ -1,0 +1,27 @@
+{
+  "group": "water_trough_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    65,
+    49
+  ],
+  "pivot": [
+    32,
+    32
+  ],
+  "footprint": [
+    -22,
+    -11,
+    44,
+    22
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

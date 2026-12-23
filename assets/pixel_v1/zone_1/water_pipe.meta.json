@@ -1,0 +1,2 @@
+{"group": "water_pipe", "class": "machine", "palette": "gardens", "cell": [128, 80], "pivot": [64, 60], "footprint": [-44, -22, 88, 44],
+ "clips": {"idle_flowing": {"loop": true}, "to_frozen_from_flowing": {"loop": false, "next": "idle_frozen"}, "idle_frozen": {"loop": true}, "to_flowing_from_frozen": {"loop": false, "next": "idle_flowing"}}}

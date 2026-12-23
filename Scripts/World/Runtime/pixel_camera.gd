@@ -2,33 +2,42 @@ extends Node
 ## Drives the one gameplay camera so that a world unit is a whole number of screen pixels.
 ## Presentation only: it never moves the player or changes access, reach, support or saves.
 const VIEW_HEIGHT := 360.0
-const LEAD := 48.0
-const LEAD_RATE := 4.0
-const LEAD_MIN_SPEED := 20.0
 const HOME := Vector2(0,-20)
+## Play test 2 (you, 17 December 2026): the view no longer leads ahead of movement. It stays centred on the
+## explorer, so walking does not swing the camera (this replaces the 48-unit lead of D3).
 const TELEPORT := 200.0
 ## Keeps edges at whole and half units away from the centre of a screen pixel, where rounding could flip.
 const EDGE_BIAS := 0.25
-## Nodes in this group ask for a wider view. The radius is in the node's "camera_radius" metadata.
-const STEP_OUT_GROUP := &"camera_step_out"
-const STEP_OUT_RADIUS := 140.0
-const STEP_OUT_MARGIN := 32.0
+## The player may show 180 to 720 units of height. The view never changes its scale on its own.
+const NEAR_HEIGHT := 180.0
+const FAR_HEIGHT := 720.0
+## Whole scale steps away from the play view that the player chose. Kept while the game runs, also across levels.
+static var zoom_steps := 0
 var world: Node2D
 var player: Node2D
 var camera: Camera2D
 var pixel_scale := 0
-var stepped_out := false
-var lead := Vector2.ZERO
-var _lead_target := Vector2.ZERO
 var _previous := Vector2.ZERO
 var _previous_floor := 0.0
+## A short scene (camera_tour.gd) may look elsewhere for a moment. INF gives the view back to the player.
+var tour_at := Vector2.INF
 
 static func play_scale(screen_height: float) -> int:
 	return maxi(1,roundi(screen_height/VIEW_HEIGHT))
 
-static func overlook_scale(screen_height: float) -> int:
+static func scale_range(screen_height: float) -> Vector2i:
 	var play := play_scale(screen_height)
-	return maxi(mini(2,play),play-1)
+	return Vector2i(clampi(ceili(screen_height/FAR_HEIGHT),1,play),maxi(play,floori(screen_height/NEAR_HEIGHT)))
+
+## One step is one whole scale. Returns false at the nearest and the widest view.
+func zoom(step: int) -> bool:
+	var height := float(get_window().size.y)
+	var limits := scale_range(height)
+	var play := play_scale(height)
+	var before := clampi(play+zoom_steps,limits.x,limits.y)
+	var after := clampi(before+step,limits.x,limits.y)
+	zoom_steps = after-play
+	return after != before
 
 func bind(host: Node2D) -> void:
 	world = host
@@ -57,61 +66,29 @@ func _notification(what: int) -> void:
 func _reset() -> void:
 	_previous = player.global_position
 	_previous_floor = player._display_floor
-	lead = Vector2.ZERO
-	_lead_target = Vector2.ZERO
 
 func reduced_effects() -> bool:
 	return world.get_node("/root/PlayerSave").data.extras.get("level1_reduced_effects",false)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if world == null or get_tree().paused:
 		if world != null:
 			_previous = player.global_position
 			_previous_floor = player._display_floor
 		return
-	var heading: Vector2 = player.movement_input() if world.player_controls_allowed() else Vector2.ZERO
-	var travelled := player.global_position-_previous
-	if not heading.is_zero_approx():
-		# A blocked step still turns the explorer and the device, so the view follows the intent.
-		_lead_target = heading.normalized()*LEAD
-	elif travelled.length() > LEAD_MIN_SPEED*delta and travelled.length() < TELEPORT:
-		_lead_target = travelled.normalized()*LEAD
-	else:
-		var at := _working_at()
-		if at.is_finite():
-			# Standing at a control: never lead away from it.
-			_lead_target = (at-player.global_position+Vector2(0,player._display_floor)).limit_length(LEAD)
 	_previous = player.global_position
 	_previous_floor = player._display_floor
-	stepped_out = _wants_step_out()
-
-func _working_at() -> Vector2:
-	var record: Dictionary = world.input_adapter._context
-	if record.is_empty(): return Vector2.INF
-	var target: Variant = record.get("target")
-	return target.global_position if is_instance_valid(target) and target is Node2D else Vector2.INF
-
-func _wants_step_out() -> bool:
-	for marker: Node2D in get_tree().get_nodes_in_group(STEP_OUT_GROUP):
-		var radius: float = marker.get_meta("camera_radius",STEP_OUT_RADIUS)
-		if stepped_out: radius += STEP_OUT_MARGIN
-		if marker.global_position.distance_squared_to(player.global_position) <= radius*radius: return true
-	return false
 
 func _process(delta: float) -> void:
 	if world != null: update_view(delta)
 
-func update_view(delta: float) -> void:
+func update_view(_delta: float) -> void:
 	var screen := Vector2(get_window().size)
 	var content := get_viewport().get_stretch_transform().get_scale()
 	if screen.x < 1 or screen.y < 1 or is_zero_approx(content.x) or is_zero_approx(content.y): return
-	pixel_scale = overlook_scale(screen.y) if stepped_out else play_scale(screen.y)
-	var zoom := Vector2.ONE*pixel_scale/content
-	if reduced_effects():
-		# A view that swings at every turn is the motion this setting removes.
-		lead = Vector2.ZERO
-	elif not get_tree().paused:
-		lead = lead.lerp(_lead_target,1.0-exp(-LEAD_RATE*delta))
+	var limits := scale_range(screen.y)
+	pixel_scale = clampi(play_scale(screen.y)+zoom_steps,limits.x,limits.y)
+	var wanted := Vector2.ONE*pixel_scale/content
 	var blend := Engine.get_physics_interpolation_fraction()
 	var ground := _previous.lerp(player.global_position,blend)
 	var height := lerpf(_previous_floor,player._display_floor,blend)
@@ -121,8 +98,13 @@ func update_view(delta: float) -> void:
 	RenderingServer.canvas_item_set_transform(player.get_canvas_item(),drawn)
 	# Review tools detach the camera to look at the whole map.
 	if camera.top_level: return
-	if camera.zoom != zoom: camera.zoom = zoom
-	camera.global_position = drawn.origin+HOME+on_pixel(lead)
+	if camera.zoom != wanted: camera.zoom = wanted
+	if tour_at.is_finite():
+		camera.global_position = on_pixel(tour_at)
+		camera.offset = (Vector2(Vector2i(screen)%2)*0.5+Vector2.ONE*EDGE_BIAS)/pixel_scale
+		camera.force_update_scroll()
+		return
+	camera.global_position = drawn.origin+HOME
 	# Half a screen must also end on a pixel edge when the screen has an odd size.
 	camera.offset = Vector2(0,-on_pixel(Vector2(0,height)).y)+(Vector2(Vector2i(screen)%2)*0.5+Vector2.ONE*EDGE_BIAS)/pixel_scale
 	camera.force_update_scroll()

@@ -5,10 +5,11 @@ const FACTS := [
 	["Freezing", "Freezing is a phase change from liquid to solid when a substance loses heat. Water freezes into ice."],
 	["Vaporization", "Vaporization changes a liquid into a gas as it gains heat. Evaporation happens at the surface; boiling happens throughout the liquid."],
 	["Condensation", "Condensation changes a gas into a liquid when it loses heat. Water vapor forms droplets on the outside of a cold glass."],
-	["Sublimation", "Sublimation changes a solid directly into a gas without becoming a liquid. Dry ice changes into carbon dioxide gas."],
-	["Deposition", "Deposition changes a gas directly into a solid without becoming a liquid. Water vapor can form frost on a very cold surface."]
+	# ADV-14 (18 December 2026): the role of heat and reversible changes, in place of sublimation and deposition.
+	["Heat and particles", "Heat going in makes particles move faster and spread out. Heat going out slows them down and brings them closer."],
+	["Reversible changes", "Ice can melt into water and the water can freeze back into ice. The water is the same; only its state has changed."]
 ]
-const NAMES := ["MELTING", "FREEZING", "VAPORIZATION", "CONDENSATION", "SUBLIMATION", "DEPOSITION"]
+const NAMES := ["MELTING", "FREEZING", "VAPORIZATION", "CONDENSATION", "HEAT AND PARTICLES", "REVERSIBLE CHANGES"]
 var learning := true
 var fact_index := 0
 var progress := 0.0:
@@ -26,7 +27,7 @@ func text_center(value: String, y: float, font_size: int, ink: Color) -> void:
 
 func symbol(at: Vector2, index: int, radius: float, ink: Color) -> void:
 	# Particle arrangements show the actual state before and after each phase change.
-	var from_state: int = [0,1,1,2,0,2][index]
+	var from_state: int = [0,1,1,2,0,1][index] # 5: heat in spreads particles; 6: water freezes back (reversible)
 	var to_state: int = [1,0,2,1,2,0][index]
 	for side in range(2):
 		var state: int = from_state if side==0 else to_state

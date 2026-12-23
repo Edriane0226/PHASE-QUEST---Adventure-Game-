@@ -1,0 +1,590 @@
+{ "frames": [
+   {
+    "filename": "roof_snow_workshop 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 1.aseprite",
+    "frame": { "x": 48, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 2.aseprite",
+    "frame": { "x": 96, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 3.aseprite",
+    "frame": { "x": 144, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 4.aseprite",
+    "frame": { "x": 192, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 5.aseprite",
+    "frame": { "x": 240, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 6.aseprite",
+    "frame": { "x": 288, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 7.aseprite",
+    "frame": { "x": 336, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 8.aseprite",
+    "frame": { "x": 0, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 9.aseprite",
+    "frame": { "x": 48, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 10.aseprite",
+    "frame": { "x": 96, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 11.aseprite",
+    "frame": { "x": 144, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 12.aseprite",
+    "frame": { "x": 192, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 13.aseprite",
+    "frame": { "x": 240, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 14.aseprite",
+    "frame": { "x": 288, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 15.aseprite",
+    "frame": { "x": 336, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 16.aseprite",
+    "frame": { "x": 0, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 17.aseprite",
+    "frame": { "x": 48, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 18.aseprite",
+    "frame": { "x": 96, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 19.aseprite",
+    "frame": { "x": 144, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 20.aseprite",
+    "frame": { "x": 192, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 21.aseprite",
+    "frame": { "x": 240, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 22.aseprite",
+    "frame": { "x": 288, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 23.aseprite",
+    "frame": { "x": 336, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 24.aseprite",
+    "frame": { "x": 0, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 25.aseprite",
+    "frame": { "x": 48, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 26.aseprite",
+    "frame": { "x": 96, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 27.aseprite",
+    "frame": { "x": 144, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 28.aseprite",
+    "frame": { "x": 192, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 29.aseprite",
+    "frame": { "x": 240, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 30.aseprite",
+    "frame": { "x": 288, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 31.aseprite",
+    "frame": { "x": 336, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 32.aseprite",
+    "frame": { "x": 0, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 33.aseprite",
+    "frame": { "x": 48, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 34.aseprite",
+    "frame": { "x": 96, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 35.aseprite",
+    "frame": { "x": 144, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 36.aseprite",
+    "frame": { "x": 192, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 37.aseprite",
+    "frame": { "x": 240, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 38.aseprite",
+    "frame": { "x": 288, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 39.aseprite",
+    "frame": { "x": 336, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 40.aseprite",
+    "frame": { "x": 0, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 41.aseprite",
+    "frame": { "x": 48, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 42.aseprite",
+    "frame": { "x": 96, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 43.aseprite",
+    "frame": { "x": 144, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 44.aseprite",
+    "frame": { "x": 192, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 45.aseprite",
+    "frame": { "x": 240, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 46.aseprite",
+    "frame": { "x": 288, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 47.aseprite",
+    "frame": { "x": 336, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 48.aseprite",
+    "frame": { "x": 0, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 49.aseprite",
+    "frame": { "x": 48, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 50.aseprite",
+    "frame": { "x": 96, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 51.aseprite",
+    "frame": { "x": 144, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 52.aseprite",
+    "frame": { "x": 192, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 53.aseprite",
+    "frame": { "x": 240, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 54.aseprite",
+    "frame": { "x": 288, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 55.aseprite",
+    "frame": { "x": 336, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 56.aseprite",
+    "frame": { "x": 0, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 57.aseprite",
+    "frame": { "x": 48, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 58.aseprite",
+    "frame": { "x": 96, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 59.aseprite",
+    "frame": { "x": 144, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 60.aseprite",
+    "frame": { "x": 192, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 61.aseprite",
+    "frame": { "x": 240, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 62.aseprite",
+    "frame": { "x": 288, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_snow_workshop 63.aseprite",
+    "frame": { "x": 336, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "roof_snow_workshop.png",
+  "format": "I8",
+  "size": { "w": 384, "h": 640 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "variant", "from": 0, "to": 63, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

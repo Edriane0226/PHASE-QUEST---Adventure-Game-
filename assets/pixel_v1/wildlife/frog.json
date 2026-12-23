@@ -1,0 +1,125 @@
+{ "frames": [
+   {
+    "filename": "frog 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "sourceSize": { "w": 16, "h": 20 },
+    "duration": 1000
+   },
+   {
+    "filename": "frog 1.aseprite",
+    "frame": { "x": 16, "y": 0, "w": 16, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "sourceSize": { "w": 16, "h": 20 },
+    "duration": 300
+   },
+   {
+    "filename": "frog 2.aseprite",
+    "frame": { "x": 32, "y": 0, "w": 16, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "sourceSize": { "w": 16, "h": 20 },
+    "duration": 70
+   },
+   {
+    "filename": "frog 3.aseprite",
+    "frame": { "x": 48, "y": 0, "w": 16, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "sourceSize": { "w": 16, "h": 20 },
+    "duration": 70
+   },
+   {
+    "filename": "frog 4.aseprite",
+    "frame": { "x": 64, "y": 0, "w": 16, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "sourceSize": { "w": 16, "h": 20 },
+    "duration": 70
+   },
+   {
+    "filename": "frog 5.aseprite",
+    "frame": { "x": 80, "y": 0, "w": 16, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "sourceSize": { "w": 16, "h": 20 },
+    "duration": 70
+   },
+   {
+    "filename": "frog 6.aseprite",
+    "frame": { "x": 96, "y": 0, "w": 16, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "sourceSize": { "w": 16, "h": 20 },
+    "duration": 1000
+   },
+   {
+    "filename": "frog 7.aseprite",
+    "frame": { "x": 112, "y": 0, "w": 16, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "sourceSize": { "w": 16, "h": 20 },
+    "duration": 300
+   },
+   {
+    "filename": "frog 8.aseprite",
+    "frame": { "x": 0, "y": 20, "w": 16, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "sourceSize": { "w": 16, "h": 20 },
+    "duration": 70
+   },
+   {
+    "filename": "frog 9.aseprite",
+    "frame": { "x": 16, "y": 20, "w": 16, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "sourceSize": { "w": 16, "h": 20 },
+    "duration": 70
+   },
+   {
+    "filename": "frog 10.aseprite",
+    "frame": { "x": 32, "y": 20, "w": 16, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "sourceSize": { "w": 16, "h": 20 },
+    "duration": 70
+   },
+   {
+    "filename": "frog 11.aseprite",
+    "frame": { "x": 48, "y": 20, "w": 16, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "sourceSize": { "w": 16, "h": 20 },
+    "duration": 70
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "frog.png",
+  "format": "I8",
+  "size": { "w": 128, "h": 40 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_se", "from": 0, "to": 1, "direction": "forward", "color": "#000000ff" },
+   { "name": "walk_se", "from": 2, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_ne", "from": 6, "to": 7, "direction": "forward", "color": "#000000ff" },
+   { "name": "walk_ne", "from": 8, "to": 11, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

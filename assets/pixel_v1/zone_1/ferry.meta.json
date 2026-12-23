@@ -1,0 +1,11 @@
+{
+  "group": "ferry",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-43, -22, 86, 44],
+  "clips": {
+    "idle": {"loop": true}
+  }
+}

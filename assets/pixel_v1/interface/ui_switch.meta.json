@@ -1,0 +1,14 @@
+{
+  "group": "ui_switch",
+  "class": "interface",
+  "palette": "master",
+  "cell": [20, 12],
+  "pivot": [10, 6],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_on": {},
+    "idle_off": {},
+    "idle_disabled": {}
+  }
+}

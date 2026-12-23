@@ -1,0 +1,2 @@
+{"group": "stove", "class": "machine", "palette": "gardens", "cell": [64, 80], "pivot": [32, 66], "footprint": [-16, -8, 32, 16],
+ "clips": {"idle_cold": {"loop": true}, "to_lit_from_cold": {"loop": false, "next": "idle_lit"}, "idle_lit": {"loop": true}}}

@@ -1,0 +1,18 @@
+{
+  "group": "bridge_lock",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-28, -14, 56, 28],
+  "chain": true,
+  "clips": {
+    "idle_frozen_wrong": {"loop": true},
+    "to_thawed_from_frozen_wrong": {"loop": false, "next": "idle_thawed"},
+    "idle_thawed": {"loop": true},
+    "to_repositioned_from_thawed": {"loop": false, "next": "idle_repositioned"},
+    "idle_repositioned": {"loop": true},
+    "to_latched_from_repositioned": {"loop": false, "next": "idle_latched"},
+    "idle_latched": {"loop": true}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "group": "ui_hex_37",
+  "class": "interface",
+  "palette": "master",
+  "cell": [37, 37],
+  "pivot": [18, 18],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_normal": {},
+    "idle_pressed": {},
+    "idle_disabled": {},
+    "idle_focus": {},
+    "idle_thermal": {},
+    "idle_cryo": {},
+    "idle_lens": {}
+  }
+}

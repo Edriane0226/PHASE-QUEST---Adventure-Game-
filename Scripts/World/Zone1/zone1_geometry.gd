@@ -138,6 +138,9 @@ func surface_height(floor: Dictionary,point: Vector2) -> float:
 	if floor.kind=="mainland":return height_mainland(at)
 	if floor.kind in ["bridge","source portal"]:return base_height_mainland(at)
 	if floor.kind=="platform":return height_mainland(at)+ceilf(float(floor.height)/20.0)*20.0
+	# Authored ground (the Melting Garden from PX-07) stands at its own height: no pad or pedestal is added.
+	# PX-04B: a dry channel bed (kind "channel") stands at its own height too.
+	if floor.kind in ["terrace","channel"]:return ceilf(float(floor.height)/20.0)*20.0
 	return ceilf(float(floor.height)/20.0)*20.0+(terraces.offset_at(at) if terraces!=null else 0.0)
 func nearby(point: Vector2,list: Array,bins: Dictionary) -> Array:
 	var result: Array=[]
@@ -159,6 +162,18 @@ func supported_box(box: Rect2,required_body_path:="") -> bool:
 			seen[id]=true;var f: Dictionary=floors[id]
 			if f.conditional and not science_open:continue
 			if not required_body_path.is_empty() and f.body_path!=required_body_path:continue
+			if f.bounds.intersects(box):candidates.append(f.polygon)
+	return SUPPORT.rectangle_supported(box,candidates)
+## Whether the explorer's feet at a point would still be held if the floors of one body were taken away (ADV-14 step 2:
+## the Stillwater ice, so Thermal cannot melt the only ground under the explorer).
+func supported_without(point: Vector2,excluded_body_path: String) -> bool:
+	var box:=SUPPORT.foot_rect(point);var candidates: Array=[];var seen: Dictionary={}
+	for key in cells(box):
+		for id in floor_bins.get(key,[]):
+			if seen.has(id):continue
+			seen[id]=true;var f: Dictionary=floors[id]
+			if f.conditional and not science_open:continue
+			if f.body_path==excluded_body_path:continue
 			if f.bounds.intersects(box):candidates.append(f.polygon)
 	return SUPPORT.rectangle_supported(box,candidates)
 func blocked_box(box: Rect2,mask:=11,standing_body_path:="") -> bool:

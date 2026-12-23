@@ -1,0 +1,590 @@
+{ "frames": [
+   {
+    "filename": "roof_lab_service_room 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 1.aseprite",
+    "frame": { "x": 48, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 2.aseprite",
+    "frame": { "x": 96, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 3.aseprite",
+    "frame": { "x": 144, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 4.aseprite",
+    "frame": { "x": 192, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 5.aseprite",
+    "frame": { "x": 240, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 6.aseprite",
+    "frame": { "x": 288, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 7.aseprite",
+    "frame": { "x": 336, "y": 0, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 8.aseprite",
+    "frame": { "x": 0, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 9.aseprite",
+    "frame": { "x": 48, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 10.aseprite",
+    "frame": { "x": 96, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 11.aseprite",
+    "frame": { "x": 144, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 12.aseprite",
+    "frame": { "x": 192, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 13.aseprite",
+    "frame": { "x": 240, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 14.aseprite",
+    "frame": { "x": 288, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 15.aseprite",
+    "frame": { "x": 336, "y": 80, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 16.aseprite",
+    "frame": { "x": 0, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 17.aseprite",
+    "frame": { "x": 48, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 18.aseprite",
+    "frame": { "x": 96, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 19.aseprite",
+    "frame": { "x": 144, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 20.aseprite",
+    "frame": { "x": 192, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 21.aseprite",
+    "frame": { "x": 240, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 22.aseprite",
+    "frame": { "x": 288, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 23.aseprite",
+    "frame": { "x": 336, "y": 160, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 24.aseprite",
+    "frame": { "x": 0, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 25.aseprite",
+    "frame": { "x": 48, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 26.aseprite",
+    "frame": { "x": 96, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 27.aseprite",
+    "frame": { "x": 144, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 28.aseprite",
+    "frame": { "x": 192, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 29.aseprite",
+    "frame": { "x": 240, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 30.aseprite",
+    "frame": { "x": 288, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 31.aseprite",
+    "frame": { "x": 336, "y": 240, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 32.aseprite",
+    "frame": { "x": 0, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 33.aseprite",
+    "frame": { "x": 48, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 34.aseprite",
+    "frame": { "x": 96, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 35.aseprite",
+    "frame": { "x": 144, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 36.aseprite",
+    "frame": { "x": 192, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 37.aseprite",
+    "frame": { "x": 240, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 38.aseprite",
+    "frame": { "x": 288, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 39.aseprite",
+    "frame": { "x": 336, "y": 320, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 40.aseprite",
+    "frame": { "x": 0, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 41.aseprite",
+    "frame": { "x": 48, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 42.aseprite",
+    "frame": { "x": 96, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 43.aseprite",
+    "frame": { "x": 144, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 44.aseprite",
+    "frame": { "x": 192, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 45.aseprite",
+    "frame": { "x": 240, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 46.aseprite",
+    "frame": { "x": 288, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 47.aseprite",
+    "frame": { "x": 336, "y": 400, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 48.aseprite",
+    "frame": { "x": 0, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 49.aseprite",
+    "frame": { "x": 48, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 50.aseprite",
+    "frame": { "x": 96, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 51.aseprite",
+    "frame": { "x": 144, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 52.aseprite",
+    "frame": { "x": 192, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 53.aseprite",
+    "frame": { "x": 240, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 54.aseprite",
+    "frame": { "x": 288, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 55.aseprite",
+    "frame": { "x": 336, "y": 480, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 56.aseprite",
+    "frame": { "x": 0, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 57.aseprite",
+    "frame": { "x": 48, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 58.aseprite",
+    "frame": { "x": 96, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 59.aseprite",
+    "frame": { "x": 144, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 60.aseprite",
+    "frame": { "x": 192, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 61.aseprite",
+    "frame": { "x": 240, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 62.aseprite",
+    "frame": { "x": 288, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "roof_lab_service_room 63.aseprite",
+    "frame": { "x": 336, "y": 560, "w": 48, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 80 },
+    "sourceSize": { "w": 48, "h": 80 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "roof_lab_service_room.png",
+  "format": "I8",
+  "size": { "w": 384, "h": 640 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "variant", "from": 0, "to": 63, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

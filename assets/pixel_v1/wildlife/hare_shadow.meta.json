@@ -1,0 +1,12 @@
+{
+  "group": "hare_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [16, 20],
+  "pivot": [8, 19],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    }
+  }
+}

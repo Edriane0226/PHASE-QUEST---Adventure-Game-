@@ -1,0 +1,38 @@
+{
+  "group": "fan",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -24,
+    -12,
+    48,
+    24
+  ],
+  "states": {
+    "turn_a": "turn",
+    "turn_b": "turn"
+  },
+  "clips": {
+    "idle_off": {
+      "loop": true
+    },
+    "idle_blocked": {
+      "loop": true
+    },
+    "to_turn_from_off": {
+      "loop": false,
+      "next": "idle_turn"
+    },
+    "idle_turn": {
+      "loop": true
+    }
+  }
+}

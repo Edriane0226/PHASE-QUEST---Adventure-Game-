@@ -1,0 +1,3 @@
+{"group": "snow_rocks", "class": "prop", "palette": "vale", "cell": [160, 144], "pivot": [80, 76], "footprint": [-56, -28, 112, 56],
+ "flat": true, "flat_reason": "The old snow lies flat on the ground in front of the rocks; the pivot is the rocks foot, so the explorer standing on the snow draws in front of it.",
+ "clips": {"idle": {"loop": true}}}

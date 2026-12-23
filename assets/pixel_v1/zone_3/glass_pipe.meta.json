@@ -1,0 +1,3 @@
+{"group": "glass_pipe", "class": "machine", "palette": "laboratory", "cell": [256, 192], "pivot": [128, 120], "footprint": [-24, -12, 48, 24],
+ "flat": true, "flat_reason": "A thin glass pipe hung at head height along the gallery, drawn in one frame from the gallery's middle; it has no footprint of its own.",
+ "clips": {"idle_out": {"loop": true}, "idle_out_flow": {"loop": true}, "idle_in": {"loop": true}, "idle_in_flow": {"loop": true}}}

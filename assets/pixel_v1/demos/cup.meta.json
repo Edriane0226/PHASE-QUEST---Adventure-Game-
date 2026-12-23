@@ -1,0 +1,2 @@
+{"group": "cup", "class": "machine", "palette": "gardens", "cell": [64, 64], "pivot": [32, 58], "footprint": [-18, -6, 36, 12],
+ "clips": {"idle_liquid": {"loop": true}, "to_frozen_from_liquid": {"loop": false, "next": "idle_frozen"}, "idle_frozen": {"loop": true}}}

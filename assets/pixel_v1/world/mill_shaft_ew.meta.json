@@ -1,0 +1,27 @@
+{
+  "group": "mill_shaft_ew",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [
+    48,
+    40
+  ],
+  "pivot": [
+    24,
+    32
+  ],
+  "footprint": [
+    -20,
+    -2,
+    40,
+    4
+  ],
+  "clips": {
+    "idle_still": {
+      "loop": true
+    },
+    "idle_turning": {
+      "loop": true
+    }
+  }
+}

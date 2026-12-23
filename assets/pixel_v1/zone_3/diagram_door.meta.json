@@ -1,0 +1,3 @@
+{"group": "diagram_door", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-12, -6, 24, 12],
+ "flat": true, "flat_reason": "Drawn in the light door's shared frame: the panel stands in the doorway; anchored at the door's middle so it sorts with the door.",
+ "clips": {"idle_start": {"loop": true}, "idle_one": {"loop": true}, "idle_two": {"loop": true}, "idle_loop": {"loop": true}, "idle_opening": {"loop": false}, "idle_open": {"loop": true}}}

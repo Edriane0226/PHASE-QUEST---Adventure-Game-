@@ -1,0 +1,49 @@
+{
+  "group": "bell_high",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -28,
+    -12,
+    56,
+    24
+  ],
+  "enter": {
+    "played": "use"
+  },
+  "clips": {
+    "idle_idle": {
+      "loop": true
+    },
+    "use": {
+      "loop": false
+    },
+    "idle_played": {
+      "loop": true
+    },
+    "to_idle_from_played": {
+      "loop": false,
+      "next": "idle_idle"
+    },
+    "wrong": {
+      "loop": false
+    },
+    "idle_wrong": {
+      "loop": true
+    },
+    "solved": {
+      "loop": false
+    },
+    "idle_solved": {
+      "loop": true
+    }
+  }
+}

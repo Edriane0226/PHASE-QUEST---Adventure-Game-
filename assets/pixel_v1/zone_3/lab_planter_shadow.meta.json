@@ -1,0 +1,27 @@
+{
+  "group": "lab_planter_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -18,
+    -9,
+    36,
+    18
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

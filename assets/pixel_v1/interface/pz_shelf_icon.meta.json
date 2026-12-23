@@ -1,0 +1,13 @@
+{
+  "group": "pz_shelf_icon",
+  "class": "interface",
+  "palette": "master",
+  "cell": [48, 24],
+  "pivot": [24, 12],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_in": {},
+    "idle_out": {}
+  }
+}

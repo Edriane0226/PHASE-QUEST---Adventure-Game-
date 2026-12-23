@@ -1,0 +1,27 @@
+{
+  "group": "water_lift_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    192,
+    160
+  ],
+  "pivot": [
+    96,
+    132
+  ],
+  "footprint": [
+    -34,
+    -18,
+    68,
+    36
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

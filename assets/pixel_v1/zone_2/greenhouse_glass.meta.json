@@ -1,0 +1,2 @@
+{"group": "greenhouse_glass", "class": "machine", "palette": "vale", "cell": [48, 96], "pivot": [24, 76], "footprint": [-11, -6, 22, 12],
+ "clips": {"idle_back_a": {"loop": true}, "idle_back_b": {"loop": true}, "idle_front_a": {"loop": true}, "idle_front_b": {"loop": true}, "idle_gutter_dry": {"loop": true}, "idle_gutter_running": {"loop": true}, "idle_spout_dry": {"loop": true}, "idle_spout_running": {"loop": true}}}

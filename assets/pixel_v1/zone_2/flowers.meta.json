@@ -1,0 +1,24 @@
+{
+  "group": "flowers",
+  "class": "prop",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -10,
+    -5,
+    20,
+    10
+  ],
+  "clips": {
+    "idle": {
+      "loop": true
+    }
+  }
+}

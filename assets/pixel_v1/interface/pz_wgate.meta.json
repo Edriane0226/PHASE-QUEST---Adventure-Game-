@@ -1,0 +1,21 @@
+{
+  "group": "pz_wgate",
+  "class": "interface",
+  "palette": "master",
+  "cell": [40, 40],
+  "pivot": [20, 20],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_slash_idle": {},
+    "idle_slash_ahead": {},
+    "idle_slash_open": {},
+    "idle_back_idle": {},
+    "idle_back_ahead": {},
+    "idle_back_open": {},
+    "idle_arrow_ne": {},
+    "idle_arrow_nw": {},
+    "idle_arrow_se": {},
+    "idle_arrow_sw": {}
+  }
+}

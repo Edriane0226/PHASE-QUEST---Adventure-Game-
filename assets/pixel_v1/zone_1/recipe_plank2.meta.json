@@ -1,0 +1,14 @@
+{
+  "group": "recipe_plank2",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-33, -14, 66, 28],
+  "clips": {
+    "idle_empty": {"loop": true},
+    "wrong": {"loop": false},
+    "to_committed_from_empty": {"loop": false, "next": "idle_committed"},
+    "idle_committed": {"loop": true}
+  }
+}

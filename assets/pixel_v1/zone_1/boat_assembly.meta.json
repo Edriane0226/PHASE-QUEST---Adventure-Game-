@@ -1,0 +1,27 @@
+{
+  "group": "boat_assembly",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [192, 160],
+  "pivot": [96, 132],
+  "footprint": [-58, -28, 116, 56],
+  "chain": true,
+  "clips": {
+    "idle_empty": {"loop": true},
+    "to_liquid_from_empty": {"loop": false, "next": "idle_liquid"},
+    "idle_liquid": {"loop": true},
+    "to_solid_from_liquid": {"loop": false, "next": "idle_solid"},
+    "idle_solid": {"loop": true},
+    "to_hull_from_solid": {"loop": false, "next": "idle_hull"},
+    "idle_hull": {"loop": true},
+    "to_rigged_from_hull": {"loop": false, "next": "idle_rigged"},
+    "idle_rigged": {"loop": true},
+    "to_melting_from_rigged": {"loop": false, "next": "idle_melting"},
+    "idle_melting": {"loop": true},
+    "to_released_from_melting": {"loop": false, "next": "idle_released"},
+    "idle_released": {"loop": true},
+    "to_test_from_released": {"loop": false, "next": "idle_test"},
+    "idle_test": {"loop": true},
+    "idle_launched": {"loop": true}
+  }
+}

@@ -1,0 +1,2 @@
+{"group": "cold_slab", "class": "machine", "palette": "vale", "cell": [48, 48], "pivot": [24, 40], "footprint": [-12, -4, 24, 8],
+ "clips": {"idle_dry": {"loop": true}, "idle_running": {"loop": true}}}

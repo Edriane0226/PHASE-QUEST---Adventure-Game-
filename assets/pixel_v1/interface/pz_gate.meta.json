@@ -1,0 +1,16 @@
+{
+  "group": "pz_gate",
+  "class": "interface",
+  "palette": "master",
+  "cell": [40, 40],
+  "pivot": [20, 20],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_empty": {},
+    "idle_near": {},
+    "idle_set": {},
+    "idle_passed": {},
+    "idle_bad": {}
+  }
+}

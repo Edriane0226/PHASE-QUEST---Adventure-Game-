@@ -1,0 +1,36 @@
+{
+  "group": "barrier_relay_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    160,
+    96
+  ],
+  "pivot": [
+    80,
+    56
+  ],
+  "footprint": [
+    -55,
+    -10,
+    110,
+    40
+  ],
+  "clips": {
+    "idle_solid": {
+      "loop": true
+    },
+    "idle_melting_early": {
+      "loop": true
+    },
+    "idle_melting_late": {
+      "loop": true
+    },
+    "idle_liquid": {
+      "loop": true
+    },
+    "idle_cleared": {
+      "loop": true
+    }
+  }
+}

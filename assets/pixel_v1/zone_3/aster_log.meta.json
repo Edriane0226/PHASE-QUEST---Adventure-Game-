@@ -1,0 +1,2 @@
+{"group": "aster_log", "class": "prop", "palette": "laboratory", "cell": [64, 80], "pivot": [32, 72], "footprint": [-8, -4, 16, 8],
+ "clips": {"idle": {"loop": true}}}

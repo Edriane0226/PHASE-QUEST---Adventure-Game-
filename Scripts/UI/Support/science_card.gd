@@ -1,8 +1,8 @@
 extends Control
-## Static labeled particle models. Seven routes, six phase directions; no simulation/unlock.
+## Static labeled particle models. Five routes (boiling is evaporation throughout), four changes; no simulation/unlock.
 const FONT=preload("res://assets/fonts/InterfaceSans.tres")
 const RULES=preload("res://Scripts/Content/phase_transition_rules.gd")
-const TITLES={"melting":"Melting","freezing":"Freezing","evaporation":"Evaporation · surface","boiling":"Boiling · throughout liquid","condensation":"Condensation","sublimation":"Controlled sublimation","deposition":"Controlled deposition"}
+const TITLES={"melting":"Melting","freezing":"Freezing","evaporation":"Evaporation · surface","boiling":"Boiling · throughout liquid","condensation":"Condensation"}
 var process:="melting"
 var stage:=0
 var large_text:=false
@@ -41,9 +41,6 @@ func particles(state: String,area: Rect2) -> void:
 		for x in [.3,.7]:arrow(area.position+Vector2(area.size.x*x,area.size.y*.40),area.position+Vector2(area.size.x*x,9),Color("426c83"))
 	if process=="condensation" and state=="liquid":
 		for x in [.28,.7]:draw_colored_polygon(PackedVector2Array([area.position+Vector2(area.size.x*x,8),area.position+Vector2(area.size.x*x-4,17),area.position+Vector2(area.size.x*x+4,17)]),Color("426c83"))
-	if process=="deposition" and state=="solid":
-		var at:=area.get_center();draw_line(at-Vector2(0,24),at+Vector2(0,24),Color("486c7c"),3,true)
-		for i in 6:draw_line(at,at+Vector2(22,0).rotated(i*TAU/6),Color("486c7c"),2,true)
 
 func _draw() -> void:
 	var rule: Dictionary=RULES.PROCESSES[process];var px:=19 if large_text else 16
@@ -59,11 +56,9 @@ func _draw() -> void:
 	if "gas" in [rule.from,rule.to]:legend="Water vapor is invisible · dots are a model"
 	words(legend,Vector2(12,201 if not large_text else 204),px)
 	var note:="Step %d / 3 · Before / heat transfer / after"%(stage+1)
-	if process in ["sublimation","deposition"]:note="Contained apparatus · no liquid stage"
-	elif process=="evaporation":note="Escape at surface · not bubbles throughout"
+	if process=="evaporation":note="Escape at surface · not bubbles throughout"
 	elif process=="boiling":note="Vapor bubbles form throughout the liquid"
 	elif process=="condensation":note="Cooling produces liquid droplets"
 	words(note,Vector2(12,227 if not large_text else 236),px)
-	if process=="deposition":words("Frost sample · never a support platform",Vector2(12,250 if not large_text else 269),px)
 	var x:=left.position.x if stage==0 else center.x-14 if stage==1 else right.position.x
 	draw_line(Vector2(x,155),Vector2(x+(width if stage!=1 else 28),155),Color("aa7738"),3,true)

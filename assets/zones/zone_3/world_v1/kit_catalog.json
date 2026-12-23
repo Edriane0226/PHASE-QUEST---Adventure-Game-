@@ -24,10 +24,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -37.0,
-        -15.0,
-        74.0,
-        30.0
+        -37,
+        -15,
+        74,
+        30
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -58,10 +58,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -37.0,
-        -15.0,
-        74.0,
-        30.0
+        -37,
+        -15,
+        74,
+        30
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -92,10 +92,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -37.0,
-        -15.0,
-        74.0,
-        30.0
+        -37,
+        -15,
+        74,
+        30
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -126,10 +126,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -35.0,
-        -17.0,
-        70.0,
-        34.0
+        -35,
+        -17,
+        70,
+        34
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -160,10 +160,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -35.0,
-        -17.0,
-        70.0,
-        34.0
+        -35,
+        -17,
+        70,
+        34
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -194,10 +194,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -35.0,
-        -17.0,
-        70.0,
-        34.0
+        -35,
+        -17,
+        70,
+        34
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -228,10 +228,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -31.0,
-        -10.0,
-        62.0,
-        20.0
+        -31,
+        -10,
+        62,
+        20
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -262,10 +262,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -26.0,
-        -9.0,
-        52.0,
-        18.0
+        -26,
+        -9,
+        52,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -296,10 +296,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -26.0,
-        -9.0,
-        52.0,
-        18.0
+        -26,
+        -9,
+        52,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -330,10 +330,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -27.0,
-        -14.0,
-        54.0,
-        28.0
+        -27,
+        -14,
+        54,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -366,10 +366,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -34.0,
-        -8.0,
-        68.0,
-        16.0
+        -34,
+        -8,
+        68,
+        16
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -400,10 +400,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -34.0,
-        -8.0,
-        68.0,
-        16.0
+        -34,
+        -8,
+        68,
+        16
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -434,10 +434,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -27.0,
-        -10.0,
-        54.0,
-        20.0
+        -27,
+        -10,
+        54,
+        20
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -468,10 +468,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -27.0,
-        -10.0,
-        54.0,
-        20.0
+        -27,
+        -10,
+        54,
+        20
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -502,10 +502,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -27.0,
-        -10.0,
-        54.0,
-        20.0
+        -27,
+        -10,
+        54,
+        20
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -536,10 +536,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -571,10 +571,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -606,10 +606,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -641,10 +641,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -676,10 +676,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -23.0,
-        -12.0,
-        46.0,
-        24.0
+        -23,
+        -12,
+        46,
+        24
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -710,10 +710,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -23.0,
-        -12.0,
-        46.0,
-        24.0
+        -23,
+        -12,
+        46,
+        24
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -744,10 +744,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -23.0,
-        -12.0,
-        46.0,
-        24.0
+        -23,
+        -12,
+        46,
+        24
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -778,10 +778,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -931,227 +931,6 @@
       "sorting": "selected ground registration for review, not a migrated campaign transform"
     },
     {
-      "id": "preview_deposited_frost",
-      "family": "z3.chamber.preview",
-      "group": "existing_preview",
-      "state": "deposited_frost",
-      "path": "res://assets/zones/zone_3/world_v1/reused/preview_deposited_frost.tres",
-      "source_size": [
-        128,
-        128
-      ],
-      "pivot_px": [
-        64,
-        113
-      ],
-      "world_scale": 0.5,
-      "footprint_world": [
-        -22,
-        -10,
-        44,
-        20
-      ],
-      "collision_status": "preview reference only, no physics/support",
-      "owner": "R3 006",
-      "consumer": "isolated compatibility review; existing previews unchanged; R3 008 device review later",
-      "dependencies": [
-        "R3 003",
-        "existing chamber/v1 resource"
-      ],
-      "action": "keep",
-      "source_format": "AtlasTexture wrapper over unchanged native PNG frame",
-      "observed_source": "assets/effects/chamber/v1/atlas.png",
-      "source_region": [
-        128,
-        128,
-        128,
-        128
-      ],
-      "license": "Existing original generation provenance tools/art/chamber_v1/generation.md retained",
-      "sha256": "B3B2D4407C7AC47818665F4E757D6F12E0B11E0F513FA1AE7588343EF073C2F9",
-      "sealed": true,
-      "intermediate_liquid": false,
-      "supports_player": false,
-      "frost_is_sample": true,
-      "sorting": "selected ground registration for review, not a migrated campaign transform"
-    },
-    {
-      "id": "sublimation_solid",
-      "family": "z3.vanishing_ice",
-      "group": "sublimation",
-      "state": "solid",
-      "path": "res://assets/zones/zone_3/world_v1/svg/sublimation_solid.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "6DF49D65507EAF4279551DE8D0DBD071F58B70435D61E308E47E1E0674A42B54",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "sublimation",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 0,
-      "sealed": true
-    },
-    {
-      "id": "sublimation_shrinking_early",
-      "family": "z3.vanishing_ice",
-      "group": "sublimation",
-      "state": "shrinking_early",
-      "path": "res://assets/zones/zone_3/world_v1/svg/sublimation_shrinking_early.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "BAF1B04BC8F8535DFEB7E5A913369A86A089841D7F89B3F73826EFF4BA26A563",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "sublimation",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 1,
-      "sealed": true
-    },
-    {
-      "id": "sublimation_shrinking_late",
-      "family": "z3.vanishing_ice",
-      "group": "sublimation",
-      "state": "shrinking_late",
-      "path": "res://assets/zones/zone_3/world_v1/svg/sublimation_shrinking_late.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "AE078647DFF6847830F9A43D889875C462AF6A720900C37B027361DC756816B1",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "sublimation",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 2,
-      "sealed": true
-    },
-    {
-      "id": "sublimation_captured_gas",
-      "family": "z3.vanishing_ice",
-      "group": "sublimation",
-      "state": "captured_gas",
-      "path": "res://assets/zones/zone_3/world_v1/svg/sublimation_captured_gas.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "4DA24D5B69531747D8BD10277CB3BD2A67CD20636B75C5827CAE177CA38E04F6",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "sublimation",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 3,
-      "sealed": true
-    },
-    {
       "id": "sample_slot_frozen",
       "family": "z3.vanishing_ice",
       "group": "sample_slot",
@@ -1168,10 +947,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1212,10 +991,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1256,10 +1035,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1300,10 +1079,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1335,10 +1114,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1370,10 +1149,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1405,10 +1184,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -31.0,
-        -16.0,
-        62.0,
-        32.0
+        -31,
+        -16,
+        62,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1444,10 +1223,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -31.0,
-        -16.0,
-        62.0,
-        32.0
+        -31,
+        -16,
+        62,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1483,10 +1262,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -31.0,
-        -16.0,
-        62.0,
-        32.0
+        -31,
+        -16,
+        62,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1522,10 +1301,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -31.0,
-        -16.0,
-        62.0,
-        32.0
+        -31,
+        -16,
+        62,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1561,10 +1340,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -31.0,
-        -16.0,
-        62.0,
-        32.0
+        -31,
+        -16,
+        62,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1600,10 +1379,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -30.0,
-        -16.0,
-        60.0,
-        32.0
+        -30,
+        -16,
+        60,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1638,10 +1417,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -30.0,
-        -16.0,
-        60.0,
-        32.0
+        -30,
+        -16,
+        60,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1676,10 +1455,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -30.0,
-        -16.0,
-        60.0,
-        32.0
+        -30,
+        -16,
+        60,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1714,10 +1493,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -30.0,
-        -16.0,
-        60.0,
-        32.0
+        -30,
+        -16,
+        60,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1752,10 +1531,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1787,10 +1566,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1822,10 +1601,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1857,10 +1636,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1899,10 +1678,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1941,10 +1720,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -1983,10 +1762,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2025,10 +1804,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2062,10 +1841,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2099,10 +1878,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2136,10 +1915,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2173,10 +1952,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2210,10 +1989,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2247,10 +2026,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2284,10 +2063,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2321,10 +2100,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2358,10 +2137,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -20.0,
-        -10.0,
-        40.0,
-        20.0
+        -20,
+        -10,
+        40,
+        20
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2393,10 +2172,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -20.0,
-        -10.0,
-        40.0,
-        20.0
+        -20,
+        -10,
+        40,
+        20
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2428,10 +2207,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -20.0,
-        -10.0,
-        40.0,
-        20.0
+        -20,
+        -10,
+        40,
+        20
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2463,10 +2242,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -20.0,
-        -10.0,
-        40.0,
-        20.0
+        -20,
+        -10,
+        40,
+        20
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2498,10 +2277,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -20.0,
-        -10.0,
-        40.0,
-        20.0
+        -20,
+        -10,
+        40,
+        20
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2533,10 +2312,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -20.0,
-        -10.0,
-        40.0,
-        20.0
+        -20,
+        -10,
+        40,
+        20
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2550,314 +2329,6 @@
       "license": "Original project-authored geometry; no reference extraction",
       "sha256": "E025D315695E2308092A3E14E251681AC63AB6ACA7128A34A884DDC6AA0C6594",
       "requires_observed_path": "direct_gas"
-    },
-    {
-      "id": "deposition_empty",
-      "family": "z3.frostprint",
-      "group": "deposition",
-      "state": "empty",
-      "path": "res://assets/zones/zone_3/world_v1/svg/deposition_empty.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "68BFE5011EFC654DF1808582C3321084EAF05587E553DA1C24DD46CA9DAE310C",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "deposition",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 0,
-      "sealed": true
-    },
-    {
-      "id": "deposition_supplied_vapor",
-      "family": "z3.frostprint",
-      "group": "deposition",
-      "state": "supplied_vapor",
-      "path": "res://assets/zones/zone_3/world_v1/svg/deposition_supplied_vapor.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "4DAA73E5745C60133C5A8E69400F8C6658CD5E934CA46CD4C6A70611D281ED71",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "deposition",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 1,
-      "sealed": true
-    },
-    {
-      "id": "deposition_early_frost",
-      "family": "z3.frostprint",
-      "group": "deposition",
-      "state": "early_frost",
-      "path": "res://assets/zones/zone_3/world_v1/svg/deposition_early_frost.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "63BC191398986F35D0D808A16B0FA79A8D81361996BA68D0CFF9048414F0725E",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "deposition",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 2,
-      "sealed": true
-    },
-    {
-      "id": "deposition_growing",
-      "family": "z3.frostprint",
-      "group": "deposition",
-      "state": "growing",
-      "path": "res://assets/zones/zone_3/world_v1/svg/deposition_growing.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "6686B625C1BFB5558FD7BA22CF1B4626B6887F4474A407AE25FC192C18881594",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "deposition",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 3,
-      "sealed": true
-    },
-    {
-      "id": "deposition_target",
-      "family": "z3.frostprint",
-      "group": "deposition",
-      "state": "target",
-      "path": "res://assets/zones/zone_3/world_v1/svg/deposition_target.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "9236E8CA311690F16BBD55265057779E46321044D4A646E5A4493FE5D3F238E9",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "deposition",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 4,
-      "sealed": true
-    },
-    {
-      "id": "deposition_overgrown",
-      "family": "z3.frostprint",
-      "group": "deposition",
-      "state": "overgrown",
-      "path": "res://assets/zones/zone_3/world_v1/svg/deposition_overgrown.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "042BDFA8919231B94C12F2323A49C9FF21658906087CA091A2A31085F4167586",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "deposition",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 5,
-      "sealed": true
-    },
-    {
-      "id": "deposition_isolated",
-      "family": "z3.frostprint",
-      "group": "deposition",
-      "state": "isolated",
-      "path": "res://assets/zones/zone_3/world_v1/svg/deposition_isolated.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "9236E8CA311690F16BBD55265057779E46321044D4A646E5A4493FE5D3F238E9",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "deposition",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 6,
-      "sealed": true
     },
     {
       "id": "dew_comparison_warm",
@@ -2876,10 +2347,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -30.0,
-        -16.0,
-        60.0,
-        32.0
+        -30,
+        -16,
+        60,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2915,10 +2386,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -30.0,
-        -16.0,
-        60.0,
-        32.0
+        -30,
+        -16,
+        60,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2954,10 +2425,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -30.0,
-        -16.0,
-        60.0,
-        32.0
+        -30,
+        -16,
+        60,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -2993,10 +2464,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -30.0,
-        -16.0,
-        60.0,
-        32.0
+        -30,
+        -16,
+        60,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -3032,10 +2503,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -17.0,
-        -9.0,
-        34.0,
-        18.0
+        -17,
+        -9,
+        34,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -3069,10 +2540,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -17.0,
-        -9.0,
-        34.0,
-        18.0
+        -17,
+        -9,
+        34,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -3106,10 +2577,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -17.0,
-        -9.0,
-        34.0,
-        18.0
+        -17,
+        -9,
+        34,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -3143,10 +2614,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -17.0,
-        -9.0,
-        34.0,
-        18.0
+        -17,
+        -9,
+        34,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -3162,800 +2633,6 @@
       "science": "optical target/absence signal only; permanent floor is separate",
       "supports_player": false,
       "frost_is_sample": true
-    },
-    {
-      "id": "frost_removal_0",
-      "family": "z3.reversible_circuit",
-      "group": "frost_removal",
-      "state": "target",
-      "path": "res://assets/zones/zone_3/world_v1/svg/frost_removal_0.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "C3A4B580C2BCAF042224713574CE33DAB56B8664824BB0CE7FEE80AFDD6AD96A",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "resublimation",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 0,
-      "sealed": true
-    },
-    {
-      "id": "frost_removal_1",
-      "family": "z3.reversible_circuit",
-      "group": "frost_removal",
-      "state": "shrinking_early",
-      "path": "res://assets/zones/zone_3/world_v1/svg/frost_removal_1.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "4C48AB48CFBF0B318DB64C15F9C54A90F5200C034E2E1AE73DA0768A15680513",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "resublimation",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 1,
-      "sealed": true
-    },
-    {
-      "id": "frost_removal_2",
-      "family": "z3.reversible_circuit",
-      "group": "frost_removal",
-      "state": "shrinking_late",
-      "path": "res://assets/zones/zone_3/world_v1/svg/frost_removal_2.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "AB5F9C4879529FD04CC238AB2FE920A24ABFE0799BEE67ADB94B291657936FB9",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "resublimation",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 2,
-      "sealed": true
-    },
-    {
-      "id": "frost_removal_3",
-      "family": "z3.reversible_circuit",
-      "group": "frost_removal",
-      "state": "captured_gas",
-      "path": "res://assets/zones/zone_3/world_v1/svg/frost_removal_3.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "E31C8540DD53BDC2572E4F70DA8AD360543E2E9D7D9F623EEBA56885C37EA192",
-      "intermediate_liquid": false,
-      "gas_is_invisible": true,
-      "process": "resublimation",
-      "liquid_sensor": "empty",
-      "supports_player": false,
-      "frost_is_sample": true,
-      "gas_model_only": true,
-      "conditions": "suitable regulated sealed chamber with supplied water sample/vapor and controlled heat exchange; never arbitrary-room automatic transformation",
-      "stage": 3,
-      "sealed": true
-    },
-    {
-      "id": "receiver_a_empty",
-      "family": "z3.reversible_circuit",
-      "group": "receiver_a",
-      "state": "empty",
-      "path": "res://assets/zones/zone_3/world_v1/svg/receiver_a_empty.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "C90D0910E1218D139F44ACAF46D0E11DDF9E16726A7D12C7B8E4EB074068F18D",
-      "frost_is_sample": true,
-      "science": "distinct receiver marks; vapor transfer not liquid; actual geography/addressing later",
-      "sealed": true,
-      "receiver_id": "a",
-      "intermediate_liquid": false,
-      "supports_player": false
-    },
-    {
-      "id": "receiver_a_target",
-      "family": "z3.reversible_circuit",
-      "group": "receiver_a",
-      "state": "target",
-      "path": "res://assets/zones/zone_3/world_v1/svg/receiver_a_target.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "CA8754B7166BCA07F605FB59A4AEEAFC97DB4EF13779BEA0B6F19531C3E5AE4D",
-      "frost_is_sample": true,
-      "science": "distinct receiver marks; vapor transfer not liquid; actual geography/addressing later",
-      "sealed": true,
-      "receiver_id": "a",
-      "intermediate_liquid": false,
-      "supports_player": false
-    },
-    {
-      "id": "receiver_a_cleared",
-      "family": "z3.reversible_circuit",
-      "group": "receiver_a",
-      "state": "cleared",
-      "path": "res://assets/zones/zone_3/world_v1/svg/receiver_a_cleared.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "39BDD6D5FB49A530025480AC2D7FD568AB2E72D8D4920C92A6D6CC9E9C6D7051",
-      "frost_is_sample": true,
-      "science": "distinct receiver marks; vapor transfer not liquid; actual geography/addressing later",
-      "sealed": true,
-      "receiver_id": "a",
-      "intermediate_liquid": false,
-      "supports_player": false
-    },
-    {
-      "id": "receiver_b_empty",
-      "family": "z3.reversible_circuit",
-      "group": "receiver_b",
-      "state": "empty",
-      "path": "res://assets/zones/zone_3/world_v1/svg/receiver_b_empty.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "BF343C37D83D2C9CDA306B135FA03583D27C7CC160647ADD45B06584E88B0B9B",
-      "frost_is_sample": true,
-      "science": "distinct receiver marks; vapor transfer not liquid; actual geography/addressing later",
-      "sealed": true,
-      "receiver_id": "b",
-      "intermediate_liquid": false,
-      "supports_player": false
-    },
-    {
-      "id": "receiver_b_target",
-      "family": "z3.reversible_circuit",
-      "group": "receiver_b",
-      "state": "target",
-      "path": "res://assets/zones/zone_3/world_v1/svg/receiver_b_target.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "A683EE84969F9BEFCE7DFC24C6A1ECDAC94561E3A24A16DB542DD499ED8EAB76",
-      "frost_is_sample": true,
-      "science": "distinct receiver marks; vapor transfer not liquid; actual geography/addressing later",
-      "sealed": true,
-      "receiver_id": "b",
-      "intermediate_liquid": false,
-      "supports_player": false
-    },
-    {
-      "id": "receiver_b_cleared",
-      "family": "z3.reversible_circuit",
-      "group": "receiver_b",
-      "state": "cleared",
-      "path": "res://assets/zones/zone_3/world_v1/svg/receiver_b_cleared.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "4D788858656F8D812EE47FB2E397F4EFB092256458EFB9C91343C261E5DFED4D",
-      "frost_is_sample": true,
-      "science": "distinct receiver marks; vapor transfer not liquid; actual geography/addressing later",
-      "sealed": true,
-      "receiver_id": "b",
-      "intermediate_liquid": false,
-      "supports_player": false
-    },
-    {
-      "id": "reversible_circuit_disconnected",
-      "family": "z3.reversible_circuit",
-      "group": "reversible_circuit",
-      "state": "disconnected",
-      "path": "res://assets/zones/zone_3/world_v1/svg/reversible_circuit_disconnected.svg",
-      "source_size": [
-        384,
-        320
-      ],
-      "pivot_px": [
-        192,
-        264
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -60.0,
-        -29.0,
-        120.0,
-        58.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "FDCEF3FBB8CCCDCEA29D984D39C67300B4E2E021524CF79D6D53688FB0AF81A3",
-      "process": "sublimation/deposition",
-      "gas_is_invisible": true,
-      "supports_player": false,
-      "large": true,
-      "sealed": true,
-      "frost_is_sample": true,
-      "second_target": "separately addressed receiver/sensor in later world adapter, no liquid pipe or structural frost",
-      "intermediate_liquid": false
-    },
-    {
-      "id": "reversible_circuit_ready",
-      "family": "z3.reversible_circuit",
-      "group": "reversible_circuit",
-      "state": "ready",
-      "path": "res://assets/zones/zone_3/world_v1/svg/reversible_circuit_ready.svg",
-      "source_size": [
-        384,
-        320
-      ],
-      "pivot_px": [
-        192,
-        264
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -60.0,
-        -29.0,
-        120.0,
-        58.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "198068C20E10DA68F7EBDB0D344E522595651AD34E7DC3973DFD758EC813EC58",
-      "process": "sublimation/deposition",
-      "gas_is_invisible": true,
-      "supports_player": false,
-      "large": true,
-      "sealed": true,
-      "frost_is_sample": true,
-      "second_target": "separately addressed receiver/sensor in later world adapter, no liquid pipe or structural frost",
-      "intermediate_liquid": false
-    },
-    {
-      "id": "reversible_circuit_transfer",
-      "family": "z3.reversible_circuit",
-      "group": "reversible_circuit",
-      "state": "transfer",
-      "path": "res://assets/zones/zone_3/world_v1/svg/reversible_circuit_transfer.svg",
-      "source_size": [
-        384,
-        320
-      ],
-      "pivot_px": [
-        192,
-        264
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -60.0,
-        -29.0,
-        120.0,
-        58.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "8F3006CB917D5710507FE136497C1D7A3B08B4EF438095B48F4BFDF6D6546278",
-      "process": "sublimation/deposition",
-      "gas_is_invisible": true,
-      "supports_player": false,
-      "large": true,
-      "sealed": true,
-      "frost_is_sample": true,
-      "second_target": "separately addressed receiver/sensor in later world adapter, no liquid pipe or structural frost",
-      "intermediate_liquid": false
-    },
-    {
-      "id": "reversible_circuit_target_a",
-      "family": "z3.reversible_circuit",
-      "group": "reversible_circuit",
-      "state": "target_a",
-      "path": "res://assets/zones/zone_3/world_v1/svg/reversible_circuit_target_a.svg",
-      "source_size": [
-        384,
-        320
-      ],
-      "pivot_px": [
-        192,
-        264
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -60.0,
-        -29.0,
-        120.0,
-        58.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "17108B852AEFD5B9E93B849C96765132A2C40AB915B31F8BB6B1033EE11735C8",
-      "process": "sublimation/deposition",
-      "gas_is_invisible": true,
-      "supports_player": false,
-      "large": true,
-      "sealed": true,
-      "frost_is_sample": true,
-      "second_target": "separately addressed receiver/sensor in later world adapter, no liquid pipe or structural frost",
-      "intermediate_liquid": false
-    },
-    {
-      "id": "reversible_circuit_isolated",
-      "family": "z3.reversible_circuit",
-      "group": "reversible_circuit",
-      "state": "isolated",
-      "path": "res://assets/zones/zone_3/world_v1/svg/reversible_circuit_isolated.svg",
-      "source_size": [
-        384,
-        320
-      ],
-      "pivot_px": [
-        192,
-        264
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -60.0,
-        -29.0,
-        120.0,
-        58.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "438A4084C3004081690F19EBC9A21F34F99BF5E111C092C36A918F871CE9C19F",
-      "process": "sublimation/deposition",
-      "gas_is_invisible": true,
-      "supports_player": false,
-      "large": true,
-      "sealed": true,
-      "frost_is_sample": true,
-      "second_target": "separately addressed receiver/sensor in later world adapter, no liquid pipe or structural frost",
-      "intermediate_liquid": false
-    },
-    {
-      "id": "reversible_circuit_resublimating",
-      "family": "z3.reversible_circuit",
-      "group": "reversible_circuit",
-      "state": "resublimating",
-      "path": "res://assets/zones/zone_3/world_v1/svg/reversible_circuit_resublimating.svg",
-      "source_size": [
-        384,
-        320
-      ],
-      "pivot_px": [
-        192,
-        264
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -60.0,
-        -29.0,
-        120.0,
-        58.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "A7A07DE9307189EB513BACA4A7F70ADF52FE4C6751C9ACF39B63B5D7B5FAE754",
-      "process": "sublimation/deposition",
-      "gas_is_invisible": true,
-      "supports_player": false,
-      "large": true,
-      "sealed": true,
-      "frost_is_sample": true,
-      "second_target": "separately addressed receiver/sensor in later world adapter, no liquid pipe or structural frost",
-      "intermediate_liquid": false
-    },
-    {
-      "id": "reversible_circuit_transfer_b",
-      "family": "z3.reversible_circuit",
-      "group": "reversible_circuit",
-      "state": "transfer_b",
-      "path": "res://assets/zones/zone_3/world_v1/svg/reversible_circuit_transfer_b.svg",
-      "source_size": [
-        384,
-        320
-      ],
-      "pivot_px": [
-        192,
-        264
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -60.0,
-        -29.0,
-        120.0,
-        58.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "C1A0606480586F5B5EAF9BBFD5035FC27F9B92675AD9981A72CA9110C4A1F0EF",
-      "process": "sublimation/deposition",
-      "gas_is_invisible": true,
-      "supports_player": false,
-      "large": true,
-      "sealed": true,
-      "frost_is_sample": true,
-      "second_target": "separately addressed receiver/sensor in later world adapter, no liquid pipe or structural frost",
-      "intermediate_liquid": false
-    },
-    {
-      "id": "reversible_circuit_target_b",
-      "family": "z3.reversible_circuit",
-      "group": "reversible_circuit",
-      "state": "target_b",
-      "path": "res://assets/zones/zone_3/world_v1/svg/reversible_circuit_target_b.svg",
-      "source_size": [
-        384,
-        320
-      ],
-      "pivot_px": [
-        192,
-        264
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -60.0,
-        -29.0,
-        120.0,
-        58.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "17108B852AEFD5B9E93B849C96765132A2C40AB915B31F8BB6B1033EE11735C8",
-      "process": "sublimation/deposition",
-      "gas_is_invisible": true,
-      "supports_player": false,
-      "large": true,
-      "sealed": true,
-      "frost_is_sample": true,
-      "second_target": "separately addressed receiver/sensor in later world adapter, no liquid pipe or structural frost",
-      "intermediate_liquid": false
-    },
-    {
-      "id": "reversible_circuit_complete",
-      "family": "z3.reversible_circuit",
-      "group": "reversible_circuit",
-      "state": "complete",
-      "path": "res://assets/zones/zone_3/world_v1/svg/reversible_circuit_complete.svg",
-      "source_size": [
-        384,
-        320
-      ],
-      "pivot_px": [
-        192,
-        264
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -60.0,
-        -29.0,
-        120.0,
-        58.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "84E8F5C2D1EA5FF72282460704C65DB715C5C8BA9C3B531C27FC56C305E2DB27",
-      "process": "sublimation/deposition",
-      "gas_is_invisible": true,
-      "supports_player": false,
-      "large": true,
-      "sealed": true,
-      "frost_is_sample": true,
-      "second_target": "separately addressed receiver/sensor in later world adapter, no liquid pipe or structural frost",
-      "intermediate_liquid": false
     },
     {
       "id": "path_card_melting_unobserved",
@@ -3974,10 +2651,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4015,10 +2692,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4056,10 +2733,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4097,10 +2774,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4138,10 +2815,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4179,10 +2856,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4220,10 +2897,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4261,10 +2938,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4302,10 +2979,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4343,10 +3020,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4368,170 +3045,6 @@
       "final_state": "liquid"
     },
     {
-      "id": "path_card_sublimation_unobserved",
-      "family": "z3.observatory",
-      "group": "path_card_sublimation",
-      "state": "unobserved",
-      "path": "res://assets/zones/zone_3/world_v1/svg/path_card_sublimation_unobserved.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "CC87747415E50A6A311803669A2E70A9944BDC2A487865BC790D16C71D4C47C4",
-      "liquid_in_path": false,
-      "heat_direction": "in",
-      "process": "sublimation",
-      "labels": "localized route/state/heat words belong later learning UI; glyphs are not sole evidence",
-      "initial_state": "solid",
-      "intermediate_liquid": false,
-      "final_state": "gas"
-    },
-    {
-      "id": "path_card_sublimation_observed",
-      "family": "z3.observatory",
-      "group": "path_card_sublimation",
-      "state": "observed",
-      "path": "res://assets/zones/zone_3/world_v1/svg/path_card_sublimation_observed.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "37D3E20BA7A5E384B0338AE639E0A26E1AECC74F0BE6EE9347129EC458054FB8",
-      "liquid_in_path": false,
-      "heat_direction": "in",
-      "process": "sublimation",
-      "labels": "localized route/state/heat words belong later learning UI; glyphs are not sole evidence",
-      "initial_state": "solid",
-      "intermediate_liquid": false,
-      "final_state": "gas"
-    },
-    {
-      "id": "path_card_deposition_unobserved",
-      "family": "z3.observatory",
-      "group": "path_card_deposition",
-      "state": "unobserved",
-      "path": "res://assets/zones/zone_3/world_v1/svg/path_card_deposition_unobserved.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "FFEC8E20317A41F46712D612979E4482E099F7DF63064FE4330B1261CBAC08E3",
-      "liquid_in_path": false,
-      "heat_direction": "out",
-      "process": "deposition",
-      "labels": "localized route/state/heat words belong later learning UI; glyphs are not sole evidence",
-      "initial_state": "gas",
-      "intermediate_liquid": false,
-      "final_state": "solid"
-    },
-    {
-      "id": "path_card_deposition_observed",
-      "family": "z3.observatory",
-      "group": "path_card_deposition",
-      "state": "observed",
-      "path": "res://assets/zones/zone_3/world_v1/svg/path_card_deposition_observed.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "224A185E85F03AD47F42BA4E0AC5C71686539D0A658032CB09155F9843EF3983",
-      "liquid_in_path": false,
-      "heat_direction": "out",
-      "process": "deposition",
-      "labels": "localized route/state/heat words belong later learning UI; glyphs are not sole evidence",
-      "initial_state": "gas",
-      "intermediate_liquid": false,
-      "final_state": "solid"
-    },
-    {
       "id": "exhibit_melting_ready",
       "family": "z3.observatory",
       "group": "exhibit_melting",
@@ -4548,10 +3061,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4588,10 +3101,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4628,10 +3141,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4668,10 +3181,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4708,10 +3221,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4748,10 +3261,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4788,10 +3301,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4828,10 +3341,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4868,10 +3381,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4908,10 +3421,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -4932,166 +3445,6 @@
       "supports_player": false
     },
     {
-      "id": "exhibit_sublimation_ready",
-      "family": "z3.observatory",
-      "group": "exhibit_sublimation",
-      "state": "ready",
-      "path": "res://assets/zones/zone_3/world_v1/svg/exhibit_sublimation_ready.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "6DF49D65507EAF4279551DE8D0DBD071F58B70435D61E308E47E1E0674A42B54",
-      "frost_is_sample": false,
-      "process": "sublimation",
-      "sealed": true,
-      "liquid_in_path": false,
-      "intermediate_liquid": false,
-      "supports_player": false
-    },
-    {
-      "id": "exhibit_sublimation_observed",
-      "family": "z3.observatory",
-      "group": "exhibit_sublimation",
-      "state": "observed",
-      "path": "res://assets/zones/zone_3/world_v1/svg/exhibit_sublimation_observed.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "4DA24D5B69531747D8BD10277CB3BD2A67CD20636B75C5827CAE177CA38E04F6",
-      "frost_is_sample": false,
-      "process": "sublimation",
-      "sealed": true,
-      "liquid_in_path": false,
-      "intermediate_liquid": false,
-      "supports_player": false
-    },
-    {
-      "id": "exhibit_deposition_ready",
-      "family": "z3.observatory",
-      "group": "exhibit_deposition",
-      "state": "ready",
-      "path": "res://assets/zones/zone_3/world_v1/svg/exhibit_deposition_ready.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "4DAA73E5745C60133C5A8E69400F8C6658CD5E934CA46CD4C6A70611D281ED71",
-      "frost_is_sample": true,
-      "process": "deposition",
-      "sealed": true,
-      "liquid_in_path": false,
-      "intermediate_liquid": false,
-      "supports_player": false
-    },
-    {
-      "id": "exhibit_deposition_observed",
-      "family": "z3.observatory",
-      "group": "exhibit_deposition",
-      "state": "observed",
-      "path": "res://assets/zones/zone_3/world_v1/svg/exhibit_deposition_observed.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "9236E8CA311690F16BBD55265057779E46321044D4A646E5A4493FE5D3F238E9",
-      "frost_is_sample": true,
-      "process": "deposition",
-      "sealed": true,
-      "liquid_in_path": false,
-      "intermediate_liquid": false,
-      "supports_player": false
-    },
-    {
       "id": "exhibit_sign_solid_liquid_locked",
       "family": "z3.observatory",
       "group": "exhibit_sign_solid_liquid",
@@ -5108,10 +3461,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5144,10 +3497,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5180,10 +3533,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5216,10 +3569,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5252,10 +3605,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5288,10 +3641,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
+        -18,
+        -9,
+        36,
+        18
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5305,114 +3658,6 @@
       "license": "Original project-authored geometry; no reference extraction",
       "sha256": "B6EB3B6E7311B8961B73514FEBD838B7BE73F50D98BFB0C77B1B4A64DA8353BE",
       "room": "liquid_gas",
-      "labels": "world room title/learning progress remain later adapter"
-    },
-    {
-      "id": "exhibit_sign_solid_gas_locked",
-      "family": "z3.observatory",
-      "group": "exhibit_sign_solid_gas",
-      "state": "locked",
-      "path": "res://assets/zones/zone_3/world_v1/svg/exhibit_sign_solid_gas_locked.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "9F47F9B92EBD97103DBEC15644876DFEBD6853A53406882FC0D453634BB9B935",
-      "room": "solid_gas",
-      "labels": "world room title/learning progress remain later adapter"
-    },
-    {
-      "id": "exhibit_sign_solid_gas_ready",
-      "family": "z3.observatory",
-      "group": "exhibit_sign_solid_gas",
-      "state": "ready",
-      "path": "res://assets/zones/zone_3/world_v1/svg/exhibit_sign_solid_gas_ready.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "3F7BB7E401EFCEE1590A0399AE9B81C8B9C12A3C95056B748508BEC2F76CB5E4",
-      "room": "solid_gas",
-      "labels": "world room title/learning progress remain later adapter"
-    },
-    {
-      "id": "exhibit_sign_solid_gas_complete",
-      "family": "z3.observatory",
-      "group": "exhibit_sign_solid_gas",
-      "state": "complete",
-      "path": "res://assets/zones/zone_3/world_v1/svg/exhibit_sign_solid_gas_complete.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -18.0,
-        -9.0,
-        36.0,
-        18.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "B6EB3B6E7311B8961B73514FEBD838B7BE73F50D98BFB0C77B1B4A64DA8353BE",
-      "room": "solid_gas",
       "labels": "world room title/learning progress remain later adapter"
     },
     {
@@ -5432,10 +3677,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5466,10 +3711,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -22.0,
-        -11.0,
-        44.0,
-        22.0
+        -22,
+        -11,
+        44,
+        22
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5506,10 +3751,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5543,10 +3788,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5580,10 +3825,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5617,10 +3862,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -22.0,
-        -11.0,
-        44.0,
-        22.0
+        -22,
+        -11,
+        44,
+        22
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5657,10 +3902,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5694,10 +3939,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5731,10 +3976,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5768,10 +4013,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -22.0,
-        -11.0,
-        44.0,
-        22.0
+        -22,
+        -11,
+        44,
+        22
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5808,10 +4053,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5845,10 +4090,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5882,10 +4127,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5919,10 +4164,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -22.0,
-        -11.0,
-        44.0,
-        22.0
+        -22,
+        -11,
+        44,
+        22
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5959,10 +4204,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -5996,10 +4241,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6033,10 +4278,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6070,10 +4315,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -22.0,
-        -11.0,
-        44.0,
-        22.0
+        -22,
+        -11,
+        44,
+        22
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6110,10 +4355,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6147,10 +4392,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6184,10 +4429,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6221,10 +4466,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6257,10 +4502,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6293,10 +4538,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6329,10 +4574,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6365,10 +4610,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6409,10 +4654,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6453,10 +4698,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6497,10 +4742,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6538,10 +4783,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6579,10 +4824,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6620,10 +4865,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6661,10 +4906,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6677,47 +4922,6 @@
       "source_format": "original editable native SVG",
       "license": "Original project-authored geometry; no reference extraction",
       "sha256": "4DA24D5B69531747D8BD10277CB3BD2A67CD20636B75C5827CAE177CA38E04F6",
-      "frost_is_sample": true,
-      "process": "solid -> gas -> solid -> gas",
-      "sealed": true,
-      "science": "housing bears load; deposited frost is measured sample, final scanner removes it directly into captured gas",
-      "recipe_committed": true,
-      "intermediate_liquid": false,
-      "supports_player": false
-    },
-    {
-      "id": "cartridge_depositing",
-      "family": "z3.cartridge.recipe",
-      "group": "cartridge",
-      "state": "depositing",
-      "path": "res://assets/zones/zone_3/world_v1/svg/cartridge_depositing.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "6686B625C1BFB5558FD7BA22CF1B4626B6887F4474A407AE25FC192C18881594",
       "frost_is_sample": true,
       "process": "solid -> gas -> solid -> gas",
       "sealed": true,
@@ -6743,10 +4947,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6784,10 +4988,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6825,10 +5029,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6866,10 +5070,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
+        -33,
+        -16,
+        66,
+        32
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6907,10 +5111,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -46.0,
-        -23.0,
-        92.0,
-        46.0
+        -46,
+        -23,
+        92,
+        46
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6947,10 +5151,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -46.0,
-        -23.0,
-        92.0,
-        46.0
+        -46,
+        -23,
+        92,
+        46
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -6987,10 +5191,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -46.0,
-        -23.0,
-        92.0,
-        46.0
+        -46,
+        -23,
+        92,
+        46
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -7027,10 +5231,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -46.0,
-        -23.0,
-        92.0,
-        46.0
+        -46,
+        -23,
+        92,
+        46
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -7067,10 +5271,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -46.0,
-        -23.0,
-        92.0,
-        46.0
+        -46,
+        -23,
+        92,
+        46
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -7107,10 +5311,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -46.0,
-        -23.0,
-        92.0,
-        46.0
+        -46,
+        -23,
+        92,
+        46
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -7147,10 +5351,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -8.0,
-        66.0,
-        16.0
+        -33,
+        -8,
+        66,
+        16
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -7182,10 +5386,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -33.0,
-        -8.0,
-        66.0,
-        16.0
+        -33,
+        -8,
+        66,
+        16
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -7217,10 +5421,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -7253,10 +5457,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -7289,10 +5493,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
+        -32,
+        -14,
+        64,
+        28
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",
@@ -7307,1437 +5511,6 @@
       "sha256": "15B27DF76BD106C04E184081312961A1B439E40E50A68F86209352835EB77E54",
       "requires_observation": "melting",
       "science": "optional comparison matching grants no new mastery; relevant path cards are shared observatory art"
-    },
-    {
-      "id": "sample_match_sublimation_empty",
-      "family": "z3.sample_match",
-      "group": "sample_match_sublimation",
-      "state": "empty",
-      "path": "res://assets/zones/zone_3/world_v1/svg/sample_match_sublimation_empty.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "ED61B3A09A4D9F3AA45FEE11381DE4D1F5CC5D60ACCAF70559E8C5E8D43FBCE1",
-      "requires_observation": "sublimation",
-      "science": "optional comparison matching grants no new mastery; relevant path cards are shared observatory art"
-    },
-    {
-      "id": "sample_match_sublimation_wrong",
-      "family": "z3.sample_match",
-      "group": "sample_match_sublimation",
-      "state": "wrong",
-      "path": "res://assets/zones/zone_3/world_v1/svg/sample_match_sublimation_wrong.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "E663CF6E3E95799650568F6A10B5A53F3E51155B4D87BA6E558412D5E0AFBFC4",
-      "requires_observation": "sublimation",
-      "science": "optional comparison matching grants no new mastery; relevant path cards are shared observatory art"
-    },
-    {
-      "id": "sample_match_sublimation_committed",
-      "family": "z3.sample_match",
-      "group": "sample_match_sublimation",
-      "state": "committed",
-      "path": "res://assets/zones/zone_3/world_v1/svg/sample_match_sublimation_committed.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "C33296A4B52311971B3D11E7B9C8B3C9A8B219B6280D438009DD8A75203A96E5",
-      "requires_observation": "sublimation",
-      "science": "optional comparison matching grants no new mastery; relevant path cards are shared observatory art"
-    },
-    {
-      "id": "gallery_collector_branch_empty",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_branch",
-      "state": "empty",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_branch_empty.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "68BFE5011EFC654DF1808582C3321084EAF05587E553DA1C24DD46CA9DAE310C",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "branch",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_collector_branch_early",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_branch",
-      "state": "early",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_branch_early.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "63BC191398986F35D0D808A16B0FA79A8D81361996BA68D0CFF9048414F0725E",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "branch",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_collector_branch_growing",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_branch",
-      "state": "growing",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_branch_growing.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "6686B625C1BFB5558FD7BA22CF1B4626B6887F4474A407AE25FC192C18881594",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "branch",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_collector_branch_target",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_branch",
-      "state": "target",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_branch_target.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "9236E8CA311690F16BBD55265057779E46321044D4A646E5A4493FE5D3F238E9",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "branch",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_collector_branch_isolated",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_branch",
-      "state": "isolated",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_branch_isolated.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "9236E8CA311690F16BBD55265057779E46321044D4A646E5A4493FE5D3F238E9",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "branch",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_sample_branch_carried",
-      "family": "z3.frost_gallery",
-      "group": "gallery_sample_branch",
-      "state": "carried",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_sample_branch_carried.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -21.0,
-        -11.0,
-        42.0,
-        22.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "325F56E41FCD58973AC21E00554D7AF9A99860B09B38A247A13DA7822FCF6773",
-      "carry_fit_world": [
-        15,
-        14
-      ],
-      "frost_is_sample": true,
-      "pattern": "branch",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_sample_branch_placed",
-      "family": "z3.frost_gallery",
-      "group": "gallery_sample_branch",
-      "state": "placed",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_sample_branch_placed.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -21.0,
-        -11.0,
-        42.0,
-        22.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "DBAA88576BB2923B536E7BA531DA422B45BC9550C7DD23DD3384665F39A02600",
-      "carry_fit_world": [
-        15,
-        14
-      ],
-      "frost_is_sample": true,
-      "pattern": "branch",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_slot_branch_empty",
-      "family": "z3.frost_gallery",
-      "group": "gallery_slot_branch",
-      "state": "empty",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_slot_branch_empty.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "35DC09D3DFF15583380056A8FFD037420EF3F4CC7351C23A88A967575C20CDD5",
-      "science": "empty/wrong show matching diagram; committed displays sealed holder, never traversable frost",
-      "supports_player": false,
-      "pattern": "branch",
-      "frost_is_sample": true,
-      "sealed": false
-    },
-    {
-      "id": "gallery_slot_branch_wrong",
-      "family": "z3.frost_gallery",
-      "group": "gallery_slot_branch",
-      "state": "wrong",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_slot_branch_wrong.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "32C06AE5138104248335AC05CDFAD8FA81DD3C056A0787A07FC9723B1A6D8CB3",
-      "science": "empty/wrong show matching diagram; committed displays sealed holder, never traversable frost",
-      "supports_player": false,
-      "pattern": "branch",
-      "frost_is_sample": true,
-      "sealed": false
-    },
-    {
-      "id": "gallery_slot_branch_committed",
-      "family": "z3.frost_gallery",
-      "group": "gallery_slot_branch",
-      "state": "committed",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_slot_branch_committed.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "5D16CDA5B8197CD11D01214B58E197DD907BFF60BFDA0FCE83EA54E5B6CA5424",
-      "science": "empty/wrong show matching diagram; committed displays sealed holder, never traversable frost",
-      "supports_player": false,
-      "pattern": "branch",
-      "frost_is_sample": true,
-      "sealed": true
-    },
-    {
-      "id": "gallery_card_branch",
-      "family": "z3.frost_gallery",
-      "group": "gallery_card_branch",
-      "state": "idle",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_card_branch.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "8A19725F35359AC78335E876D487792019A005285BE65548427D976597B301BD",
-      "localized_observation": "gas -> solid, heat leaves; optional pattern matching never awards new mastery",
-      "supports_player": false,
-      "pattern": "branch",
-      "frost_is_sample": true
-    },
-    {
-      "id": "gallery_collector_star_empty",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_star",
-      "state": "empty",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_star_empty.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "68BFE5011EFC654DF1808582C3321084EAF05587E553DA1C24DD46CA9DAE310C",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "star",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_collector_star_early",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_star",
-      "state": "early",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_star_early.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "59283FB43AAB120533921FDEC0D687F7FCCF720BA8C9A630BE5E1722EE5E6C1A",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "star",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_collector_star_growing",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_star",
-      "state": "growing",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_star_growing.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "5272E91845B54DCC0A6E4DAEB23C3AD7284C94BD68A5B72B22EA39D21C8DD749",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "star",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_collector_star_target",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_star",
-      "state": "target",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_star_target.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "894048136C7F65E20E2BDACC0599F7E6489D073E6707D77E843AF9B81557811F",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "star",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_collector_star_isolated",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_star",
-      "state": "isolated",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_star_isolated.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "894048136C7F65E20E2BDACC0599F7E6489D073E6707D77E843AF9B81557811F",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "star",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_sample_star_carried",
-      "family": "z3.frost_gallery",
-      "group": "gallery_sample_star",
-      "state": "carried",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_sample_star_carried.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -21.0,
-        -11.0,
-        42.0,
-        22.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "A63E52D5973101A9A9EFB0031AAFF4616F54F19E1993A2203F2FB2065A44BBE3",
-      "carry_fit_world": [
-        15,
-        14
-      ],
-      "frost_is_sample": true,
-      "pattern": "star",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_sample_star_placed",
-      "family": "z3.frost_gallery",
-      "group": "gallery_sample_star",
-      "state": "placed",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_sample_star_placed.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -21.0,
-        -11.0,
-        42.0,
-        22.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "705FBE26A9B232EDCB827A43FBFB1BB54A64281DA3B59874AACAD7A11CA1BEC0",
-      "carry_fit_world": [
-        15,
-        14
-      ],
-      "frost_is_sample": true,
-      "pattern": "star",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_slot_star_empty",
-      "family": "z3.frost_gallery",
-      "group": "gallery_slot_star",
-      "state": "empty",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_slot_star_empty.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "F8AD9D22B75AC8071A7A1862710A8FE652ED3207C2EF1BE631EFEAEA3D2554C0",
-      "science": "empty/wrong show matching diagram; committed displays sealed holder, never traversable frost",
-      "supports_player": false,
-      "pattern": "star",
-      "frost_is_sample": true,
-      "sealed": false
-    },
-    {
-      "id": "gallery_slot_star_wrong",
-      "family": "z3.frost_gallery",
-      "group": "gallery_slot_star",
-      "state": "wrong",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_slot_star_wrong.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "DDDDB3F453BF1454023F13273903411D8E9BBF70DB277491F1BF4E3607B102C9",
-      "science": "empty/wrong show matching diagram; committed displays sealed holder, never traversable frost",
-      "supports_player": false,
-      "pattern": "star",
-      "frost_is_sample": true,
-      "sealed": false
-    },
-    {
-      "id": "gallery_slot_star_committed",
-      "family": "z3.frost_gallery",
-      "group": "gallery_slot_star",
-      "state": "committed",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_slot_star_committed.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "CF158B59CB246AE825EFAB4221EFC124B647FB7B633FEE16CC6304CD6375C444",
-      "science": "empty/wrong show matching diagram; committed displays sealed holder, never traversable frost",
-      "supports_player": false,
-      "pattern": "star",
-      "frost_is_sample": true,
-      "sealed": true
-    },
-    {
-      "id": "gallery_card_star",
-      "family": "z3.frost_gallery",
-      "group": "gallery_card_star",
-      "state": "idle",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_card_star.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "2A3F5FA9642C9371B15C4E68DECA02371C6AA92A2E0969120F5771AEC70BDF78",
-      "localized_observation": "gas -> solid, heat leaves; optional pattern matching never awards new mastery",
-      "supports_player": false,
-      "pattern": "star",
-      "frost_is_sample": true
-    },
-    {
-      "id": "gallery_collector_grid_empty",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_grid",
-      "state": "empty",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_grid_empty.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "68BFE5011EFC654DF1808582C3321084EAF05587E553DA1C24DD46CA9DAE310C",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "grid",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_collector_grid_early",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_grid",
-      "state": "early",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_grid_early.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "6F1EFC3D2BBF8DE634401218AB607467DE2DEEE0A71DF3F357C9A7E3E023E93E",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "grid",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_collector_grid_growing",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_grid",
-      "state": "growing",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_grid_growing.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "7CE847F2B89637BBE0516C8173F58B28658ED843C1C039CFD73BC2492404F4CF",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "grid",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_collector_grid_target",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_grid",
-      "state": "target",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_grid_target.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "FBE60F01D3ADAE59734BB9EEF8F50F93549EFE17F4FFC0AA5095E7AE678A2D5F",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "grid",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_collector_grid_isolated",
-      "family": "z3.frost_gallery",
-      "group": "gallery_collector_grid",
-      "state": "isolated",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_collector_grid_isolated.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -33.0,
-        -16.0,
-        66.0,
-        32.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "FBE60F01D3ADAE59734BB9EEF8F50F93549EFE17F4FFC0AA5095E7AE678A2D5F",
-      "frost_is_sample": true,
-      "science": "direct deposition pattern inside collector; no liquid stage, no structural platform",
-      "pattern": "grid",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_sample_grid_carried",
-      "family": "z3.frost_gallery",
-      "group": "gallery_sample_grid",
-      "state": "carried",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_sample_grid_carried.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -21.0,
-        -11.0,
-        42.0,
-        22.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "1A70AFAEA5121F31A1FB1B9945B46E3302370D15A3409BDD0B56623C794D0892",
-      "carry_fit_world": [
-        15,
-        14
-      ],
-      "frost_is_sample": true,
-      "pattern": "grid",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_sample_grid_placed",
-      "family": "z3.frost_gallery",
-      "group": "gallery_sample_grid",
-      "state": "placed",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_sample_grid_placed.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -21.0,
-        -11.0,
-        42.0,
-        22.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "E696F9A782B9550EEFC5FCE765E41D4193D360E9B66DA925E2F036848099AB47",
-      "carry_fit_world": [
-        15,
-        14
-      ],
-      "frost_is_sample": true,
-      "pattern": "grid",
-      "intermediate_liquid": false,
-      "sealed": true,
-      "supports_player": false
-    },
-    {
-      "id": "gallery_slot_grid_empty",
-      "family": "z3.frost_gallery",
-      "group": "gallery_slot_grid",
-      "state": "empty",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_slot_grid_empty.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "D597063CD89271635C418CC550E779C5EB73D04ED668DFC6DD10F18E08EC20CD",
-      "science": "empty/wrong show matching diagram; committed displays sealed holder, never traversable frost",
-      "supports_player": false,
-      "pattern": "grid",
-      "frost_is_sample": true,
-      "sealed": false
-    },
-    {
-      "id": "gallery_slot_grid_wrong",
-      "family": "z3.frost_gallery",
-      "group": "gallery_slot_grid",
-      "state": "wrong",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_slot_grid_wrong.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "2F3DD7DE1DA31C1987784EC7C9126C699519632EE1B010AB9752B7CE2F9B4F1B",
-      "science": "empty/wrong show matching diagram; committed displays sealed holder, never traversable frost",
-      "supports_player": false,
-      "pattern": "grid",
-      "frost_is_sample": true,
-      "sealed": false
-    },
-    {
-      "id": "gallery_slot_grid_committed",
-      "family": "z3.frost_gallery",
-      "group": "gallery_slot_grid",
-      "state": "committed",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_slot_grid_committed.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        -32.0,
-        -14.0,
-        64.0,
-        28.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "7AF2E53D8BCB726D9E96B2CB3FDA5CB70FCFE63C5F237531D379F913F8034C32",
-      "science": "empty/wrong show matching diagram; committed displays sealed holder, never traversable frost",
-      "supports_player": false,
-      "pattern": "grid",
-      "frost_is_sample": true,
-      "sealed": true
-    },
-    {
-      "id": "gallery_card_grid",
-      "family": "z3.frost_gallery",
-      "group": "gallery_card_grid",
-      "state": "idle",
-      "path": "res://assets/zones/zone_3/world_v1/svg/gallery_card_grid.svg",
-      "source_size": [
-        256,
-        256
-      ],
-      "pivot_px": [
-        128,
-        208
-      ],
-      "world_scale": 0.5,
-      "sorting": "ground pivot; caller-owned elevation and y sorting",
-      "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "collision_status": "proposed placement envelope; visual only, no collision/support",
-      "owner": "R3 006",
-      "consumer": "isolated review now; planned R3 018/038-044/045 world/puzzle adapters",
-      "dependencies": [
-        "R3 002 measured production contract",
-        "R3 003 lab terrain"
-      ],
-      "action": "new",
-      "source_format": "original editable native SVG",
-      "license": "Original project-authored geometry; no reference extraction",
-      "sha256": "140704387457010D6E7F001004500B8C7E504402E8C52C0DA96407870D5818F5",
-      "localized_observation": "gas -> solid, heat leaves; optional pattern matching never awards new mastery",
-      "supports_player": false,
-      "pattern": "grid",
-      "frost_is_sample": true
     },
     {
       "id": "interaction_selected",
@@ -8756,10 +5529,10 @@
       "world_scale": 0.5,
       "sorting": "ground pivot; caller-owned elevation and y sorting",
       "footprint_world": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0
       ],
       "collision_status": "proposed placement envelope; visual only, no collision/support",
       "owner": "R3 006",

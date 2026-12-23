@@ -83,7 +83,7 @@ func puzzle_solved(index: int) -> void:
 	var puzzle := "puzzle%d" % index
 	puzzles[puzzle] = true
 	_queue(["first_thaw","helping_breeze","follow_light"][index],puzzle)
-	_queue("six_changes","observe-melting",["melting"])
+	_queue("four_changes","observe-melting",["melting"])
 	lesson_observed()
 
 func lesson_observed() -> void:

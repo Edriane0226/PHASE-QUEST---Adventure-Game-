@@ -16,6 +16,24 @@ var _warm_charge := 0.0
 var _context_markers: Dictionary = {}
 var _jumps: Array = []
 var _recovering := false
+## Pixel art of the things that are not in the zone catalog.
+const SHEET_PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
+const SHEET = preload("res://Scripts/World/Art/prop_sheet.gd")
+const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
+const PIXEL := "res://assets/pixel_v1/world/"
+const DETAILS := {"waypoint":["checkpoint_stone","dark"],"Lamp":["lantern","on"],"note":["sign","idle"],"ObservationSign":["sign","idle"]}
+var _gate_art: Node2D
+const HEAT_FX = preload("res://Scripts/World/Art/heat_effects.gd")
+const LAMP_OFFSET := Vector2(-55,-65)
+var _effects: Node2D
+var _heard: Dictionary = {}
+var _heard_attempt := ""
+var _lamp: Node2D
+var _stones: Array = []
+var _details: Array = []
+## PX-08 L7: the idle glint and bob on things that can be taken, by piece ID.
+const PICKUP_IDLE = preload("res://Scripts/World/Art/pickup_idle.gd")
+var _idle: Dictionary = {}
 
 func bind_garden(host: Node2D) -> bool:
 	var owned = host.chunks.get("Z1L1.shell")
@@ -28,10 +46,14 @@ func bind_garden(host: Node2D) -> bool:
 		var body = host.source_bodies.get("Z1L1:Actors/ice%d/CollisionBody" % i)
 		if body == null: return false
 		bodies.append(body)
-	var okay := bind(host, owned, {"subregion":"Z1L1", "assemblies":[], "actions":{}, "targets":{}, "items":{}, "introductions":["z1l1_melting"], "guide_topics":["melting","fuel_air","reflection"]}, func(_candidate):return action_allowed("exit"))
+	var okay := bind(host, owned, {"subregion":"Z1L1", "assemblies":[], "actions":{}, "targets":{}, "items":{}, "introductions":["z1l1_melting"], "guide_topics":["melting","fuel_air","reflection"]}, func(_candidate):return not _state.is_empty() and _solved(_state.legacy) and not world.player.carrying)
 	if okay:
 		chunk.checkpoint_provider=self
 		_bind_sanctuary()
+		_bind_details()
+		_bind_heat_lamp()
+		_bind_rotor()
+		_bind_idle()
 		for id in pieces:
 			var marker:=Marker2D.new();marker.position=chunk.to_local(pieces[id].global_position);chunk.add_child(marker);_context_markers[id]=marker
 		for source in host.models[0].data.sources:
@@ -51,13 +73,77 @@ func _bind_sanctuary() -> void:
 	anchor.visuals.add_child(sprite)
 	world.district_art_parent(chunk).add_child(anchor)
 	pieces.exit=anchor
+	_gate_art=SHEET_PROP.cover(world.prop_art,sprite,PIXEL+"sanctuary_gate","closed")
 	_present_sanctuary_gate()
+
+## Draws the Garden's lanterns, notes and checkpoint stones from pixel sheets on the same spots. The old pictures stay in the scene, hidden.
+func _bind_details() -> void:
+	var group: Node = world.get_node_or_null("GroundSort/Zone1/Garden/Details")
+	if group==null:return
+	for old: Node2D in group.get_children():
+		var kind: String=str(old.name).get_slice("_",0).rstrip("0123456789")
+		if not DETAILS.has(kind):continue
+		var base: String=PIXEL+DETAILS[kind][0]
+		if SHEET.read(base)==null:continue
+		var anchor: Node2D=ANCHOR.new()
+		anchor.name="Pixel_"+str(old.name)
+		anchor.position=old.global_position
+		anchor.elevation=float(world.raised_surface(old.global_position).get("height",0))
+		world.district_art_parent(chunk).add_child(anchor)
+		_details.append(anchor)
+		var art: Node2D=SHEET_PROP.attach(world.prop_art,anchor,base,DETAILS[kind][1])
+		if kind=="waypoint":_stones.append(art)
+		for child in old.get_children():
+			if child is Sprite2D:child.hide()
+
+## The fan blades lie on a crate as a rotor. Their old picture was the fan itself, so they looked like a second fan.
+func _bind_rotor() -> void:
+	if not is_instance_valid(pieces.get("blades")) or SHEET.read(PIXEL+"fan_rotor")==null:return
+	var art: Sprite2D=pieces.blades.visuals.get_node_or_null("Artwork")
+	if art==null:return
+	var old: Node=art.get_node_or_null("PixelArt")
+	if old:old.queue_free()
+	SHEET_PROP.cover(world.prop_art,art,PIXEL+"fan_rotor","idle")
+
+## Things to take catch the eye: the fuel bundle hops, the rotor stirs in its own sheet, crystals glint in their
+## frost and float once freed. The heights are where each one's top is drawn.
+func _bind_idle() -> void:
+	for id in ["wood","blades"]:
+		if is_instance_valid(pieces.get(id)):_idle[id]=PICKUP_IDLE.attach(pieces[id],{"wood":10.0,"blades":36.0}[id],"hop" if id=="wood" else "still")
+	for index in range(6):
+		var id:="crystal%d"%index
+		if is_instance_valid(pieces.get(id)):_idle[id]=PICKUP_IDLE.attach(pieces[id],24.0,"still")
+
+## The rotor alone, without its crate, for the hands.
+func _rotor_texture() -> Texture2D:
+	var sheet: RefCounted=SHEET.read(PIXEL+"fan_rotor")
+	if sheet==null or sheet.rects.is_empty():return null
+	var frame: Rect2=sheet.rects[0]
+	var crop:=AtlasTexture.new();crop.atlas=sheet.texture;crop.region=Rect2(frame.position+Vector2(49,67),Vector2(30,30))
+	return crop
+
+## The source of the first beam: a heat lamp a little behind the first mirror, on open ground. Decoration only:
+## it neither blocks nor counts. The puzzle state lit[2] is the lamp burning, which it does from the start.
+func _bind_heat_lamp() -> void:
+	if not is_instance_valid(pieces.get("mirror")) or SHEET.read(PIXEL+"heat_lamp")==null:return
+	var mirror: Vector2=pieces.mirror.global_position
+	var at:=mirror+LAMP_OFFSET
+	for offset in [LAMP_OFFSET,Vector2(-60,-50),Vector2(-80,-30),Vector2(-40,-70)]:
+		if world.geometry.standable(mirror+offset,false,false,false):at=mirror+offset;break
+	_lamp=ANCHOR.new()
+	_lamp.name="HeatLamp"
+	_lamp.position=at
+	_lamp.elevation=float(world.raised_surface(at).get("height",0))
+	world.district_art_parent(chunk).add_child(_lamp)
+	_details.append(_lamp)
+	SHEET_PROP.attach(world.prop_art,_lamp,PIXEL+"heat_lamp","on")
 
 func _present_sanctuary_gate() -> void:
 	if not pieces.has("exit"):return
 	var opened: bool=store.is_level_complete("melting_and_freezing",1)
 	var sprite: Sprite2D=pieces.exit.visuals.get_node("Artwork")
 	sprite.texture=GATE_OPEN if opened else GATE_CLOSED
+	if is_instance_valid(_gate_art):_gate_art.set_state("open" if opened else "closed")
 	sprite.position.y=-197.77576 if opened else -184.76196
 	sprite.scale=Vector2.ONE*(1.0194625 if opened else .95238096)
 
@@ -135,9 +221,6 @@ func snapshot(next: Dictionary = {}) -> Dictionary:
 	result.checkpoint.position = world.checkpoint_anchor("Z1L1", result.get("checkpoint_progress",{}).get("latest_unlocked_checkpoint_id","C0"))-chunk.ground_origin
 	return result
 
-func campaign_legacy_snapshot() -> Dictionary:
-	return snapshot() if not _state.is_empty() else {}
-
 func introduce(id: String) -> bool:
 	if id!="z1l1_melting" or not _can_write(): return false
 	return store.introduce_thermal_melting(world,"lesson_melting")
@@ -169,6 +252,7 @@ func _bind_targets() -> void:
 func suspend() -> void:
 	_warming=-1
 	_warm_charge=0
+	if not _state.is_empty():_present_crystals(_state.legacy)
 	super.suspend()
 
 func commit_target(target: Node) -> bool:
@@ -181,25 +265,30 @@ func commit_target(target: Node) -> bool:
 	var okay: bool = store.commit_device_outcome(target,candidate,world,[{"puzzle":"puzzle0","type":"melt_direct","topic":"melting","object":FIRST_ID}],_puzzle_events(0))
 	if not okay:
 		last_error=store.last_error;_retry=1.0
-		world.input_adapter.feedback="Could not save thaw. Barrier stays closed; retrying. "+last_error
+		world.input_adapter.feedback="The game couldn't save the melted ice. The barrier stays shut, and it will try again. "+last_error
 	else:world.input_adapter.feedback=""
 	return okay
 
 func _puzzle_events(index: int) -> Array:
 	var waypoint := "melting_and_freezing:1:waypoint%d" % (index+1)
-	return _events([{"id":["first_thaw","helping_breeze","follow_light"][index],"event":"puzzle%d"%index,"members":[]},{"id":"six_changes","event":"observe-melting","members":["melting"]},{"id":"field_notes","event":"lesson-melting","members":["melting"],"guide":{"topic":"melting","object":"lesson_melting"}},{"id":"trail_mapper","event":"attune","members":[waypoint]}],"puzzle%d"%index)
+	return _events([{"id":["first_thaw","helping_breeze","follow_light"][index],"event":"puzzle%d"%index,"members":[]},{"id":"four_changes","event":"observe-melting","members":["melting"]},{"id":"field_notes","event":"lesson-melting","members":["melting"],"guide":{"topic":"melting","object":"lesson_melting"}},{"id":"trail_mapper","event":"attune","members":[waypoint]}],"puzzle%d"%index)
 
 func present() -> void:
 	if _state.is_empty(): return
 	var s: Dictionary = _state.legacy
+	_sound_changes(s)
 	_present_apparatus(s)
 	_update_carry()
-	chunk.quests=[{"text":"First thaw · select Thermal, aim, hold Fire","state":"done" if s.melted[0]>=1 else "active"},{"text":"Fuel heater and repair fan","state":"done" if s.melted[1]>=1 else "active"},{"text":"Align three mirrors","state":"done" if s.melted[2]>=1 else "active"},{"text":"Crystals %d/6"%s.collected.size(),"state":"done" if s.collected.size()==6 else "active"}]
-	chunk.tutorial="Guides: free lessons and demonstrations. Thermal cannot power fan or mirror relay."
+	chunk.quests=[{"text":"First thaw · select Thermal, push the Fire stick","state":"done" if s.melted[0]>=1 else "active"},{"text":"Fuel heater and repair fan","state":"done" if s.melted[1]>=1 else "active"},{"text":"Align three mirrors","state":"done" if s.melted[2]>=1 else "active"},{"text":"Crystals %d/6"%s.collected.size(),"state":"done" if s.collected.size()==6 else "active"}]
+	# The explorer's thoughts, one per step: a nudge, never the full steps (those are in Guides).
+	if s.melted[0]<1:chunk.tutorial="That ice is blocking the path. Maybe Thermal can melt it."
+	elif s.melted[1]<1:chunk.tutorial="That heater is cold and its fan is broken. Maybe I should find fuel and the fan blades."
+	elif s.melted[2]<1:chunk.tutorial="Those mirrors could carry the sunlight here, if they all faced the right way."
+	else:chunk.tutorial="The paths are clear. What else is frozen here?"
 	if store.is_level_complete("melting_and_freezing",1):
-		chunk.tutorial="Follow the trail to Frozen Mill."
+		chunk.tutorial="The trail goes on to the Mill. I can hear the brook again."
 	elif _solved(s):
-		chunk.tutorial="Open the sanctuary gate."
+		chunk.tutorial="Everything's thawed. The sanctuary gate should open now."
 
 func sync_world_permissions() -> void:
 	if world.active_chunk()==chunk:
@@ -228,29 +317,66 @@ func _present_apparatus(s: Dictionary) -> void:
 			if record.source_path==key:record.layer=0
 	for id in ["wood","blades"]:
 		pieces[id].visible = not s[id]
+		if _idle.has(id):_idle[id].active=not s[id]
 		var path: String="Actors/"+id+"/CollisionBody"
 		var body=world.source_bodies.get("Z1L1:"+path)
 		if is_instance_valid(body):body.collision_layer=0 if s[id] else 1
 		for record in world.models[0].blockers:
 			if record.source_path==path:record.layer=0 if s[id] else record.get("original_layer",1)
-	for index in range(6): pieces["crystal%d"%index].visible = not s.collected.has(index)
-	for i in range(3):
-		var group: String=["barrier_direct","barrier_fan","barrier_relay"][i]
-		_set_art("ice%d"%i,group+"_4" if s.melted[i]>=1 else group+"_0")
+	_present_crystals(s)
+	_present_barriers(s)
+	# A stone burns when its checkpoint is unlocked: C0 from the start, C1 and C2 after the first and second thaw.
+	for i in _stones.size(): _stones[i].set_state("lit" if i==0 or s.melted[i-1]>=1 else "dark")
 	_set_art("vent","fan_turn_a" if s.fan_installed else "fan_off")
 	_set_art("brazier1","heater_active" if s.lit[1] and s.fan_installed else ("heater_fueled" if s.lit[1] else "heater_empty"))
 	_set_art("receiver","receiver_on" if s.receiver_lit else "receiver_off")
 	for i in range(3): _set_art(["mirror","mirror2","mirror3"][i],"mirror_%d"%([s.mirror]+s.relays)[i])
+
+## Shows warmth that already exists. Solid, early and late melting, then cleared; the liquid is the change between.
+func _present_barriers(s: Dictionary) -> void:
+	for i in range(3):
+		var stage:=4
+		if s.melted[i]<1:
+			var warmth:=_barrier_warmth(i,s)
+			stage=0 if warmth<=0 else (1 if warmth<.5 else 2)
+		_set_art("ice%d"%i,["barrier_direct","barrier_fan","barrier_relay"][i]+"_%d"%stage)
+
+## Shows the crystal's recorded state. An empty nest stays after collecting, if it is drawn.
+func _present_crystals(s: Dictionary) -> void:
+	for index in range(6):
+		var id:="crystal%d"%index
+		var look:="locked"
+		if s.collected.has(index):look="collected"
+		elif s.crystals[index]>=1:look="ready"
+		elif _warming==index:look="warming"
+		var art: Sprite2D=pieces[id].visuals.get_node("Artwork")
+		var before:=art.texture
+		_set_art(id,id+"_"+look)
+		if art.texture!=before:pieces[id].visible=look!="collected" or SHEET.for_texture(art.texture)!=null
+		if _idle.has(id):
+			_idle[id].mode="float" if look=="ready" else "still"
+			_idle[id].active=look!="collected"
+
+func _barrier_warmth(i: int,s: Dictionary) -> float:
+	if not active():return float(s.melted[i])
+	if i>0:return float(_machine_heat[i])
+	var target: Variant=targets.get(FIRST_ID)
+	if not is_instance_valid(target):return float(s.legacy_first_heat)
+	return lerpf(float(s.legacy_first_heat),1.0,clampf(target.exposure()/float(target.definition().required_exposure),0,1))
 
 func _set_art(id: String,asset: String) -> void:
 	var texture=world.kits[0].get_meta("tiles",{}).get(asset)
 	if texture!=null: pieces[id].visuals.get_node("Artwork").texture=texture
 
 func _reachable(id: String) -> bool:
-	if not pieces.has(id) or not _can_write() or world.player.jump_elapsed>=0 or world.player.action_elapsed>=0: return false
+	if not pieces.has(id): return false
 	var at: Vector2=pieces[id].global_position
 	var reach:=66.0 if id=="exit" else 38.0
-	if world.player.position.distance_to(at)>reach or not world.world_contact_allowed(world.player.position,at): return false
+	# PERF-01: the distance first. Every test here only reads, and all must pass, so the order does not change the
+	# answer; the HUD asks for every piece several times a second, and most are far away.
+	if world.player.position.distance_to(at)>reach: return false
+	if not _can_write() or world.player.jump_elapsed>=0 or world.player.action_elapsed>=0: return false
+	if not world.world_contact_allowed(world.player.position,at): return false
 	var exclusions: Array[RID]=[world.player.get_rid()]
 	var support: Dictionary=world.raised_surface(world.player.position)
 	if is_instance_valid(support.get("body")): exclusions.append(support.body.get_rid())
@@ -300,13 +426,99 @@ func commit_action(id: String) -> bool:
 		else:var index:=int(id.right(1))-2;s.relays[index]=(s.relays[index]+1)%8
 	elif id.begins_with("crystal"):
 		var index:=int(id.trim_prefix("crystal"))
-		if s.crystals[index]<1:_warming=index;_warm_charge=0;return true
+		if s.crystals[index]<1:
+			_warming=index;_warm_charge=0
+			_sound("thaw_once")
+			return true
 		s.collected[index]=true
 		events=_events([{"id":"pocket_scientist","event":id,"members":["melting_and_freezing:1:"+id]}],id)
 	var okay: bool=store.update_run_with_events(snapshot(next),[],events,world)
 	if not okay:last_error=store.last_error;world.input_adapter.feedback=last_error
 	else:world.input_adapter.feedback=""
 	return okay
+
+## One sound for each change of the saved state, heard once when it happens. A load only remembers the state.
+func _sound_changes(s: Dictionary) -> void:
+	var was: Dictionary = _heard
+	_heard = s.duplicate(true)
+	if was.is_empty() or _attempt != _heard_attempt:
+		_heard_attempt = _attempt
+		return
+	if was.mirror != s.mirror or was.relays != s.relays: _sound("rotate")
+	if not was.wood and s.wood or not was.blades and s.blades: _sound("interact")
+	if not was.lit[1] and s.lit[1]: _sound("ignite")
+	if not was.fan_installed and s.fan_installed: _sound("vent")
+	if not was.receiver_lit and s.receiver_lit: _sound("ignite")
+	for i in range(3):
+		if float(was.melted[i]) < 1.0 and float(s.melted[i]) >= 1.0: _sound("melt")
+	for i in range(6):
+		if float(was.crystals[i]) < 1.0 and float(s.crystals[i]) >= 1.0: _sound("melt")
+	if s.collected.size() > was.collected.size(): _sound("collect")
+
+func _sound(cue: String) -> void:
+	var audio: Node = world.get_node_or_null("/root/GameAudio") if is_instance_valid(world) else null
+	if audio: audio.play(cue)
+
+## Where the energy goes: sunlight into the first mirror, each lit mirror's beam, the fan's airflow and heater heat.
+## Read from the same state and the same aim test as the puzzle, so the picture never disagrees with the rules.
+func _present_effects() -> void:
+	if not is_instance_valid(_effects):
+		_effects = HEAT_FX.new()
+		_effects.name = "GardenEffects"
+		world.add_child(_effects)
+	_effects.clear()
+	_effects.still = is_instance_valid(world.prop_art) and world.prop_art.reduced
+	var s: Dictionary = _state.legacy
+	var names: Array = ["mirror","mirror2","mirror3","receiver"]
+	var directions: Array = [s.mirror]+s.relays
+	var lit: bool = s.lit[2]
+	if lit and is_instance_valid(pieces.get("mirror")):
+		var head: Vector2 = _art_point("mirror",-42)
+		if is_instance_valid(_lamp):
+			# The lamp's flame sends the first beam; its warmth reaches a small ring around it.
+			var flame: Vector2=_lamp.visuals.global_position+Vector2(0,-50)
+			_effects.beams.append({"from":flame,"to":head,"ends":true})
+			_effects.heats.append({"at":flame+Vector2(0,-6),"ground":_lamp.visuals.global_position,"strength":0.8,"radius":16.0,"range":60.0})
+		else:_effects.beams.append({"from":head+Vector2(-70,-150),"to":head,"sun":true})
+	for i in range(3):
+		if not lit or not is_instance_valid(pieces.get(names[i])): break
+		var origin: Vector2 = pieces[names[i]].global_position+Vector2(0,-42)
+		var end: Vector2 = pieces[names[i+1]].global_position+Vector2(0,-26 if i==2 else -42)
+		var angle: float = directions[i]*PI/4
+		var aim := Vector2(sin(angle),cos(angle)*.5).normalized()
+		var reaches := aim.dot(origin.direction_to(end)) > .999
+		var head: Vector2 = _art_point(names[i],-42)
+		var target: Vector2 = _art_point(names[i+1],-26 if i==2 else -42) if reaches else head+aim*150.0
+		_effects.beams.append({"from":head,"to":target,"ends":reaches})
+		lit = reaches
+	if s.receiver_lit or _receiver_charge > 0.0:
+		_effects.heats.append({"at":_art_point("receiver",-20),"ground":_art_point("receiver",0),"strength":1.0 if s.receiver_lit else _receiver_charge,"radius":20.0})
+	if s.receiver_lit and is_instance_valid(pieces.get("brazier2")):
+		_effects.heats.append({"at":_art_point("brazier2",-40),"ground":_art_point("brazier2",0),"strength":1.0,"range":80.0})
+	if s.lit[1] and is_instance_valid(pieces.get("brazier1")):
+		_effects.heats.append({"at":_art_point("brazier1",-40),"ground":_art_point("brazier1",0),"strength":1.0 if s.fan_installed else 0.6,"range":80.0})
+	if s.fan_installed and is_instance_valid(pieces.get("vent")) and is_instance_valid(pieces.get("ice1")):
+		_effects.flows.append({"from":_art_point("vent",-20),"to":_art_point("ice1",-20),"warm":s.lit[1],"width":16.0})
+
+## Heat that refills the warmth meter: lit heaters and burning checkpoint stones.
+func warm_points() -> Array:
+	var result: Array = []
+	if _state.is_empty(): return result
+	if is_instance_valid(_lamp) and _state.legacy.lit[2]: result.append({"at":_lamp.global_position,"radius":60.0})
+	var s: Dictionary = _state.legacy
+	if s.lit[1] and is_instance_valid(pieces.get("brazier1")): result.append({"at":pieces.brazier1.global_position,"radius":80.0})
+	if s.receiver_lit and is_instance_valid(pieces.get("brazier2")): result.append({"at":pieces.brazier2.global_position,"radius":80.0})
+	for i in _stones.size():
+		# The stone art sits under holder, visuals and its ground anchor.
+		var anchor: Node = _stones[i].get_parent().get_parent().get_parent() if is_instance_valid(_stones[i]) else null
+		if (i==0 or s.melted[i-1]>=1) and anchor is Node2D:result.append({"at":anchor.global_position,"radius":60.0})
+	return result
+
+## A point on a piece's drawn artwork: its ground place, lifted by its elevation and then by rise.
+func _art_point(id: String, rise: float) -> Vector2:
+	var piece: Node2D = pieces[id]
+	var art: Node2D = piece.get("visuals") if piece.get("visuals") is Node2D else piece
+	return art.global_position+Vector2(0,rise)
 
 func _mirror_aligned() -> bool:
 	var directions: Array=[_state.legacy.mirror]+_state.legacy.relays
@@ -352,6 +564,8 @@ func _update_carry() -> void:
 	if carry.is_empty():world.player._sync_carry_socket();return
 	var original: Sprite2D = pieces[carry].visuals.get_node("Artwork")
 	_held=Sprite2D.new();_held.texture=original.texture;_held.scale=original.scale;_held.set_meta("unique_item_id",carry)
+	var rotor: Texture2D=_rotor_texture() if carry=="blades" else null
+	if rotor:_held.texture=rotor;_held.scale=Vector2.ONE
 	world.player.get_node("CarriedModule").add_child(_held);world.player._fit_carried_objects()
 	world.player._play("carry_idle");world.player._sync_carry_socket()
 
@@ -380,7 +594,10 @@ func acknowledge_help(topic: String) -> bool:
 	return _can_write() and store.update_run_with_events(snapshot(),[],_events([{"id":"good_question","event":"help","members":[],"guide":{"topic":topic,"object":"professor"}}],"puzzle%d" % index),world)
 
 func _process(delta: float) -> void:
-	if not active() or _state.is_empty(): return
+	if not active() or _state.is_empty():
+		if is_instance_valid(_effects): _effects.clear()
+		return
+	_present_effects()
 	_retry=maxf(0,_retry-delta)
 	if _recovering:
 		if _retry==0:_recover()
@@ -392,8 +609,12 @@ func _process(delta: float) -> void:
 		world.input_adapter.offer_intro("melting","z1l1_melting")
 		return
 	if store.data.extras.get("thermal_introduction_version")==1:discover("melting","lesson_melting")
+	_present_barriers(_state.legacy)
+	_present_crystals(_state.legacy)
 	if targets.has(FIRST_ID) and _retry==0 and not targets[FIRST_ID].verified_outcome(store,world).is_empty(): commit_target(targets[FIRST_ID])
 	_environmental(delta)
+	auto_finish(not _state.is_empty() and _solved(_state.legacy),delta)
+
 
 func _solved(state: Dictionary) -> bool:
 	if not state.melted.all(func(amount):return amount>=1) or not state.wood or not state.fan_installed:
@@ -438,5 +659,8 @@ func _recover() -> void:
 		_retry=1.0
 
 func _exit_tree() -> void:
+	if is_instance_valid(_effects): _effects.queue_free()
 	if is_instance_valid(pieces.get("exit")):pieces.exit.queue_free()
+	for anchor in _details:
+		if is_instance_valid(anchor):anchor.queue_free()
 	super._exit_tree()

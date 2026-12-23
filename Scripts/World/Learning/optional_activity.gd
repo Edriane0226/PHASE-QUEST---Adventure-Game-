@@ -47,7 +47,7 @@ func bind(host: Node2D, owner: Node2D) -> bool:
 		last_error = "Missing reserved minigame pad."
 		return false
 	var pad := reservation.global_position
-	center = pad + LAYOUT.FROST_SIGN if kind == "frost" else pad
+	center = pad
 	var catalog: Dictionary = world.catalogs[int(region.substr(1,1))-1]
 	assembly = ASSEMBLY.new()
 	add_child(assembly)
@@ -102,17 +102,23 @@ func _read_state() -> Dictionary:
 	for shape in raw.prepared:
 		if shape not in shapes or raw.prepared[shape] != true: return {}
 	for shape in raw.placed:
-		if shape not in shapes or raw.placed[shape] != true or (kind != "paths" and not raw.prepared.has(shape)): return {}
+		if shape not in shapes or raw.placed[shape] != true or not raw.prepared.has(shape): return {}
 	return raw.duplicate(true)
 
 func _learned() -> bool:
 	var run: Dictionary = store.data.active_run
 	var receipts: Variant = run.get("state",{}).get("device_outcomes",{})
 	var process: String = activity.get("process", "")
+	# ADV-14: a process the rules no longer have (sublimation, deposition) is never learned.
+	if not process.is_empty() and not RULES.PROCESSES.has(process): return false
 	if not process.is_empty() and not store.device_state().learned_capabilities.has(RULES.PROCESSES[process].capability):
 		return false
 	if kind == "dry":
 		return store.data.extras.get("solved_puzzle_ids",{}).get("vaporization_and_condensation:2:orchard_belt_drying") == "evaporate_drying"
+	if LAYOUT.SOLVED.has(region):
+		# The rebuilt level's solve, or a level finished before it was rebuilt (its old receipts, or its star).
+		if store.data.extras.get("solved_puzzle_ids",{}).has(LAYOUT.SOLVED[region]): return true
+		if store.is_level_complete(world.SAVE_ZONE, world.SAVE_LEVEL): return true
 	return receipts is Dictionary and LAYOUT.OUTCOMES[region].all(func(id): return receipts.has(id))
 
 func active() -> bool:
@@ -130,7 +136,7 @@ func holding_item() -> bool:
 	return is_instance_valid(_carry_visual)
 
 func _ready_item(shape: String) -> bool:
-	return not _state.is_empty() and (kind == "paths" or _state.prepared.has(shape)) and not _state.placed.has(shape)
+	return not _state.is_empty() and _state.prepared.has(shape) and not _state.placed.has(shape)
 
 func _refresh() -> void:
 	var next := _read_state()
@@ -161,14 +167,10 @@ func _present() -> void:
 		if done and images.has("returned"): phase = "returned"
 		part.visible = not moved or images.has("vacant") or (done and images.has("returned"))
 		if kind == "dew" and _held == shape: part.hide()
-		if kind == "paths" and not _control_available and not done: phase = "pending"
 		states[station_id+"/"+id] = {"phase":phase}
 		var caption := _name_for(shape)
 		if kind == "ice" and not moved: caption += " · ice" if ready else " · water"
-		if kind == "frost" and not moved: caption += " · frost" if ready else " · vapor"
-		if kind == "paths": caption = "Liquid detected" if shape == "melting" else "Gas · 0 liquid"
 		labels[id].text = caption if part.visible else ""
-		if kind == "paths" and not _control_available: labels[id].text = "Awaiting observation"
 		if phase == "returned": labels[id].text += " · empty"
 		labels["slot_"+shape].text = _name_for(shape)
 		states[station_id+"/slot_"+shape] = {"phase":"placed" if done else ("wrong" if _wrong_slot == shape else "empty")}
@@ -184,7 +186,6 @@ func _present() -> void:
 
 func _name_for(shape: String) -> String:
 	if shape == "melting": return "Solid → liquid"
-	if shape == "sublimation": return "Solid → gas"
 	return shape.capitalize()
 
 func _target_components() -> Array:
@@ -219,8 +220,7 @@ func _sample(id: String) -> Dictionary:
 	var done: bool = _state.prepared.has(_sample_shape(id))
 	return {"state":rule.to if done else rule.from,"amount":0 if done else (shapes.size() if kind == "dew" else 1),
 		"material":"water","phase_region":rule.region,"heat_flow":rule.heat,
-		"sealed":kind == "frost","instrumented":kind == "frost","temperature_controlled":kind == "frost",
-		"pressure_regime":"high" if kind == "frost" else "normal","liquid_present":kind == "ice"}
+		"sealed":false,"instrumented":false,"temperature_controlled":false,"pressure_regime":"normal","liquid_present":kind == "ice"}
 
 func _sample_shape(id: String) -> String:
 	return shapes[0] if kind == "dew" else id.trim_prefix("source_")
@@ -234,8 +234,7 @@ func _target_ready(_outcome: Dictionary, id: String) -> void:
 		target.acknowledge_commit(store,world)
 		target.remove_from_group(TARGET.TARGET_GROUP)
 		_show_feedback({"ice":"Water lost heat and froze. Lift the solid sample.",
-			"dew":"Liquid droplets collected at +8°C. The marked cups are full.",
-			"frost":"Solid frost collected directly from vapor. Liquid 0."}[kind])
+			"dew":"Liquid droplets collected at +8°C. The marked cups are full."}[kind])
 	else:
 		target.reset_after_restore(world,store)
 

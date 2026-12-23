@@ -1,0 +1,2 @@
+{"group": "lab_heat_lamp", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-68, -38, 12, 8],
+ "clips": {"idle_off": {"loop": true}, "idle_on": {"loop": true}}}

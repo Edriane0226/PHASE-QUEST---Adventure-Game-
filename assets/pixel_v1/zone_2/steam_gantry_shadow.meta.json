@@ -1,0 +1,27 @@
+{
+  "group": "steam_gantry_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    176,
+    158
+  ],
+  "pivot": [
+    64,
+    112
+  ],
+  "footprint": [
+    -10,
+    -53,
+    116,
+    58
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"group": "shed_pane", "class": "machine", "palette": "vale", "cell": [48, 96], "pivot": [24, 76], "footprint": [-11, -6, 22, 12],
+ "clips": {"idle_warm": {"loop": true}, "idle_cold": {"loop": true}}}

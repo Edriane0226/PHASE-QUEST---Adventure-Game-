@@ -1,0 +1,27 @@
+{
+  "group": "clothes_line_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    86,
+    78
+  ],
+  "pivot": [
+    40,
+    56
+  ],
+  "footprint": [
+    -26,
+    -13,
+    52,
+    26
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

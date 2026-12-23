@@ -1,0 +1,34 @@
+{
+  "group": "pennant_hook_square",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -8,
+    -4,
+    16,
+    8
+  ],
+  "clips": {
+    "idle_empty": {
+      "loop": true
+    },
+    "wrong": {
+      "loop": false
+    },
+    "to_committed_from_empty": {
+      "loop": false,
+      "next": "idle_committed"
+    },
+    "idle_committed": {
+      "loop": true
+    }
+  }
+}

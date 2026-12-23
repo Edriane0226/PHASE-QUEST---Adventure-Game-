@@ -21,21 +21,21 @@
 				"north_east"
 			],
 			"display_name": "Finn",
-			"frames_resource": "res://assets/characters/professors/r3_v1/finn_frames.tres",
+			"frames_resource": "res://assets/pixel_v1/cast/finn_frames.tres",
 			"id": "finn",
 			"logical_ground_anchor_px": [
 				96,
 				143.8947
 			],
 			"portraits": {
-				"finn_portrait_concerned": "res://assets/characters/professors/r3_v1/portraits/finn/concerned.tres",
-				"finn_portrait_explaining": "res://assets/characters/professors/r3_v1/portraits/finn/explaining.tres",
-				"finn_portrait_happy": "res://assets/characters/professors/r3_v1/portraits/finn/happy.tres",
-				"finn_portrait_neutral": "res://assets/characters/professors/r3_v1/portraits/finn/neutral.tres"
+				"finn_portrait_concerned": "res://assets/pixel_v1/cast/portraits/finn_concerned.tres",
+				"finn_portrait_explaining": "res://assets/pixel_v1/cast/portraits/finn_explaining.tres",
+				"finn_portrait_happy": "res://assets/pixel_v1/cast/portraits/finn_happy.tres",
+				"finn_portrait_neutral": "res://assets/pixel_v1/cast/portraits/finn_neutral.tres"
 			},
 			"sprite_position": [
 				0,
-				-13.999992
+				-24
 			],
 			"states": [
 				"idle",
@@ -47,12 +47,12 @@
 				192,
 				192
 			],
-			"world_scale": 0.2923077,
+			"world_scale": 1,
 			"zone_id": ""
 		},
 		"professor_z1": {
 			"action": "keep",
-			"alpha_policy": "legacy_cutout",
+			"alpha_policy": "source_rgba",
 			"character_id": "professor_scaldwell",
 			"directions": [
 				"east",
@@ -65,7 +65,7 @@
 				"north_east"
 			],
 			"display_name": "Professor Scaldwell",
-			"frames_resource": "res://assets/characters/professors/r3_v1/professor_z1_frames.tres",
+			"frames_resource": "res://assets/pixel_v1/cast/scaldwell_frames.tres",
 			"id": "professor_z1",
 			"interaction_pose_note": "Original idle loop; attentive/explaining/success use original idle poses, not invented gestures. Original expressive portraits provide dialogue feedback.",
 			"legacy_speaker": "professor",
@@ -74,14 +74,14 @@
 				143.8947
 			],
 			"portraits": {
-				"professor_z1_portrait_cold": "res://assets/characters/professors/r3_v1/portraits/professor_z1/cold.tres",
-				"professor_z1_portrait_explaining": "res://assets/characters/professors/r3_v1/portraits/professor_z1/explaining.tres",
-				"professor_z1_portrait_happy": "res://assets/characters/professors/r3_v1/portraits/professor_z1/happy.tres",
-				"professor_z1_portrait_neutral": "res://assets/characters/professors/r3_v1/portraits/professor_z1/neutral.tres"
+				"professor_z1_portrait_cold": "res://assets/pixel_v1/cast/portraits/scaldwell_cold.tres",
+				"professor_z1_portrait_explaining": "res://assets/pixel_v1/cast/portraits/scaldwell_explaining.tres",
+				"professor_z1_portrait_happy": "res://assets/pixel_v1/cast/portraits/scaldwell_happy.tres",
+				"professor_z1_portrait_neutral": "res://assets/pixel_v1/cast/portraits/scaldwell_neutral.tres"
 			},
 			"sprite_position": [
 				0,
-				-13.999992
+				-24
 			],
 			"states": [
 				"idle",
@@ -93,7 +93,7 @@
 				192,
 				192
 			],
-			"world_scale": 0.2923077,
+			"world_scale": 1,
 			"zone_id": "melting_and_freezing"
 		},
 		"professor_z2": {
@@ -117,21 +117,21 @@
 				"north_east"
 			],
 			"display_name": "Professor Marisol Reed",
-			"frames_resource": "res://assets/characters/professors/r3_v1/professor_z2_frames.tres",
+			"frames_resource": "res://assets/pixel_v1/cast/reed_frames.tres",
 			"id": "professor_z2",
 			"logical_ground_anchor_px": [
 				96,
 				143.8947
 			],
 			"portraits": {
-				"professor_z2_portrait_concerned": "res://assets/characters/professors/r3_v1/portraits/professor_z2/concerned.tres",
-				"professor_z2_portrait_explaining": "res://assets/characters/professors/r3_v1/portraits/professor_z2/explaining.tres",
-				"professor_z2_portrait_happy": "res://assets/characters/professors/r3_v1/portraits/professor_z2/happy.tres",
-				"professor_z2_portrait_neutral": "res://assets/characters/professors/r3_v1/portraits/professor_z2/neutral.tres"
+				"professor_z2_portrait_concerned": "res://assets/pixel_v1/cast/portraits/reed_concerned.tres",
+				"professor_z2_portrait_explaining": "res://assets/pixel_v1/cast/portraits/reed_explaining.tres",
+				"professor_z2_portrait_happy": "res://assets/pixel_v1/cast/portraits/reed_happy.tres",
+				"professor_z2_portrait_neutral": "res://assets/pixel_v1/cast/portraits/reed_neutral.tres"
 			},
 			"sprite_position": [
 				0,
-				-13.999992
+				-24
 			],
 			"states": [
 				"idle",
@@ -143,7 +143,7 @@
 				192,
 				192
 			],
-			"world_scale": 0.2923077,
+			"world_scale": 1,
 			"zone_id": "vaporization_and_condensation"
 		},
 		"professor_z3": {
@@ -167,21 +167,21 @@
 				"north_east"
 			],
 			"display_name": "Professor Ivo Aster",
-			"frames_resource": "res://assets/characters/professors/r3_v1/professor_z3_frames.tres",
+			"frames_resource": "res://assets/pixel_v1/cast/aster_frames.tres",
 			"id": "professor_z3",
 			"logical_ground_anchor_px": [
 				96,
 				143.8947
 			],
 			"portraits": {
-				"professor_z3_portrait_concerned": "res://assets/characters/professors/r3_v1/portraits/professor_z3/concerned.tres",
-				"professor_z3_portrait_explaining": "res://assets/characters/professors/r3_v1/portraits/professor_z3/explaining.tres",
-				"professor_z3_portrait_happy": "res://assets/characters/professors/r3_v1/portraits/professor_z3/happy.tres",
-				"professor_z3_portrait_neutral": "res://assets/characters/professors/r3_v1/portraits/professor_z3/neutral.tres"
+				"professor_z3_portrait_concerned": "res://assets/pixel_v1/cast/portraits/aster_concerned.tres",
+				"professor_z3_portrait_explaining": "res://assets/pixel_v1/cast/portraits/aster_explaining.tres",
+				"professor_z3_portrait_happy": "res://assets/pixel_v1/cast/portraits/aster_happy.tres",
+				"professor_z3_portrait_neutral": "res://assets/pixel_v1/cast/portraits/aster_neutral.tres"
 			},
 			"sprite_position": [
 				0,
-				-13.999992
+				-24
 			],
 			"states": [
 				"idle",
@@ -193,8 +193,8 @@
 				192,
 				192
 			],
-			"world_scale": 0.2923077,
-			"zone_id": "sublimation_and_deposition"
+			"world_scale": 1,
+			"zone_id": "heat_and_particles"
 		}
 	},
 	"finn_authority": "User explicitly authorized rework when original could not be recovered; resident remains separate.",

@@ -1,0 +1,3 @@
+{"group": "ice_jar", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-13, -7, 26, 14],
+ "clips": {"idle_ice": {"loop": true}, "idle_water": {"loop": true}, "idle_shrink1": {"loop": true}, "idle_shrink2": {"loop": true},
+  "idle_empty": {"loop": true}, "idle_melting": {"loop": false}, "idle_freezing": {"loop": false}}}

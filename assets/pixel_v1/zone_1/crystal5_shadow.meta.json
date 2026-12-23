@@ -1,0 +1,33 @@
+{
+  "group": "crystal5_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -11,
+    -6,
+    22,
+    12
+  ],
+  "clips": {
+    "idle_locked": {
+      "loop": true
+    },
+    "idle_warming": {
+      "loop": true
+    },
+    "idle_ready": {
+      "loop": true
+    },
+    "idle_collected": {
+      "loop": true
+    }
+  }
+}

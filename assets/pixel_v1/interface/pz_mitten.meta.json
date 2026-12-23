@@ -1,0 +1,13 @@
+{
+  "group": "pz_mitten",
+  "class": "interface",
+  "palette": "master",
+  "cell": [32, 32],
+  "pivot": [16, 16],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_warm": {},
+    "idle_cold": {}
+  }
+}

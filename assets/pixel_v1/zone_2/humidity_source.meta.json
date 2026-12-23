@@ -1,0 +1,32 @@
+{
+  "group": "humidity_source",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -16,
+    -9,
+    32,
+    18
+  ],
+  "clips": {
+    "idle_off": {
+      "loop": true
+    },
+    "to_humid_from_off": {
+      "loop": false,
+      "next": "idle_humid",
+      "reverse": true
+    },
+    "idle_humid": {
+      "loop": true
+    }
+  }
+}

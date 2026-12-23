@@ -8,8 +8,8 @@
 			"distance_from_anchor": 2.29,
 			"id": "Z3L1.C0",
 			"safe_ground": [
-				14592.0,
-				4344.0
+				14592,
+				4344
 			],
 			"subregion": "Z3L1",
 			"walking_samples": 1
@@ -22,22 +22,22 @@
 			"distance_from_anchor": 6.56,
 			"id": "Z3L1.C1",
 			"safe_ground": [
-				14568.0,
-				3768.0
+				14568,
+				3768
 			],
 			"subregion": "Z3L1",
 			"walking_samples": 25
 		},
 		{
 			"anchor": [
-				15020.0,
-				4190.0
+				15020,
+				4190
 			],
 			"distance_from_anchor": 10.77,
 			"id": "Z3L1.C2",
 			"safe_ground": [
-				15024.0,
-				4200.0
+				15024,
+				4200
 			],
 			"subregion": "Z3L1",
 			"walking_samples": 19
@@ -50,8 +50,8 @@
 			"distance_from_anchor": 1.16,
 			"id": "Z3L1.court1",
 			"safe_ground": [
-				12648.0,
-				1752.0
+				12648,
+				1752
 			],
 			"subregion": "Z3L1",
 			"walking_samples": 109
@@ -64,8 +64,8 @@
 			"distance_from_anchor": 8.26,
 			"id": "Z3L1.court2",
 			"safe_ground": [
-				12912.0,
-				3288.0
+				12912,
+				3288
 			],
 			"subregion": "Z3L1",
 			"walking_samples": 97
@@ -78,8 +78,8 @@
 			"distance_from_anchor": 1.6,
 			"id": "Z3L1.court3",
 			"safe_ground": [
-				13752.0,
-				2256.0
+				13752,
+				2256
 			],
 			"subregion": "Z3L1",
 			"walking_samples": 88
@@ -92,8 +92,8 @@
 			"distance_from_anchor": 2.29,
 			"id": "Z3L1.entry",
 			"safe_ground": [
-				14592.0,
-				4344.0
+				14592,
+				4344
 			],
 			"subregion": "Z3L1",
 			"walking_samples": 1
@@ -106,8 +106,8 @@
 			"distance_from_anchor": 3.27,
 			"id": "Z3L1.exit",
 			"safe_ground": [
-				14496.0,
-				3264.0
+				14496,
+				3264
 			],
 			"subregion": "Z3L1",
 			"walking_samples": 46
@@ -120,8 +120,8 @@
 			"distance_from_anchor": 11.2,
 			"id": "Z3L1.explore1",
 			"safe_ground": [
-				15744.0,
-				3600.0
+				15744,
+				3600
 			],
 			"subregion": "Z3L1",
 			"walking_samples": 49
@@ -134,8 +134,8 @@
 			"distance_from_anchor": 11.32,
 			"id": "Z3L1.explore2",
 			"safe_ground": [
-				15168.0,
-				4968.0
+				15168,
+				4968
 			],
 			"subregion": "Z3L1",
 			"walking_samples": 27
@@ -148,8 +148,8 @@
 			"distance_from_anchor": 5.55,
 			"id": "Z3L1.explore3",
 			"safe_ground": [
-				13704.0,
-				3072.0
+				13704,
+				3072
 			],
 			"subregion": "Z3L1",
 			"walking_samples": 64
@@ -162,8 +162,8 @@
 			"distance_from_anchor": 11.03,
 			"id": "Z3L1.professor",
 			"safe_ground": [
-				14856.0,
-				4248.0
+				14856,
+				4248
 			],
 			"subregion": "Z3L1",
 			"walking_samples": 12
@@ -176,22 +176,22 @@
 			"distance_from_anchor": 9.18,
 			"id": "Z3L2.C0",
 			"safe_ground": [
-				15696.0,
-				2736.0
+				15696,
+				2736
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 1
 		},
 		{
 			"anchor": [
-				16120.0,
-				2590.0
+				16120,
+				2590
 			],
 			"distance_from_anchor": 8.25,
 			"id": "Z3L2.C1",
 			"safe_ground": [
-				16128.0,
-				2592.0
+				16128,
+				2592
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 19
@@ -204,8 +204,8 @@
 			"distance_from_anchor": 7.1,
 			"id": "Z3L2.C2",
 			"safe_ground": [
-				15240.0,
-				2784.0
+				15240,
+				2784
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 20
@@ -218,8 +218,8 @@
 			"distance_from_anchor": 16.58,
 			"id": "Z3L2.court1",
 			"safe_ground": [
-				12792.0,
-				912.0
+				12792,
+				912
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 138
@@ -232,8 +232,8 @@
 			"distance_from_anchor": 6.96,
 			"id": "Z3L2.court2",
 			"safe_ground": [
-				14712.0,
-				816.0
+				14712,
+				816
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 81
@@ -246,8 +246,8 @@
 			"distance_from_anchor": 13.44,
 			"id": "Z3L2.court3",
 			"safe_ground": [
-				17328.0,
-				1248.0
+				17328,
+				1248
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 70
@@ -260,8 +260,8 @@
 			"distance_from_anchor": 9.18,
 			"id": "Z3L2.entry",
 			"safe_ground": [
-				15696.0,
-				2736.0
+				15696,
+				2736
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 1
@@ -274,8 +274,8 @@
 			"distance_from_anchor": 11.17,
 			"id": "Z3L2.exit",
 			"safe_ground": [
-				16488.0,
-				2520.0
+				16488,
+				2520
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 34
@@ -288,8 +288,8 @@
 			"distance_from_anchor": 6.4,
 			"id": "Z3L2.explore1",
 			"safe_ground": [
-				13896.0,
-				1824.0
+				13896,
+				1824
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 92
@@ -302,8 +302,8 @@
 			"distance_from_anchor": 3.96,
 			"id": "Z3L2.explore2",
 			"safe_ground": [
-				13752.0,
-				768.0
+				13752,
+				768
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 98
@@ -316,8 +316,8 @@
 			"distance_from_anchor": 10.25,
 			"id": "Z3L2.explore3",
 			"safe_ground": [
-				15168.0,
-				1800.0
+				15168,
+				1800
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 40
@@ -330,8 +330,8 @@
 			"distance_from_anchor": 7.98,
 			"id": "Z3L2.optional",
 			"safe_ground": [
-				15936.0,
-				1056.0
+				15936,
+				1056
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 71
@@ -344,8 +344,8 @@
 			"distance_from_anchor": 11.99,
 			"id": "Z3L2.professor",
 			"safe_ground": [
-				15936.0,
-				2640.0
+				15936,
+				2640
 			],
 			"subregion": "Z3L2",
 			"walking_samples": 11
@@ -358,22 +358,22 @@
 			"distance_from_anchor": 13.96,
 			"id": "Z3L3.C0",
 			"safe_ground": [
-				17400.0,
-				2976.0
+				17400,
+				2976
 			],
 			"subregion": "Z3L3",
 			"walking_samples": 1
 		},
 		{
 			"anchor": [
-				17935.0,
-				3455.0
+				17935,
+				3455
 			],
 			"distance_from_anchor": 7.07,
 			"id": "Z3L3.C1",
 			"safe_ground": [
-				17928.0,
-				3456.0
+				17928,
+				3456
 			],
 			"subregion": "Z3L3",
 			"walking_samples": 23
@@ -386,8 +386,8 @@
 			"distance_from_anchor": 8.24,
 			"id": "Z3L3.C2",
 			"safe_ground": [
-				17904.0,
-				3840.0
+				17904,
+				3840
 			],
 			"subregion": "Z3L3",
 			"walking_samples": 37
@@ -400,8 +400,8 @@
 			"distance_from_anchor": 5.47,
 			"id": "Z3L3.court1",
 			"safe_ground": [
-				17880.0,
-				1368.0
+				17880,
+				1368
 			],
 			"subregion": "Z3L3",
 			"walking_samples": 68
@@ -414,8 +414,8 @@
 			"distance_from_anchor": 12.68,
 			"id": "Z3L3.court2",
 			"safe_ground": [
-				19056.0,
-				2352.0
+				19056,
+				2352
 			],
 			"subregion": "Z3L3",
 			"walking_samples": 70
@@ -428,8 +428,8 @@
 			"distance_from_anchor": 4.12,
 			"id": "Z3L3.court3",
 			"safe_ground": [
-				19392.0,
-				3504.0
+				19392,
+				3504
 			],
 			"subregion": "Z3L3",
 			"walking_samples": 84
@@ -442,8 +442,8 @@
 			"distance_from_anchor": 13.96,
 			"id": "Z3L3.entry",
 			"safe_ground": [
-				17400.0,
-				2976.0
+				17400,
+				2976
 			],
 			"subregion": "Z3L3",
 			"walking_samples": 1
@@ -456,8 +456,8 @@
 			"distance_from_anchor": 3.48,
 			"id": "Z3L3.exit",
 			"safe_ground": [
-				18048.0,
-				3720.0
+				18048,
+				3720
 			],
 			"subregion": "Z3L3",
 			"walking_samples": 32
@@ -470,8 +470,8 @@
 			"distance_from_anchor": 14.96,
 			"id": "Z3L3.explore1",
 			"safe_ground": [
-				18120.0,
-				2304.0
+				18120,
+				2304
 			],
 			"subregion": "Z3L3",
 			"walking_samples": 33
@@ -484,8 +484,8 @@
 			"distance_from_anchor": 8.87,
 			"id": "Z3L3.explore2",
 			"safe_ground": [
-				18720.0,
-				3144.0
+				18720,
+				3144
 			],
 			"subregion": "Z3L3",
 			"walking_samples": 56
@@ -498,8 +498,8 @@
 			"distance_from_anchor": 6.35,
 			"id": "Z3L3.explore3",
 			"safe_ground": [
-				17376.0,
-				2208.0
+				17376,
+				2208
 			],
 			"subregion": "Z3L3",
 			"walking_samples": 33
@@ -512,8 +512,8 @@
 			"distance_from_anchor": 15.91,
 			"id": "Z3L3.professor",
 			"safe_ground": [
-				17544.0,
-				3192.0
+				17544,
+				3192
 			],
 			"subregion": "Z3L3",
 			"walking_samples": 10
@@ -526,22 +526,22 @@
 			"distance_from_anchor": 11.9,
 			"id": "Z3L4.C0",
 			"safe_ground": [
-				18264.0,
-				4488.0
+				18264,
+				4488
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 1
 		},
 		{
 			"anchor": [
-				18520.0,
-				5290.0
+				18520,
+				5290
 			],
 			"distance_from_anchor": 12.81,
 			"id": "Z3L4.C1",
 			"safe_ground": [
-				18528.0,
-				5280.0
+				18528,
+				5280
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 34
@@ -554,8 +554,8 @@
 			"distance_from_anchor": 3.73,
 			"id": "Z3L4.C2",
 			"safe_ground": [
-				18288.0,
-				4920.0
+				18288,
+				4920
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 19
@@ -568,8 +568,8 @@
 			"distance_from_anchor": 13.26,
 			"id": "Z3L4.court1",
 			"safe_ground": [
-				19464.0,
-				3960.0
+				19464,
+				3960
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 51
@@ -582,8 +582,8 @@
 			"distance_from_anchor": 9.81,
 			"id": "Z3L4.court2",
 			"safe_ground": [
-				18480.0,
-				7320.0
+				18480,
+				7320
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 119
@@ -596,8 +596,8 @@
 			"distance_from_anchor": 11.74,
 			"id": "Z3L4.court3",
 			"safe_ground": [
-				19368.0,
-				6672.0
+				19368,
+				6672
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 92
@@ -610,8 +610,8 @@
 			"distance_from_anchor": 11.9,
 			"id": "Z3L4.entry",
 			"safe_ground": [
-				18264.0,
-				4488.0
+				18264,
+				4488
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 1
@@ -619,13 +619,13 @@
 		{
 			"anchor": [
 				18502.82,
-				6134.0
+				6134
 			],
 			"distance_from_anchor": 10.07,
 			"id": "Z3L4.exit",
 			"safe_ground": [
-				18504.0,
-				6144.0
+				18504,
+				6144
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 70
@@ -638,8 +638,8 @@
 			"distance_from_anchor": 11.8,
 			"id": "Z3L4.explore1",
 			"safe_ground": [
-				19320.0,
-				4848.0
+				19320,
+				4848
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 45
@@ -652,8 +652,8 @@
 			"distance_from_anchor": 8.47,
 			"id": "Z3L4.explore2",
 			"safe_ground": [
-				19296.0,
-				5736.0
+				19296,
+				5736
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 53
@@ -666,8 +666,8 @@
 			"distance_from_anchor": 8.93,
 			"id": "Z3L4.explore3",
 			"safe_ground": [
-				18888.0,
-				4272.0
+				18888,
+				4272
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 27
@@ -680,8 +680,8 @@
 			"distance_from_anchor": 11.48,
 			"id": "Z3L4.optional",
 			"safe_ground": [
-				17688.0,
-				5640.0
+				17688,
+				5640
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 49
@@ -694,8 +694,8 @@
 			"distance_from_anchor": 11.46,
 			"id": "Z3L4.professor",
 			"safe_ground": [
-				18168.0,
-				4752.0
+				18168,
+				4752
 			],
 			"subregion": "Z3L4",
 			"walking_samples": 12
@@ -708,22 +708,22 @@
 			"distance_from_anchor": 12.13,
 			"id": "Z3L5.C0",
 			"safe_ground": [
-				16680.0,
-				5952.0
+				16680,
+				5952
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 1
 		},
 		{
 			"anchor": [
-				16320.0,
-				6490.0
+				16320,
+				6490
 			],
-			"distance_from_anchor": 10.0,
+			"distance_from_anchor": 10,
 			"id": "Z3L5.C1",
 			"safe_ground": [
-				16320.0,
-				6480.0
+				16320,
+				6480
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 23
@@ -736,8 +736,8 @@
 			"distance_from_anchor": 5.78,
 			"id": "Z3L5.C2",
 			"safe_ground": [
-				15816.0,
-				6312.0
+				15816,
+				6312
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 37
@@ -750,8 +750,8 @@
 			"distance_from_anchor": 8.91,
 			"id": "Z3L5.court1",
 			"safe_ground": [
-				18024.0,
-				7560.0
+				18024,
+				7560
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 68
@@ -764,8 +764,8 @@
 			"distance_from_anchor": 6.23,
 			"id": "Z3L5.court2",
 			"safe_ground": [
-				15480.0,
-				8136.0
+				15480,
+				8136
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 92
@@ -778,8 +778,8 @@
 			"distance_from_anchor": 12.02,
 			"id": "Z3L5.court3",
 			"safe_ground": [
-				16728.0,
-				7728.0
+				16728,
+				7728
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 75
@@ -792,8 +792,8 @@
 			"distance_from_anchor": 12.13,
 			"id": "Z3L5.entry",
 			"safe_ground": [
-				16680.0,
-				5952.0
+				16680,
+				5952
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 1
@@ -806,8 +806,8 @@
 			"distance_from_anchor": 13.63,
 			"id": "Z3L5.exit",
 			"safe_ground": [
-				16392.0,
-				5688.0
+				16392,
+				5688
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 13
@@ -820,8 +820,8 @@
 			"distance_from_anchor": 13.39,
 			"id": "Z3L5.explore1",
 			"safe_ground": [
-				17472.0,
-				6672.0
+				17472,
+				6672
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 34
@@ -834,22 +834,22 @@
 			"distance_from_anchor": 8.62,
 			"id": "Z3L5.explore2",
 			"safe_ground": [
-				15456.0,
-				5352.0
+				15456,
+				5352
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 52
 		},
 		{
 			"anchor": [
-				15908.0,
+				15908,
 				7287.6
 			],
 			"distance_from_anchor": 9.3,
 			"id": "Z3L5.explore3",
 			"safe_ground": [
-				15912.0,
-				7296.0
+				15912,
+				7296
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 57
@@ -862,8 +862,8 @@
 			"distance_from_anchor": 8.58,
 			"id": "Z3L5.optional",
 			"safe_ground": [
-				15000.0,
-				7128.0
+				15000,
+				7128
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 71
@@ -876,8 +876,8 @@
 			"distance_from_anchor": 11.63,
 			"id": "Z3L5.professor",
 			"safe_ground": [
-				16392.0,
-				5928.0
+				16392,
+				5928
 			],
 			"subregion": "Z3L5",
 			"walking_samples": 13
@@ -890,22 +890,22 @@
 			"distance_from_anchor": 8.67,
 			"id": "Z3L6.C0",
 			"safe_ground": [
-				16704.0,
-				4944.0
+				16704,
+				4944
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 1
 		},
 		{
 			"anchor": [
-				17105.0,
-				4775.0
+				17105,
+				4775
 			],
 			"distance_from_anchor": 7.07,
 			"id": "Z3L6.C1",
 			"safe_ground": [
-				17112.0,
-				4776.0
+				17112,
+				4776
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 18
@@ -918,22 +918,22 @@
 			"distance_from_anchor": 13.78,
 			"id": "Z3L6.C2",
 			"safe_ground": [
-				17160.0,
-				4560.0
+				17160,
+				4560
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 20
 		},
 		{
 			"anchor": [
-				17275.0,
-				4845.0
+				17275,
+				4845
 			],
 			"distance_from_anchor": 5.83,
 			"id": "Z3L6.C3",
 			"safe_ground": [
-				17280.0,
-				4848.0
+				17280,
+				4848
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 25
@@ -946,8 +946,8 @@
 			"distance_from_anchor": 12.29,
 			"id": "Z3L6.court1",
 			"safe_ground": [
-				15912.0,
-				4632.0
+				15912,
+				4632
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 34
@@ -960,8 +960,8 @@
 			"distance_from_anchor": 11.15,
 			"id": "Z3L6.court2",
 			"safe_ground": [
-				17592.0,
-				4152.0
+				17592,
+				4152
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 41
@@ -974,8 +974,8 @@
 			"distance_from_anchor": 12.68,
 			"id": "Z3L6.court3",
 			"safe_ground": [
-				16176.0,
-				3648.0
+				16176,
+				3648
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 55
@@ -988,8 +988,8 @@
 			"distance_from_anchor": 9.67,
 			"id": "Z3L6.court4",
 			"safe_ground": [
-				17184.0,
-				5376.0
+				17184,
+				5376
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 25
@@ -999,11 +999,11 @@
 				16741.07,
 				3469.73
 			],
-			"distance_from_anchor": 15.0,
+			"distance_from_anchor": 15,
 			"id": "Z3L6.court5",
 			"safe_ground": [
-				16752.0,
-				3480.0
+				16752,
+				3480
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 62
@@ -1016,8 +1016,8 @@
 			"distance_from_anchor": 8.67,
 			"id": "Z3L6.entry",
 			"safe_ground": [
-				16704.0,
-				4944.0
+				16704,
+				4944
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 1
@@ -1030,8 +1030,8 @@
 			"distance_from_anchor": 10.78,
 			"id": "Z3L6.exit",
 			"safe_ground": [
-				17016.0,
-				4416.0
+				17016,
+				4416
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 23
@@ -1044,8 +1044,8 @@
 			"distance_from_anchor": 4.3,
 			"id": "Z3L6.explore1",
 			"safe_ground": [
-				17232.0,
-				3768.0
+				17232,
+				3768
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 50
@@ -1058,8 +1058,8 @@
 			"distance_from_anchor": 9.89,
 			"id": "Z3L6.explore2",
 			"safe_ground": [
-				16128.0,
-				4152.0
+				16128,
+				4152
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 34
@@ -1072,8 +1072,8 @@
 			"distance_from_anchor": 8.67,
 			"id": "Z3L6.explore3",
 			"safe_ground": [
-				16200.0,
-				5136.0
+				16200,
+				5136
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 22
@@ -1086,8 +1086,8 @@
 			"distance_from_anchor": 12.38,
 			"id": "Z3L6.finn",
 			"safe_ground": [
-				16680.0,
-				4008.0
+				16680,
+				4008
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 40
@@ -1100,8 +1100,8 @@
 			"distance_from_anchor": 7.67,
 			"id": "Z3L6.professor",
 			"safe_ground": [
-				16920.0,
-				4800.0
+				16920,
+				4800
 			],
 			"subregion": "Z3L6",
 			"walking_samples": 10
@@ -1114,7 +1114,7 @@
 				1610.89
 			],
 			"id": "Z3L1.court1:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				12648.33,
 				1644.89
@@ -1127,7 +1127,7 @@
 				1750.89
 			],
 			"id": "Z3L1.court1:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				12508.33,
 				1786.89
@@ -1140,7 +1140,7 @@
 				1890.89
 			],
 			"id": "Z3L1.court1:glass_boundary",
-			"reach": 29.0,
+			"reach": 29,
 			"safe_ground": [
 				12648.33,
 				1919.89
@@ -1153,7 +1153,7 @@
 				1588.255
 			],
 			"id": "Z3L1.court1:condition_gauge",
-			"reach": 28.0,
+			"reach": 28,
 			"safe_ground": [
 				12810.965,
 				1616.255
@@ -1166,7 +1166,7 @@
 				1588.255
 			],
 			"id": "Z3L1.court1:heat_exchanger",
-			"reach": 31.0,
+			"reach": 31,
 			"safe_ground": [
 				12485.695,
 				1619.255
@@ -1179,23 +1179,10 @@
 				1750.89
 			],
 			"id": "Z3L1.court1:existing_preview",
-			"reach": 29.0,
+			"reach": 29,
 			"safe_ground": [
 				12878.33,
 				1779.89
-			],
-			"subregion": "Z3L1"
-		},
-		{
-			"at": [
-				12648.33,
-				1430.89
-			],
-			"id": "Z3L1.court1:sublimation",
-			"reach": 35.0,
-			"safe_ground": [
-				12648.33,
-				1465.89
 			],
 			"subregion": "Z3L1"
 		},
@@ -1205,7 +1192,7 @@
 				1913.525
 			],
 			"id": "Z3L1.court1:sample_slot",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				12485.695,
 				1948.525
@@ -1218,7 +1205,7 @@
 				3144.63
 			],
 			"id": "Z3L1.court2:utility_seal",
-			"reach": 28.0,
+			"reach": 28,
 			"safe_ground": [
 				12919.54,
 				3172.63
@@ -1231,7 +1218,7 @@
 				3185.635
 			],
 			"id": "Z3L1.court2:utility_boiler",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				12820.545,
 				3220.635
@@ -1244,7 +1231,7 @@
 				2117.29
 			],
 			"id": "Z3L1.court3:recovery_condenser",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				13752.95,
 				2152.29
@@ -1257,7 +1244,7 @@
 				2158.295
 			],
 			"id": "Z3L1.court3:utility_tank",
-			"reach": 33.0,
+			"reach": 33,
 			"safe_ground": [
 				13851.945,
 				2191.295
@@ -1270,7 +1257,7 @@
 				4204.98
 			],
 			"id": "Z3L1.C0:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				14594.07,
 				4238.98
@@ -1283,7 +1270,7 @@
 				4344.98
 			],
 			"id": "Z3L1.C0:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				14454.07,
 				4380.98
@@ -1296,7 +1283,7 @@
 				3673.705
 			],
 			"id": "Z3L1.C1:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				14473.585,
 				3707.705
@@ -1309,7 +1296,7 @@
 				3871.695
 			],
 			"id": "Z3L1.C1:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				14473.585,
 				3907.695
@@ -1318,27 +1305,27 @@
 		},
 		{
 			"at": [
-				15160.0,
-				4190.0
+				15160,
+				4190
 			],
 			"id": "Z3L1.C2:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
-				15160.0,
-				4224.0
+				15160,
+				4224
 			],
 			"subregion": "Z3L1"
 		},
 		{
 			"at": [
-				15020.0,
-				4330.0
+				15020,
+				4330
 			],
 			"id": "Z3L1.C2:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
-				15020.0,
-				4366.0
+				15020,
+				4366
 			],
 			"subregion": "Z3L1"
 		},
@@ -1348,7 +1335,7 @@
 				801.195
 			],
 			"id": "Z3L2.court1:normal_warmer",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				12879.355,
 				836.195
@@ -1361,7 +1348,7 @@
 				801.195
 			],
 			"id": "Z3L2.court1:phase_sensor_solid",
-			"reach": 28.0,
+			"reach": 28,
 			"safe_ground": [
 				12681.365,
 				829.195
@@ -1374,7 +1361,7 @@
 				900.19
 			],
 			"id": "Z3L2.court1:phase_sensor_liquid",
-			"reach": 28.0,
+			"reach": 28,
 			"safe_ground": [
 				12640.36,
 				928.19
@@ -1387,23 +1374,10 @@
 				999.185
 			],
 			"id": "Z3L2.court1:path_card_melting",
-			"reach": 19.0,
+			"reach": 19,
 			"safe_ground": [
 				12879.355,
 				1018.185
-			],
-			"subregion": "Z3L2"
-		},
-		{
-			"at": [
-				14606.165,
-				715.695
-			],
-			"id": "Z3L2.court2:sublimation",
-			"reach": 35.0,
-			"safe_ground": [
-				14606.165,
-				750.695
 			],
 			"subregion": "Z3L2"
 		},
@@ -1413,23 +1387,10 @@
 				715.695
 			],
 			"id": "Z3L2.court2:phase_sensor_gas",
-			"reach": 28.0,
+			"reach": 28,
 			"safe_ground": [
 				14804.155,
 				743.695
-			],
-			"subregion": "Z3L2"
-		},
-		{
-			"at": [
-				14845.16,
-				814.69
-			],
-			"id": "Z3L2.court2:path_card_sublimation",
-			"reach": 19.0,
-			"safe_ground": [
-				14845.16,
-				833.69
 			],
 			"subregion": "Z3L2"
 		},
@@ -1439,7 +1400,7 @@
 				1101.63
 			],
 			"id": "Z3L2.court3:route_lock_liquid",
-			"reach": 29.0,
+			"reach": 29,
 			"safe_ground": [
 				17339.83,
 				1130.63
@@ -1452,7 +1413,7 @@
 				1142.635
 			],
 			"id": "Z3L2.court3:route_lock_direct_gas",
-			"reach": 29.0,
+			"reach": 29,
 			"safe_ground": [
 				17438.824,
 				1171.635
@@ -1465,7 +1426,7 @@
 				1142.635
 			],
 			"id": "Z3L2.court3:recovery_condenser",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				17240.836,
 				1177.635
@@ -1478,7 +1439,7 @@
 				1241.63
 			],
 			"id": "Z3L2.court3:utility_tank",
-			"reach": 33.0,
+			"reach": 33,
 			"safe_ground": [
 				17479.83,
 				1274.63
@@ -1491,7 +1452,7 @@
 				2843.975
 			],
 			"id": "Z3L2.C0:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				15793.065,
 				2877.975
@@ -1504,7 +1465,7 @@
 				2514.98
 			],
 			"id": "Z3L2.C0:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				15694.07,
 				2550.98
@@ -1517,7 +1478,7 @@
 				2491.005
 			],
 			"id": "Z3L2.C1:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				16218.995,
 				2525.005
@@ -1530,7 +1491,7 @@
 				2491.005
 			],
 			"id": "Z3L2.C1:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				16021.005,
 				2527.005
@@ -1543,7 +1504,7 @@
 				2639.18
 			],
 			"id": "Z3L2.C2:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				15234.78,
 				2673.18
@@ -1556,7 +1517,7 @@
 				2779.18
 			],
 			"id": "Z3L2.C2:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				15374.78,
 				2815.18
@@ -1569,23 +1530,10 @@
 				908.93
 			],
 			"id": "Z3L2.optional:path_card_melting",
-			"reach": 19.0,
+			"reach": 19,
 			"safe_ground": [
 				15932.29,
 				927.93
-			],
-			"subregion": "Z3L2"
-		},
-		{
-			"at": [
-				16031.285,
-				949.935
-			],
-			"id": "Z3L2.optional:path_card_sublimation",
-			"reach": 19.0,
-			"safe_ground": [
-				16031.285,
-				968.935
 			],
 			"subregion": "Z3L2"
 		},
@@ -1595,23 +1543,10 @@
 				949.935
 			],
 			"id": "Z3L2.optional:sample_match_melting",
-			"reach": 33.0,
+			"reach": 33,
 			"safe_ground": [
 				15833.295,
 				982.935
-			],
-			"subregion": "Z3L2"
-		},
-		{
-			"at": [
-				15792.29,
-				1048.93
-			],
-			"id": "Z3L2.optional:sample_match_sublimation",
-			"reach": 33.0,
-			"safe_ground": [
-				15792.29,
-				1081.93
 			],
 			"subregion": "Z3L2"
 		},
@@ -1621,7 +1556,7 @@
 				1147.925
 			],
 			"id": "Z3L2.optional:normal_warmer",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				16031.285,
 				1182.925
@@ -1630,37 +1565,11 @@
 		},
 		{
 			"at": [
-				15932.29,
-				1278.93
-			],
-			"id": "Z3L2.optional:sublimation",
-			"reach": 35.0,
-			"safe_ground": [
-				15932.29,
-				1313.93
-			],
-			"subregion": "Z3L2"
-		},
-		{
-			"at": [
-				17881.17,
-				1222.66
-			],
-			"id": "Z3L3.court1:deposition",
-			"reach": 35.0,
-			"safe_ground": [
-				17881.17,
-				1257.66
-			],
-			"subregion": "Z3L3"
-		},
-		{
-			"at": [
 				19046.09,
 				2219.91
 			],
 			"id": "Z3L3.court2:dew_comparison",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				19046.09,
 				2254.91
@@ -1673,7 +1582,7 @@
 				3361.05
 			],
 			"id": "Z3L3.court3:optical_sensor",
-			"reach": 28.0,
+			"reach": 28,
 			"safe_ground": [
 				19394.869,
 				3389.05
@@ -1686,7 +1595,7 @@
 				3402.055
 			],
 			"id": "Z3L3.court3:lab_valve",
-			"reach": 29.0,
+			"reach": 29,
 			"safe_ground": [
 				19493.863,
 				3431.055
@@ -1699,7 +1608,7 @@
 				3600.045
 			],
 			"id": "Z3L3.court3:lab_gate",
-			"reach": 27.0,
+			"reach": 27,
 			"safe_ground": [
 				19493.863,
 				3627.045
@@ -1712,7 +1621,7 @@
 				3147.497
 			],
 			"id": "Z3L3.court3:permanent_step",
-			"reach": 33.0,
+			"reach": 33,
 			"safe_ground": [
 				19041.316,
 				3180.497
@@ -1725,7 +1634,7 @@
 				2869.835
 			],
 			"id": "Z3L3.C0:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				17510.975,
 				2903.835
@@ -1738,7 +1647,7 @@
 				3067.825
 			],
 			"id": "Z3L3.C0:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				17312.986,
 				3103.825
@@ -1751,7 +1660,7 @@
 				3356.005
 			],
 			"id": "Z3L3.C1:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				18033.994,
 				3390.005
@@ -1764,7 +1673,7 @@
 				3553.995
 			],
 			"id": "Z3L3.C1:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				18033.994,
 				3589.995
@@ -1777,7 +1686,7 @@
 				3704.72
 			],
 			"id": "Z3L3.C2:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				17910.76,
 				3738.72
@@ -1790,7 +1699,7 @@
 				3844.72
 			],
 			"id": "Z3L3.C2:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				17770.76,
 				3880.72
@@ -1799,92 +1708,14 @@
 		},
 		{
 			"at": [
-				19554.434,
-				3850.885
-			],
-			"id": "Z3L4.court1:sublimation",
-			"reach": 35.0,
-			"safe_ground": [
-				19554.434,
-				3885.885
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				18475.311,
-				7171.38
-			],
-			"id": "Z3L4.court2:deposition",
-			"reach": 35.0,
-			"safe_ground": [
-				18475.311,
-				7206.38
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				18335.311,
-				7311.38
-			],
-			"id": "Z3L4.court2:receiver_a",
-			"reach": 35.0,
-			"safe_ground": [
-				18335.311,
-				7346.38
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
 				18615.311,
 				7311.38
 			],
 			"id": "Z3L4.court2:phase_sensor_gas",
-			"reach": 28.0,
+			"reach": 28,
 			"safe_ground": [
 				18615.311,
 				7339.38
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				19474.273,
-				6582.215
-			],
-			"id": "Z3L4.court3:frost_removal",
-			"reach": 35.0,
-			"safe_ground": [
-				19474.273,
-				6617.215
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				19276.285,
-				6582.215
-			],
-			"id": "Z3L4.court3:receiver_b",
-			"reach": 35.0,
-			"safe_ground": [
-				19276.285,
-				6617.215
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				19375.279,
-				6821.21
-			],
-			"id": "Z3L4.court3:reversible_circuit",
-			"reach": 48.0,
-			"safe_ground": [
-				19375.279,
-				6869.21
 			],
 			"subregion": "Z3L4"
 		},
@@ -1894,7 +1725,7 @@
 				6681.21
 			],
 			"id": "Z3L4.court3:lab_valve",
-			"reach": 29.0,
+			"reach": 29,
 			"safe_ground": [
 				19235.279,
 				6710.21
@@ -1907,7 +1738,7 @@
 				6518.575
 			],
 			"id": "Z3L4.court3:optical_sensor",
-			"reach": 28.0,
+			"reach": 28,
 			"safe_ground": [
 				19212.645,
 				6546.575
@@ -1920,7 +1751,7 @@
 				4479.7
 			],
 			"id": "Z3L4.C0:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				18115.471,
 				4513.7
@@ -1933,7 +1764,7 @@
 				4578.695
 			],
 			"id": "Z3L4.C0:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				18354.465,
 				4614.695
@@ -1942,27 +1773,27 @@
 		},
 		{
 			"at": [
-				18520.0,
-				5150.0
+				18520,
+				5150
 			],
 			"id": "Z3L4.C1:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
-				18520.0,
-				5184.0
+				18520,
+				5184
 			],
 			"subregion": "Z3L4"
 		},
 		{
 			"at": [
-				18660.0,
-				5290.0
+				18660,
+				5290
 			],
 			"id": "Z3L4.C1:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
-				18660.0,
-				5326.0
+				18660,
+				5326
 			],
 			"subregion": "Z3L4"
 		},
@@ -1972,7 +1803,7 @@
 				4778.74
 			],
 			"id": "Z3L4.C2:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				18291.51,
 				4812.74
@@ -1985,166 +1816,10 @@
 				4918.74
 			],
 			"id": "Z3L4.C2:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				18431.51,
 				4954.74
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				17689.18,
-				5511.42
-			],
-			"id": "Z3L4.optional:gallery_collector_branch",
-			"reach": 35.0,
-			"safe_ground": [
-				17689.18,
-				5546.42
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				17549.18,
-				5651.42
-			],
-			"id": "Z3L4.optional:gallery_collector_star",
-			"reach": 35.0,
-			"safe_ground": [
-				17549.18,
-				5686.42
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				17590.186,
-				5750.415
-			],
-			"id": "Z3L4.optional:gallery_collector_grid",
-			"reach": 35.0,
-			"safe_ground": [
-				17590.186,
-				5785.415
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				17788.174,
-				5552.425
-			],
-			"id": "Z3L4.optional:gallery_sample_branch",
-			"reach": 30.0,
-			"safe_ground": [
-				17788.174,
-				5582.425
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				17590.186,
-				5552.425
-			],
-			"id": "Z3L4.optional:gallery_sample_star",
-			"reach": 30.0,
-			"safe_ground": [
-				17590.186,
-				5582.425
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				17829.18,
-				5651.42
-			],
-			"id": "Z3L4.optional:gallery_sample_grid",
-			"reach": 30.0,
-			"safe_ground": [
-				17829.18,
-				5681.42
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				17689.18,
-				5421.42
-			],
-			"id": "Z3L4.optional:gallery_slot_branch",
-			"reach": 33.0,
-			"safe_ground": [
-				17689.18,
-				5454.42
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				17851.814,
-				5488.785
-			],
-			"id": "Z3L4.optional:gallery_slot_star",
-			"reach": 33.0,
-			"safe_ground": [
-				17851.814,
-				5521.785
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				17919.18,
-				5651.42
-			],
-			"id": "Z3L4.optional:gallery_slot_grid",
-			"reach": 33.0,
-			"safe_ground": [
-				17919.18,
-				5684.42
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				17689.18,
-				5791.42
-			],
-			"id": "Z3L4.optional:gallery_card_branch",
-			"reach": 19.0,
-			"safe_ground": [
-				17689.18,
-				5810.42
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				17851.814,
-				5814.055
-			],
-			"id": "Z3L4.optional:gallery_card_star",
-			"reach": 19.0,
-			"safe_ground": [
-				17851.814,
-				5833.055
-			],
-			"subregion": "Z3L4"
-		},
-		{
-			"at": [
-				17526.545,
-				5814.055
-			],
-			"id": "Z3L4.optional:gallery_card_grid",
-			"reach": 19.0,
-			"safe_ground": [
-				17526.545,
-				5833.055
 			],
 			"subregion": "Z3L4"
 		},
@@ -2154,7 +1829,7 @@
 				7466.785
 			],
 			"id": "Z3L5.court1:exhibit_melting",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				18129.773,
 				7501.785
@@ -2167,7 +1842,7 @@
 				7565.78
 			],
 			"id": "Z3L5.court1:exhibit_freezing",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				18170.779,
 				7600.78
@@ -2180,7 +1855,7 @@
 				7425.78
 			],
 			"id": "Z3L5.court1:exhibit_sign_solid_liquid",
-			"reach": 28.0,
+			"reach": 28,
 			"safe_ground": [
 				18030.779,
 				7453.78
@@ -2193,7 +1868,7 @@
 				7565.78
 			],
 			"id": "Z3L5.court1:path_card_melting",
-			"reach": 19.0,
+			"reach": 19,
 			"safe_ground": [
 				17890.779,
 				7584.78
@@ -2206,7 +1881,7 @@
 				7664.775
 			],
 			"id": "Z3L5.court1:path_card_freezing",
-			"reach": 19.0,
+			"reach": 19,
 			"safe_ground": [
 				18129.773,
 				7683.775
@@ -2219,7 +1894,7 @@
 				8032.435
 			],
 			"id": "Z3L5.court2:exhibit_evaporation",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				15376.765,
 				8067.435
@@ -2232,7 +1907,7 @@
 				8131.43
 			],
 			"id": "Z3L5.court2:exhibit_boiling",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				15615.76,
 				8166.43
@@ -2245,7 +1920,7 @@
 				8131.43
 			],
 			"id": "Z3L5.court2:exhibit_condensation",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				15335.76,
 				8166.43
@@ -2258,7 +1933,7 @@
 				8230.425
 			],
 			"id": "Z3L5.court2:exhibit_sign_liquid_gas",
-			"reach": 28.0,
+			"reach": 28,
 			"safe_ground": [
 				15574.755,
 				8258.425
@@ -2271,7 +1946,7 @@
 				7991.43
 			],
 			"id": "Z3L5.court2:path_card_evaporation",
-			"reach": 19.0,
+			"reach": 19,
 			"safe_ground": [
 				15475.76,
 				8010.43
@@ -2284,7 +1959,7 @@
 				8230.425
 			],
 			"id": "Z3L5.court2:path_card_boiling",
-			"reach": 19.0,
+			"reach": 19,
 			"safe_ground": [
 				15376.765,
 				8249.425
@@ -2297,75 +1972,10 @@
 				8271.43
 			],
 			"id": "Z3L5.court2:path_card_condensation",
-			"reach": 19.0,
+			"reach": 19,
 			"safe_ground": [
 				15475.76,
 				8290.43
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				16857.67,
-				7721.85
-			],
-			"id": "Z3L5.court3:exhibit_sublimation",
-			"reach": 35.0,
-			"safe_ground": [
-				16857.67,
-				7756.85
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				16816.664,
-				7820.845
-			],
-			"id": "Z3L5.court3:exhibit_deposition",
-			"reach": 35.0,
-			"safe_ground": [
-				16816.664,
-				7855.845
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				16717.67,
-				7581.85
-			],
-			"id": "Z3L5.court3:exhibit_sign_solid_gas",
-			"reach": 28.0,
-			"safe_ground": [
-				16717.67,
-				7609.85
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				16577.67,
-				7721.85
-			],
-			"id": "Z3L5.court3:path_card_sublimation",
-			"reach": 19.0,
-			"safe_ground": [
-				16577.67,
-				7740.85
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				16618.676,
-				7820.845
-			],
-			"id": "Z3L5.court3:path_card_deposition",
-			"reach": 19.0,
-			"safe_ground": [
-				16618.676,
-				7839.845
 			],
 			"subregion": "Z3L5"
 		},
@@ -2375,7 +1985,7 @@
 				7861.85
 			],
 			"id": "Z3L5.court3:cartridge_blueprint",
-			"reach": 19.0,
+			"reach": 19,
 			"safe_ground": [
 				16717.67,
 				7880.85
@@ -2388,7 +1998,7 @@
 				5801.42
 			],
 			"id": "Z3L5.C0:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				16674.061,
 				5835.42
@@ -2401,7 +2011,7 @@
 				5941.42
 			],
 			"id": "Z3L5.C0:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				16814.061,
 				5977.42
@@ -2410,27 +2020,27 @@
 		},
 		{
 			"at": [
-				16320.0,
-				6350.0
+				16320,
+				6350
 			],
 			"id": "Z3L5.C1:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
-				16320.0,
-				6384.0
+				16320,
+				6384
 			],
 			"subregion": "Z3L5"
 		},
 		{
 			"at": [
-				16460.0,
-				6490.0
+				16460,
+				6490
 			],
 			"id": "Z3L5.C1:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
-				16460.0,
-				6526.0
+				16460,
+				6526
 			],
 			"subregion": "Z3L5"
 		},
@@ -2440,7 +2050,7 @@
 				6174.63
 			],
 			"id": "Z3L5.C2:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				15810.85,
 				6208.63
@@ -2453,166 +2063,10 @@
 				6314.63
 			],
 			"id": "Z3L5.C2:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				15950.85,
 				6350.63
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				14993.16,
-				6982.82
-			],
-			"id": "Z3L5.optional:gallery_collector_branch",
-			"reach": 35.0,
-			"safe_ground": [
-				14993.16,
-				7017.82
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				14853.16,
-				7122.82
-			],
-			"id": "Z3L5.optional:gallery_collector_star",
-			"reach": 35.0,
-			"safe_ground": [
-				14853.16,
-				7157.82
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				14894.165,
-				7221.815
-			],
-			"id": "Z3L5.optional:gallery_collector_grid",
-			"reach": 35.0,
-			"safe_ground": [
-				14894.165,
-				7256.815
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				15092.155,
-				7023.825
-			],
-			"id": "Z3L5.optional:gallery_sample_branch",
-			"reach": 30.0,
-			"safe_ground": [
-				15092.155,
-				7053.825
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				14894.165,
-				7023.825
-			],
-			"id": "Z3L5.optional:gallery_sample_star",
-			"reach": 30.0,
-			"safe_ground": [
-				14894.165,
-				7053.825
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				15092.155,
-				7221.815
-			],
-			"id": "Z3L5.optional:gallery_sample_grid",
-			"reach": 30.0,
-			"safe_ground": [
-				15092.155,
-				7251.815
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				14993.16,
-				6892.82
-			],
-			"id": "Z3L5.optional:gallery_slot_branch",
-			"reach": 33.0,
-			"safe_ground": [
-				14993.16,
-				6925.82
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				15155.795,
-				6960.185
-			],
-			"id": "Z3L5.optional:gallery_slot_star",
-			"reach": 33.0,
-			"safe_ground": [
-				15155.795,
-				6993.185
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				15155.795,
-				7285.455
-			],
-			"id": "Z3L5.optional:gallery_slot_grid",
-			"reach": 33.0,
-			"safe_ground": [
-				15155.795,
-				7318.455
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				14993.16,
-				7262.82
-			],
-			"id": "Z3L5.optional:gallery_card_branch",
-			"reach": 19.0,
-			"safe_ground": [
-				14993.16,
-				7281.82
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				14830.525,
-				6960.185
-			],
-			"id": "Z3L5.optional:gallery_card_star",
-			"reach": 19.0,
-			"safe_ground": [
-				14830.525,
-				6979.185
-			],
-			"subregion": "Z3L5"
-		},
-		{
-			"at": [
-				14763.16,
-				7122.82
-			],
-			"id": "Z3L5.optional:gallery_card_grid",
-			"reach": 19.0,
-			"safe_ground": [
-				14763.16,
-				7141.82
 			],
 			"subregion": "Z3L5"
 		},
@@ -2622,7 +2076,7 @@
 				4636.32
 			],
 			"id": "Z3L6.court1:normal_warmer",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				16063.51,
 				4671.32
@@ -2635,7 +2089,7 @@
 				4537.325
 			],
 			"id": "Z3L6.court1:utility_seal",
-			"reach": 28.0,
+			"reach": 28,
 			"safe_ground": [
 				15824.515,
 				4565.325
@@ -2648,7 +2102,7 @@
 				4636.32
 			],
 			"id": "Z3L6.court1:utility_tank",
-			"reach": 33.0,
+			"reach": 33,
 			"safe_ground": [
 				15783.51,
 				4669.32
@@ -2661,7 +2115,7 @@
 				4735.315
 			],
 			"id": "Z3L6.court1:cartridge_part_housing",
-			"reach": 30.0,
+			"reach": 30,
 			"safe_ground": [
 				15824.515,
 				4765.315
@@ -2674,7 +2128,7 @@
 				4406.32
 			],
 			"id": "Z3L6.court1:cartridge_part_collector_plate",
-			"reach": 30.0,
+			"reach": 30,
 			"safe_ground": [
 				15923.51,
 				4436.32
@@ -2687,7 +2141,7 @@
 				4003.07
 			],
 			"id": "Z3L6.court2:utility_boiler",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				17585.33,
 				4038.07
@@ -2700,7 +2154,7 @@
 				4044.075
 			],
 			"id": "Z3L6.court2:recovery_condenser",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				17684.324,
 				4079.075
@@ -2713,7 +2167,7 @@
 				4143.07
 			],
 			"id": "Z3L6.court2:cartridge_part_vapor_tube",
-			"reach": 30.0,
+			"reach": 30,
 			"safe_ground": [
 				17725.33,
 				4173.07
@@ -2726,7 +2180,7 @@
 				4143.07
 			],
 			"id": "Z3L6.court2:cartridge_part_calibrated_sensor",
-			"reach": 30.0,
+			"reach": 30,
 			"safe_ground": [
 				17445.33,
 				4173.07
@@ -2739,7 +2193,7 @@
 				3503.65
 			],
 			"id": "Z3L6.court3:delivery_port",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				16164.09,
 				3538.65
@@ -2752,7 +2206,7 @@
 				3544.655
 			],
 			"id": "Z3L6.court3:cartridge_part_water_ice_sample",
-			"reach": 30.0,
+			"reach": 30,
 			"safe_ground": [
 				16263.085,
 				3574.655
@@ -2765,7 +2219,7 @@
 				5285.835
 			],
 			"id": "Z3L6.court4:assembly_jig",
-			"reach": 33.0,
+			"reach": 33,
 			"safe_ground": [
 				17279.045,
 				5318.835
@@ -2778,7 +2232,7 @@
 				5384.83
 			],
 			"id": "Z3L6.court4:cartridge_slot_housing",
-			"reach": 33.0,
+			"reach": 33,
 			"safe_ground": [
 				17320.051,
 				5417.83
@@ -2791,7 +2245,7 @@
 				5384.83
 			],
 			"id": "Z3L6.court4:cartridge_slot_collector_plate",
-			"reach": 33.0,
+			"reach": 33,
 			"safe_ground": [
 				17040.051,
 				5417.83
@@ -2804,7 +2258,7 @@
 				5483.825
 			],
 			"id": "Z3L6.court4:cartridge_slot_vapor_tube",
-			"reach": 33.0,
+			"reach": 33,
 			"safe_ground": [
 				17279.045,
 				5516.825
@@ -2817,7 +2271,7 @@
 				5483.825
 			],
 			"id": "Z3L6.court4:cartridge_slot_calibrated_sensor",
-			"reach": 33.0,
+			"reach": 33,
 			"safe_ground": [
 				17081.057,
 				5516.825
@@ -2830,7 +2284,7 @@
 				5154.83
 			],
 			"id": "Z3L6.court4:cartridge_slot_water_ice_sample",
-			"reach": 33.0,
+			"reach": 33,
 			"safe_ground": [
 				17180.051,
 				5187.83
@@ -2843,7 +2297,7 @@
 				5222.195
 			],
 			"id": "Z3L6.court4:cartridge",
-			"reach": 35.0,
+			"reach": 35,
 			"safe_ground": [
 				17017.416,
 				5257.195
@@ -2856,7 +2310,7 @@
 				3759.644
 			],
 			"id": "Z3L6.court5:exit_scanner",
-			"reach": 42.0,
+			"reach": 42,
 			"safe_ground": [
 				17030.984,
 				3801.644
@@ -2869,7 +2323,7 @@
 				3370.735
 			],
 			"id": "Z3L6.court5:final_exit",
-			"reach": 27.0,
+			"reach": 27,
 			"safe_ground": [
 				16642.076,
 				3397.735
@@ -2882,7 +2336,7 @@
 				4811.38
 			],
 			"id": "Z3L6.C0:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				16699.449,
 				4845.38
@@ -2895,7 +2349,7 @@
 				5050.375
 			],
 			"id": "Z3L6.C0:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				16798.443,
 				5086.375
@@ -2908,7 +2362,7 @@
 				4676.005
 			],
 			"id": "Z3L6.C1:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				17203.994,
 				4710.005
@@ -2917,14 +2371,14 @@
 		},
 		{
 			"at": [
-				17105.0,
-				4915.0
+				17105,
+				4915
 			],
 			"id": "Z3L6.C1:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
-				17105.0,
-				4951.0
+				17105,
+				4951
 			],
 			"subregion": "Z3L6"
 		},
@@ -2934,7 +2388,7 @@
 				4431.05
 			],
 			"id": "Z3L6.C2:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				17168.24,
 				4465.05
@@ -2947,7 +2401,7 @@
 				4408.415
 			],
 			"id": "Z3L6.C2:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				17330.875,
 				4444.415
@@ -2960,7 +2414,7 @@
 				4746.005
 			],
 			"id": "Z3L6.C3:lab_wall",
-			"reach": 34.0,
+			"reach": 34,
 			"safe_ground": [
 				17373.994,
 				4780.005
@@ -2973,7 +2427,7 @@
 				4943.995
 			],
 			"id": "Z3L6.C3:worktop",
-			"reach": 36.0,
+			"reach": 36,
 			"safe_ground": [
 				17373.994,
 				4979.995
@@ -2981,5 +2435,5 @@
 			"subregion": "Z3L6"
 		}
 	],
-	"geometry_hash": "8af9872421d98d9f05cd8777bac391e6008a52ff5df5b0e28975e00e4425dc17"
+	"geometry_hash": "1d1880f30f63ebd543a409a271112187f32dee45cb31327982ba262d612c4382"
 }

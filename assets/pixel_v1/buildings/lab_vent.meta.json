@@ -1,0 +1,12 @@
+{
+  "group": "lab_vent",
+  "class": "prop",
+  "palette": "master",
+  "cell": [28, 36],
+  "pivot": [14, 30],
+  "clips": {
+    "loop": {
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "group": "freight_lift",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [224, 256],
+  "pivot": [112, 120],
+  "footprint": [-80, 0, 160, 90],
+  "chain": true,
+  "flat": true,
+  "flat_reason": "A hoist whose platform is the exit deck over the lift shaft: anchored on the deck north edge so the explorer on it draws in front.",
+  "clips": {
+    "idle_lowered": {"loop": true},
+    "to_raised_from_lowered": {"loop": false, "next": "idle_raised", "reverse": true},
+    "idle_raised": {"loop": true},
+    "to_secured_from_raised": {"loop": false, "next": "idle_secured", "reverse": true},
+    "idle_secured": {"loop": true}
+  }
+}

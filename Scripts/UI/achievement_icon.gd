@@ -54,6 +54,18 @@ func _draw() -> void:
 				var direction := Vector2.RIGHT.rotated(TAU*i/6.0)
 				_line(direction*3,direction*20)
 				_line(direction*13,direction*14+direction.orthogonal()*5)
+		"four":
+			# ADV-14: four arrows round a circle, one for each change of state.
+			draw_arc(Vector2.ZERO,15,0,TAU,32,ink,2.5,true)
+			for i in range(4):
+				var direction := Vector2.RIGHT.rotated(TAU*i/4.0+PI/4)
+				_arrow(direction*6,direction*21)
+		"lens":
+			# ADV-14: a magnifying glass with three particles inside.
+			draw_arc(Vector2(-4,-4),13,0,TAU,32,ink,3,true)
+			for point in [Vector2(-9,-7),Vector2(0,-8),Vector2(-4,2)]:
+				draw_circle(Vector2(-4,-4)+point*0.6,2.5,ink)
+			draw_line(Vector2(5,5),Vector2(18,18),ink,5,true)
 		"gas":
 			for point in [Vector2(-13,-10),Vector2(12,-12),Vector2(0,13)]:
 				draw_arc(point,6,0,TAU,20,ink,2,true)

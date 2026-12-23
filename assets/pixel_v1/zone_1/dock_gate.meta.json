@@ -1,0 +1,2 @@
+{"group": "dock_gate", "class": "machine", "palette": "gardens", "cell": [144, 96], "pivot": [92, 56], "footprint": [-30, -15, 60, 30],
+ "clips": {"idle_closed": {"loop": true}, "to_open_from_closed": {"loop": false, "next": "idle_open"}, "idle_open": {"loop": true}, "to_closed_from_open": {"loop": false, "next": "idle_closed"}, "idle_pour": {"loop": true}}}

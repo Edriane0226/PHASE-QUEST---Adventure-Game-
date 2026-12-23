@@ -1,0 +1,3 @@
+{"group": "finn_diagram", "class": "prop", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-10, -5, 20, 10],
+ "flat": true, "flat_reason": "Sheets of paper flat on the ground, or pinned to the wall in the light door's shared frame.",
+ "clips": {"idle_ground1": {"loop": true}, "idle_ground2": {"loop": true}, "idle_ground3": {"loop": true}, "idle_pinned": {"loop": true}}}

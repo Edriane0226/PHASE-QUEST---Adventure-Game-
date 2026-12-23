@@ -1,0 +1,15 @@
+{
+  "group": "butterfly",
+  "class": "prop",
+  "palette": "master",
+  "cell": [16, 20],
+  "pivot": [8, 19],
+  "clips": {
+    "idle": {
+      "loop": true
+    },
+    "loop": {
+      "loop": true
+    }
+  }
+}

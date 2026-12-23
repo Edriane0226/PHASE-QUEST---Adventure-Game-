@@ -1,0 +1,46 @@
+{
+  "group": "cooled_pane",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -20,
+    -8,
+    40,
+    16
+  ],
+  "chain": true,
+  "clips": {
+    "idle_warm": {
+      "loop": true
+    },
+    "to_cooled_from_warm": {
+      "loop": false,
+      "next": "idle_cooled"
+    },
+    "idle_cooled": {
+      "loop": true
+    },
+    "to_droplets_from_cooled": {
+      "loop": false,
+      "next": "idle_droplets"
+    },
+    "idle_droplets": {
+      "loop": true
+    },
+    "to_collecting_from_droplets": {
+      "loop": false,
+      "next": "idle_collecting"
+    },
+    "idle_collecting": {
+      "loop": true
+    }
+  }
+}

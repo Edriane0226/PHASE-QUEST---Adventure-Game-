@@ -1,0 +1,2 @@
+{"group": "plant_bed", "class": "machine", "palette": "vale", "cell": [96, 72], "pivot": [48, 44], "footprint": [-38, -19, 76, 38], "chain": true,
+ "clips": {"idle_dry": {"loop": true}, "to_watered_from_dry": {"loop": false, "next": "idle_watered"}, "idle_watered": {"loop": true}}}

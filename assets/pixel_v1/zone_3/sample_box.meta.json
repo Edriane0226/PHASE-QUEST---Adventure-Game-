@@ -1,0 +1,2 @@
+{"group": "sample_box", "class": "machine", "palette": "laboratory", "cell": [32, 40], "pivot": [16, 34], "footprint": [-10, -5, 20, 10],
+ "clips": {"idle_a_shut": {"loop": true}, "idle_a_open": {"loop": true}, "idle_b_shut": {"loop": true}, "idle_b_open": {"loop": true}}}

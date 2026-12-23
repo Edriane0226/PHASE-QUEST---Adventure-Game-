@@ -2,7 +2,8 @@ extends "res://Scripts/World/Runtime/phase_world.gd"
 ## One retained actor/HUD across all18 shells. Normal campaign readiness is deliberately unchanged.
 const ACCESS=preload("res://Scripts/World/Navigation/world_access.gd")
 const GEOMETRY=preload("res://Scripts/World/Navigation/world_geometry.gd")
-const DISCOVERY=preload("res://Scripts/World/Navigation/world_discovery.gd")
+const WAYPOINTS=preload("res://Scripts/World/Navigation/waypoint_service.gd")
+const LANDMARKS=preload("res://Scripts/World/Navigation/landmark_service.gd")
 const MAP=preload("res://Scripts/World/Navigation/world_map.gd")
 const TRAVEL=preload("res://Scripts/World/Navigation/travel_provider.gd")
 const DOCK=preload("res://Scripts/World/Zone1/frozen_dock_world.gd")
@@ -18,7 +19,8 @@ const ZONE1_PROVIDERS := {
 const CONNECTIONS="res://World/Data/world-connections.json"
 var access: RefCounted
 var geometry: RefCounted
-var discovery: RefCounted
+var waypoints: Node
+var landmarks: Node
 var map_provider: Node2D
 var models: Array=[]
 var art_layers: Array=[]
@@ -33,8 +35,6 @@ var catalogs: Array=[]
 var connections: Array=[]
 var all_bodies: Array=[]
 var last_ground:=Vector2.ZERO
-var _discovery_clock:=0.0
-var _save_clock:=0.0
 var _transit: Dictionary={}
 var _composing:=false
 var _carry_region:=""
@@ -60,8 +60,6 @@ func _ready() -> void:
 		if matching:
 			for n in range(1,4):art_layers[n-1].routes=routes.routes.filter(func(r):return r.id.begins_with("Z%d"%n));art_layers[n-1].queue_redraw()
 	_build_boundaries();_build_rooms();_bind_travel()
-	discovery=DISCOVERY.new()
-	discovery.bind_profile(profile)
 	sync_permissions()
 	for chunk in chunks.values():
 		_mount_learning_provider(chunk)
@@ -71,7 +69,7 @@ func _ready() -> void:
 	_composing=false
 	activate("Z1L1",Vector2(REGISTRY.definition("Z1L1").entry[0],REGISTRY.definition("Z1L1").entry[1]))
 	if profile.get_meta("r3_020_restore",false):restore_saved_world(access)
-	_update_discovery();input_adapter.refresh()
+	input_adapter.refresh()
 func initialize_common_world() -> void:
 	super._ready()
 	process_physics_priority=-100
@@ -298,9 +296,15 @@ func sync_permissions() -> void:
 	for chunk in chunks.values():
 		if is_instance_valid(chunk.runtime_provider) and chunk.runtime_provider.has_method("sync_world_permissions"):chunk.runtime_provider.sync_world_permissions()
 	for layer in art_layers:layer.queue_redraw()
+	_present_districts()
 	if map_provider:map_provider.refresh_masks()
 	if not _composing and not geometry.standable(player.position,false,true):_recover_allowed()
 	input_adapter.refresh()
+func _present_districts() -> void:
+	# A locked level keeps its bodies and shows no prop, label or station above the fog's edge.
+	for chunk in chunks.values():
+		if chunk.has_method("set_shown"):chunk.set_shown(access.allowed(chunk.subregion_id))
+	for teacher in professors:teacher.visible=access.point_allowed(teacher.global_position)
 func _apply_boundaries() -> void:
 	if not player.carrying and not _carry_region.is_empty() and input_adapter.feedback.begins_with("Place carried cargo"):input_adapter.feedback=""
 	_carry_region=active_subregion_id if player.carrying else ""
@@ -337,7 +341,9 @@ func valid_landing(point: Vector2) -> bool:
 	if is_instance_valid(h.get("body")):exclusions.append(h.body.get_rid())
 	query.exclude = exclusions
 	return player.get_world_2d().direct_space_state.intersect_shape(query).is_empty()
-func unsupported_fall(point: Vector2) -> bool:return geometry==null or not geometry.supported_box(Rect2(point-Vector2(10,11),Vector2(20,22)))
+## A fall is the middle of the feet leaving the ground (PX-08 review). The whole 20 by 22 foot used to count, so the
+## explorer died with their feet still drawn on the bank.
+func unsupported_fall(point: Vector2) -> bool:return geometry==null or not geometry.supported_box(Rect2(point-Vector2(3,3),Vector2(6,6)))
 func player_controls_allowed() -> bool:return super.player_controls_allowed() and geometry!=null and _transit.is_empty() and access.box_allowed(Rect2(player.position-Vector2(10,11),Vector2(20,22)))
 func world_contact_allowed(from: Vector2,to: Vector2) -> bool:
 	return access!=null and access.point_allowed(from) and access.point_allowed(to) and access.ray_fraction(from,to)>=.999 and (not is_instance_valid(room_cutaway) or room_cutaway.ray_fraction(from,to)>=.999)
@@ -354,10 +360,18 @@ func _move_professor(id: String) -> void:
 	if geometry==null:return
 	var m: RefCounted=geometry.region_models[id];var index:=int(id.substr(1,1))-1
 	for s in m.data.stations:
-		if s.subregion==id and s.kind=="professor":professors[index].global_position=m.v(s.ground_xy);professors[index].elevation=float(m.height_record(m.v(s.ground_xy)).get("height",0));return
-func _update_discovery() -> void:
-	if discovery==null or not _transit.is_empty() or not player_controls_allowed():return
-	if discovery.observe(player.position,access):map_provider.refresh_masks()
+		if s.subregion==id and s.kind=="professor":professors[index].global_position=m.v(s.ground_xy);professors[index].elevation=float(m.height_record(m.v(s.ground_xy)).get("height",0));professors[index].visible=access.point_allowed(professors[index].global_position);return
+func waypoint_ready() -> bool:return not is_instance_valid(waypoints) or waypoints.is_awake(active_subregion_id)
+func fog_rolling() -> bool:return is_instance_valid(map_provider) and not map_provider.clearing.is_empty()
+func waypoint_context() -> Dictionary:return waypoints.context() if is_instance_valid(waypoints) else {}
+func waypoint_lane(id: String) -> PackedVector2Array:return waypoints.sites[id].lane if is_instance_valid(waypoints) and waypoints.sites.has(id) else PackedVector2Array()
+func map_state() -> Dictionary:
+	if not is_instance_valid(map_provider) or not is_instance_valid(waypoints):return {}
+	var value: Dictionary=map_provider.map_state()
+	value.here=active_subregion_id;value.travel=waypoints.travel_reason() if waypoints.can_go() else "Wake another beacon to travel.";value.moving=not map_provider.reduced;value.goal=""
+	for row in access.rows:
+		if access.allowed(row.id) and not access.completed(row.id):value.goal=row.id;break
+	return value
 func _physics_process(delta: float) -> void:
 	if geometry==null or not _transit.is_empty():return
 	if _carry_region!=(active_subregion_id if player.carrying else ""):_apply_boundaries()
@@ -371,12 +385,8 @@ func _physics_process(delta: float) -> void:
 		var profile:=get_node("/root/PlayerSave")
 		if writes_navigation() and not profile.enter_world_subregion(self,id):
 			activate(previous_id,last_ground);input_adapter.feedback="Location could not be saved; try crossing again.";input_adapter.refresh();return
-	if valid_landing(player.position):last_ground=player.position
-	_discovery_clock+=delta;_save_clock+=delta
-	if _discovery_clock>.3:_discovery_clock=0;_update_discovery()
-	if _save_clock>2:
-		_save_clock=0
-		if not discovery.save_ledger():input_adapter.feedback="Map discovery could not be saved.";input_adapter.refresh()
+	# PERF-01: standing on last_ground, the write below would change nothing; valid_landing is costly on a phone.
+	if player.position!=last_ground and valid_landing(player.position):last_ground=player.position
 func _process(delta: float) -> void:
 	if geometry==null:return
 	if not _transit.is_empty():_advance_transit(delta)
@@ -419,6 +429,9 @@ func start_transit(id: String,reverse:=false) -> bool:
 	var definition: Dictionary=catalogs[zone][asset]
 	var carrier=preload("res://Scripts/World/Runtime/grounded_visual.gd").new();carrier.name="GeographicCarrier";carrier.position=player.position;carrier.elevation=player._display_floor;carrier.z_index=-1;$GroundSort.add_child(carrier)
 	var sprite:=Sprite2D.new();sprite.centered=false;sprite.texture=kits[zone].get_meta("tiles",{}).get(definition.id);sprite.scale=Vector2.ONE*float(definition.world_scale);sprite.position=-Vector2(definition.pivot_px[0],definition.pivot_px[1])*float(definition.world_scale);carrier.visuals.add_child(sprite)
+	# ADV-04 Z1L6: Finn's own boat, afloat, carries the explorer from the dock to the Landing.
+	var boat: Texture2D=DOCK.CROSSINGS.carrier_texture() if id==DOCK.CONNECTION else null
+	if boat:sprite.texture=boat;sprite.scale=Vector2.ONE;sprite.position=-DOCK.CROSSINGS.CARRIER_PIVOT
 	_transit={"id":id,"reverse":reverse,"points":points,"elapsed":0.0,"origin":player.position,"source":active_subregion_id,"destination":c.source if reverse else c.destination,"from_height":player._display_floor,"to_height":float(geometry.height_record(Vector2(points[-1][0],points[-1][1])).get("height",0)),"carrier":carrier}
 	return true
 func _advance_transit(delta: float) -> void:
@@ -447,7 +460,6 @@ func _advance_transit(delta: float) -> void:
 				activate(journey.source,journey.origin)
 				input_adapter.feedback="Lift arrival could not be saved. Board again."
 				input_adapter.refresh()
-		_update_discovery()
 func _cancel_transit() -> void:
 	if _transit.is_empty():return
 	var origin: Vector2=_transit.origin;var id: String=_transit.source;_transit.carrier.queue_free();_transit={};player.set_physics_process(true)
@@ -457,10 +469,8 @@ func _notification(what: int) -> void:
 	super._notification(what)
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
 		if geometry!=null:_cancel_transit()
-		if discovery!=null:discovery.save_ledger()
 		if geometry!=null and is_instance_valid(input_adapter):
 			var profile:=get_node("/root/PlayerSave")
 			if writes_navigation():profile.save_world_location(self)
 func _exit_tree() -> void:
-	if discovery!=null:discovery.save_ledger()
 	super._exit_tree()

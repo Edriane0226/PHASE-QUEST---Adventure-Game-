@@ -1,0 +1,19 @@
+{
+  "group": "pz_valve",
+  "class": "interface",
+  "palette": "master",
+  "cell": [40, 40],
+  "pivot": [20, 20],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_turn0": {},
+    "idle_turn1": {},
+    "idle_turn2": {},
+    "idle_turn3": {},
+    "idle_lit0": {},
+    "idle_lit1": {},
+    "idle_lit2": {},
+    "idle_lit3": {}
+  }
+}

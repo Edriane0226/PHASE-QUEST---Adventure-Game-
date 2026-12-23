@@ -83,7 +83,7 @@ func _build_span(world: Node2D, chunk: Node2D, id: String, span: Dictionary) -> 
 	bed.position = center
 	bed.elevation = span.height
 	bed.z_index = -1
-	world.get_node("GroundSort").add_child(bed)
+	world.district_art_parent(chunk).add_child(bed)
 	_anchors.append(bed)
 	var water := Polygon2D.new()
 	water.polygon = model.rect_poly(Rect2(span.gap.position - center, span.gap.size))
@@ -109,7 +109,7 @@ func _build_span(world: Node2D, chunk: Node2D, id: String, span: Dictionary) -> 
 		var rail = ANCHOR.new()
 		rail.position = area.get_center()
 		rail.elevation = span.height
-		world.get_node("GroundSort").add_child(rail)
+		world.district_art_parent(chunk).add_child(rail)
 		_anchors.append(rail)
 		var beam := Polygon2D.new()
 		beam.polygon = model.rect_poly(Rect2(-local.size / 2 - Vector2(0, 8), local.size + Vector2(0, 8)))

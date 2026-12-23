@@ -35,11 +35,26 @@ static func definitions() -> Array:
 	_load_index();return _catalog.get("subregions",[]).duplicate(true)
 static func definition(id: String) -> Dictionary:
 	_load_index()
+	# PERF-01: compare first, copy only the match. Every row used to be deep-copied before its id was read, many times a
+	# frame (attempt and source checks run in every target and level script).
 	for source in _catalog.get("subregions",[]):
+		if source.id!=id:continue
 		var row: Dictionary=source.duplicate(true)
-		if row.id==id:
-			row.world_ready=READY_CHUNKS.has(id);row.world_scene=READY_CHUNKS.get(id,"");return row
+		row.world_ready=READY_CHUNKS.has(id);row.world_scene=READY_CHUNKS.get(id,"");return row
 	return {}
+## PERF-01: one plain value of a subregion (zone_id, level, completion_key, name), without copying its row. For hot
+## checks that read a single field; anything that keeps or changes the row uses definition().
+static var _rows: Dictionary={}
+static func field(id: String,key: String) -> Variant:
+	_load_index()
+	if _rows.is_empty():
+		for source in _catalog.get("subregions",[]):
+			if not _rows.has(source.id):_rows[source.id]=source # the first row with an id wins, as in definition()
+	var row: Variant=_rows.get(id)
+	if not row is Dictionary:return null
+	var value: Variant=row.get(key)
+	assert(not (value is Dictionary or value is Array),"field() returns plain values only")
+	return value
 static func world_bounds() -> Rect2:
 	_load_index();var b: Array=_catalog.get("world_bounds",[0,0,0,0]);return Rect2(b[0],b[1],b[2],b[3])
 static func legacy_scene(id: String) -> String:
@@ -50,8 +65,9 @@ static func can_enter(profile: Node,id: String) -> bool:
 	return not row.is_empty() and row.world_ready and profile.is_level_unlocked(row.zone_id,row.level)
 static func can_enter_campaign(profile: Node,id: String) -> bool:
 	if not CAMPAIGN_DISTRICTS.has(id):return false
-	var row:=definition(id)
-	return not row.is_empty() and profile.is_level_unlocked(row.zone_id,row.level)
+	var zone: Variant=field(id,"zone_id") # PERF-01: read two fields without copying the row
+	var level: Variant=field(id,"level")
+	return zone!=null and level!=null and profile.is_level_unlocked(zone,level)
 static func local_to_ground(id: String,local: Vector2) -> Vector2:
 	var row:=definition(id)
 	return local+Vector2(row.origin[0],row.origin[1]) if not row.is_empty() else Vector2(INF,INF)

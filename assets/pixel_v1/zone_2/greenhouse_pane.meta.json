@@ -1,0 +1,2 @@
+{"group": "greenhouse_pane", "class": "machine", "palette": "vale", "cell": [96, 112], "pivot": [32, 88], "footprint": [-22, -11, 44, 22], "chain": true,
+ "clips": {"idle_warm": {"loop": true}, "to_cool_from_warm": {"loop": false, "next": "idle_cool"}, "idle_cool": {"loop": true}, "idle_drops": {"loop": true}, "idle_running": {"loop": true}, "idle_pip": {"loop": true}}}

@@ -1,0 +1,97 @@
+{ "frames": [
+   {
+    "filename": "sluice 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 120
+   },
+   {
+    "filename": "sluice 1.aseprite",
+    "frame": { "x": 128, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 120
+   },
+   {
+    "filename": "sluice 2.aseprite",
+    "frame": { "x": 256, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 120
+   },
+   {
+    "filename": "sluice 3.aseprite",
+    "frame": { "x": 384, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 140
+   },
+   {
+    "filename": "sluice 4.aseprite",
+    "frame": { "x": 512, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 140
+   },
+   {
+    "filename": "sluice 5.aseprite",
+    "frame": { "x": 640, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 140
+   },
+   {
+    "filename": "sluice 6.aseprite",
+    "frame": { "x": 768, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 120
+   },
+   {
+    "filename": "sluice 7.aseprite",
+    "frame": { "x": 896, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 120
+   },
+   {
+    "filename": "sluice 8.aseprite",
+    "frame": { "x": 0, "y": 96, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 120
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "sluice.png",
+  "format": "I8",
+  "size": { "w": 1024, "h": 192 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_flowing", "from": 0, "to": 2, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_still_from_flowing", "from": 3, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_still", "from": 6, "to": 8, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

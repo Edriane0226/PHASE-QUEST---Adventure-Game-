@@ -1,57 +1,37 @@
-extends RefCounted
-## Independent Orchard modules use the Zone 2 kit's ground pivots and scale.
-const KIT = preload("res://Scripts/World/Zone2/sunlit_assembly.gd")
-const BELT := "orchard_drive_belt"
-const INSTALLED := "installed:socket/control"
-const SOURCE := "world:belt/control"
-const TARGET_ID := "orchard_guarded_boiler"
-
-static func piece(id: String, points: Dictionary, initial: String, art: Dictionary, size := 2.0) -> Dictionary:
-	var site := KIT.fixture(id, points[id], initial, art, size)
-	# Retain baked collision. Only the live boiler replaces its original body
-	# so the native beam can identify its guarded endpoint.
-	site.components[0].collision_bounds = []
-	if id == "boiler":
-		site.components[0].collision_bounds = [[-51,-36],[51,-36],[51,36],[-51,36]]
-	return site
+extends "res://Scripts/World/Zone1/stillwater_assembly.gd"
+## Z2L2 Drying Orchard (ADV-05, 7 December 2026, from adv-09/puzzles.md): the orchard's saved parts.
+##   orchard/trough       idle                 the water trough, where the wet belt soaks
+##   orchard/belt         wet, damp, dry       the canvas drive belt (the item "belt" says where it is)
+##   orchard/line_crest   idle                 the clothes line on the sunny, windy crest
+##   orchard/line_still   idle                 the clothes line in the sunny hollow, out of the wind
+##   orchard/line_shade   idle                 the clothes line in the shade, in the wind
+##   orchard/windmill     turning, driving     the windmill; it drives the gate only with a dry belt on its pulley
+##   orchard/gate         closed, open         the harvest gate across the trail to the exit
+## The belt (item "belt") lies in the trough, hangs on a line, is fitted to the windmill's pulley or is in the
+## explorer's hands. Their pictures are pixel sheets drawn by orchard_works.gd; the kit sprites here only hold the
+## places. Replaces the 2026 three-court orchard (rack, shutter, fan, boiler, turbine, cloth, wheel).
+const LAYOUT = preload("res://Scripts/World/Zone2/orchard_layout.gd")
+const ITEM := "belt"
+const IN_TROUGH := "world:orchard/trough"
+const ON_PULLEY := "installed:orchard/windmill"
+const ON_LINE := {"line_crest":"installed:orchard/line_crest", "line_still":"installed:orchard/line_still",
+	"line_shade":"installed:orchard/line_shade"}
+const OWNERS := [IN_TROUGH, ON_PULLEY, "installed:orchard/line_crest", "installed:orchard/line_still",
+	"installed:orchard/line_shade", "player"]
 
 static func definition(points: Dictionary) -> Dictionary:
-	var fixtures := [
-		piece("rack", points, "folded", {"folded":"drying_rack_folded","wet":"drying_rack_spread_wet","drying":"drying_rack_drying","dry":"drying_rack_dry"}, 3),
-		piece("fan", points, "off", {"off":"orchard_fan_off","airflow":"orchard_fan_air_a"}),
-		piece("shutter", points, "closed", {"closed":"solar_shutter_closed","open":"solar_shutter_open"}),
-		piece("socket", points, "empty", {"empty":"engine_socket_drive_belt_empty"}),
-		piece("belt", points, "dry", {"dry":"drive_belt_dry"}, 1),
-		piece("fill", points, "empty", {"empty":"return_reservoir_empty","filled":"return_reservoir_supplied"}),
-		piece("cover", points, "open", {"open":"boiler_cover_open","guarded":"boiler_covered"}, 1.5),
-		piece("boiler", points, "empty", {"empty":"boiler_empty","liquid":"boiler_filled","gas":"boiler_boil_a"}, 3),
-		piece("valve", points, "closed", {"closed":"vapor_channel_sealed","routed":"vapor_channel_gas_a"}, 1.5),
-		piece("turbine", points, "idle", {"idle":"model_turbine_idle"}, 3),
-		piece("gate", points, "closed", {"closed":"harvest_gate_closed"}, 3),
-		piece("cloth", points, "wet", {"wet":"pennant_square_wet","wrong":"pennant_square_wet","dry":"pennant_square_dry"}),
-		piece("wheel", points, "idle", {"idle":"model_turbine_idle","wrong":"model_turbine_idle","turning":"model_turbine_turn_a"}),
-		piece("exit", points, "locked", {"locked":"float_latch_covered","open":"float_latch_latched"}),
-	]
-	fixtures[4].components[0].item_id = BELT
-	var actions := {
-		"spread":KIT.control("rack","Spread wet belt","wet",[KIT.phase("rack","folded")]),
-		"sun":KIT.control("shutter","Open sunny shutter","open"),
-		"air":KIT.control("fan","Start airflow","airflow"),
-		"dry":KIT.control("rack","Dry spread belt","drying",[KIT.phase("rack","wet"), KIT.phase("shutter","open"), KIT.phase("fan","airflow")]),
-		"inspect":KIT.control("rack","Check dry belt","dry",[KIT.phase("rack","drying")]),
-		"take":{"component":"belt/control","caption":"Lift dry belt","kind":"pickup","item":BELT,"requires":[KIT.phase("rack","dry")]},
-		"fit":{"component":"socket/control","caption":"Fit belt to machine","kind":"place","item":BELT},
-		"fill":KIT.control("fill","Supply boiler water","filled"),
-		"guard":KIT.control("cover","Close inspection cover · vent open","guarded",[KIT.phase("fill","filled")]),
-		"route":KIT.control("valve","Route vapor to turbine","routed",[KIT.phase("boiler","gas")]),
-		"cloth":KIT.control("cloth","Choose tool for wet cloth","dry",[KIT.phase("valve","routed")]),
-		"wheel":KIT.control("wheel","Choose tool for powered wheel","turning",[KIT.phase("cloth","dry")]),
-		"exit":KIT.control("exit","Release orchard exit latch","open",[KIT.phase("wheel","turning")]),
-	}
-	var boiler := {"component":"boiler/control","occlusion_component":"boiler/control",
-		"spec":{"zone":KIT.ZONE,"level":2,"material":"water","process":"boiling","allowed_modes":["thermal"],"required_exposure":4.0,"max_range":115.0,"required_flags":["supplied","guarded"]},
-		"sample":{"material":"water","amount":1,"phase_region":"boiling_bulk","heat_flow":"in"},
-		"flags":{"supplied":KIT.phase("fill","filled"),"guarded":KIT.phase("cover","guarded")},
-		"events":[{"id":"bubble_business","members":[]},{"id":"six_changes","members":["boiling"]}]}
-	return {"subregion":"Z2L2","assemblies":fixtures,"actions":actions,"targets":{TARGET_ID:boiler},
-		"items":{BELT:{"initial_owner":SOURCE,"source":"belt/control"}},"guide_topics":["vaporization"]}
+	var origin: Vector2 = points.origin
+	var at: Dictionary = LAYOUT.PLACES
+	var belt := held("belt", 0.4, {"phase":"wet"}, ["wet", "damp", "dry"])
+	belt.item_id = ITEM
+	var orchard := spread("orchard", at.trough, [
+		placed(held("trough", 0.4, {"phase":"idle"}, ["idle"]), at.trough, origin),
+		placed(belt, at.trough + Vector2(0, 6), origin),
+		placed(held("line_crest", 0.4, {"phase":"idle"}, ["idle"]), at.line_crest, origin),
+		placed(held("line_still", 0.4, {"phase":"idle"}, ["idle"]), at.line_still, origin),
+		placed(held("line_shade", 0.4, {"phase":"idle"}, ["idle"]), at.line_shade, origin),
+		placed(held("windmill", 0.4, {"phase":"turning"}, ["turning", "driving"]), at.drum, origin),
+		placed(held("gate", 0.4, {"phase":"closed"}, ["closed", "open"]), at.gate, origin)])
+	return {"subregion":"Z2L2", "assemblies":[orchard],
+		"items":{ITEM:{"source":"orchard/belt", "initial_owner":IN_TROUGH}},
+		"actions":{}, "targets":{}, "guide_topics":["vaporization"]}

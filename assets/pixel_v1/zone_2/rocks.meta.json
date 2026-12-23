@@ -1,0 +1,24 @@
+{
+  "group": "rocks",
+  "class": "prop",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -12,
+    -7,
+    24,
+    14
+  ],
+  "clips": {
+    "idle": {
+      "loop": true
+    }
+  }
+}

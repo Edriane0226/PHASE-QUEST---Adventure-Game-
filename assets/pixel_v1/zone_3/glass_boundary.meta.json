@@ -1,0 +1,24 @@
+{
+  "group": "glass_boundary",
+  "class": "prop",
+  "palette": "laboratory",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -30,
+    -15,
+    60,
+    30
+  ],
+  "clips": {
+    "idle": {
+      "loop": true
+    }
+  }
+}

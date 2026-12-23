@@ -1,0 +1,30 @@
+{
+  "group": "tool_choice",
+  "class": "card",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -18,
+    -4,
+    36,
+    8
+  ],
+  "clips": {
+    "idle_evaporation": {
+      "loop": true
+    },
+    "idle_boiling": {
+      "loop": true
+    },
+    "idle_wrong": {
+      "loop": true
+    }
+  }
+}

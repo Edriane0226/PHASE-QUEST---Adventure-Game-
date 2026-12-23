@@ -44,20 +44,20 @@
       ],
       "checkpoint_anchors": {
         "C3": [
-          1460.0,
-          2025.0
+          3440.0,
+          2112.0
         ],
         "C0": [
           1501.0,
           1528.0
         ],
         "C1": [
-          2496.89,
-          1268.45
+          2480.0,
+          1500.0
         ],
         "C2": [
-          2783.11,
-          2188.45
+          3120.0,
+          1500.0
         ]
       },
       "level": 1.0,
@@ -66,8 +66,8 @@
         1800.0
       ],
       "exit": [
-        1350.0,
-        1845.0
+        3480.0,
+        2160.0
       ],
       "requires_completed": [],
       "id": "Z1L1",
@@ -82,8 +82,8 @@
     {
       "completion_key": "melting_and_freezing:2",
       "entry": [
-        4380.0,
-        2280.0
+        3600.0,
+        2200.0
       ],
       "elevation": 0.0,
       "name": "The Frozen Mill",
@@ -119,16 +119,16 @@
       ],
       "checkpoint_anchors": {
         "C0": [
-          4380.0,
-          2280.0
+          3600.0,
+          2200.0
         ],
         "C1": [
-          4965.0,
-          2082.0
+          5080.0,
+          2300.0
         ],
         "C2": [
-          5340.0,
-          1944.0
+          5690.0,
+          2110.0
         ]
       },
       "level": 2.0,
@@ -137,8 +137,8 @@
         1900.0
       ],
       "exit": [
-        5810.0,
-        1523.0
+        6700.0,
+        2300.0
       ],
       "requires_completed": [
         "melting_and_freezing:1"
@@ -200,12 +200,12 @@
           2641.93
         ],
         "C1": [
-          7635.0,
-          3055.0
+          7600.0,
+          2885.0
         ],
         "C2": [
-          7477.39,
-          2951.57
+          7655.0,
+          2900.0
         ]
       },
       "level": 3.0,
@@ -214,8 +214,8 @@
         2800.0
       ],
       "exit": [
-        7262.66,
-        3221.67
+        7430.0,
+        3240.0
       ],
       "requires_completed": [
         "melting_and_freezing:1",
@@ -257,12 +257,12 @@
           3878.33
         ],
         "C1": [
-          6520.0,
-          4590.0
+          6930.0,
+          4215.0
         ],
         "C2": [
-          6298.93,
-          4418.14
+          6940.0,
+          4390.0
         ]
       },
       "level": 4.0,
@@ -271,8 +271,8 @@
         4300.0
       ],
       "exit": [
-        6869.31,
-        4234.23
+        6960.0,
+        4420.0
       ],
       "requires_completed": [
         "melting_and_freezing:1",
@@ -339,8 +339,8 @@
           5090.0
         ],
         "C2": [
-          3691.48,
-          5808.61
+          4350.0,
+          5125.0
         ]
       },
       "level": 5.0,
@@ -405,21 +405,17 @@
         ]
       ],
       "checkpoint_anchors": {
-        "C3": [
-          7434.8,
-          5847.03
-        ],
         "C0": [
           6595.1,
           5708.49
         ],
         "C1": [
-          7305.0,
-          6225.0
+          7896.0,
+          6196.0
         ],
         "C2": [
-          7351.24,
-          6837.06
+          7848.0,
+          6168.0
         ]
       },
       "level": 6.0,
@@ -428,8 +424,8 @@
         5900.0
       ],
       "exit": [
-        7176.35,
-        7250.4
+        7932.0,
+        6198.0
       ],
       "requires_completed": [
         "melting_and_freezing:1",
@@ -478,12 +474,12 @@
           6006.36
         ],
         "C1": [
-          8985.0,
-          6305.0
+          8575.0,
+          5960.0
         ],
         "C2": [
-          8750.06,
-          5839.16
+          8690.0,
+          5945.0
         ]
       },
       "level": 1.0,
@@ -492,8 +488,8 @@
         6050.0
       ],
       "exit": [
-        9306.46,
-        5644.37
+        8794.0,
+        5903.0
       ],
       "requires_completed": [
         "melting_and_freezing:1",
@@ -555,12 +551,12 @@
           4805.63
         ],
         "C1": [
-          10520.0,
-          4690.0
+          9740.0,
+          4740.0
         ],
         "C2": [
-          10642.95,
-          4440.58
+          9495.0,
+          4830.0
         ]
       },
       "level": 2.0,
@@ -621,12 +617,12 @@
           5658.84
         ],
         "C1": [
-          11635.0,
-          6355.0
+          11345.0,
+          6310.0
         ],
         "C2": [
-          12034.16,
-          6357.13
+          11110.0,
+          6640.0
         ]
       },
       "level": 3.0,
@@ -700,12 +696,12 @@
           7144.41
         ],
         "C1": [
-          10120.0,
-          7790.0
+          10215.0,
+          7835.0
         ],
         "C2": [
-          10936.71,
-          7459.52
+          10590.0,
+          7476.0
         ]
       },
       "level": 4.0,
@@ -776,12 +772,12 @@
           7582.01
         ],
         "C1": [
-          13120.0,
-          7890.0
+          12960.0,
+          7340.0
         ],
         "C2": [
-          13133.81,
-          7620.08
+          13056.0,
+          7302.0
         ]
       },
       "level": 5.0,
@@ -840,21 +836,17 @@
         ]
       ],
       "checkpoint_anchors": {
-        "C3": [
-          13252.75,
-          6319.61
-        ],
         "C0": [
           13607.76,
           6004.62
         ],
         "C1": [
-          14005.0,
-          5825.0
+          13620.0,
+          5430.0
         ],
         "C2": [
-          13611.39,
-          6490.11
+          13480.0,
+          5195.0
         ]
       },
       "level": 6.0,
@@ -884,13 +876,13 @@
       "source_floor_bounds": null
     },
     {
-      "completion_key": "sublimation_and_deposition:1",
+      "completion_key": "heat_and_particles:1",
       "entry": [
         14594.07,
         4344.98
       ],
       "elevation": 120.0,
-      "name": "The Vanishing Ice Lab",
+      "name": "The Particle Lab",
       "permission_polygon": [
         [
           15575.89,
@@ -919,8 +911,8 @@
           4344.98
         ],
         "C1": [
-          14572.58,
-          3772.7
+          14495.0,
+          3430.0
         ],
         "C2": [
           15020.0,
@@ -951,17 +943,17 @@
         "vaporization_and_condensation:6"
       ],
       "id": "Z3L1",
-      "zone_id": "sublimation_and_deposition",
+      "zone_id": "heat_and_particles",
       "source_floor_bounds": null
     },
     {
-      "completion_key": "sublimation_and_deposition:2",
+      "completion_key": "heat_and_particles:2",
       "entry": [
         15694.07,
         2744.98
       ],
       "elevation": 120.0,
-      "name": "The Sample Sorting Room",
+      "name": "The Heat Ledger",
       "permission_polygon": [
         [
           16752.48,
@@ -1002,8 +994,8 @@
           2744.98
         ],
         "C1": [
-          16120.0,
-          2590.0
+          15860.0,
+          2500.0
         ],
         "C2": [
           15234.78,
@@ -1032,20 +1024,20 @@
         "vaporization_and_condensation:4",
         "vaporization_and_condensation:5",
         "vaporization_and_condensation:6",
-        "sublimation_and_deposition:1"
+        "heat_and_particles:1"
       ],
       "id": "Z3L2",
-      "zone_id": "sublimation_and_deposition",
+      "zone_id": "heat_and_particles",
       "source_floor_bounds": null
     },
     {
-      "completion_key": "sublimation_and_deposition:3",
+      "completion_key": "heat_and_particles:3",
       "entry": [
         17411.98,
         2968.83
       ],
       "elevation": 140.0,
-      "name": "The Frostprint Chamber",
+      "name": "The Diagram Door",
       "permission_polygon": [
         [
           17978.36,
@@ -1078,8 +1070,8 @@
           2968.83
         ],
         "C1": [
-          17935.0,
-          3455.0
+          17990.0,
+          3850.0
         ],
         "C2": [
           17910.76,
@@ -1108,21 +1100,21 @@
         "vaporization_and_condensation:4",
         "vaporization_and_condensation:5",
         "vaporization_and_condensation:6",
-        "sublimation_and_deposition:1",
-        "sublimation_and_deposition:2"
+        "heat_and_particles:1",
+        "heat_and_particles:2"
       ],
       "id": "Z3L3",
-      "zone_id": "sublimation_and_deposition",
+      "zone_id": "heat_and_particles",
       "source_floor_bounds": null
     },
     {
-      "completion_key": "sublimation_and_deposition:4",
+      "completion_key": "heat_and_particles:4",
       "entry": [
         18255.47,
         4479.7
       ],
       "elevation": 140.0,
-      "name": "The Reversible Frost Circuit",
+      "name": "The Reversible Circuit",
       "permission_polygon": [
         [
           17387.21,
@@ -1159,12 +1151,12 @@
           4479.7
         ],
         "C1": [
-          18520.0,
-          5290.0
+          18120.0,
+          5885.0
         ],
         "C2": [
-          18291.51,
-          4918.74
+          18250.0,
+          5800.0
         ]
       },
       "level": 4.0,
@@ -1189,22 +1181,22 @@
         "vaporization_and_condensation:4",
         "vaporization_and_condensation:5",
         "vaporization_and_condensation:6",
-        "sublimation_and_deposition:1",
-        "sublimation_and_deposition:2",
-        "sublimation_and_deposition:3"
+        "heat_and_particles:1",
+        "heat_and_particles:2",
+        "heat_and_particles:3"
       ],
       "id": "Z3L4",
-      "zone_id": "sublimation_and_deposition",
+      "zone_id": "heat_and_particles",
       "source_floor_bounds": null
     },
     {
-      "completion_key": "sublimation_and_deposition:5",
+      "completion_key": "heat_and_particles:5",
       "entry": [
         16674.06,
         5941.42
       ],
       "elevation": 160.0,
-      "name": "The Six-Change Observatory",
+      "name": "The Four-Change Observatory",
       "permission_polygon": [
         [
           14700.0,
@@ -1275,17 +1267,17 @@
         "vaporization_and_condensation:4",
         "vaporization_and_condensation:5",
         "vaporization_and_condensation:6",
-        "sublimation_and_deposition:1",
-        "sublimation_and_deposition:2",
-        "sublimation_and_deposition:3",
-        "sublimation_and_deposition:4"
+        "heat_and_particles:1",
+        "heat_and_particles:2",
+        "heat_and_particles:3",
+        "heat_and_particles:4"
       ],
       "id": "Z3L5",
-      "zone_id": "sublimation_and_deposition",
+      "zone_id": "heat_and_particles",
       "source_floor_bounds": null
     },
     {
-      "completion_key": "sublimation_and_deposition:6",
+      "completion_key": "heat_and_particles:6",
       "entry": [
         16699.45,
         4951.38
@@ -1354,14 +1346,14 @@
         "vaporization_and_condensation:4",
         "vaporization_and_condensation:5",
         "vaporization_and_condensation:6",
-        "sublimation_and_deposition:1",
-        "sublimation_and_deposition:2",
-        "sublimation_and_deposition:3",
-        "sublimation_and_deposition:4",
-        "sublimation_and_deposition:5"
+        "heat_and_particles:1",
+        "heat_and_particles:2",
+        "heat_and_particles:3",
+        "heat_and_particles:4",
+        "heat_and_particles:5"
       ],
       "id": "Z3L6",
-      "zone_id": "sublimation_and_deposition",
+      "zone_id": "heat_and_particles",
       "source_floor_bounds": null
     }
   ],

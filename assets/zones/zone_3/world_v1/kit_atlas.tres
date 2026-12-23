@@ -160,36 +160,6 @@ region = Rect2(1134,144,113,121)
 margin = Rect2(15,3,15,7)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="tile26"]
-atlas = ExtResource("page0")
-region = Rect2(1255,144,121,114)
-margin = Rect2(0,3,7,14)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile27"]
-atlas = ExtResource("page0")
-region = Rect2(1384,144,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile28"]
-atlas = ExtResource("page0")
-region = Rect2(1565,144,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile29"]
-atlas = ExtResource("page0")
-region = Rect2(1746,144,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile30"]
-atlas = ExtResource("page0")
-region = Rect2(4,331,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
 [sub_resource type="AtlasTexture" id="tile31"]
 atlas = ExtResource("page0")
 region = Rect2(185,331,173,179)
@@ -412,48 +382,6 @@ region = Rect2(823,705,128,87)
 margin = Rect2(99,138,128,169)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="tile68"]
-atlas = ExtResource("page0")
-region = Rect2(959,705,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile69"]
-atlas = ExtResource("page0")
-region = Rect2(1140,705,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile70"]
-atlas = ExtResource("page0")
-region = Rect2(1321,705,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile71"]
-atlas = ExtResource("page0")
-region = Rect2(1502,705,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile72"]
-atlas = ExtResource("page0")
-region = Rect2(1683,705,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile73"]
-atlas = ExtResource("page0")
-region = Rect2(1864,705,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile74"]
-atlas = ExtResource("page0")
-region = Rect2(4,892,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
 [sub_resource type="AtlasTexture" id="tile75"]
 atlas = ExtResource("page0")
 region = Rect2(185,892,115,140)
@@ -500,120 +428,6 @@ filter_clip = true
 atlas = ExtResource("page0")
 region = Rect2(959,892,124,81)
 margin = Rect2(103,144,132,175)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile83"]
-atlas = ExtResource("page0")
-region = Rect2(1091,892,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile84"]
-atlas = ExtResource("page0")
-region = Rect2(1272,892,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile85"]
-atlas = ExtResource("page0")
-region = Rect2(1453,892,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile86"]
-atlas = ExtResource("page0")
-region = Rect2(1634,892,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile87"]
-atlas = ExtResource("page0")
-region = Rect2(1815,892,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile88"]
-atlas = ExtResource("page0")
-region = Rect2(4,1079,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile89"]
-atlas = ExtResource("page0")
-region = Rect2(185,1079,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile90"]
-atlas = ExtResource("page0")
-region = Rect2(366,1079,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile91"]
-atlas = ExtResource("page0")
-region = Rect2(547,1079,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile92"]
-atlas = ExtResource("page0")
-region = Rect2(728,1079,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile93"]
-atlas = ExtResource("page0")
-region = Rect2(909,1079,236,148)
-margin = Rect2(76,166,148,172)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile94"]
-atlas = ExtResource("page0")
-region = Rect2(1153,1079,236,148)
-margin = Rect2(76,166,148,172)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile95"]
-atlas = ExtResource("page0")
-region = Rect2(1397,1079,236,148)
-margin = Rect2(76,166,148,172)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile96"]
-atlas = ExtResource("page0")
-region = Rect2(1641,1079,236,148)
-margin = Rect2(76,166,148,172)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile97"]
-atlas = ExtResource("page0")
-region = Rect2(4,1266,236,148)
-margin = Rect2(76,166,148,172)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile98"]
-atlas = ExtResource("page0")
-region = Rect2(248,1266,236,148)
-margin = Rect2(76,166,148,172)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile99"]
-atlas = ExtResource("page0")
-region = Rect2(492,1266,236,148)
-margin = Rect2(76,166,148,172)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile100"]
-atlas = ExtResource("page0")
-region = Rect2(736,1266,236,148)
-margin = Rect2(76,166,148,172)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile101"]
-atlas = ExtResource("page0")
-region = Rect2(980,1266,236,148)
-margin = Rect2(76,166,148,172)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="tile102"]
@@ -673,30 +487,6 @@ filter_clip = true
 [sub_resource type="AtlasTexture" id="tile111"]
 atlas = ExtResource("page0")
 region = Rect2(384,1422,148,98)
-margin = Rect2(79,117,108,158)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile112"]
-atlas = ExtResource("page0")
-region = Rect2(540,1422,104,98)
-margin = Rect2(79,117,152,158)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile113"]
-atlas = ExtResource("page0")
-region = Rect2(652,1422,148,98)
-margin = Rect2(79,117,108,158)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile114"]
-atlas = ExtResource("page0")
-region = Rect2(808,1422,104,98)
-margin = Rect2(79,117,152,158)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile115"]
-atlas = ExtResource("page0")
-region = Rect2(920,1422,148,98)
 margin = Rect2(79,117,108,158)
 filter_clip = true
 
@@ -760,30 +550,6 @@ region = Rect2(254,1609,115,140)
 margin = Rect2(78,89,141,116)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="tile126"]
-atlas = ExtResource("page0")
-region = Rect2(377,1609,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile127"]
-atlas = ExtResource("page0")
-region = Rect2(558,1609,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile128"]
-atlas = ExtResource("page0")
-region = Rect2(739,1609,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile129"]
-atlas = ExtResource("page0")
-region = Rect2(920,1609,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
 [sub_resource type="AtlasTexture" id="tile130"]
 atlas = ExtResource("page0")
 region = Rect2(1101,1609,127,110)
@@ -817,24 +583,6 @@ filter_clip = true
 [sub_resource type="AtlasTexture" id="tile135"]
 atlas = ExtResource("page0")
 region = Rect2(1683,1609,134,110)
-margin = Rect2(93,115,122,146)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile136"]
-atlas = ExtResource("page0")
-region = Rect2(1825,1609,127,110)
-margin = Rect2(93,115,129,146)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile137"]
-atlas = ExtResource("page0")
-region = Rect2(1960,1609,77,110)
-margin = Rect2(93,115,179,146)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile138"]
-atlas = ExtResource("page0")
-region = Rect2(4,1796,134,110)
 margin = Rect2(93,115,122,146)
 filter_clip = true
 
@@ -1036,12 +784,6 @@ region = Rect2(1285,4,173,179)
 margin = Rect2(40,54,83,77)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="tile172"]
-atlas = ExtResource("page1")
-region = Rect2(1466,4,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
 [sub_resource type="AtlasTexture" id="tile173"]
 atlas = ExtResource("page1")
 region = Rect2(1647,4,173,179)
@@ -1132,222 +874,6 @@ region = Rect2(169,378,164,83)
 margin = Rect2(63,149,92,173)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="tile188"]
-atlas = ExtResource("page1")
-region = Rect2(341,378,135,77)
-margin = Rect2(63,155,121,179)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile189"]
-atlas = ExtResource("page1")
-region = Rect2(484,378,157,84)
-margin = Rect2(63,148,99,172)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile190"]
-atlas = ExtResource("page1")
-region = Rect2(649,378,164,83)
-margin = Rect2(63,149,92,173)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile191"]
-atlas = ExtResource("page1")
-region = Rect2(821,378,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile192"]
-atlas = ExtResource("page1")
-region = Rect2(1002,378,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile193"]
-atlas = ExtResource("page1")
-region = Rect2(1183,378,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile194"]
-atlas = ExtResource("page1")
-region = Rect2(1364,378,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile195"]
-atlas = ExtResource("page1")
-region = Rect2(1545,378,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile196"]
-atlas = ExtResource("page1")
-region = Rect2(1726,378,104,108)
-margin = Rect2(75,108,152,148)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile197"]
-atlas = ExtResource("page1")
-region = Rect2(1838,378,152,108)
-margin = Rect2(75,108,104,148)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile198"]
-atlas = ExtResource("page1")
-region = Rect2(4,565,135,73)
-margin = Rect2(63,159,121,183)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile199"]
-atlas = ExtResource("page1")
-region = Rect2(147,565,157,84)
-margin = Rect2(63,148,99,172)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile200"]
-atlas = ExtResource("page1")
-region = Rect2(312,565,164,121)
-margin = Rect2(63,111,92,135)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile201"]
-atlas = ExtResource("page1")
-region = Rect2(484,565,88,94)
-margin = Rect2(88,120,168,162)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile202"]
-atlas = ExtResource("page1")
-region = Rect2(580,565,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile203"]
-atlas = ExtResource("page1")
-region = Rect2(761,565,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile204"]
-atlas = ExtResource("page1")
-region = Rect2(942,565,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile205"]
-atlas = ExtResource("page1")
-region = Rect2(1123,565,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile206"]
-atlas = ExtResource("page1")
-region = Rect2(1304,565,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile207"]
-atlas = ExtResource("page1")
-region = Rect2(1485,565,104,108)
-margin = Rect2(75,108,152,148)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile208"]
-atlas = ExtResource("page1")
-region = Rect2(1597,565,152,108)
-margin = Rect2(75,108,104,148)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile209"]
-atlas = ExtResource("page1")
-region = Rect2(1757,565,135,73)
-margin = Rect2(63,159,121,183)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile210"]
-atlas = ExtResource("page1")
-region = Rect2(4,752,157,84)
-margin = Rect2(63,148,99,172)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile211"]
-atlas = ExtResource("page1")
-region = Rect2(169,752,164,121)
-margin = Rect2(63,111,92,135)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile212"]
-atlas = ExtResource("page1")
-region = Rect2(341,752,88,94)
-margin = Rect2(88,120,168,162)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile213"]
-atlas = ExtResource("page1")
-region = Rect2(437,752,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile214"]
-atlas = ExtResource("page1")
-region = Rect2(618,752,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile215"]
-atlas = ExtResource("page1")
-region = Rect2(799,752,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile216"]
-atlas = ExtResource("page1")
-region = Rect2(980,752,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile217"]
-atlas = ExtResource("page1")
-region = Rect2(1161,752,173,179)
-margin = Rect2(40,54,83,77)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile218"]
-atlas = ExtResource("page1")
-region = Rect2(1342,752,104,108)
-margin = Rect2(75,108,152,148)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile219"]
-atlas = ExtResource("page1")
-region = Rect2(1454,752,152,108)
-margin = Rect2(75,108,104,148)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile220"]
-atlas = ExtResource("page1")
-region = Rect2(1614,752,135,73)
-margin = Rect2(63,159,121,183)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile221"]
-atlas = ExtResource("page1")
-region = Rect2(1757,752,157,84)
-margin = Rect2(63,148,99,172)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile222"]
-atlas = ExtResource("page1")
-region = Rect2(4,939,164,121)
-margin = Rect2(63,111,92,135)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="tile223"]
-atlas = ExtResource("page1")
-region = Rect2(176,939,88,94)
-margin = Rect2(88,120,168,162)
-filter_clip = true
-
 [sub_resource type="AtlasTexture" id="tile224"]
 atlas = ExtResource("page1")
 region = Rect2(272,939,194,20)
@@ -1382,11 +908,6 @@ metadata/tiles = {
 "preview_source_solid": SubResource("tile23"),
 "preview_captured_gas": SubResource("tile24"),
 "preview_supplied_vapor": SubResource("tile25"),
-"preview_deposited_frost": SubResource("tile26"),
-"sublimation_solid": SubResource("tile27"),
-"sublimation_shrinking_early": SubResource("tile28"),
-"sublimation_shrinking_late": SubResource("tile29"),
-"sublimation_captured_gas": SubResource("tile30"),
 "sample_slot_frozen": SubResource("tile31"),
 "sample_slot_clearing": SubResource("tile32"),
 "sample_slot_clear": SubResource("tile33"),
@@ -1424,13 +945,6 @@ metadata/tiles = {
 "route_lock_direct_gas_closed": SubResource("tile65"),
 "route_lock_direct_gas_wrong": SubResource("tile66"),
 "route_lock_direct_gas_open": SubResource("tile67"),
-"deposition_empty": SubResource("tile68"),
-"deposition_supplied_vapor": SubResource("tile69"),
-"deposition_early_frost": SubResource("tile70"),
-"deposition_growing": SubResource("tile71"),
-"deposition_target": SubResource("tile72"),
-"deposition_overgrown": SubResource("tile73"),
-"deposition_isolated": SubResource("tile74"),
 "dew_comparison_warm": SubResource("tile75"),
 "dew_comparison_cooled": SubResource("tile76"),
 "dew_comparison_droplets": SubResource("tile77"),
@@ -1439,25 +953,6 @@ metadata/tiles = {
 "optical_sensor_at_target": SubResource("tile80"),
 "optical_sensor_above": SubResource("tile81"),
 "optical_sensor_cleared": SubResource("tile82"),
-"frost_removal_0": SubResource("tile83"),
-"frost_removal_1": SubResource("tile84"),
-"frost_removal_2": SubResource("tile85"),
-"frost_removal_3": SubResource("tile86"),
-"receiver_a_empty": SubResource("tile87"),
-"receiver_a_target": SubResource("tile88"),
-"receiver_a_cleared": SubResource("tile89"),
-"receiver_b_empty": SubResource("tile90"),
-"receiver_b_target": SubResource("tile91"),
-"receiver_b_cleared": SubResource("tile92"),
-"reversible_circuit_disconnected": SubResource("tile93"),
-"reversible_circuit_ready": SubResource("tile94"),
-"reversible_circuit_transfer": SubResource("tile95"),
-"reversible_circuit_target_a": SubResource("tile96"),
-"reversible_circuit_isolated": SubResource("tile97"),
-"reversible_circuit_resublimating": SubResource("tile98"),
-"reversible_circuit_transfer_b": SubResource("tile99"),
-"reversible_circuit_target_b": SubResource("tile100"),
-"reversible_circuit_complete": SubResource("tile101"),
 "path_card_melting_unobserved": SubResource("tile102"),
 "path_card_melting_observed": SubResource("tile103"),
 "path_card_freezing_unobserved": SubResource("tile104"),
@@ -1468,10 +963,6 @@ metadata/tiles = {
 "path_card_boiling_observed": SubResource("tile109"),
 "path_card_condensation_unobserved": SubResource("tile110"),
 "path_card_condensation_observed": SubResource("tile111"),
-"path_card_sublimation_unobserved": SubResource("tile112"),
-"path_card_sublimation_observed": SubResource("tile113"),
-"path_card_deposition_unobserved": SubResource("tile114"),
-"path_card_deposition_observed": SubResource("tile115"),
 "exhibit_melting_ready": SubResource("tile116"),
 "exhibit_melting_observed": SubResource("tile117"),
 "exhibit_freezing_ready": SubResource("tile118"),
@@ -1482,19 +973,12 @@ metadata/tiles = {
 "exhibit_boiling_observed": SubResource("tile123"),
 "exhibit_condensation_ready": SubResource("tile124"),
 "exhibit_condensation_observed": SubResource("tile125"),
-"exhibit_sublimation_ready": SubResource("tile126"),
-"exhibit_sublimation_observed": SubResource("tile127"),
-"exhibit_deposition_ready": SubResource("tile128"),
-"exhibit_deposition_observed": SubResource("tile129"),
 "exhibit_sign_solid_liquid_locked": SubResource("tile130"),
 "exhibit_sign_solid_liquid_ready": SubResource("tile131"),
 "exhibit_sign_solid_liquid_complete": SubResource("tile132"),
 "exhibit_sign_liquid_gas_locked": SubResource("tile133"),
 "exhibit_sign_liquid_gas_ready": SubResource("tile134"),
 "exhibit_sign_liquid_gas_complete": SubResource("tile135"),
-"exhibit_sign_solid_gas_locked": SubResource("tile136"),
-"exhibit_sign_solid_gas_ready": SubResource("tile137"),
-"exhibit_sign_solid_gas_complete": SubResource("tile138"),
 "cartridge_blueprint": SubResource("tile139"),
 "cartridge_part_housing": SubResource("tile140"),
 "cartridge_slot_housing_empty": SubResource("tile141"),
@@ -1528,7 +1012,6 @@ metadata/tiles = {
 "cartridge_source_solid": SubResource("tile169"),
 "cartridge_source_shrinking": SubResource("tile170"),
 "cartridge_vapor_captured": SubResource("tile171"),
-"cartridge_depositing": SubResource("tile172"),
 "cartridge_target": SubResource("tile173"),
 "cartridge_verified": SubResource("tile174"),
 "cartridge_inserted": SubResource("tile175"),
@@ -1544,41 +1027,5 @@ metadata/tiles = {
 "sample_match_melting_empty": SubResource("tile185"),
 "sample_match_melting_wrong": SubResource("tile186"),
 "sample_match_melting_committed": SubResource("tile187"),
-"sample_match_sublimation_empty": SubResource("tile188"),
-"sample_match_sublimation_wrong": SubResource("tile189"),
-"sample_match_sublimation_committed": SubResource("tile190"),
-"gallery_collector_branch_empty": SubResource("tile191"),
-"gallery_collector_branch_early": SubResource("tile192"),
-"gallery_collector_branch_growing": SubResource("tile193"),
-"gallery_collector_branch_target": SubResource("tile194"),
-"gallery_collector_branch_isolated": SubResource("tile195"),
-"gallery_sample_branch_carried": SubResource("tile196"),
-"gallery_sample_branch_placed": SubResource("tile197"),
-"gallery_slot_branch_empty": SubResource("tile198"),
-"gallery_slot_branch_wrong": SubResource("tile199"),
-"gallery_slot_branch_committed": SubResource("tile200"),
-"gallery_card_branch": SubResource("tile201"),
-"gallery_collector_star_empty": SubResource("tile202"),
-"gallery_collector_star_early": SubResource("tile203"),
-"gallery_collector_star_growing": SubResource("tile204"),
-"gallery_collector_star_target": SubResource("tile205"),
-"gallery_collector_star_isolated": SubResource("tile206"),
-"gallery_sample_star_carried": SubResource("tile207"),
-"gallery_sample_star_placed": SubResource("tile208"),
-"gallery_slot_star_empty": SubResource("tile209"),
-"gallery_slot_star_wrong": SubResource("tile210"),
-"gallery_slot_star_committed": SubResource("tile211"),
-"gallery_card_star": SubResource("tile212"),
-"gallery_collector_grid_empty": SubResource("tile213"),
-"gallery_collector_grid_early": SubResource("tile214"),
-"gallery_collector_grid_growing": SubResource("tile215"),
-"gallery_collector_grid_target": SubResource("tile216"),
-"gallery_collector_grid_isolated": SubResource("tile217"),
-"gallery_sample_grid_carried": SubResource("tile218"),
-"gallery_sample_grid_placed": SubResource("tile219"),
-"gallery_slot_grid_empty": SubResource("tile220"),
-"gallery_slot_grid_wrong": SubResource("tile221"),
-"gallery_slot_grid_committed": SubResource("tile222"),
-"gallery_card_grid": SubResource("tile223"),
 "interaction_selected": SubResource("tile224"),
 }

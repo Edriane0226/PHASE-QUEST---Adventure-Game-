@@ -3,6 +3,7 @@ signal closed
 ## In-world choices and subtitles, with isolated, resettable map demonstrations.
 const FONT = preload("res://assets/fonts/InterfaceSans.tres")
 const Scenario = preload("res://Scripts/UI/map_lesson_scenario.gd")
+const PIXEL = preload("res://Scripts/UI/pixel_ui.gd")
 var level: Node
 var root_ui: Control
 var dialog: Control
@@ -280,7 +281,7 @@ func _scenario_finished() -> void:
 		_choice("It disappeared completely.", _answer.bind(false))
 		_choice("It became a new substance.", _answer.bind(false))
 	else:
-		subtitle.text = "Drag the joystick to move and hold Run to go faster. Use the nearby action prompt for objects. Open the Checkpoint map to revisit an attuned pin. Fire is a separate control."
+		subtitle.text = "Drag the joystick to move and hold Run to go faster. Use the nearby action prompt for objects. Open the Checkpoint map to revisit an attuned pin. Push the Fire stick to aim; push it past its ring to fire."
 		if onboarding:
 			continuation = "farewell"
 			continue_hint.show()
@@ -394,6 +395,7 @@ func _clear_choices() -> void:
 func _choice(text: String, action: Callable) -> void:
 	var button: Button = preload("res://UI/Controls/DialogueChoice.tscn").instantiate()
 	button.text = text
+	button.icon = PIXEL.icon("arrow") # the PX-15 pixel arrow; the old dialogue_speech.svg was retired
 	button.custom_minimum_size.x = minf(300, dialog.size.x - 36)
 	button.pressed.connect(action)
 	choices.add_child(button, true)

@@ -1,0 +1,19 @@
+{
+  "group": "boat_assembly_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [192, 160],
+  "pivot": [96, 132],
+  "footprint": [-58, -28, 116, 56],
+  "clips": {
+    "idle_empty": {"loop": true},
+    "idle_liquid": {"loop": true},
+    "idle_solid": {"loop": true},
+    "idle_hull": {"loop": true},
+    "idle_rigged": {"loop": true},
+    "idle_melting": {"loop": true},
+    "idle_released": {"loop": true},
+    "idle_test": {"loop": true},
+    "idle_launched": {"loop": true}
+  }
+}

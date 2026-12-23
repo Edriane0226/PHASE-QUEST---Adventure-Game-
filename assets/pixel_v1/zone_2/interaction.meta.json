@@ -1,0 +1,11 @@
+{
+  "group": "interaction",
+  "class": "card",
+  "palette": "vale",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-50, -6, 100, 12],
+  "clips": {
+    "idle_selected": {"loop": true}
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "group": "pipe",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [
+    48,
+    48
+  ],
+  "pivot": [
+    24,
+    40
+  ],
+  "footprint": [
+    -10,
+    -5,
+    20,
+    10
+  ],
+  "clips": {
+    "idle_ice_se": {
+      "loop": true
+    },
+    "idle_dry_se": {
+      "loop": true
+    },
+    "idle_wet_se": {
+      "loop": true
+    },
+    "idle_ice_sw": {
+      "loop": true
+    },
+    "idle_dry_sw": {
+      "loop": true
+    },
+    "idle_wet_sw": {
+      "loop": true
+    }
+  }
+}

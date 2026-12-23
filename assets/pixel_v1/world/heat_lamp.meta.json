@@ -1,0 +1,24 @@
+{
+  "group": "heat_lamp",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -12,
+    -6,
+    24,
+    12
+  ],
+  "clips": {
+    "idle_on": {
+      "loop": true
+    }
+  }
+}

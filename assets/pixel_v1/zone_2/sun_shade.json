@@ -1,0 +1,79 @@
+{ "frames": [
+   {
+    "filename": "sun_shade 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 176, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 160 },
+    "sourceSize": { "w": 176, "h": 160 },
+    "duration": 1000
+   },
+   {
+    "filename": "sun_shade 1.aseprite",
+    "frame": { "x": 176, "y": 0, "w": 176, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 160 },
+    "sourceSize": { "w": 176, "h": 160 },
+    "duration": 120
+   },
+   {
+    "filename": "sun_shade 2.aseprite",
+    "frame": { "x": 352, "y": 0, "w": 176, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 160 },
+    "sourceSize": { "w": 176, "h": 160 },
+    "duration": 120
+   },
+   {
+    "filename": "sun_shade 3.aseprite",
+    "frame": { "x": 528, "y": 0, "w": 176, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 160 },
+    "sourceSize": { "w": 176, "h": 160 },
+    "duration": 120
+   },
+   {
+    "filename": "sun_shade 4.aseprite",
+    "frame": { "x": 704, "y": 0, "w": 176, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 160 },
+    "sourceSize": { "w": 176, "h": 160 },
+    "duration": 120
+   },
+   {
+    "filename": "sun_shade 5.aseprite",
+    "frame": { "x": 880, "y": 0, "w": 176, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 160 },
+    "sourceSize": { "w": 176, "h": 160 },
+    "duration": 120
+   },
+   {
+    "filename": "sun_shade 6.aseprite",
+    "frame": { "x": 1056, "y": 0, "w": 176, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 160 },
+    "sourceSize": { "w": 176, "h": 160 },
+    "duration": 1000
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "sun_shade.png",
+  "format": "I8",
+  "size": { "w": 1232, "h": 160 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_closed", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_open_from_closed", "from": 1, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_open", "from": 6, "to": 6, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

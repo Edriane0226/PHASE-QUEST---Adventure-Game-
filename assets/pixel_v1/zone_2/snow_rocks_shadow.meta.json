@@ -1,0 +1,27 @@
+{
+  "group": "snow_rocks_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    160,
+    144
+  ],
+  "pivot": [
+    80,
+    76
+  ],
+  "footprint": [
+    -56,
+    -28,
+    112,
+    56
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

@@ -349,30 +349,6 @@
       "source_sha256": "CE1EC6FA57946DECC5F4A34CECACD879F331056F886E4CFBC81EBA6E05DDE133"
     },
     {
-      "gain_db": -20,
-      "id": "music_z2",
-      "loop": true,
-      "path": "res://assets/audio/World/r3_v1/music_z2.wav",
-      "reduced": "off",
-      "source": "tools/audio/r3_v1/build.gd",
-      "state": "loop",
-      "use": "zone music",
-      "sha256": "7A8201E842FEEA77B79F38C44C29B24F268CB84D94F963C84A87D05E95F70978",
-      "source_sha256": "CE1EC6FA57946DECC5F4A34CECACD879F331056F886E4CFBC81EBA6E05DDE133"
-    },
-    {
-      "gain_db": -20,
-      "id": "music_z3",
-      "loop": true,
-      "path": "res://assets/audio/World/r3_v1/music_z3.wav",
-      "reduced": "off",
-      "source": "tools/audio/r3_v1/build.gd",
-      "state": "loop",
-      "use": "zone music",
-      "sha256": "3F0D5A4FB90C5C0C63EEAD0EA4E759061972826FA5E4142F9BEFA7BC3B1849A2",
-      "source_sha256": "CE1EC6FA57946DECC5F4A34CECACD879F331056F886E4CFBC81EBA6E05DDE133"
-    },
-    {
       "gain_db": -17,
       "id": "professor_z1",
       "loop": false,
@@ -482,30 +458,6 @@
     },
     {
       "gain_db": -17,
-      "id": "sublimate_complete",
-      "loop": false,
-      "path": "res://assets/audio/World/r3_v1/sublimate_complete.wav",
-      "reduced": "same cue; visual feedback authoritative",
-      "source": "tools/audio/r3_v1/build.gd",
-      "state": "one_shot",
-      "use": "optional nonverbal character/puzzle cue",
-      "sha256": "3743C86B0CA0E3DCCF1EE3737272EE3F1758A2535C54284325F4DA66613B254A",
-      "source_sha256": "CE1EC6FA57946DECC5F4A34CECACD879F331056F886E4CFBC81EBA6E05DDE133"
-    },
-    {
-      "gain_db": -17,
-      "id": "deposit_complete",
-      "loop": false,
-      "path": "res://assets/audio/World/r3_v1/deposit_complete.wav",
-      "reduced": "same cue; visual feedback authoritative",
-      "source": "tools/audio/r3_v1/build.gd",
-      "state": "one_shot",
-      "use": "optional nonverbal character/puzzle cue",
-      "sha256": "B252DB3E0E076FD3DBD486E5C1B6E43F356CDD93825D2DEA04447BFCDB423107",
-      "source_sha256": "CE1EC6FA57946DECC5F4A34CECACD879F331056F886E4CFBC81EBA6E05DDE133"
-    },
-    {
-      "gain_db": -17,
       "id": "valve",
       "loop": false,
       "path": "res://assets/audio/World/r3_v1/valve.wav",
@@ -587,111 +539,6 @@
   "schema_version": 1,
   "retained": [
     {
-      "path": "assets/audio/Device/cryo_loop.wav",
-      "sha256": "398C03FCA0D6F58D4A861E7C027DACBE02129793F8929FA24B0A9788819938D8",
-      "bytes": 88244,
-      "source": "tools/art/thermal_v1/generation.md; tools/art/cryo_v1/generation.md; tools/art/chamber_v1/generation.md",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Device/cryo_release.wav",
-      "sha256": "120861AC4FF59F28FE693D3497ED563FDEE2D3C5E2EE3D50F9FAED810465FCFC",
-      "bytes": 5336,
-      "source": "tools/art/thermal_v1/generation.md; tools/art/cryo_v1/generation.md; tools/art/chamber_v1/generation.md",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Device/cryo_start.wav",
-      "sha256": "71276E23F019198A79B7D99AE46744CFDE0C4ED883DAD73F5C5DF3B04BC73C79",
-      "bytes": 6218,
-      "source": "tools/art/thermal_v1/generation.md; tools/art/cryo_v1/generation.md; tools/art/chamber_v1/generation.md",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Device/pressure_loop.wav",
-      "sha256": "19839511B4D1DF77AD4DFBA1C3B8B2AEB0797C0889737A216FAC1E5D88137510",
-      "bytes": 88244,
-      "source": "tools/art/thermal_v1/generation.md; tools/art/cryo_v1/generation.md; tools/art/chamber_v1/generation.md",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Device/pressure_release.wav",
-      "sha256": "8034A6F4CB6A96CD29BAF97BE5290FDC920DBEDAE289D7CEEDDDFADF5E11866C",
-      "bytes": 5336,
-      "source": "tools/art/thermal_v1/generation.md; tools/art/cryo_v1/generation.md; tools/art/chamber_v1/generation.md",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Device/pressure_start.wav",
-      "sha256": "EFFD6CD69C06BA5402C3DA48C486A550BCD4E5F195E8E123CE4D80AF9B73BFE9",
-      "bytes": 6218,
-      "source": "tools/art/thermal_v1/generation.md; tools/art/cryo_v1/generation.md; tools/art/chamber_v1/generation.md",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Device/thermal_loop.wav",
-      "sha256": "345C9A510508FB9BA058E053B70A75806D45A3B1B0AC5F0618C076F70BD90BC3",
-      "bytes": 88244,
-      "source": "tools/art/thermal_v1/generation.md; tools/art/cryo_v1/generation.md; tools/art/chamber_v1/generation.md",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Device/thermal_release.wav",
-      "sha256": "2E8E54A31748DE51DD24054560E5BD641C4F599C3FC0AA3DE8455537DE621CAD",
-      "bytes": 5336,
-      "source": "tools/art/thermal_v1/generation.md; tools/art/cryo_v1/generation.md; tools/art/chamber_v1/generation.md",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Device/thermal_start.wav",
-      "sha256": "3B3BF20A3255240575D8BB78FBBD83A7F7925E708BC933A9D2E13AA127F140BA",
-      "bytes": 6218,
-      "source": "tools/art/thermal_v1/generation.md; tools/art/cryo_v1/generation.md; tools/art/chamber_v1/generation.md",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Device/vacuum_loop.wav",
-      "sha256": "302D3A62D85AECE00E15E0FAF7F976B0DFDF31E21F766E325B931156554D05F6",
-      "bytes": 88244,
-      "source": "tools/art/thermal_v1/generation.md; tools/art/cryo_v1/generation.md; tools/art/chamber_v1/generation.md",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Device/vacuum_release.wav",
-      "sha256": "45A3A22BA68B497A5A10D21B3DC688F7594D37C0A2096AE39DF54A9400FFDCD9",
-      "bytes": 5336,
-      "source": "tools/art/thermal_v1/generation.md; tools/art/cryo_v1/generation.md; tools/art/chamber_v1/generation.md",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Device/vacuum_start.wav",
-      "sha256": "2AB3E7B5AC7E7F5F502DA0754A78ABF1BE17BE9F6CCC02E742647BC424472A0C",
-      "bytes": 6218,
-      "source": "tools/art/thermal_v1/generation.md; tools/art/cryo_v1/generation.md; tools/art/chamber_v1/generation.md",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Footsteps/wet_step_0.wav",
-      "sha256": "213088C2820B6B3EBBF3AF967E48DEB15C6781AC4A46B763DC023A03407D1FC9",
-      "bytes": 42380,
-      "source": "tools/audio/r3_v1/legacy/Assets/Audio/Footsteps/README.md; historical recording, excluded from active export",
-      "disposition": "archived; excluded from runtime export"
-    },
-    {
-      "path": "assets/audio/Footsteps/wet_step_1.wav",
-      "sha256": "5B7CFDD4965377D6BAEBFD3B7B07BE97D0F23A34381D9CD7776DDA409F973E3C",
-      "bytes": 42380,
-      "source": "tools/audio/r3_v1/legacy/Assets/Audio/Footsteps/README.md; historical recording, excluded from active export",
-      "disposition": "archived; excluded from runtime export"
-    },
-    {
-      "path": "assets/audio/Footsteps/wet_step_2.wav",
-      "sha256": "1D472F0B7877C19C104A117EF23F05CE26456C5120985CAB596B7404EB28FE1F",
-      "bytes": 42380,
-      "source": "tools/audio/r3_v1/legacy/Assets/Audio/Footsteps/README.md; historical recording, excluded from active export",
-      "disposition": "archived; excluded from runtime export"
-    },
-    {
       "path": "assets/audio/Footsteps/original_v1/wet_step_0.wav",
       "sha256": "0089AAE444B360F4AA296633A606A0947DFFAB3751237DE38213457FECA30156",
       "bytes": 21212,
@@ -711,56 +558,36 @@
       "bytes": 21212,
       "source": "tools/art/gate_a_closure/build.gd; original seeded synthesis, no recordings",
       "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Music/adventure_theme.wav",
-      "sha256": "67CCD3EFB4AAF13B2BD3947852BE53939CA43102D6E03F821DC42BF2D90FF411",
-      "bytes": 3136044,
-      "source": "tools/audio/r3_v1/legacy/tools/compose_bgm.py",
-      "disposition": "keep"
-    },
-    {
-      "path": "assets/audio/Music/zone1_snowy.wav",
-      "sha256": "72D1F033CF36F113DDB5F29C5F4580DFAFD793CACD8BB6EA47C6BF6DD9FFDD67",
-      "bytes": 4233644,
-      "source": "tools/audio/r3_v1/legacy/tools/compose_bgm.py",
-      "disposition": "keep"
     }
   ],
   "zones": {
     "melting_and_freezing": {
       "brief": "quiet cold wind, sparse ice landscape",
       "dialogue": "professor_z1",
-      "music": "res://assets/audio/Music/zone1_snowy.wav",
       "ambience": "res://assets/audio/World/r3_v1/ambience_z1.wav"
     },
     "vaporization_and_condensation": {
       "brief": "warm plucked motif, gentle shore/water bed",
       "dialogue": "professor_z2",
-      "music": "res://assets/audio/World/r3_v1/music_z2.wav",
       "ambience": "res://assets/audio/World/r3_v1/ambience_z2.wav"
     },
-    "sublimation_and_deposition": {
+    "heat_and_particles": {
       "brief": "restrained lower-register motif, contained ventilation",
       "dialogue": "professor_z3",
-      "music": "res://assets/audio/World/r3_v1/music_z3.wav",
       "ambience": "res://assets/audio/World/r3_v1/ambience_z3.wav"
     }
   },
-  "menu": "res://assets/audio/Music/adventure_theme.wav",
   "aliases": {
     "lift": "pump",
     "freeze": "freeze_complete",
     "condensation": "condense_collect",
     "answer_correct": "win",
-    "sublimation": "sublimate_complete",
     "locked": "warning",
     "boiling": "boil",
     "help_open": "page",
     "rotate": "rotate",
     "pickup": "collect",
     "evaporation": "evaporate",
-    "deposition": "deposit_complete",
     "scanner": "interact",
     "answer_wrong": "fail",
     "checkpoint": "waypoint",

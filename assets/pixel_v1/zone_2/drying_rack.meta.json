@@ -1,0 +1,60 @@
+{
+  "group": "drying_rack",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -22,
+    -12,
+    44,
+    24
+  ],
+  "chain": true,
+  "clips": {
+    "idle_empty": {
+      "loop": true
+    },
+    "to_folded_from_empty": {
+      "loop": false,
+      "next": "idle_folded"
+    },
+    "idle_folded": {
+      "loop": true
+    },
+    "to_spread_wet_from_folded": {
+      "loop": false,
+      "next": "idle_spread_wet"
+    },
+    "idle_spread_wet": {
+      "loop": true
+    },
+    "to_drying_from_spread_wet": {
+      "loop": false,
+      "next": "idle_drying"
+    },
+    "idle_drying": {
+      "loop": true
+    },
+    "to_dry_from_drying": {
+      "loop": false,
+      "next": "idle_dry"
+    },
+    "idle_dry": {
+      "loop": true
+    },
+    "to_cleared_from_dry": {
+      "loop": false,
+      "next": "idle_cleared"
+    },
+    "idle_cleared": {
+      "loop": true
+    }
+  }
+}

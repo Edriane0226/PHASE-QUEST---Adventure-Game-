@@ -1,0 +1,2 @@
+{"group": "ice_plug", "class": "machine", "palette": "gardens", "cell": [176, 112], "pivot": [88, 72], "footprint": [-70, -35, 140, 70],
+ "clips": {"idle_solid": {"loop": true}, "to_gone_from_solid": {"loop": false, "next": "idle_gone"}, "idle_gone": {"loop": true}}}

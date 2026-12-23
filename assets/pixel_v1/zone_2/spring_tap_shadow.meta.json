@@ -1,0 +1,27 @@
+{
+  "group": "spring_tap_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    96,
+    80
+  ],
+  "pivot": [
+    40,
+    56
+  ],
+  "footprint": [
+    -12,
+    -6,
+    24,
+    12
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

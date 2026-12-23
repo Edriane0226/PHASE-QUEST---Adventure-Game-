@@ -1,42 +1,75 @@
 extends Control
-## Provider-owned map/fog textures. No discovery, travel or unlock authority here.
-const FONT=preload("res://assets/fonts/InterfaceSans.tres")
-const MARKER=preload("res://assets/ui/hud/r3_v1/player_marker.svg")
-const MASK=preload("res://assets/ui/hud/r3_v1/minimap_mask.gdshader")
-var map_view: TextureRect
-var record: Dictionary={}
-var visible_markers:=0
+## Draws level states, marks and the player around the centre. No travel or unlock authority here.
+const FONT := preload("res://assets/fonts/InterfaceSans.tres")
+const MARKER := preload("res://assets/ui/hud/r3_v1/player_marker.svg")
+const SHADER := preload("res://assets/shaders/world/world_map_view.gdshader")
+const ICONS := preload("res://Scripts/UI/WorldHUD/map_icons.gd")
+const MAP := preload("res://Scripts/World/Navigation/world_map.gd")
+const PIXEL := preload("res://Scripts/UI/pixel_ui.gd")
+## World units from the centre to the rim.
+const RADIUS := 720.0
+var map_view: ColorRect
+var record: Dictionary = {}
+var visible_markers := 0
 
 func _ready() -> void:
-	mouse_filter=Control.MOUSE_FILTER_IGNORE
-	map_view=TextureRect.new();map_view.mouse_filter=Control.MOUSE_FILTER_IGNORE;map_view.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map_view.stretch_mode=TextureRect.STRETCH_SCALE
-	var shader:=ShaderMaterial.new();shader.shader=MASK;map_view.material=shader
-	add_child(map_view);map_view.show_behind_parent=true
-	resized.connect(_layout);_layout()
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_view = ColorRect.new()
+	map_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var shader := ShaderMaterial.new()
+	shader.shader = SHADER
+	shader.set_shader_parameter("round_mask",true)
+	map_view.material = shader
+	map_view.hide()
+	add_child(map_view)
+	map_view.show_behind_parent = true
+	resized.connect(_layout)
+	_layout()
 
 func _layout() -> void:
-	if not is_instance_valid(map_view):return
-	map_view.position=Vector2.ONE*7;map_view.size=size-Vector2.ONE*14;queue_redraw()
+	if not is_instance_valid(map_view): return
+	map_view.position = Vector2.ONE*7
+	map_view.size = size-Vector2.ONE*14
+	queue_redraw()
 
 func present(value: Dictionary) -> void:
-	record=value.duplicate();map_view.texture=value.get("texture")
-	map_view.material.set_shader_parameter("has_fog",value.get("fog") is Texture2D)
-	if value.get("fog") is Texture2D:map_view.material.set_shader_parameter("fog_texture",value.fog)
+	record = value.duplicate()
+	map_view.visible = value.get("map") is Texture2D
+	if map_view.visible:
+		# The map is drawn in blocks of a whole number of screen pixels at every screen size.
+		var scale := get_viewport().get_screen_transform().get_scale().x
+		var block := maxi(1,roundi(scale*2.0))
+		var blocks := (map_view.size*scale/block).round()
+		var span := Vector2.ONE*RADIUS*2.0/MAP.MAP_UNIT
+		var shader: ShaderMaterial = map_view.material
+		shader.set_shader_parameter("blocks",blocks)
+		shader.set_shader_parameter("map",value.map)
+		shader.set_shader_parameter("map_size",value.map.get_size())
+		shader.set_shader_parameter("levels",value.levels)
+		shader.set_shader_parameter("span",span)
+		shader.set_shader_parameter("origin",(((value.center-Vector2(0,MAP.TOP))/MAP.MAP_UNIT-span*0.5)/(span/blocks)).round()*(span/blocks))
 	queue_redraw()
 
 func _draw() -> void:
-	var center:=size/2;var radius:=size.x/2-4
-	if not record.get("texture") is Texture2D:
-		draw_circle(center,radius,Color("334c3d"));var caption:="Uncharted";var px:=12
-		draw_string(FONT,center+Vector2(-FONT.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x/2,18),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,px,Color("e9e9d5"))
-	draw_arc(center,radius,0,TAU,96,Color("263c2d"),7,true);draw_arc(center,radius,0,TAU,96,Color("dce5ca"),2,true);draw_arc(center,radius-5,0,TAU,96,Color("8fa582"),1,true)
-	draw_string_outline(FONT,Vector2(center.x-5,17),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,13,3,Color("263c2d"));draw_string(FONT,Vector2(center.x-5,17),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("fff5d8"))
-	visible_markers=0
-	for marker: Dictionary in record.get("markers",[]):
-		var p: Vector2=marker.get("position",Vector2(2,2))
-		if not marker.get("discovered",false) or not p.is_finite() or p.length()>.80:continue
-		visible_markers+=1;var at:=center+p*(radius-8)
-		draw_circle(at,3,Color("1d3328"));draw_circle(at,2,Color("f4df9a"))
-	var angle:=float(record.get("heading",0.0));draw_set_transform(center,angle,Vector2.ONE)
+	var center := size/2
+	var radius := size.x/2-4
+	if not is_instance_valid(map_view) or not map_view.visible:
+		draw_circle(center,radius,PIXEL.R[1])
+		var caption := "Uncharted"
+		draw_string(FONT,center+Vector2(-FONT.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x/2,18),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12,PIXEL.TEXT)
+	# PX-15: the pixel ring (outline, a lit band, an inner outline) at 2x.
+	PIXEL.frame(self,"ui_minimap","idle",Rect2(Vector2.ZERO,size))
+	draw_string_outline(FONT,Vector2(center.x-5,19),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,13,4,PIXEL.INK)
+	draw_string(FONT,Vector2(center.x-5,19),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,13,PIXEL.TEXT)
+	visible_markers = 0
+	for mark: Dictionary in record.get("marks",[]):
+		var p: Vector2 = (mark.ground-record.center)/RADIUS
+		if p.length() > 0.84:
+			# A sleeping beacon is the one thing that shows its direction from the rim.
+			if mark.kind != "asleep": continue
+			p = p.normalized()*0.84
+		visible_markers += 1
+		ICONS.stamp(self,mark.kind,center+p*(size.x/2-7),1.0,record.get("pulse",0.0))
+	draw_set_transform(center,float(record.get("heading",0.0)),Vector2.ONE)
 	draw_texture_rect(MARKER,Rect2(-9,-9,18,18),false)
 	draw_set_transform(Vector2.ZERO)

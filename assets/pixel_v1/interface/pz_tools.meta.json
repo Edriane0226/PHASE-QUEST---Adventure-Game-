@@ -1,0 +1,17 @@
+{
+  "group": "pz_tools",
+  "class": "interface",
+  "palette": "master",
+  "cell": [56, 56],
+  "pivot": [28, 28],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_heat": {},
+    "idle_heat_on": {},
+    "idle_heat_down": {},
+    "idle_cold": {},
+    "idle_cold_on": {},
+    "idle_cold_down": {}
+  }
+}

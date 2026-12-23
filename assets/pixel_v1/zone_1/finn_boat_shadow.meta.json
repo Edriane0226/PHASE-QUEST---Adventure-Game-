@@ -1,0 +1,27 @@
+{
+  "group": "finn_boat_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    128,
+    120
+  ],
+  "pivot": [
+    64,
+    88
+  ],
+  "footprint": [
+    -40,
+    -20,
+    80,
+    40
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

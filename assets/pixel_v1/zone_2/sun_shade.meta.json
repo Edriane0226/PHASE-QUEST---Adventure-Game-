@@ -1,0 +1,2 @@
+{"group": "sun_shade", "class": "machine", "palette": "vale", "cell": [176, 160], "pivot": [72, 112], "footprint": [-42, -21, 84, 42], "chain": true,
+ "clips": {"idle_closed": {"loop": true}, "to_open_from_closed": {"loop": false, "next": "idle_open"}, "idle_open": {"loop": true}}}

@@ -1,0 +1,27 @@
+{
+  "group": "windmill_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    116,
+    188
+  ],
+  "pivot": [
+    48,
+    160
+  ],
+  "footprint": [
+    -18,
+    -9,
+    36,
+    18
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

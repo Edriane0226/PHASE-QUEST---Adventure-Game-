@@ -1,0 +1,12 @@
+{
+  "group": "maintenance_gate_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-33, -7, 66, 14],
+  "clips": {
+    "idle_closed": {"loop": true},
+    "idle_open": {"loop": true}
+  }
+}

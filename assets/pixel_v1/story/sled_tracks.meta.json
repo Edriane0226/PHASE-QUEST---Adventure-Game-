@@ -1,0 +1,2 @@
+{"group": "sled_tracks", "class": "prop", "palette": "master", "cell": [112, 56], "pivot": [56, 28], "footprint": [0, 0, 0, 0],
+ "clips": {"idle": {"loop": true}}}

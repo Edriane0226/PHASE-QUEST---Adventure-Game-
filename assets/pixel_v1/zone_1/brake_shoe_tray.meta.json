@@ -1,0 +1,34 @@
+{
+  "group": "brake_shoe_tray",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -32,
+    -13,
+    64,
+    26
+  ],
+  "clips": {
+    "idle_empty": {
+      "loop": true
+    },
+    "wrong": {
+      "loop": false
+    },
+    "to_occupied_from_empty": {
+      "loop": false,
+      "next": "idle_occupied"
+    },
+    "idle_occupied": {
+      "loop": true
+    }
+  }
+}

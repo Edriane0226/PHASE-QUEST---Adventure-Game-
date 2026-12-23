@@ -1,0 +1,13 @@
+{
+  "group": "heat_shutter",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-26, -10, 52, 20],
+  "clips": {
+    "idle_connected": {"loop": true},
+    "to_isolated_from_connected": {"loop": false, "next": "idle_isolated", "reverse": true},
+    "idle_isolated": {"loop": true}
+  }
+}

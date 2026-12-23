@@ -17,3 +17,14 @@ _unused/
 /art_src/
 /output/
 /skills-lock.json
+Claude outputs/
+CLAUDE.md
+_retired/
+
+# Development files: only the game is committed
+/tools/
+/tests/
+/.mcp.json
+/.editorconfig
+/Phase_Quest_Codex_Handoff.zip
+/assets/pixel_v1/fixture/

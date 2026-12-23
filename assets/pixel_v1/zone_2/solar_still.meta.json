@@ -1,0 +1,2 @@
+{"group": "solar_still", "class": "machine", "palette": "vale", "cell": [176, 136], "pivot": [72, 72], "footprint": [-38, -19, 76, 38],
+ "clips": {"idle_still": {"loop": true}, "idle_still_wet": {"loop": true}, "idle_steaming": {"loop": true}, "idle_steaming_wet": {"loop": true}, "idle_cold": {"loop": true}, "idle_cold_wet": {"loop": true}, "idle_drops": {"loop": true}, "idle_running": {"loop": true}}}

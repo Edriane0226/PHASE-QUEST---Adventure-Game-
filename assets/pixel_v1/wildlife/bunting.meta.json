@@ -1,0 +1,21 @@
+{
+  "group": "bunting",
+  "class": "prop",
+  "palette": "master",
+  "cell": [16, 20],
+  "pivot": [8, 19],
+  "clips": {
+    "idle_se": {
+      "loop": true
+    },
+    "walk_se": {
+      "loop": true
+    },
+    "idle_ne": {
+      "loop": true
+    },
+    "walk_ne": {
+      "loop": true
+    }
+  }
+}

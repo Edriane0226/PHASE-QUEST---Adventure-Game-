@@ -1,0 +1,56 @@
+{
+  "group": "vapor_channel",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -26,
+    -8,
+    52,
+    16
+  ],
+  "states": {
+    "gas_a": "gas",
+    "gas_b": "gas"
+  },
+  "chain": true,
+  "order": [
+    "gap",
+    "sealed",
+    "gas",
+    "cool_return"
+  ],
+  "clips": {
+    "idle_gap": {
+      "loop": true
+    },
+    "to_sealed_from_gap": {
+      "loop": false,
+      "next": "idle_sealed"
+    },
+    "idle_sealed": {
+      "loop": true
+    },
+    "to_gas_from_sealed": {
+      "loop": false,
+      "next": "idle_gas"
+    },
+    "idle_gas": {
+      "loop": true
+    },
+    "to_cool_return_from_gas": {
+      "loop": false,
+      "next": "idle_cool_return"
+    },
+    "idle_cool_return": {
+      "loop": true
+    }
+  }
+}

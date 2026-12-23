@@ -1,0 +1,12 @@
+{
+  "group": "roof_dewglass_workroom",
+  "class": "prop",
+  "palette": "master",
+  "cell": [48, 80],
+  "pivot": [24, 48],
+  "flat": true,
+  "flat_reason": "a building piece is anchored at its room-grid corner, where it joins its neighbours; the room places and sorts it",
+  "clips": {
+    "variant": {}
+  }
+}

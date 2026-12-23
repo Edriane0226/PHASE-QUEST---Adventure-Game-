@@ -1,0 +1,36 @@
+{
+  "group": "orchard_fan",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -8,
+    -5,
+    16,
+    10
+  ],
+  "states": {
+    "air_a": "air",
+    "air_b": "air"
+  },
+  "clips": {
+    "idle_off": {
+      "loop": true
+    },
+    "to_air_from_off": {
+      "loop": false,
+      "next": "idle_air",
+      "reverse": true
+    },
+    "idle_air": {
+      "loop": true
+    }
+  }
+}

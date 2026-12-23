@@ -1,0 +1,24 @@
+{
+  "group": "landmark_z2l1",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    192,
+    192
+  ],
+  "pivot": [
+    96,
+    154
+  ],
+  "footprint": [
+    -60,
+    -30,
+    120,
+    60
+  ],
+  "clips": {
+    "idle_standing": {
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"group": "watering_can", "class": "prop", "palette": "vale", "cell": [32, 32], "pivot": [16, 26], "footprint": [-8, -4, 16, 8],
+ "clips": {"idle_empty": {"loop": true}, "idle_half": {"loop": true}, "idle_full": {"loop": true}}}

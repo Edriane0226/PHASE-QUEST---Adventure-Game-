@@ -1,0 +1,2 @@
+{"group": "dome_crank", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-6, -3, 12, 6],
+ "clips": {"idle_closed": {"loop": true}, "idle_turning": {"loop": true}, "idle_open": {"loop": true}}}

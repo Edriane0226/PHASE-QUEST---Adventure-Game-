@@ -1,0 +1,2 @@
+{"group": "hand_pump", "class": "machine", "palette": "vale", "cell": [48, 64], "pivot": [24, 56], "footprint": [-12, -6, 24, 12],
+ "clips": {"idle_idle": {"loop": true}, "idle_pumping": {"loop": true}, "idle_splash": {"loop": true}}}

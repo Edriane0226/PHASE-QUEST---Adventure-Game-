@@ -1,0 +1,60 @@
+{ "frames": [
+   {
+    "filename": "garden_tap 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 112, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 72 },
+    "sourceSize": { "w": 112, "h": 72 },
+    "duration": 1000
+   },
+   {
+    "filename": "garden_tap 1.aseprite",
+    "frame": { "x": 112, "y": 0, "w": 112, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 72 },
+    "sourceSize": { "w": 112, "h": 72 },
+    "duration": 140
+   },
+   {
+    "filename": "garden_tap 2.aseprite",
+    "frame": { "x": 224, "y": 0, "w": 112, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 72 },
+    "sourceSize": { "w": 112, "h": 72 },
+    "duration": 140
+   },
+   {
+    "filename": "garden_tap 3.aseprite",
+    "frame": { "x": 336, "y": 0, "w": 112, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 72 },
+    "sourceSize": { "w": 112, "h": 72 },
+    "duration": 140
+   },
+   {
+    "filename": "garden_tap 4.aseprite",
+    "frame": { "x": 448, "y": 0, "w": 112, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 72 },
+    "sourceSize": { "w": 112, "h": 72 },
+    "duration": 140
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "garden_tap.png",
+  "format": "I8",
+  "size": { "w": 560, "h": 72 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_off", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_running", "from": 1, "to": 4, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

@@ -8,17 +8,13 @@ This record does not assign a new open-source license or certify legacy rights.
 
 Existing procedural UI/puzzle/footstep builders are reused byte-for-byte from
 Scripts/Autoload/audio_manager.gd, called without entering the scene tree.
-Existing device clips retain their source records under tools/art/thermal_v1,
-cryo_v1 and chamber_v1. No device clip is regenerated here.
+Device clips now come from tools/audio/adv07/sfx.mjs (Thermal and Cryo only since
+ADV-14, 18 December 2026). No device clip is made here.
 
-Legacy Music/adventure_theme.wav and Music/zone1_snowy.wav remain unchanged and
-match historical Git blobs exactly. Original local-composition README and
-tools/compose_bgm.py recovered under tools/audio/r3_v1/legacy from commit
-f43dee10fb261a7b65fdea046f27d96fbccf95ed. These are project-authored scores.
-
-Footsteps/wet_step_*.wav remain unchanged and match historical Git blobs.
-Original recording wet_walk_source.mp3, README and preparation builders recovered
-under tools/audio/r3_v1/legacy. README identifies user-supplied
-freesound_community-walk-wet-86710.mp3, with no accompanying license metadata.
-Wet-step release clearance remains pending. Inclusion in a review package is
-not clearance. Source recording is retained outside the runtime export.
+Removed 18 December 2026 at the user's request, as unused: the old music
+(Music/adventure_theme.wav, Music/zone1_snowy.wav, World/r3_v1/music_z2.wav and
+music_z3.wav, replaced by tools/audio/adv07/music.mjs), the old wet footsteps
+(Footsteps/wet_step_*.wav, from a downloaded recording with no licence metadata,
+replaced by Footsteps/original_v1), and the old sources under
+tools/audio/r3_v1/legacy. build.gd no longer makes zone music. Git history keeps
+the files.

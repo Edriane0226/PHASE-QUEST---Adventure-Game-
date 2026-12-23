@@ -1,0 +1,17 @@
+{
+  "group": "pz_wheel",
+  "class": "interface",
+  "palette": "master",
+  "cell": [232, 232],
+  "pivot": [116, 116],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_t0": {},
+    "idle_t1": {},
+    "idle_t2": {},
+    "idle_t3": {},
+    "idle_t4": {},
+    "idle_t5": {}
+  }
+}

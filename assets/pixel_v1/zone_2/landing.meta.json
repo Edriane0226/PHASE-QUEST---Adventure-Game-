@@ -1,0 +1,27 @@
+{
+  "group": "landing",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -26,
+    -13,
+    52,
+    26
+  ],
+  "clips": {
+    "idle_damaged": {
+      "loop": true
+    },
+    "idle_repaired": {
+      "loop": true
+    }
+  }
+}

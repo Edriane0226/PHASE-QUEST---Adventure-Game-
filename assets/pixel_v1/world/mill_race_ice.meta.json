@@ -1,0 +1,56 @@
+{
+  "group": "mill_race_ice",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [
+    160,
+    192
+  ],
+  "pivot": [
+    80,
+    100
+  ],
+  "footprint": [
+    -62,
+    -82,
+    124,
+    164
+  ],
+  "order": [
+    "frozen",
+    "melting_early",
+    "melting_late",
+    "clear"
+  ],
+  "clips": {
+    "idle_frozen": {
+      "loop": true
+    },
+    "to_melting_early_from_frozen": {
+      "loop": false
+    },
+    "idle_melting_early": {
+      "loop": true
+    },
+    "to_melting_late_from_melting_early": {
+      "loop": false
+    },
+    "idle_melting_late": {
+      "loop": true
+    },
+    "to_clear_from_melting_late": {
+      "loop": false
+    },
+    "idle_clear": {
+      "loop": true
+    },
+    "idle_refreezing": {
+      "loop": true
+    },
+    "to_frozen_from_refreezing": {
+      "loop": false
+    }
+  },
+  "flat": true,
+  "flat_reason": "Ice lying in the lower race: anchored at the channel middle, where its station is."
+}

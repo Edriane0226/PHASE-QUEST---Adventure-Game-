@@ -1,7 +1,7 @@
 extends RefCounted
 ## Only native target commits write this bridge. Lessons/visibility never supply receipts.
 const KEY := "world_intro_receipts"
-const PROCESSES := {"melting":["melting"],"freezing":["freezing"],"vaporization":["evaporation","boiling"],"condensation":["condensation"],"sublimation":["sublimation"],"deposition":["deposition"]}
+const PROCESSES := {"melting":["melting"],"freezing":["freezing"],"vaporization":["evaporation","boiling"],"condensation":["condensation"]}
 static func stage(extras: Dictionary, milestone_id: String, process: String, evidence_key: String) -> bool:
 	var raw: Variant=extras.get(KEY,{"version":1,"milestones":{}})
 	if not raw is Dictionary or raw.get("version")!=1 or not raw.get("milestones") is Dictionary:return false

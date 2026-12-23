@@ -1,0 +1,53 @@
+{ "frames": [
+   {
+    "filename": "ferryman_portrait 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 48, "h": 60 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 60 },
+    "sourceSize": { "w": 48, "h": 60 },
+    "duration": 1000
+   },
+   {
+    "filename": "ferryman_portrait 1.aseprite",
+    "frame": { "x": 48, "y": 0, "w": 48, "h": 60 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 60 },
+    "sourceSize": { "w": 48, "h": 60 },
+    "duration": 1000
+   },
+   {
+    "filename": "ferryman_portrait 2.aseprite",
+    "frame": { "x": 96, "y": 0, "w": 48, "h": 60 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 60 },
+    "sourceSize": { "w": 48, "h": 60 },
+    "duration": 1000
+   },
+   {
+    "filename": "ferryman_portrait 3.aseprite",
+    "frame": { "x": 144, "y": 0, "w": 48, "h": 60 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 60 },
+    "sourceSize": { "w": 48, "h": 60 },
+    "duration": 1000
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "ferryman_portrait.png",
+  "format": "I8",
+  "size": { "w": 192, "h": 60 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "variant_neutral", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "variant_explaining", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" },
+   { "name": "variant_happy", "from": 2, "to": 2, "direction": "forward", "color": "#000000ff" },
+   { "name": "variant_cold", "from": 3, "to": 3, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+  "group": "solar_reflector",
+  "class": "prop",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -12,
+    -6,
+    24,
+    12
+  ],
+  "chain": true,
+  "clips": {
+    "idle_orientation_0": {
+      "loop": true
+    },
+    "to_orientation_1_from_orientation_0": {
+      "loop": false,
+      "next": "idle_orientation_1",
+      "reverse": true
+    },
+    "idle_orientation_1": {
+      "loop": true
+    },
+    "to_orientation_2_from_orientation_1": {
+      "loop": false,
+      "next": "idle_orientation_2",
+      "reverse": true
+    },
+    "idle_orientation_2": {
+      "loop": true
+    },
+    "to_orientation_3_from_orientation_2": {
+      "loop": false,
+      "next": "idle_orientation_3",
+      "reverse": true
+    },
+    "idle_orientation_3": {
+      "loop": true
+    }
+  }
+}

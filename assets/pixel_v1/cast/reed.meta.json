@@ -1,0 +1,106 @@
+{
+  "group": "reed",
+  "class": "character",
+  "palette": "cast",
+  "cell": [64, 64],
+  "pivot": [32, 55],
+  "footprint": [-10, -5, 20, 10],
+  "clips": {
+    "idle_south": {
+      "loop": true
+    },
+    "idle_south_east": {
+      "loop": true
+    },
+    "idle_east": {
+      "loop": true
+    },
+    "idle_north_east": {
+      "loop": true
+    },
+    "idle_north": {
+      "loop": true
+    },
+    "idle_north_west": {
+      "loop": true
+    },
+    "idle_west": {
+      "loop": true
+    },
+    "idle_south_west": {
+      "loop": true
+    },
+    "attentive_south": {
+      "loop": true
+    },
+    "attentive_south_east": {
+      "loop": true
+    },
+    "attentive_east": {
+      "loop": true
+    },
+    "attentive_north_east": {
+      "loop": true
+    },
+    "attentive_north": {
+      "loop": true
+    },
+    "attentive_north_west": {
+      "loop": true
+    },
+    "attentive_west": {
+      "loop": true
+    },
+    "attentive_south_west": {
+      "loop": true
+    },
+    "explaining_south": {
+      "loop": true
+    },
+    "explaining_south_east": {
+      "loop": true
+    },
+    "explaining_east": {
+      "loop": true
+    },
+    "explaining_north_east": {
+      "loop": true
+    },
+    "explaining_north": {
+      "loop": true
+    },
+    "explaining_north_west": {
+      "loop": true
+    },
+    "explaining_west": {
+      "loop": true
+    },
+    "explaining_south_west": {
+      "loop": true
+    },
+    "success_south": {
+      "loop": true
+    },
+    "success_south_east": {
+      "loop": true
+    },
+    "success_east": {
+      "loop": true
+    },
+    "success_north_east": {
+      "loop": true
+    },
+    "success_north": {
+      "loop": true
+    },
+    "success_north_west": {
+      "loop": true
+    },
+    "success_west": {
+      "loop": true
+    },
+    "success_south_west": {
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"group": "core_cable", "class": "prop", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-2, -1, 4, 2], "flat": true, "flat_reason": "A cable lying on the floor; it is walked over and has no footprint of its own.", "clips": {"idle_dark": {"loop": true}, "idle_lit": {"loop": true}}}

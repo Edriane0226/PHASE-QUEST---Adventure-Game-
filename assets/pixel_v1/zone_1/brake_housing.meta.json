@@ -1,0 +1,13 @@
+{
+  "group": "brake_housing",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-17, -9, 34, 18],
+  "clips": {
+    "idle_locked": {"loop": true},
+    "to_released_from_locked": {"loop": false, "next": "idle_released", "reverse": true},
+    "idle_released": {"loop": true}
+  }
+}

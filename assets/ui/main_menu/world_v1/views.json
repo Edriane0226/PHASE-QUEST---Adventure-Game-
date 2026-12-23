@@ -36,7 +36,7 @@
 				],
 				"zoom": 0.800000011920929
 			},
-			"label": "Phaseworks Laboratory",
+			"label": "Heat and Particles Laboratory",
 			"painting": "res://assets/ui/main_menu/world_v1/laboratory-painting.png",
 			"relief_sha256": "0c045b3204e5de9ad8fd0c608c0059f7f83d0f12104bfd64cd39e9c0a8d4f6e1",
 			"spoilers": "Exterior only; no live actors, stations, objectives, routes or discovery",
@@ -44,7 +44,7 @@
 			"surface_sha256": "2b6b5a55f93d20429316e7010536106219e2bb60b4b8c1e5df8d113737a2b12b",
 			"terrain_sha256": "8af9872421d98d9f05cd8777bac391e6008a52ff5df5b0e28975e00e4425dc17",
 			"veil": "res://assets/ui/main_menu/r3_v1/laboratory_veil.png",
-			"zone_id": "sublimation_and_deposition"
+			"zone_id": "heat_and_particles"
 		},
 		"vale": {
 			"atmosphere": "res://assets/ui/main_menu/r3_v1/vale_atmosphere.png",

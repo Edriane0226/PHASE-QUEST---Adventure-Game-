@@ -1,0 +1,255 @@
+{ "frames": [
+   {
+    "filename": "solar_still 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 1000
+   },
+   {
+    "filename": "solar_still 1.aseprite",
+    "frame": { "x": 176, "y": 0, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 2.aseprite",
+    "frame": { "x": 352, "y": 0, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 3.aseprite",
+    "frame": { "x": 528, "y": 0, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 4.aseprite",
+    "frame": { "x": 704, "y": 0, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 5.aseprite",
+    "frame": { "x": 880, "y": 0, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 180
+   },
+   {
+    "filename": "solar_still 6.aseprite",
+    "frame": { "x": 1056, "y": 0, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 180
+   },
+   {
+    "filename": "solar_still 7.aseprite",
+    "frame": { "x": 1232, "y": 0, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 180
+   },
+   {
+    "filename": "solar_still 8.aseprite",
+    "frame": { "x": 0, "y": 136, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 180
+   },
+   {
+    "filename": "solar_still 9.aseprite",
+    "frame": { "x": 176, "y": 136, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 10.aseprite",
+    "frame": { "x": 352, "y": 136, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 11.aseprite",
+    "frame": { "x": 528, "y": 136, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 12.aseprite",
+    "frame": { "x": 704, "y": 136, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 13.aseprite",
+    "frame": { "x": 880, "y": 136, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 1000
+   },
+   {
+    "filename": "solar_still 14.aseprite",
+    "frame": { "x": 1056, "y": 136, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 15.aseprite",
+    "frame": { "x": 1232, "y": 136, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 16.aseprite",
+    "frame": { "x": 0, "y": 272, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 17.aseprite",
+    "frame": { "x": 176, "y": 272, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 18.aseprite",
+    "frame": { "x": 352, "y": 272, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 19.aseprite",
+    "frame": { "x": 528, "y": 272, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 20.aseprite",
+    "frame": { "x": 704, "y": 272, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 21.aseprite",
+    "frame": { "x": 880, "y": 272, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 150
+   },
+   {
+    "filename": "solar_still 22.aseprite",
+    "frame": { "x": 1056, "y": 272, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 130
+   },
+   {
+    "filename": "solar_still 23.aseprite",
+    "frame": { "x": 1232, "y": 272, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 130
+   },
+   {
+    "filename": "solar_still 24.aseprite",
+    "frame": { "x": 0, "y": 408, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 130
+   },
+   {
+    "filename": "solar_still 25.aseprite",
+    "frame": { "x": 176, "y": 408, "w": 176, "h": 136 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 136 },
+    "sourceSize": { "w": 176, "h": 136 },
+    "duration": 130
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "solar_still.png",
+  "format": "I8",
+  "size": { "w": 1408, "h": 544 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_still", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_still_wet", "from": 1, "to": 4, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_steaming", "from": 5, "to": 8, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_steaming_wet", "from": 9, "to": 12, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_cold", "from": 13, "to": 13, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_cold_wet", "from": 14, "to": 17, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_drops", "from": 18, "to": 21, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_running", "from": 22, "to": 25, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{ "frames": [
+   {
+    "filename": "boat_assembly_shadow 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 192, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 160 },
+    "sourceSize": { "w": 192, "h": 160 },
+    "duration": 250
+   },
+   {
+    "filename": "boat_assembly_shadow 1.aseprite",
+    "frame": { "x": 192, "y": 0, "w": 192, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 160 },
+    "sourceSize": { "w": 192, "h": 160 },
+    "duration": 250
+   },
+   {
+    "filename": "boat_assembly_shadow 2.aseprite",
+    "frame": { "x": 384, "y": 0, "w": 192, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 160 },
+    "sourceSize": { "w": 192, "h": 160 },
+    "duration": 250
+   },
+   {
+    "filename": "boat_assembly_shadow 3.aseprite",
+    "frame": { "x": 576, "y": 0, "w": 192, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 160 },
+    "sourceSize": { "w": 192, "h": 160 },
+    "duration": 250
+   },
+   {
+    "filename": "boat_assembly_shadow 4.aseprite",
+    "frame": { "x": 768, "y": 0, "w": 192, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 160 },
+    "sourceSize": { "w": 192, "h": 160 },
+    "duration": 250
+   },
+   {
+    "filename": "boat_assembly_shadow 5.aseprite",
+    "frame": { "x": 960, "y": 0, "w": 192, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 160 },
+    "sourceSize": { "w": 192, "h": 160 },
+    "duration": 250
+   },
+   {
+    "filename": "boat_assembly_shadow 6.aseprite",
+    "frame": { "x": 1152, "y": 0, "w": 192, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 160 },
+    "sourceSize": { "w": 192, "h": 160 },
+    "duration": 250
+   },
+   {
+    "filename": "boat_assembly_shadow 7.aseprite",
+    "frame": { "x": 1344, "y": 0, "w": 192, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 160 },
+    "sourceSize": { "w": 192, "h": 160 },
+    "duration": 250
+   },
+   {
+    "filename": "boat_assembly_shadow 8.aseprite",
+    "frame": { "x": 0, "y": 160, "w": 192, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 160 },
+    "sourceSize": { "w": 192, "h": 160 },
+    "duration": 250
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "boat_assembly_shadow.png",
+  "format": "I8",
+  "size": { "w": 1536, "h": 320 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_empty", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_liquid", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_solid", "from": 2, "to": 2, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_hull", "from": 3, "to": 3, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_rigged", "from": 4, "to": 4, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_melting", "from": 5, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_released", "from": 6, "to": 6, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_test", "from": 7, "to": 7, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_launched", "from": 8, "to": 8, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

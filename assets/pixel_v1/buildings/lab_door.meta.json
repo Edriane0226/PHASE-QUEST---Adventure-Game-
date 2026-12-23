@@ -1,0 +1,16 @@
+{
+  "group": "lab_door",
+  "class": "prop",
+  "palette": "master",
+  "cell": [96, 100],
+  "pivot": [90, 66],
+  "flat": true,
+  "flat_reason": "a building piece is anchored at its room-grid corner, where it joins its neighbours; the room places and sorts it",
+  "clips": {
+    "idle_closed": {},
+    "to_open_from_closed": {
+      "reverse": true
+    },
+    "idle_open": {}
+  }
+}

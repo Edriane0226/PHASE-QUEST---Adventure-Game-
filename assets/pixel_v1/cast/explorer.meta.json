@@ -1,0 +1,454 @@
+{
+  "group": "explorer",
+  "class": "character",
+  "palette": "cast",
+  "cell": [64, 64],
+  "pivot": [32, 55],
+  "footprint": [-10, -5, 20, 10],
+  "walk_cycle_distance": 24,
+  "run_cycle_distance": 36,
+  "sockets": {
+    "lift_south": { "hand": [[32, 46], [32, 33], [32, 23], [32, 12]] },
+    "lift_south_east": { "hand": [[31, 46], [31, 34], [30, 24], [30, 13]] },
+    "lift_east": { "hand": [[33, 47], [35, 38], [35, 24], [35, 13]] },
+    "lift_north_east": { "hand": [[31, 46], [31, 34], [30, 24], [30, 13]] },
+    "lift_north": { "hand": [[32, 46], [32, 33], [32, 23], [32, 12]] },
+    "lift_north_west": { "hand": [[32, 46], [32, 34], [33, 24], [33, 13]] },
+    "lift_west": { "hand": [[30, 47], [29, 38], [29, 24], [29, 13]] },
+    "lift_south_west": { "hand": [[32, 46], [32, 34], [33, 24], [33, 13]] },
+    "place_south": { "hand": [[32, 23], [32, 33], [32, 46], [32, 36]] },
+    "place_south_east": { "hand": [[30, 24], [31, 34], [31, 46], [31, 36]] },
+    "place_east": { "hand": [[35, 24], [35, 38], [33, 47], [35, 41]] },
+    "place_north_east": { "hand": [[30, 24], [31, 34], [31, 46], [31, 36]] },
+    "place_north": { "hand": [[32, 23], [32, 33], [32, 46], [32, 36]] },
+    "place_north_west": { "hand": [[33, 24], [32, 34], [32, 46], [32, 36]] },
+    "place_west": { "hand": [[29, 24], [29, 38], [30, 47], [29, 41]] },
+    "place_south_west": { "hand": [[33, 24], [32, 34], [32, 46], [32, 36]] },
+    "operate_south": { "hand": [[32, 32], [32, 33], [32, 32], [32, 33]] },
+    "operate_south_east": { "hand": [[31, 33], [31, 34], [31, 33], [31, 34]] },
+    "operate_east": { "hand": [[35, 35], [35, 39], [35, 35], [35, 39]] },
+    "operate_north_east": { "hand": [[31, 33], [31, 34], [31, 33], [31, 34]] },
+    "operate_north": { "hand": [[32, 32], [32, 33], [32, 32], [32, 33]] },
+    "operate_north_west": { "hand": [[32, 33], [32, 34], [32, 33], [32, 34]] },
+    "operate_west": { "hand": [[29, 35], [29, 39], [29, 35], [29, 39]] },
+    "operate_south_west": { "hand": [[32, 33], [32, 34], [32, 33], [32, 34]] },
+    "carry_idle_south": { "hand": [[32, 12], [32, 12], [32, 11], [32, 11]] },
+    "carry_idle_south_east": { "hand": [[30, 13], [30, 13], [30, 12], [30, 12]] },
+    "carry_idle_east": { "hand": [[35, 13], [35, 13], [35, 12], [35, 12]] },
+    "carry_idle_north_east": { "hand": [[30, 13], [30, 13], [30, 12], [30, 12]] },
+    "carry_idle_north": { "hand": [[32, 12], [32, 12], [32, 11], [32, 11]] },
+    "carry_idle_north_west": { "hand": [[33, 13], [33, 13], [33, 12], [33, 12]] },
+    "carry_idle_west": { "hand": [[29, 13], [29, 13], [29, 12], [29, 12]] },
+    "carry_idle_south_west": { "hand": [[33, 13], [33, 13], [33, 12], [33, 12]] },
+    "carry_walk_south": { "hand": [[32, 13], [32, 12], [32, 12], [32, 13], [32, 12], [32, 12]] },
+    "carry_walk_south_east": { "hand": [[30, 14], [30, 13], [30, 13], [30, 14], [30, 13], [30, 13]] },
+    "carry_walk_east": { "hand": [[35, 14], [35, 13], [35, 13], [35, 14], [35, 13], [35, 13]] },
+    "carry_walk_north_east": { "hand": [[30, 14], [30, 13], [30, 13], [30, 14], [30, 13], [30, 13]] },
+    "carry_walk_north": { "hand": [[32, 13], [32, 12], [32, 12], [32, 13], [32, 12], [32, 12]] },
+    "carry_walk_north_west": { "hand": [[33, 14], [33, 13], [33, 13], [33, 14], [33, 13], [33, 13]] },
+    "carry_walk_west": { "hand": [[29, 14], [29, 13], [29, 13], [29, 14], [29, 13], [29, 13]] },
+    "carry_walk_south_west": { "hand": [[33, 14], [33, 13], [33, 13], [33, 14], [33, 13], [33, 13]] },
+    "aim_south": { "muzzle": [null, null, [31, 36], [31, 35]] },
+    "aim_south_east": { "muzzle": [null, null, [39, 36], [39, 35]] },
+    "aim_east": { "muzzle": [null, null, [43, 38], [43, 37]] },
+    "aim_north_east": { "muzzle": [null, null, [39, 34], [39, 33]] },
+    "aim_north": { "muzzle": [null, null, [31, 33], [31, 32]] },
+    "aim_north_west": { "muzzle": [null, null, [24, 34], [24, 33]] },
+    "aim_west": { "muzzle": [null, null, [20, 38], [20, 37]] },
+    "aim_south_west": { "muzzle": [null, null, [24, 36], [24, 35]] },
+    "fire_south": { "muzzle": [[31, 36], [31, 35], [31, 35]] },
+    "fire_south_east": { "muzzle": [[39, 36], [39, 35], [39, 35]] },
+    "fire_east": { "muzzle": [[43, 38], [43, 37], [43, 37]] },
+    "fire_north_east": { "muzzle": [[39, 34], [39, 33], [39, 33]] },
+    "fire_north": { "muzzle": [[31, 33], [31, 32], [31, 32]] },
+    "fire_north_west": { "muzzle": [[24, 34], [24, 33], [24, 33]] },
+    "fire_west": { "muzzle": [[20, 38], [20, 37], [20, 37]] },
+    "fire_south_west": { "muzzle": [[24, 36], [24, 35], [24, 35]] },
+    "holster_south": { "muzzle": [[31, 36], null, null, null] },
+    "holster_south_east": { "muzzle": [[39, 36], null, null, null] },
+    "holster_east": { "muzzle": [[43, 38], null, null, null] },
+    "holster_north_east": { "muzzle": [[39, 34], null, null, null] },
+    "holster_north": { "muzzle": [[31, 33], null, null, null] },
+    "holster_north_west": { "muzzle": [[24, 34], null, null, null] },
+    "holster_west": { "muzzle": [[20, 38], null, null, null] },
+    "holster_south_west": { "muzzle": [[24, 36], null, null, null] },
+    "aim_walk_south": { "muzzle": [[31, 36], [31, 35], [31, 35], [31, 36], [31, 35], [31, 35]] },
+    "aim_walk_south_east": { "muzzle": [[39, 36], [39, 35], [39, 35], [39, 36], [39, 35], [39, 35]] },
+    "aim_walk_east": { "muzzle": [[43, 38], [43, 37], [43, 37], [43, 38], [43, 37], [43, 37]] },
+    "aim_walk_north_east": { "muzzle": [[39, 34], [39, 33], [39, 33], [39, 34], [39, 33], [39, 33]] },
+    "aim_walk_north": { "muzzle": [[31, 33], [31, 32], [31, 32], [31, 33], [31, 32], [31, 32]] },
+    "aim_walk_north_west": { "muzzle": [[24, 34], [24, 33], [24, 33], [24, 34], [24, 33], [24, 33]] },
+    "aim_walk_west": { "muzzle": [[20, 38], [20, 37], [20, 37], [20, 38], [20, 37], [20, 37]] },
+    "aim_walk_south_west": { "muzzle": [[24, 36], [24, 35], [24, 35], [24, 36], [24, 35], [24, 35]] },
+    "fire_walk_south": { "muzzle": [[31, 36], [31, 35], [31, 35], [31, 36], [31, 35], [31, 35]] },
+    "fire_walk_south_east": { "muzzle": [[39, 36], [39, 35], [39, 35], [39, 36], [39, 35], [39, 35]] },
+    "fire_walk_east": { "muzzle": [[43, 38], [43, 37], [43, 37], [43, 38], [43, 37], [43, 37]] },
+    "fire_walk_north_east": { "muzzle": [[39, 34], [39, 33], [39, 33], [39, 34], [39, 33], [39, 33]] },
+    "fire_walk_north": { "muzzle": [[31, 33], [31, 32], [31, 32], [31, 33], [31, 32], [31, 32]] },
+    "fire_walk_north_west": { "muzzle": [[24, 34], [24, 33], [24, 33], [24, 34], [24, 33], [24, 33]] },
+    "fire_walk_west": { "muzzle": [[20, 38], [20, 37], [20, 37], [20, 38], [20, 37], [20, 37]] },
+    "fire_walk_south_west": { "muzzle": [[24, 36], [24, 35], [24, 35], [24, 36], [24, 35], [24, 35]] }
+  },
+  "clips": {
+    "idle_south": {
+      "loop": true
+    },
+    "idle_south_east": {
+      "loop": true
+    },
+    "idle_east": {
+      "loop": true
+    },
+    "idle_north_east": {
+      "loop": true
+    },
+    "idle_north": {
+      "loop": true
+    },
+    "idle_north_west": {
+      "loop": true
+    },
+    "idle_west": {
+      "loop": true
+    },
+    "idle_south_west": {
+      "loop": true
+    },
+    "walk_south": {
+      "loop": true
+    },
+    "walk_south_east": {
+      "loop": true
+    },
+    "walk_east": {
+      "loop": true
+    },
+    "walk_north_east": {
+      "loop": true
+    },
+    "walk_north": {
+      "loop": true
+    },
+    "walk_north_west": {
+      "loop": true
+    },
+    "walk_west": {
+      "loop": true
+    },
+    "walk_south_west": {
+      "loop": true
+    },
+    "run_south": {
+      "loop": true
+    },
+    "run_south_east": {
+      "loop": true
+    },
+    "run_east": {
+      "loop": true
+    },
+    "run_north_east": {
+      "loop": true
+    },
+    "run_north": {
+      "loop": true
+    },
+    "run_north_west": {
+      "loop": true
+    },
+    "run_west": {
+      "loop": true
+    },
+    "run_south_west": {
+      "loop": true
+    },
+    "jump_south": {
+      "loop": false
+    },
+    "jump_south_east": {
+      "loop": false
+    },
+    "jump_east": {
+      "loop": false
+    },
+    "jump_north_east": {
+      "loop": false
+    },
+    "jump_north": {
+      "loop": false
+    },
+    "jump_north_west": {
+      "loop": false
+    },
+    "jump_west": {
+      "loop": false
+    },
+    "jump_south_west": {
+      "loop": false
+    },
+    "lift_south": {
+      "loop": false
+    },
+    "lift_south_east": {
+      "loop": false
+    },
+    "lift_east": {
+      "loop": false
+    },
+    "lift_north_east": {
+      "loop": false
+    },
+    "lift_north": {
+      "loop": false
+    },
+    "lift_north_west": {
+      "loop": false
+    },
+    "lift_west": {
+      "loop": false
+    },
+    "lift_south_west": {
+      "loop": false
+    },
+    "place_south": {
+      "loop": false
+    },
+    "place_south_east": {
+      "loop": false
+    },
+    "place_east": {
+      "loop": false
+    },
+    "place_north_east": {
+      "loop": false
+    },
+    "place_north": {
+      "loop": false
+    },
+    "place_north_west": {
+      "loop": false
+    },
+    "place_west": {
+      "loop": false
+    },
+    "place_south_west": {
+      "loop": false
+    },
+    "operate_south": {
+      "loop": true
+    },
+    "operate_south_east": {
+      "loop": true
+    },
+    "operate_east": {
+      "loop": true
+    },
+    "operate_north_east": {
+      "loop": true
+    },
+    "operate_north": {
+      "loop": true
+    },
+    "operate_north_west": {
+      "loop": true
+    },
+    "operate_west": {
+      "loop": true
+    },
+    "operate_south_west": {
+      "loop": true
+    },
+    "touch_south": {
+      "loop": false
+    },
+    "touch_south_east": {
+      "loop": false
+    },
+    "touch_east": {
+      "loop": false
+    },
+    "touch_north_east": {
+      "loop": false
+    },
+    "touch_north": {
+      "loop": false
+    },
+    "touch_north_west": {
+      "loop": false
+    },
+    "touch_west": {
+      "loop": false
+    },
+    "touch_south_west": {
+      "loop": false
+    },
+    "carry_idle_south": {
+      "loop": true
+    },
+    "carry_idle_south_east": {
+      "loop": true
+    },
+    "carry_idle_east": {
+      "loop": true
+    },
+    "carry_idle_north_east": {
+      "loop": true
+    },
+    "carry_idle_north": {
+      "loop": true
+    },
+    "carry_idle_north_west": {
+      "loop": true
+    },
+    "carry_idle_west": {
+      "loop": true
+    },
+    "carry_idle_south_west": {
+      "loop": true
+    },
+    "carry_walk_south": {
+      "loop": true
+    },
+    "carry_walk_south_east": {
+      "loop": true
+    },
+    "carry_walk_east": {
+      "loop": true
+    },
+    "carry_walk_north_east": {
+      "loop": true
+    },
+    "carry_walk_north": {
+      "loop": true
+    },
+    "carry_walk_north_west": {
+      "loop": true
+    },
+    "carry_walk_west": {
+      "loop": true
+    },
+    "carry_walk_south_west": {
+      "loop": true
+    },
+    "aim_south": {
+      "loop": false
+    },
+    "aim_south_east": {
+      "loop": false
+    },
+    "aim_east": {
+      "loop": false
+    },
+    "aim_north_east": {
+      "loop": false
+    },
+    "aim_north": {
+      "loop": false
+    },
+    "aim_north_west": {
+      "loop": false
+    },
+    "aim_west": {
+      "loop": false
+    },
+    "aim_south_west": {
+      "loop": false
+    },
+    "fire_south": {
+      "loop": true
+    },
+    "fire_south_east": {
+      "loop": true
+    },
+    "fire_east": {
+      "loop": true
+    },
+    "fire_north_east": {
+      "loop": true
+    },
+    "fire_north": {
+      "loop": true
+    },
+    "fire_north_west": {
+      "loop": true
+    },
+    "fire_west": {
+      "loop": true
+    },
+    "fire_south_west": {
+      "loop": true
+    },
+    "holster_south": {
+      "loop": false
+    },
+    "holster_south_east": {
+      "loop": false
+    },
+    "holster_east": {
+      "loop": false
+    },
+    "holster_north_east": {
+      "loop": false
+    },
+    "holster_north": {
+      "loop": false
+    },
+    "holster_north_west": {
+      "loop": false
+    },
+    "holster_west": {
+      "loop": false
+    },
+    "holster_south_west": {
+      "loop": false
+    },
+    "aim_walk_south": {
+      "loop": true
+    },
+    "aim_walk_south_east": {
+      "loop": true
+    },
+    "aim_walk_east": {
+      "loop": true
+    },
+    "aim_walk_north_east": {
+      "loop": true
+    },
+    "aim_walk_north": {
+      "loop": true
+    },
+    "aim_walk_north_west": {
+      "loop": true
+    },
+    "aim_walk_west": {
+      "loop": true
+    },
+    "aim_walk_south_west": {
+      "loop": true
+    },
+    "fire_walk_south": {
+      "loop": true
+    },
+    "fire_walk_south_east": {
+      "loop": true
+    },
+    "fire_walk_east": {
+      "loop": true
+    },
+    "fire_walk_north_east": {
+      "loop": true
+    },
+    "fire_walk_north": {
+      "loop": true
+    },
+    "fire_walk_north_west": {
+      "loop": true
+    },
+    "fire_walk_west": {
+      "loop": true
+    },
+    "fire_walk_south_west": {
+      "loop": true
+    }
+  }
+}

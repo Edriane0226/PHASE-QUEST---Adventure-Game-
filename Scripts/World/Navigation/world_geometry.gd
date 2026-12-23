@@ -42,5 +42,11 @@ func standable(point: Vector2,cargo:=false,landing:=false,permission:=true) -> b
 		if m.blocked_box(box,11,path):return false
 	for record in room_solids:
 		if not is_instance_valid(record.owner) or not record.owner.is_inside_tree() or record.owner.is_queued_for_deletion():continue
+		# PERF-01: a wall whose bounds miss the box cannot overlap it; bounds are kept on the record (walls never move).
+		if not record.has("bounds"):
+			var wall: PackedVector2Array=record.polygon;var bounds:=Rect2(wall[0],Vector2.ZERO)
+			for corner in wall:bounds=bounds.expand(corner)
+			record.bounds=bounds
+		if not record.bounds.intersects(box,true):continue
 		if not Geometry2D.intersect_polygons(PackedVector2Array([box.position,Vector2(box.end.x,box.position.y),box.end,Vector2(box.position.x,box.end.y)]),record.polygon).is_empty():return false
 	return true

@@ -1,0 +1,11 @@
+{
+  "group": "log",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-25, -10, 50, 20],
+  "clips": {
+    "idle": {"loop": true}
+  }
+}

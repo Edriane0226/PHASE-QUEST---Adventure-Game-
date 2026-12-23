@@ -3,7 +3,7 @@ func guide_entry(topic: String) -> Dictionary:
 	var entry := super.guide_entry(topic)
 	if topic == "melting" and entry.get("zone") == "melting_and_freezing" and entry.get("level") == 1 and level.has_method("device_first_task"):
 		entry = entry.duplicate(true)
-		entry.instructions = "Select Thermal at the top of the dial. Face nearby first ice with a clear path; hold Fire to add heat. Release to stop. Solid ice melts into liquid water."
+		entry.instructions = "Select Thermal at the top of the dial. Face nearby first ice with a clear path; push the Fire stick toward it, past its ring, to add heat. Let go to stop. Solid ice melts into liquid water."
 	return entry
 
 func _object_topic(id: String) -> String:

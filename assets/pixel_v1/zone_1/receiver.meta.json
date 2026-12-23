@@ -1,0 +1,32 @@
+{
+  "group": "receiver",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -24,
+    -12,
+    48,
+    24
+  ],
+  "clips": {
+    "idle_off": {
+      "loop": true
+    },
+    "to_on_from_off": {
+      "loop": false,
+      "next": "idle_on",
+      "reverse": true
+    },
+    "idle_on": {
+      "loop": true
+    }
+  }
+}

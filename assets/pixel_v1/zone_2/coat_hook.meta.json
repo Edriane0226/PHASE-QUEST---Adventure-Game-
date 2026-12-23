@@ -1,0 +1,2 @@
+{"group": "coat_hook", "class": "prop", "palette": "vale", "cell": [32, 64], "pivot": [16, 56], "footprint": [-4, -2, 8, 4],
+ "clips": {"idle": {"loop": true}}}

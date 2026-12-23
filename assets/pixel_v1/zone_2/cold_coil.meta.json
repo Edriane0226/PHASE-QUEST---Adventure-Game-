@@ -1,0 +1,2 @@
+{"group": "cold_coil", "class": "machine", "palette": "vale", "cell": [96, 80], "pivot": [48, 60], "footprint": [-28, -14, 56, 28],
+ "clips": {"idle_idle": {"loop": true}, "idle_dripping": {"loop": true}, "idle_warm": {"loop": true}}}

@@ -1,0 +1,70 @@
+{ "frames": [
+   {
+    "filename": "plant_bed 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 96, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 72 },
+    "sourceSize": { "w": 96, "h": 72 },
+    "duration": 1000
+   },
+   {
+    "filename": "plant_bed 1.aseprite",
+    "frame": { "x": 96, "y": 0, "w": 96, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 72 },
+    "sourceSize": { "w": 96, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "plant_bed 2.aseprite",
+    "frame": { "x": 192, "y": 0, "w": 96, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 72 },
+    "sourceSize": { "w": 96, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "plant_bed 3.aseprite",
+    "frame": { "x": 288, "y": 0, "w": 96, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 72 },
+    "sourceSize": { "w": 96, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "plant_bed 4.aseprite",
+    "frame": { "x": 384, "y": 0, "w": 96, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 72 },
+    "sourceSize": { "w": 96, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "plant_bed 5.aseprite",
+    "frame": { "x": 480, "y": 0, "w": 96, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 72 },
+    "sourceSize": { "w": 96, "h": 72 },
+    "duration": 1000
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "plant_bed.png",
+  "format": "I8",
+  "size": { "w": 576, "h": 72 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_dry", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_watered_from_dry", "from": 1, "to": 4, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_watered", "from": 5, "to": 5, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

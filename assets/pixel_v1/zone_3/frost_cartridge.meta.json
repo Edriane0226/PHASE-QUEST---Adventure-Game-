@@ -1,0 +1,1 @@
+{"group": "frost_cartridge", "class": "prop", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-4, -2, 8, 4], "clips": {"idle_liquid": {"loop": true}, "idle_freezing1": {"loop": true}, "idle_freezing2": {"loop": true}, "idle_frozen": {"loop": true}, "idle_held_liquid": {"loop": true}, "idle_held_frozen": {"loop": true}}}

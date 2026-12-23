@@ -1,0 +1,53 @@
+{
+  "group": "barrier_fan",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [
+    160,
+    144
+  ],
+  "pivot": [
+    80,
+    124
+  ],
+  "footprint": [
+    -50,
+    -45,
+    100,
+    90
+  ],
+  "chain": true,
+  "clips": {
+    "idle_solid": {
+      "loop": true
+    },
+    "to_melting_early_from_solid": {
+      "loop": false,
+      "next": "idle_melting_early"
+    },
+    "idle_melting_early": {
+      "loop": true
+    },
+    "to_melting_late_from_melting_early": {
+      "loop": false,
+      "next": "idle_melting_late"
+    },
+    "idle_melting_late": {
+      "loop": true
+    },
+    "to_liquid_from_melting_late": {
+      "loop": false,
+      "next": "idle_liquid"
+    },
+    "idle_liquid": {
+      "loop": true
+    },
+    "to_cleared_from_liquid": {
+      "loop": false,
+      "next": "idle_cleared"
+    },
+    "idle_cleared": {
+      "loop": true
+    }
+  }
+}

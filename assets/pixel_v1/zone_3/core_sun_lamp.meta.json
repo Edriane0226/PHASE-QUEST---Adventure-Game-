@@ -1,0 +1,1 @@
+{"group": "core_sun_lamp", "class": "machine", "palette": "laboratory", "cell": [256, 224], "pivot": [128, 102], "footprint": [-14, -7, 28, 14], "clips": {"idle_dark": {"loop": true}, "idle_flicker": {"loop": true}, "idle_lit": {"loop": true}}}

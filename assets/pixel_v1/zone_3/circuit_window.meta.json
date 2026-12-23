@@ -1,0 +1,3 @@
+{"group": "circuit_window", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-12, -6, 24, 12],
+ "clips": {"idle_clear": {"loop": true}, "idle_frost1": {"loop": true}, "idle_frost2": {"loop": true}, "idle_frost": {"loop": true},
+  "idle_lit": {"loop": true}, "idle_dew": {"loop": true}, "idle_shrink1": {"loop": true}, "idle_shrink2": {"loop": true}, "idle_running": {"loop": true}, "idle_ice": {"loop": true}}}

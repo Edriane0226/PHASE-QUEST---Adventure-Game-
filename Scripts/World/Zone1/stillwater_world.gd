@@ -1,268 +1,310 @@
 extends "res://Scripts/World/Learning/subregion_adapter.gd"
-## Z1L3 only. Shared input, native targets, transactional learning and world saves.
+## Z1L3 Stillwater Crossing (ADV-04, 5 December 2026, from adv-09/puzzles.md). Lower the dam gate so the pool stands
+## still, then freeze the still pool to walk across. Moving water carries thin ice away; the ice melts back.
+## Saved: dam/gate (up, down), dam/pool (flowing, still, frozen), crossed, predicted. Record stillwater_version 2.
 const PARTS=preload("res://Scripts/World/Zone1/stillwater_assembly.gd")
 const RECORD="stillwater_version"
+const VERSION:=2
+const CROSSING=preload("res://Scripts/World/Zone1/stillwater_crossing.gd")
+const NOTE_SECONDS:=4.0
+const SKIN_EVERY:=0.35
+## Free help in three steps. The full steps stay in the lesson text.
+const NUDGES:={
+	"gate":"Look at the pool. Where does its water go?",
+	"freeze":"The pool is still now. What must leave the water?",
+	"cross":"The ice holds. Walk across to the islet.",
+	"done":"You made the crossing. The gates are open."}
+const PRINCIPLE:="Moving water keeps carrying thin ice away. Water that stands still can freeze. Cryo takes heat out of the water."
+const MOVING:="Thin ice forms, and the moving water carries it away."
+const MOVING_PROFESSOR:="Scaldwell: \"Moving water carries the thin ice away. Can you make it hold still?\""
+const PREDICTION:="If the still water loses its heat, what will it become?"
+const PREDICTIONS:={
+	"stillwater_predict_ice":"Let's see. Take the heat out of the still water and watch.",
+	"stillwater_predict_steam":"Steam comes when water gains heat. Here the water loses heat. Let's see what that does.",
+	"stillwater_predict_nothing":"Let's see whether losing heat changes it. Take the heat out of the still water and watch."}
 var points: Dictionary={}
 var markers: Dictionary={}
-var pits: Array=[]
-var _original_floors: Array=[]
-var _pit_art: Array=[]
+var crossing: Node
 var _reservation_art: Array=[]
-var _supports: Dictionary={}
+var _note:=0.0
+var _help_stage:=""
+var _help_step:=0
 var _retry:=0.0
 var _question_attempt:=""
 var _fall_recovery:=false
 var _death_saved:=false
 var _at_contact:=false
+var _skin_clock:=0.0
+var _warned:=false
+var _heard: Dictionary={}
+var _heard_attempt:=""
+
 func bind_crossing(host: Node2D) -> bool:
 	var owner=host.chunks.get("Z1L3.shell")
 	if owner==null or get_parent()!=owner:return false
 	for station in host.models[0].data.stations:
 		if station.subregion=="Z1L3":points[station.id.get_slice(".",1)]=host.models[0].v(station.ground_xy)
-	# Measured flat module footprints within the existing 260x220 reservations.
-	points.court1+=Vector2(-8,-32);points.court2+=Vector2(0,16);points.court3+=Vector2(-24,-24)
-	var okay:=bind(host,owner,PARTS.definition(points))
+	var layout:=points.duplicate();layout.origin=owner.ground_origin
+	points.wheel=PARTS.wheel_at(points);points.pool=PARTS.pool_at(points)
+	var okay:=bind(host,owner,PARTS.definition(layout))
 	if not okay:return false
 	chunk.checkpoint_provider=self
-	for key in ["first/tray","supply/water","crossing/left","crossing/right","crossing/shutter"]:
-		var label:=Label.new();label.name="State";label.position=Vector2(-45,7);label.size=Vector2(90,20);label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;label.add_theme_font_size_override("font_size",10);label.add_theme_color_override("font_color",Color("f2f5e4"));label.add_theme_color_override("font_outline_color",Color("223c43"));label.add_theme_constant_override("outline_size",3);component(key).visuals.add_child(label)
-	for id in ["professor","exit"]:_marker(id,points[id])
+	# The kit sprites only hold the places. The pictures are the crossing's pixel sheets.
+	for key in ["dam/gate","dam/pool"]:
+		var artwork=component(key).visuals.get_node_or_null("Artwork")
+		if artwork:artwork.visible=false
+	for id in ["professor","exit","wheel"]:_marker(id,points[id])
 	_marker("question",points.professor+Vector2(65,20))
-	for pair in [["valve","supply/valve"],["heater","crossing/shutter"],["latch","crossing/latch"]]:_marker(pair[0],component(pair[1]).position)
-	# Replace only the three reservation sprites with independent production modules.
 	for art in host.props:
 		if str(art.name).begins_with("Z1L3.court") or str(art.name).begins_with("Z1L3_court"):_reservation_art.append(art);art.hide()
-	# Cut real unsupported water gaps from every overlapping floor, including dry
-	# mainland below the tray. No liquid/empty tray is a valid landing.
-	_original_floors=host.models[0].floors.filter(func(record):return record.region=="Z1L3")
-	for id in ["court1","court3"]:
-		var at: Vector2=points[id];var half:=Vector2(70,35) if id=="court1" else Vector2(96,48)
-		var local:=PackedVector2Array([Vector2(-half.x,0),Vector2(0,-half.y),Vector2(half.x,0),Vector2(0,half.y)])
-		var poly:=PackedVector2Array()
-		for point in local:poly.append(at+point)
-		pits.append(poly)
-		var anchor=preload("res://Scripts/World/Runtime/grounded_visual.gd").new();anchor.position=at;anchor.elevation=float(host.raised_surface(at).get("height",0));anchor.z_index=-1;host.district_art_parent(owner).add_child(anchor)
-		var water:=Polygon2D.new();water.name="Water";water.polygon=local;water.color=Color("406e82");anchor.visuals.add_child(water)
-		if id=="court3":
-			for side in ["left","right"]:
-				var box:=Rect2(Vector2(-96,-35) if side=="left" else Vector2(16,-35),Vector2(80,70))
-				for polygon in Geometry2D.intersect_polygons(local,host.models[0].rect_poly(box)):
-					var ice:=Polygon2D.new();ice.polygon=polygon;ice.color=Color("b2dce5");ice.set_meta("tray_side",side);ice.hide();anchor.visuals.add_child(ice)
-		var rim:=Line2D.new();rim.points=local;rim.closed=true;rim.width=3;rim.default_color=Color("829b9b");anchor.visuals.add_child(rim);_pit_art.append(anchor)
-	var clipped: Array=[]
-	for floor_record in host.models[0].floors:
-		if floor_record.region!="Z1L3":
-			clipped.append(floor_record)
-			continue
-		var fragments: Array=[floor_record.polygon]
-		for pit in pits:
-			var next: Array=[]
-			for fragment in fragments:next.append_array(_cut_convex(fragment,pit))
-			fragments=next
-		for fragment in fragments:
-			var record: Dictionary=floor_record.duplicate(true);record.polygon=fragment;clipped.append(record)
-	_reindex_floors(clipped)
-	world.player.landed.connect(_landed);world.panels.intent_requested.connect(_question_intent)
+	crossing=CROSSING.new();crossing.name="StillPool";add_child(crossing);crossing.install(host,owner,points)
+	world.panels.intent_requested.connect(_question_intent)
 	present();return true
-func _cut_convex(polygon: PackedVector2Array,cut: PackedVector2Array) -> Array:
-	# The diamond's bounding box partitions into four axis-aligned outside bands
-	# and four corner triangles. Keep large banks intact: triangulating an entire
-	# mainland introduces long numeric seams in the full-foot support union.
-	if Geometry2D.intersect_polygons(polygon,cut).is_empty():return [polygon]
-	var box: Rect2=world.models[0].box_of(polygon);var hole: Rect2=world.models[0].box_of(cut)
-	var x0:=maxf(box.position.x,hole.position.x);var x1:=minf(box.end.x,hole.end.x)
-	var bands: Array=[Rect2(box.position,Vector2(maxf(0,x0-box.position.x),box.size.y)),Rect2(Vector2(x1,box.position.y),Vector2(maxf(0,box.end.x-x1),box.size.y)),Rect2(Vector2(x0,box.position.y),Vector2(x1-x0,maxf(0,hole.position.y-box.position.y))),Rect2(Vector2(x0,maxf(box.position.y,hole.end.y)),Vector2(x1-x0,maxf(0,box.end.y-hole.end.y)))]
-	var result: Array=[]
-	for band in bands:
-		if band.size.x>.001 and band.size.y>.001:result.append_array(Geometry2D.intersect_polygons(polygon,world.models[0].rect_poly(band)))
-	var corners: Array=[hole.position,Vector2(hole.end.x,hole.position.y),hole.end,Vector2(hole.position.x,hole.end.y)]
-	for edge in range(4):result.append_array(Geometry2D.intersect_polygons(polygon,PackedVector2Array([corners[edge],cut[edge],cut[(edge+1)%4]])))
-	return result
 func _marker(id: String,at: Vector2) -> void:
 	var marker:=Marker2D.new();marker.position=at-chunk.ground_origin-Vector2(0,float(world.raised_surface(at).get("height",0)));chunk.add_child(marker);markers[id]=marker;points[id]=at
+
+# ---------------------------------------------------------------- saved state
+
 func default_state() -> Dictionary:
-	var state:=super.default_state();state.merge({"crossed":false,"deaths":0,"death_pending":false});return state
+	var state:=super.default_state();state.merge({"crossed":false,"predicted":false,"deaths":0,"death_pending":false});return state
 func _supported_state(raw: Variant) -> bool:
-	if not super._supported_state(raw) or store.data.active_run.get("state",{}).get(RECORD,1)!=1:return false
-	if not raw.get("crossed") is bool or not raw.get("deaths") is int or raw.deaths<0 or not raw.get("death_pending") is bool:return false
-	var c: Dictionary=raw.components
-	for key in ["first/tray","supply/water","crossing/left","crossing/right"]:
-		if not c[key].get("amount") is int or c[key].amount<0:return false
-	if c["first/tray"].amount!=1 or c["first/tray"].phase not in ["liquid","solid"]:return false
-	if c["supply/water"].amount not in [0,2] or c["supply/water"].phase not in ["solid","liquid","empty"]:return false
-	for key in ["crossing/left","crossing/right"]:
-		if c[key].amount not in [0,1] or c[key].phase not in ["empty","liquid","solid"] or (c[key].phase=="empty")!=(c[key].amount==0):return false
-	if c["supply/water"].amount+c["crossing/left"].amount+c["crossing/right"].amount!=2:return false
-	if (c["supply/water"].phase=="empty")!=(c["supply/water"].amount==0):return false
-	if c["supply/water"].phase!="solid" and c["first/tray"].phase!="solid":return false
-	if c["supply/valve"].phase not in ["open","closed"] or (c["supply/valve"].phase=="open")!=(c["supply/water"].amount==0):return false
-	if c["crossing/heater"].phase not in ["connected","isolated"] or c["crossing/latch"].phase not in ["open","latched"]:return false
-	if c["crossing/shutter"].phase!=c["crossing/heater"].phase:return false
-	var solid: bool=c["crossing/left"].phase=="solid" or c["crossing/right"].phase=="solid"
-	if solid and (c["crossing/heater"].phase!="isolated" or c["first/tray"].phase!="solid"):return false
-	if c["crossing/latch"].phase=="latched" and not _both_solid(c):return false
-	return not raw.crossed or c["crossing/latch"].phase=="latched"
+	# The record version is settled by _migrate before a saved state is read: an old record has other parts.
+	if not super._supported_state(raw):return false
+	if not raw.get("crossed") is bool or not raw.get("predicted") is bool or not raw.get("deaths") is int or raw.deaths<0 or not raw.get("death_pending") is bool:return false
+	var gate: String=raw.components["dam/gate"].phase;var pool: String=raw.components["dam/pool"].phase
+	# Water flows while the gate is up and stands while it is down. Ice stays whatever the gate does.
+	if pool=="flowing" and gate!="up":return false
+	if pool=="still" and gate!="down":return false
+	return true
+## A save from the old tray puzzle (record 1) starts this level again at its entry, with the new parts.
+## Modes, lessons, stars and completed levels are kept: they live outside this record.
+func refresh_binding() -> void:
+	if world!=null and is_instance_valid(chunk):_migrate()
+	super.refresh_binding()
+func _migrate() -> void:
+	var run: Dictionary=store.data.active_run
+	if REGISTRY.definition(subregion_id).completion_key!="%s:%d"%[run.get("zone",""),int(run.get("level",0))]:return
+	if str(run.get("attempt_id","")).is_empty() or not run.get("state") is Dictionary:return
+	if int(run.state.get(RECORD,1))==VERSION and run.state.has(STATE_KEY):return
+	if assemblies.is_empty():return
+	run.state[RECORD]=VERSION
+	# A finished level loads made: the gate down, the pool ice, the islet open. The player stays where they are.
+	if store.is_level_complete("melting_and_freezing",3):
+		var solved:=default_state();solved.components["dam/gate"].phase="down";solved.components["dam/pool"].phase="frozen";solved.crossed=true;solved.predicted=true
+		run.state[STATE_KEY]=solved
+		run.state.checkpoint_progress=store.normalize_checkpoint_progress({},["C0","C1","C2"],["C0","C1","C2"])
+		for id in ["C0","C1","C2"]:run.state.checkpoint_progress=store.unlock_checkpoint(run.state.checkpoint_progress,id,["C0","C1","C2"])
+		run.state.checkpoint="C2"
+		return
+	run.state[STATE_KEY]=default_state()
+	run.state.checkpoint_progress=store.normalize_checkpoint_progress({},["C0","C1","C2"],["C0"])
+	run.state.checkpoint="C0"
+	_migrated=true
+var _migrated:=false
 func snapshot(next: Dictionary={}) -> Dictionary:
 	var value: Dictionary=_state if next.is_empty() else next
-	var result:=super.snapshot(value);result[RECORD]=1;result.death_pending=value.death_pending;result.deaths=value.deaths
+	var result:=super.snapshot(value);result[RECORD]=VERSION;result.death_pending=value.death_pending;result.deaths=value.deaths
 	var earned: Array=["C0"]
-	if value.components["first/tray"].phase=="solid":earned.append("C1")
-	if value.components["crossing/left"].amount==1 and value.components["crossing/right"].amount==1:earned.append("C2")
+	var c: Dictionary=value.components
+	if c["dam/gate"].phase=="down" or c["dam/pool"].phase=="frozen" or value.crossed:earned.append("C1")
+	if value.crossed:earned.append("C2")
 	result.checkpoint_progress=store.normalize_checkpoint_progress(result.get("checkpoint_progress",{}),["C0","C1","C2"],earned)
 	for id in earned:result.checkpoint_progress=store.unlock_checkpoint(result.checkpoint_progress,id,["C0","C1","C2"])
 	result.checkpoint=result.checkpoint_progress.latest_unlocked_checkpoint_id;return result
+
+# ---------------------------------------------------------------- the device on the pool
+
+## One target on the pool at a time: the ice target while it is water, the melt target while it is ice. Two at one
+## place would take turns under the beam. A saved outcome belongs to one target id for good, so each freeze or melt
+## after the first gets the next number: pool_ice, pool_ice2, pool_ice3 ...
+var _bound_kind:=""
+func _target_kind() -> String:
+	return "pool_melt" if not _state.is_empty() and _state.components["dam/pool"].phase=="frozen" else "pool_ice"
+func _next_id(kind: String) -> String:
+	var outcomes: Variant=store.data.active_run.get("state",{}).get("device_outcomes",{})
+	var used:=0
+	if outcomes is Dictionary:
+		for key in outcomes:
+			var rest:=str(key).trim_prefix(kind)
+			if str(key).begins_with(kind) and (rest.is_empty() or rest.is_valid_int()):used+=1
+	return kind if used==0 else "%s%d"%[kind,used+1]
 func _bind_targets() -> void:
 	for target in targets.values():
 		if is_instance_valid(target):target.queue_free()
+	for id in targets:contract.targets.erase(id)
 	targets.clear();_retry=0
-	for pair in [["first_ice","first/tray","freezing"],["melt_supply","supply/water","melting"],["left_ice","crossing/left","freezing"],["right_ice","crossing/right","freezing"]]:
-		var id: String=pair[0];var key: String=pair[1];var process: String=pair[2]
-		var spec:={"id":id,"zone":"melting_and_freezing","level":3,"material":"water","process":process,"allowed_modes":["thermal" if process=="melting" else "cryo"],"required_exposure":3.0,"max_range":100.0,"required_flags":[] if id=="first_ice" else ["ready"]}
-		if id=="first_ice":spec.introductory_milestone="z1l3_freezing"
-		contract.targets[id]={"component":key,"spec":spec,"milestone":"z1l3_freezing" if id=="first_ice" else ""}
-		var target=TARGET.new();chunk.add_child(target);var anchor=component(key);target.global_position=anchor.position-Vector2(0,anchor.elevation+16);target.set_meta("ground_xy",anchor.position);targets[id]=target
-		if not target.configure(spec,world,store):targets.erase(id);target.queue_free();continue
-		target.bind_live_context(Callable(self,"sample_for").bind(id),Callable(self,"flags_for").bind(id));target.outcome_ready.connect(func(_outcome):commit_target(target))
+	var kind:=_target_kind();_bound_kind=kind
+	var melt:=kind=="pool_melt"
+	var id:=_next_id(kind)
+	var spec:={"id":id,"zone":"melting_and_freezing","level":3,"material":"water","process":"melting" if melt else "freezing","allowed_modes":["thermal" if melt else "cryo"],"required_exposure":3.0,"max_range":100.0,"required_flags":["off_ice" if melt else "still"]}
+	# Only the first ice target introduces Cryo, and only if no freeze here has done so: a save from the old tray
+	# puzzle already holds that receipt. Later freezes are plain observations.
+	var receipts: Variant=store.data.extras.get(DEVICE.WORLD_INTRO.KEY,{})
+	var milestones: Variant=receipts.get("milestones",{}) if receipts is Dictionary else {}
+	var freezing: Variant=milestones.get("z1l3_freezing",{}) if milestones is Dictionary else {}
+	var staged: bool=freezing is Dictionary and freezing.has("freezing")
+	var introduces:=id=="pool_ice" and not staged
+	if introduces:spec.introductory_milestone="z1l3_freezing"
+	contract.targets[id]={"component":"dam/pool","spec":spec,"milestone":"z1l3_freezing" if introduces else ""}
+	var target=TARGET.new();target.name=id;chunk.add_child(target);target.global_position=points.pool-Vector2(0,8);target.set_meta("ground_xy",points.pool);targets[id]=target
+	target.cue_radius=40.0
+	if not target.configure(spec,world,store):targets.erase(id);target.queue_free();return
+	target.bind_live_context(Callable(self,"sample_for").bind(id),Callable(self,"flags_for").bind(id));target.outcome_ready.connect(func(_outcome):commit_target(target))
+## The pool's one target, whatever its number.
+func pool_target() -> Node:
+	for target in targets.values():
+		if is_instance_valid(target):return target
+	return null
 func sample_for(id: String) -> Dictionary:
 	if _state.is_empty():return {}
-	var s: Dictionary=_state.components[contract.targets[id].component];var melt: bool=id=="melt_supply"
-	return {"material":"water","state":s.phase,"amount":s.amount,"phase_region":"melting" if melt else "freezing","heat_flow":"in" if melt else "out"}
+	var frozen: bool=_state.components["dam/pool"].phase=="frozen";var melt: bool=id.begins_with("pool_melt")
+	return {"material":"water","state":"solid" if frozen else "liquid","amount":1,"phase_region":"melting" if melt else "freezing","heat_flow":"in" if melt else "out"}
 func flags_for(id: String) -> Dictionary:
-	if _state.is_empty():return {"ready":false}
-	var c: Dictionary=_state.components
-	return {"ready":c["first/tray"].phase=="solid" and (id=="melt_supply" or (c["crossing/heater"].phase=="isolated" and c["crossing/left"].amount==1 and c["crossing/right"].amount==1))}
+	if _state.is_empty():return {"still":false,"off_ice":false}
+	return {"still":_state.components["dam/pool"].phase=="still","off_ice":not crossing.on_ice(world.player.position)}
 func commit_target(target: Node) -> bool:
 	if not _can_write() or not owns_target(target):return false
 	var outcome: Dictionary=target.verified_outcome(store,world)
 	if outcome.is_empty():return false
-	var key: String=contract.targets[outcome.id].component
-	if _state.components[key].phase==outcome.to_state:return false
-	var next:=_state.duplicate(true);next.components[key].phase=outcome.to_state
-	var events: Array=_events([{"id":"six_changes","event":"observe-"+outcome.process,"members":[outcome.process]}],outcome.id)
-	if outcome.process == "freezing":
-		events.append_array(_events([{"id":"ice_builder","members":[]}],outcome.id))
+	var next:=_state.duplicate(true);var pool: Dictionary=next.components["dam/pool"]
+	if outcome.process=="freezing":
+		if pool.phase!="still":return false
+		pool.phase="frozen"
+	else:
+		if pool.phase!="frozen" or crossing.on_ice(world.player.position):return false
+		pool.phase="still" if next.components["dam/gate"].phase=="down" else "flowing"
+	var events: Array=_events([{"id":"four_changes","event":"observe-"+outcome.process,"members":[outcome.process]}],outcome.id)
+	if outcome.process=="freezing":events.append_array(_events([{"id":"ice_builder","members":[]}],outcome.id))
 	var okay: bool=store.commit_device_outcome(target,snapshot(next),world,[],events)
 	if not okay:_failed();_retry=1
 	return okay
 func _failed() -> void:
-	last_error=store.last_error;world.input_adapter.feedback="Save failed. Committed water, support and progress retained. Retry. "+last_error
+	last_error=store.last_error;world.input_adapter.feedback="The game couldn't save. Your progress is kept. Try again. "+last_error
 func _commit(next: Dictionary,successes: Array=[],events: Array=[]) -> bool:
 	if not _supported_state(next):return false
 	if not store.update_run_with_events(snapshot(next),successes,events,world):_failed();return false
 	world.input_adapter.feedback="";return true
+
+# ---------------------------------------------------------------- the hand wheel, the exit and help
+
 func _near(id: String) -> bool:
+	# PERF-01: the distance first. Every test here only reads and all must pass, so the answer is the same; the HUD
+	# asks for every marker several times a second, and most are far away.
+	if markers.has(id) and world.player.position.distance_to(points[id]) >= 42: return false
 	if not _can_write() or not markers.has(id) or world.player.jump_elapsed>=0 or (world.player.action_elapsed>=0 and not _at_contact) or world.player.position.distance_to(points[id])>=42 or not world.world_contact_allowed(world.player.position,points[id]):return false
 	var query:=PhysicsRayQueryParameters2D.create(world.player.position,points[id],1|2|8,[world.player.get_rid()]);query.hit_from_inside=true
 	return world.get_world_2d().direct_space_state.intersect_ray(query).is_empty()
-func _both_solid(c: Dictionary) -> bool:return c["crossing/left"].phase=="solid" and c["crossing/right"].phase=="solid"
 func action_allowed(id: String) -> bool:
 	if not _near(id) or world.player.carrying:return false
-	var c: Dictionary=_state.components
 	match id:
-		"professor","question":return true
-		"valve":return c["first/tray"].phase=="solid" and c["supply/water"].phase=="liquid" and c["supply/water"].amount==2 and c["supply/valve"].phase=="closed"
-		"heater":return c["crossing/left"].amount==1 and c["crossing/heater"].phase=="connected"
-		"latch":return _both_solid(c) and c["crossing/latch"].phase=="open"
+		"professor","question","wheel":return true
 		"exit":return _complete()
 	return false
 func world_context() -> Dictionary:
+	var gate: String=_state.components["dam/gate"].phase if not _state.is_empty() else "up"
+	var captions:={"professor":"Professor: freezing lesson and free help","wheel":"Turn the hand wheel: gate down" if gate=="up" else "Turn the hand wheel: gate up","exit":"Leave Stillwater Crossing","question":"Optional observation question"}
 	var chosen:="";var distance:=INF
 	for id in markers:
 		if action_allowed(id) and world.player.position.distance_to(points[id])<distance:chosen=id;distance=world.player.position.distance_to(points[id])
 	if chosen.is_empty():return {}
-	var captions:={"professor":"Professor · freezing lesson / free help","valve":"Open meltwater supply valve","heater":"Disconnect bridge heater","latch":"Secure mechanical crossing latch","exit":"Leave Stillwater Crossing","question":"Optional observation question"}
 	return {"key":"Z1L3:"+chosen,"caption":captions[chosen],"target":markers[chosen],"enabled":true,"allowed":Callable(self,"action_allowed").bind(chosen),"invoke":Callable(self,"commit_action").bind(chosen)}
 func commit_action(id: String) -> bool:
 	if not action_allowed(id):return false
-	if id=="professor":return world.input_adapter.open_lesson("freezing","z1l3_freezing")
+	if id=="professor":
+		_next_help()
+		return world.input_adapter.open_lesson("freezing","z1l3_freezing")
 	if id=="question":return open_question()
 	if id=="exit":return finish()
 	world.input_adapter.stop_all("stillwater_action",true)
 	var attempt: String=_attempt
 	var contact:=func():
 		_at_contact=true
-		if attempt==_attempt and action_allowed(id):_apply_action(id)
+		if attempt==_attempt and action_allowed(id):_turn_wheel()
 		_at_contact=false
 	return world.player.perform_action("operate",contact,.5)
-func _apply_action(id: String) -> bool:
-	if not action_allowed(id):return false
-	var next:=_state.duplicate(true);var c: Dictionary=next.components;var successes: Array=[]
-	match id:
-		"valve":
-			c["supply/water"].amount=0;c["supply/water"].phase="empty";c["supply/valve"].phase="open"
-			for key in ["crossing/left","crossing/right"]:c[key].amount=1;c[key].phase="liquid"
-		"heater":c["crossing/heater"].phase="isolated";c["crossing/shutter"].phase="isolated"
-		"latch":c["crossing/latch"].phase="latched";successes=[{"puzzle":"separate_heat","type":"stillwater_latch","topic":"freezing","object":"crossing_latch"}]
-		_:return false
+## The gate drops into its slot, or rises. The pool follows the gate unless it is ice: ice does not flow.
+func _turn_wheel() -> bool:
+	var next:=_state.duplicate(true);var c: Dictionary=next.components
+	if c["dam/gate"].phase=="up":
+		c["dam/gate"].phase="down"
+		if c["dam/pool"].phase=="flowing":c["dam/pool"].phase="still"
+	else:
+		c["dam/gate"].phase="up"
+		if c["dam/pool"].phase=="still":c["dam/pool"].phase="flowing"
+	var successes: Array=[]
+	if c["dam/gate"].phase=="down":successes=[{"puzzle":"dam_gate","type":"stillwater_gate","topic":"freezing","object":"dam_gate"}]
 	return _commit(next,successes)
-func _reindex_floors(records: Array) -> void:
-	var model=world.models[0];model.floors=[];model.floor_bins={}
-	for record in records:model.index_record(record,model.floors,model.floor_bins)
-func _add_support(id: String,box: Rect2) -> void:
-	if _supports.has(id):return
-	world.models[0].add_floor(world.models[0].rect_poly(box),"Z1L3","bridge",0,false,"Stillwater:"+id);_supports[id]=true
+## Where the player is in the chain of ideas. Read from the state, never saved.
+func _stage() -> String:
+	var c: Dictionary=_state.components
+	if not DEVICE.has_lesson(store.data,DEVICE.MILESTONES.z1l3_freezing):return "guided"
+	if _state.crossed:return "done"
+	if c["dam/pool"].phase=="frozen":return "cross"
+	return "freeze" if c["dam/pool"].phase=="still" else "gate"
+func _next_help() -> void:
+	var stage:=_stage()
+	if stage!=_help_stage:_help_stage=stage;_help_step=0
+	_help_step=mini(3,_help_step+1)
+## The first visit keeps the lesson's first two paragraphs. After it: nudge, principle, full steps.
+func lesson(topic: String) -> Dictionary:
+	var content:=super.lesson(topic)
+	if topic!="freezing" or _state.is_empty() or content.get("paragraphs",[]).size()<3:return content
+	var all: Array=content.paragraphs
+	var stage:=_stage()
+	if stage=="guided":content.paragraphs=all.slice(0,2)
+	else:
+		var said: Array=[NUDGES[stage]]
+		if _help_step>=2:said.append(PRINCIPLE)
+		if _help_step>=3:said.append(all[2])
+		content.paragraphs=said
+	return content
+
+# ---------------------------------------------------------------- presenting
+
 func sync_world_permissions() -> void:
 	if world.active_chunk()==chunk:
 		refresh_binding()
 		if active() and not _state.is_empty():return
-	var saved: Variant=store.world_record().get("attempts",{}).get("Z1L3",{}).get("attempt",{}).get("state",{}).get(STATE_KEY)
-	_geometry(saved if _supported_state(saved) else default_state())
+	_geometry({})
 func _geometry(state: Dictionary) -> void:
-	if state.is_empty() or pits.is_empty():return
-	var c: Dictionary=state.components
-	# Scientific state colors cover the real tray span, not just its small kit
-	# icon. Solid-but-unlatched ice remains visibly distinct from secured support.
-	_pit_art[0].visuals.get_node("Water").color=Color("b2dce5") if c["first/tray"].phase=="solid" else Color("406e82")
-	for visual in _pit_art[1].visuals.get_children():
-		if visual.has_meta("tray_side"):visual.visible=c["crossing/"+str(visual.get_meta("tray_side"))].phase=="solid"
-	var desired: Array=[]
-	if c["first/tray"].phase=="solid":desired.append("first")
-	if c["crossing/latch"].phase=="latched":desired.append_array(["left","right"])
-	if _supports.keys().any(func(id):return id not in desired):
-		_reindex_floors(world.models[0].floors.filter(func(record):return not str(record.body_path).begins_with("Stillwater:") or str(record.body_path).trim_prefix("Stillwater:") in desired))
-		for id in _supports.keys():
-			if id not in desired:_supports.erase(id)
-	if c["first/tray"].phase=="solid":_add_support("first",Rect2(points.court1-Vector2(70,42),Vector2(140,84)))
-	if c["crossing/latch"].phase=="latched":
-		_add_support("left",Rect2(points.court3+Vector2(-96,-35),Vector2(80,70)))
-		_add_support("right",Rect2(points.court3+Vector2(16,-35),Vector2(80,70)))
+	if not is_instance_valid(crossing):return
+	# A finished level shows its crossing: the gate down, the pool ice and the islet open.
+	if state.is_empty() or store.is_level_complete("melting_and_freezing",3):
+		if store.is_level_complete("melting_and_freezing",3) and (state.is_empty() or not active()):crossing.present("down","frozen",true);return
+		if state.is_empty():crossing.present("up","flowing",false);return
+	crossing.present(state.components["dam/gate"].phase,state.components["dam/pool"].phase,state.crossed)
 func present() -> void:
 	if _state.is_empty():return
-	super.present();_geometry(_state)
+	_sound_changes(_state)
+	super.present()
+	_geometry(_state)
 	var c: Dictionary=_state.components
-	for pair in [["first_ice","first/tray"],["left_ice","crossing/left"],["right_ice","crossing/right"]]:
-		var anchor=component(pair[1]);var phase: String=c[pair[1]].phase
-		if phase=="solid" and (pair[0]=="first_ice" or c["crossing/latch"].phase=="latched"):phase="latched"
-		elif is_instance_valid(targets.get(pair[0])) and targets[pair[0]].exposure()>0 and phase=="liquid":phase="freezing"
-		anchor.visuals.get_node("Artwork").texture=load(PARTS.visual("cooling_tray_"+phase).path)
-		var label=anchor.visuals.get_node_or_null("State")
-		if label:label.text="SECURED" if phase=="latched" else ("COOLING" if phase=="freezing" else phase.to_upper())
-	var supply_label=component("supply/water").visuals.get_node_or_null("State")
-	if supply_label:supply_label.text=("ICE · 2" if c["supply/water"].phase=="solid" else ("WATER · 2" if c["supply/water"].phase=="liquid" else "DRAINED"))
-	var shutter_label=component("crossing/shutter").visuals.get_node_or_null("State")
-	if shutter_label:shutter_label.text=c["crossing/heater"].phase.to_upper()
-	chunk.quests=[{"text":"Cryo · remove heat from filled first tray","state":"done" if c["first/tray"].phase=="solid" else "active"},{"text":"Thermal supply → valve → fill both trays","state":"done" if c["supply/water"].amount==0 else "active"},{"text":"Disconnect heater → freeze both → latch → cross","state":"done" if _state.crossed else "active"}]
-	chunk.tutorial="Professor teaches freezing before Cryo unlocks. First tray already holds water." if not DEVICE.has_lesson(store.data,DEVICE.MILESTONES.z1l3_freezing) else ("Select Cryo. Hold Fire on liquid water until SOLID / SECURED." if c["first/tray"].phase!="solid" else ("Reuse Thermal at supply court; open its valve to fill both empty bridge trays." if c["supply/water"].amount>0 else ("Disconnect heater. Cryo each filled tray. Operate latch only after both show SOLID." if c["crossing/latch"].phase!="latched" else "SECURED. Hop left ↔ right across small gap, then reach exit. Fixed frame keeps occupied support stable.")))
-func _landed(origin: Vector2,destination: Vector2) -> void:
-	if not _can_write() or _state.crossed or _state.components["crossing/latch"].phase!="latched":return
-	var center: Vector2=points.court3
-	var left:=Rect2(center+Vector2(-86,-24),Vector2(60,48));var right:=Rect2(center+Vector2(26,-24),Vector2(60,48))
-	if ((left.has_point(origin) and right.has_point(destination)) or (right.has_point(origin) and left.has_point(destination))) and world.valid_landing(destination):
-		var next:=_state.duplicate(true);next.crossed=true;_commit(next)
-func _complete() -> bool:return not _state.is_empty() and _state.components["crossing/latch"].phase=="latched" and _state.crossed
-func completion_authorized() -> bool:return _pending_finish and active() and _complete() and _near("exit")
+	chunk.quests=[{"text":"Make the pool hold still","state":"done" if c["dam/gate"].phase=="down" or c["dam/pool"].phase=="frozen" or _state.crossed else "active"},{"text":"Freeze the still pool","state":"done" if c["dam/pool"].phase=="frozen" or _state.crossed else "active"},{"text":"Cross to the islet","state":"done" if _state.crossed else "active"}]
+	var stage:=_stage()
+	if stage=="guided":chunk.tutorial="Talk to the Professor about freezing."
+	else:chunk.tutorial={"gate":"Moving water. Can you make the pool hold still?","freeze":"Still water. Take the heat out of it.","cross":"Ice. Walk across to the islet.","done":"The gates are open. The exit is on the islet."}[stage]
+func _on_islet(at: Vector2) -> bool:return crossing.islet_rect().has_point(at)
+func _complete() -> bool:return not _state.is_empty() and _state.crossed
+func completion_authorized() -> bool:return _pending_finish and active() and _complete()
 func finish() -> bool:
-	if not _complete() or not _near("exit"):return false
+	if not _complete():return false
 	_pending_finish=true;var okay: bool=store.finish_level("melting_and_freezing",3,[],world);_pending_finish=false
 	if not okay:_failed()
 	return okay
+
 func _process(delta: float) -> void:
+	if _note>0:
+		_note-=delta
+		if _note<=0 and is_instance_valid(world):world.input_adapter.feedback=""
 	if _fall_recovery:
 		_retry=maxf(0,_retry-delta)
 		if _retry==0:_save_death()
 		return
 	if not _can_write():return
-	if store.data.active_run.state.get(RECORD)!=1 and not _commit(_state):return
+	if store.data.active_run.state.get(RECORD)!=VERSION and not _commit(_state):return
+	if _migrated:
+		_migrated=false
+		if world.player.position.distance_to(world.checkpoint_anchor("Z1L3","C0"))>48:world.activate("Z1L3",world.checkpoint_anchor("Z1L3","C0"))
 	if DEVICE.has_lesson(store.data,DEVICE.MILESTONES.z1l3_freezing):discover("freezing","cooling_tool")
 	if _state.death_pending:
 		var next:=_state.duplicate(true);next.death_pending=false
@@ -274,7 +316,48 @@ func _process(delta: float) -> void:
 	_retry=maxf(0,_retry-delta)
 	for target in targets.values():
 		if is_instance_valid(target) and not target.is_committed() and _retry==0 and not target.verified_outcome(store,world).is_empty():commit_target(target)
+	if _bound_kind!=_target_kind() or (pool_target()!=null and pool_target().is_committed()):_bind_targets()
+	auto_finish(_complete(),delta)
 	present()
+	_watch_device(delta)
+	var c: Dictionary=_state.components
+	var here: Vector2=world.player.position
+	if not _state.crossed and world.player.jump_elapsed<0 and _on_islet(here):
+		if c["dam/pool"].phase=="frozen":
+			var next:=_state.duplicate(true);next.crossed=true;_commit(next)
+		elif world.recover_world_checkpoint(world.access):
+			# An old save may stand on the islet before the crossing. The gates would lock the player in.
+			world.input_adapter.feedback="The islet is closed until you cross.";_note=NOTE_SECONDS
+	if c["dam/pool"].phase=="still" and not _state.predicted and world.input_adapter.modal.is_empty() and world.input_adapter.demonstration_ready():open_prediction()
+
+## The cold beam on moving water makes thin ice that drifts off. Thermal on the ice under the explorer's feet waits.
+func _watch_device(delta: float) -> void:
+	var emitter: Node=world.input_adapter.emitter
+	var firing: bool=is_instance_valid(emitter) and emitter.held and emitter.available()
+	_skin_clock=maxf(0,_skin_clock-delta)
+	if not firing:return
+	var mode: String=store.selected_device_mode()
+	var here: Vector2=world.player.position
+	if mode=="thermal" and crossing.on_ice(here) and _state.components["dam/pool"].phase=="frozen":
+		world.input_adapter.feedback="Step off the ice first.";_note=NOTE_SECONDS
+		return
+	if mode!="cryo":return
+	var point: Vector2=here+emitter.facing.normalized()*70.0
+	var on_pool: bool=crossing.pool_rect().has_point(point) and _state.components["dam/pool"].phase=="flowing"
+	var on_river: bool=crossing.river_rect().has_point(point)
+	if not on_pool and not on_river:return
+	if _skin_clock==0:
+		crossing.skin(point,Vector2.RIGHT if on_pool else Vector2.DOWN);_skin_clock=SKIN_EVERY
+	# Scaldwell says it the first time, and his line stays while the beam is held. After that, the short line.
+	if world.input_adapter.feedback!=MOVING_PROFESSOR or _note<=0:
+		var said: String=MOVING if _warned else MOVING_PROFESSOR
+		# PX-19: the wrong-try mark and sound once, when the line appears, not every frame the beam is held.
+		if world.input_adapter.feedback!=said and world.get("puzzle_feedback"):world.puzzle_feedback.said(said)
+		world.input_adapter.feedback=said
+	_note=NOTE_SECONDS;_warned=true
+
+# ---------------------------------------------------------------- falls and checkpoints
+
 func recover_world_fall() -> bool:
 	if not active() or _state.is_empty():return false
 	world.input_adapter.stop_all("stillwater_fall",true);world.dead=true;_fall_recovery=true;_death_saved=false;_retry=0;_save_death();return true
@@ -291,18 +374,44 @@ func world_checkpoints() -> Array:
 	return result
 func _travel_allowed(id: String) -> bool:return active() and not _state.is_empty() and not world.player.carrying and id in snapshot().checkpoint_progress.unlock_sequence
 func world_travel_checkpoint(id: String) -> bool:return _travel_allowed(id) and world.activate("Z1L3",world.checkpoint_anchor("Z1L3",id))
+
+# ---------------------------------------------------------------- the prediction and the optional question
+
+## Asked once, before the first freeze: what will still water become if it loses its heat?
+func open_prediction() -> bool:
+	_question_attempt=_attempt;world.input_adapter._begin_modal("stillwater_prediction")
+	world.panels.open_panel("guides.library",{"title":"Predict","body":PREDICTION,"speaker":"professor_z1","search":false,"rows":[],"actions":[{"id":"stillwater_predict_ice","label":"Ice","enabled":true},{"id":"stillwater_predict_steam","label":"Steam","enabled":true},{"id":"stillwater_predict_nothing","label":"Nothing","enabled":true}]})
+	return true
 func open_question() -> bool:
 	_question_attempt=_attempt;world.input_adapter._begin_modal("stillwater_question");_show_question("");return true
 func _show_question(feedback: String) -> void:
-	world.panels.open_panel("guides.library",{"title":"Optional observation","body":"Does feeling cold mean your body changed from liquid into solid?\n\n"+feedback,"speaker":"professor_z1","search":false,"rows":[],"actions":[{"id":"stillwater_answer_yes","label":"Yes","enabled":true},{"id":"stillwater_answer_no","label":"No","enabled":true},{"id":"close","label":"Return to game","enabled":true}]})
+	world.panels.open_panel("guides.library",{"title":"A question you can skip","body":"Your body feels cold. Does that mean your body is changing from a liquid into a solid?\n\n"+feedback,"speaker":"professor_z1","search":false,"rows":[],"actions":[{"id":"stillwater_answer_yes","label":"Yes","enabled":true},{"id":"stillwater_answer_no","label":"No","enabled":true},{"id":"close","label":"Return to game","enabled":true}]})
 func _question_intent(_panel: String,id: String,payload: Dictionary) -> void:
-	if world.input_adapter.modal!="stillwater_question" or payload.get("view_revision")!=world.panels.revision or not active() or _question_attempt!=_attempt or id not in ["stillwater_answer_yes","stillwater_answer_no"] or not world._focused or world._suspended or world.dead:return
-	_show_question(("Correct. " if id=="stillwater_answer_no" else "Try again. ")+"Feeling cold means heat is leaving your body. The liquid water in this tray froze into solid ice; feeling cold alone is not evidence of a phase change in your body.")
+	if payload.get("view_revision")!=world.panels.revision or not active() or _question_attempt!=_attempt or not world._focused or world._suspended or world.dead:return
+	var modal: String=world.input_adapter.modal
+	if modal=="stillwater_prediction" and PREDICTIONS.has(id):
+		world.panels.open_panel("guides.library",{"title":"Predict","body":PREDICTION+"\n\n"+PREDICTIONS[id],"speaker":"professor_z1","search":false,"rows":[],"actions":[{"id":"close","label":"Try it","enabled":true}]})
+		var next:=_state.duplicate(true);next.predicted=true
+		# Writes wait for the panel; the answer is kept in memory until the world runs again.
+		_state=next;store.data.active_run.state[STATE_KEY]=next.duplicate(true)
+		return
+	if modal!="stillwater_question" or id not in ["stillwater_answer_yes","stillwater_answer_no"]:return
+	_show_question(("Correct. " if id=="stillwater_answer_no" else "Try again. ")+"When you feel cold, heat is leaving your body. But your body does not change state. The pool lost its heat too, and it froze from liquid water into solid ice.")
 func _exit_tree() -> void:
-	if is_instance_valid(world) and not _original_floors.is_empty():
-		var retained: Array=world.models[0].floors.filter(func(record):return record.region!="Z1L3");retained.append_array(_original_floors);_reindex_floors(retained)
 	for art in _reservation_art:
 		if is_instance_valid(art):art.show()
-	for art in _pit_art:
-		if is_instance_valid(art):art.queue_free()
 	super._exit_tree()
+func warm_points() -> Array:return []
+
+## One sound for each change of the saved state, heard once when it happens. A load only remembers the state.
+func _sound_changes(state: Dictionary) -> void:
+	var was: Dictionary=_heard;_heard=state.duplicate(true)
+	if was.is_empty() or _attempt!=_heard_attempt:_heard_attempt=_attempt;return
+	var a: Dictionary=was.components;var b: Dictionary=state.components
+	if a["dam/gate"].phase!=b["dam/gate"].phase:_sound("valve")
+	if a["dam/pool"].phase!="frozen" and b["dam/pool"].phase=="frozen":_sound("freeze_complete")
+	if a["dam/pool"].phase=="frozen" and b["dam/pool"].phase!="frozen":_sound("melt")
+	if not was.crossed and state.crossed:_sound("land")
+func _sound(cue: String) -> void:
+	var audio: Node=world.get_node_or_null("/root/GameAudio") if is_instance_valid(world) else null
+	if audio:audio.play(cue)

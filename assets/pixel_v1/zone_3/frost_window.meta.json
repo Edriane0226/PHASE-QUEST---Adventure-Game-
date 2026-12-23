@@ -1,0 +1,5 @@
+{"group": "frost_window", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-12, -6, 24, 12],
+ "flat": true, "flat_reason": "Drawn in the light door's shared frame: the panel stands in the doorway and the thermometer hangs on the wall beside it; anchored at the door's middle so it sorts with the door.",
+ "clips": {"idle_clear": {"loop": true}, "idle_dew": {"loop": true}, "idle_beads": {"loop": true}, "idle_frost1": {"loop": true}, "idle_frost2": {"loop": true},
+  "idle_frost": {"loop": true}, "idle_lit": {"loop": true}, "idle_pip": {"loop": true}, "idle_opening": {"loop": false}, "idle_open": {"loop": true},
+  "idle_thermo_warm": {"loop": true}, "idle_thermo_fall1": {"loop": true}, "idle_thermo_fall2": {"loop": true}, "idle_thermo_cold": {"loop": true}}}

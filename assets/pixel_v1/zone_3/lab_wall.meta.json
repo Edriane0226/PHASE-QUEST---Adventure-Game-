@@ -1,0 +1,30 @@
+{
+  "group": "lab_wall",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -36,
+    -18,
+    72,
+    36
+  ],
+  "clips": {
+    "idle_plain": {
+      "loop": true
+    },
+    "idle_service": {
+      "loop": true
+    },
+    "idle_glass": {
+      "loop": true
+    }
+  }
+}

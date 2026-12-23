@@ -22,6 +22,7 @@ UITheme="*res://Scripts/Autoload/ui_theme.gd"
 GameAudio="*res://Scripts/Autoload/audio_manager.gd"
 PlayerSave="*res://Scripts/Autoload/player_save.gd"
 SceneTransition="*res://Scripts/Autoload/scene_transition.gd"
+PerfProbe="*res://Scripts/Autoload/perf_probe.gd"
 
 [display]
 

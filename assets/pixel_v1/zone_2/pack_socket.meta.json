@@ -1,0 +1,39 @@
+{
+  "group": "pack_socket",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -16,
+    -9,
+    32,
+    18
+  ],
+  "chain": true,
+  "clips": {
+    "idle_empty": {
+      "loop": true
+    },
+    "to_fitted_from_empty": {
+      "loop": false,
+      "next": "idle_fitted"
+    },
+    "idle_fitted": {
+      "loop": true
+    },
+    "to_locked_from_fitted": {
+      "loop": false,
+      "next": "idle_locked"
+    },
+    "idle_locked": {
+      "loop": true
+    }
+  }
+}

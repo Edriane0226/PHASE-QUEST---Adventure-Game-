@@ -1,0 +1,2 @@
+{"group": "ice_lamp", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-8, -4, 16, 8],
+ "clips": {"idle_on": {"loop": true}}}

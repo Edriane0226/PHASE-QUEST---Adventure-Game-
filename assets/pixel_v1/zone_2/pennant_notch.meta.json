@@ -1,0 +1,44 @@
+{
+  "group": "pennant_notch",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -12,
+    -4,
+    24,
+    8
+  ],
+  "clips": {
+    "idle_wet": {
+      "loop": true
+    },
+    "to_drying_from_wet": {
+      "loop": false,
+      "next": "idle_drying"
+    },
+    "idle_drying": {
+      "loop": true
+    },
+    "to_dry_from_drying": {
+      "loop": false,
+      "next": "idle_dry"
+    },
+    "idle_dry": {
+      "loop": true
+    },
+    "idle_carried": {
+      "loop": true
+    },
+    "idle_committed": {
+      "loop": true
+    }
+  }
+}

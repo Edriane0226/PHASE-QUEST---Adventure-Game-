@@ -1,0 +1,13 @@
+{
+  "group": "pz_room",
+  "class": "interface",
+  "palette": "master",
+  "cell": [48, 48],
+  "pivot": [24, 24],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_rock": {},
+    "idle_cold": {}
+  }
+}

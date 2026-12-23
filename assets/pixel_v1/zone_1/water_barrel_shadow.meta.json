@@ -1,0 +1,27 @@
+{
+  "group": "water_barrel_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    48,
+    50
+  ],
+  "pivot": [
+    24,
+    40
+  ],
+  "footprint": [
+    -10,
+    -5,
+    20,
+    10
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

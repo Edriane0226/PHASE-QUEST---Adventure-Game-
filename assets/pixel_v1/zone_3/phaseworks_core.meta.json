@@ -1,0 +1,1 @@
+{"group": "phaseworks_core", "class": "machine", "palette": "laboratory", "cell": [256, 224], "pivot": [128, 190], "footprint": [-46, -23, 92, 46], "clips": {"idle_dark": {"loop": true}, "idle_steam": {"loop": true}, "idle_sputter": {"loop": true}, "idle_running": {"loop": true}}}

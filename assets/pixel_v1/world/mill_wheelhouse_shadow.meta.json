@@ -1,0 +1,27 @@
+{
+  "group": "mill_wheelhouse_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    195,
+    177
+  ],
+  "pivot": [
+    96,
+    132
+  ],
+  "footprint": [
+    -60,
+    -40,
+    120,
+    80
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

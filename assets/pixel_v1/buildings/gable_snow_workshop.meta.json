@@ -1,0 +1,12 @@
+{
+  "group": "gable_snow_workshop",
+  "class": "prop",
+  "palette": "master",
+  "cell": [24, 56],
+  "pivot": [22, 44],
+  "flat": true,
+  "flat_reason": "a building piece is anchored at its room-grid corner, where it joins its neighbours; the room places and sorts it",
+  "clips": {
+    "variant": {}
+  }
+}

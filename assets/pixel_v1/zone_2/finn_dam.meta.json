@@ -1,0 +1,2 @@
+{"group": "finn_dam", "class": "machine", "palette": "vale", "cell": [160, 100], "pivot": [80, 68], "footprint": [-62, -31, 124, 62], "chain": true,
+ "clips": {"idle_shut": {"loop": true}, "to_open_from_shut": {"loop": false, "next": "idle_open"}, "idle_open": {"loop": true}}}

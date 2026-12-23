@@ -1,0 +1,18 @@
+{
+  "group": "load_gauge",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-18, -9, 36, 18],
+  "clips": {
+    "idle_units_0": {"loop": true},
+    "idle_units_1": {"loop": true},
+    "idle_units_2": {"loop": true},
+    "idle_units_3": {"loop": true},
+    "idle_units_4": {"loop": true},
+    "idle_units_5": {"loop": true},
+    "idle_units_6": {"loop": true},
+    "idle_units_7": {"loop": true}
+  }
+}

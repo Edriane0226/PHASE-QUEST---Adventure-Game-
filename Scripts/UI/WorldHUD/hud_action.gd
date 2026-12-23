@@ -1,9 +1,7 @@
 extends Button
 ## Presentation/hit shape only. Parent emits intents; authoritative input/save binding is R3 015.
 const FONT=preload("res://assets/fonts/InterfaceSans.tres")
-const CIRCLE=preload("res://assets/ui/hud/r3_v1/circle_frame.svg")
-const HEX=preload("res://assets/ui/hud/r3_v1/hex_frame.svg")
-const LOCK=preload("res://assets/ui/hud/r3_v1/lock.svg")
+const PIXEL=preload("res://Scripts/UI/pixel_ui.gd")
 var caption:=""
 var glyph: Texture2D
 var tint:=Color("536a45")
@@ -12,7 +10,15 @@ var locked:=false
 var selected:=false
 var reduced:=false
 var visual_override:=""
+## PX-15: the device mode this button stands for (thermal, cryo, lens). Selected, its rim takes the
+## mode's colour. Set by world_hud.gd.
+var mode:=""
 var label_size:=14
+## Shape "stick" (the Fire stick, ADV-13): the push, 0 to 1 of the reach; where firing starts; the reach as a share
+## of the width. Set by world_hud.gd.
+var stick:=Vector2.ZERO
+var fire_at:=0.6
+var reach:=0.42
 
 func _ready() -> void:
 	for key in ["normal","hover","pressed","disabled","focus"]:add_theme_stylebox_override(key,StyleBoxEmpty.new())
@@ -31,42 +37,84 @@ func state_name() -> String:
 
 func _has_point(at: Vector2) -> bool:
 	var p:=(at-size/2)/(size/2)
-	if shape=="circle":return p.length_squared()<=1
+	if shape in ["circle","stick"]:return p.length_squared()<=1
 	if shape=="hex":return absf(p.x)<=.88 and absf(p.y)<=1 and absf(p.y)+absf(p.x)*.57<=1.0
 	return Rect2(Vector2.ZERO,size).has_point(at)
 
+## PX-15: every state is a frame of the pixel kit drawn at 2x. The states differ in shape as well as colour:
+## pressed reverses the light edge, disabled is grey with a broken rim, focus adds a light inner ring, selected
+## takes the mode's rim and a tick.
 func _draw() -> void:
 	var state:=state_name();var center:=size/2
-	var rad:=minf(size.x,size.y)/2-3
-	var fill:=Color(tint,.83)
-	if state=="pressed":fill=fill.darkened(.28)
-	if state in ["locked","disabled"]:fill=Color("3f4b43")
-	if shape=="hex":
-		var points:=PackedVector2Array()
-		for i in 6:points.append(center+Vector2(0,-rad).rotated(i*TAU/6))
-		draw_colored_polygon(points,fill);draw_texture_rect(HEX,Rect2(Vector2.ZERO,size),false)
-	elif shape=="square":
-		var panel:=StyleBoxFlat.new();panel.bg_color=fill;panel.border_color=Color("d6dec8");panel.set_border_width_all(2);panel.set_corner_radius_all(12);panel.shadow_color=Color(0,0,0,.3);panel.shadow_size=3
-		draw_style_box(panel,Rect2(Vector2.ONE*2,size-Vector2.ONE*4))
-	else:draw_circle(center,rad,fill);draw_texture_rect(CIRCLE,Rect2(Vector2.ZERO,size),false)
-	if selected or state in ["selected","hovered","focus","pressed"]:
-		var color:=Color("f1d78e") if selected else Color("fff9df")
-		if shape=="circle":draw_arc(center,rad,0,TAU,64,color,2,true)
-		elif shape=="hex":
-			var rim:=PackedVector2Array()
-			for i in 7:rim.append(center+Vector2(0,-rad).rotated(i*TAU/6))
-			draw_polyline(rim,color,2,true)
-		else:draw_rect(Rect2(Vector2.ONE*4,size-Vector2.ONE*8),color,false,2)
-	var side:=minf(size.x,size.y)*(.46 if not caption.is_empty() else .60)
-	var at:=Vector2(center.x-side/2,center.y-side/2-(label_size*.38 if not caption.is_empty() else 0))
-	if state=="pressed":at.y+=2
-	var icon: Texture2D=LOCK if locked or state=="locked" else glyph
-	if icon:draw_texture_rect(icon,Rect2(at,Vector2.ONE*side),false,Color(1,1,1,.5 if state=="disabled" else 1))
-	if not caption.is_empty():
-		var font_px:=label_size;var width:=FONT.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,font_px).x
-		var baseline:=size.y-7
-		draw_string_outline(FONT,Vector2(center.x-width/2,baseline),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,font_px,3,Color("203027"))
-		draw_string(FONT,Vector2(center.x-width/2,baseline),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,font_px,Color("fff8e0"))
-	if selected:
-		draw_circle(Vector2(size.x*.78,size.y*.18),5,Color("f6d788"))
-		draw_polyline(PackedVector2Array([Vector2(size.x*.78-3,size.y*.18),Vector2(size.x*.78-1,size.y*.18+2),Vector2(size.x*.78+3,size.y*.18-3)]),Color("243329"),1.5,true)
+	var tag:=_art_state(state)
+	if shape=="stick":_draw_stick(state,center);return
+	var box:=Rect2(Vector2.ZERO,size)
+	if shape=="hex":PIXEL.frame(self,"ui_hex_37",tag,box)
+	elif shape=="square":PIXEL.nine(self,"ui_square",tag if tag in ["normal","pressed","disabled","focus"] else "normal",box)
+	else:PIXEL.frame(self,_round_group(),tag,box)
+	var icon: Texture2D=PIXEL.icon("lock") if locked or state=="locked" else glyph
+	if icon:
+		var k:=PIXEL.fit(Vector2(16,16),Vector2.ONE*minf(size.x,size.y)*(.47 if not caption.is_empty() else .5))
+		var side:=16.0*k
+		var at:=Vector2(center.x-side/2,center.y-side/2-(label_size*.42 if not caption.is_empty() else 0.0)).round()
+		if state=="pressed":at.y+=k
+		draw_texture_rect(icon,Rect2(at,Vector2.ONE*side),false,Color(1,1,1,.55 if state=="disabled" else 1.0))
+	if not caption.is_empty():_caption(size.y-7)
+	_draw_selected_mark()
+
+## The frame for a state: a selected mode button wears its mode's rim; hover shows as focus.
+func _art_state(state: String) -> String:
+	match state:
+		"disabled","locked":return "disabled"
+		"pressed":return "pressed"
+		"focus","hovered":return "focus"
+	if selected and not mode.is_empty():return mode
+	if shape=="hex":return mode if not mode.is_empty() else "disabled"
+	return "normal"
+
+## The round sheet nearest this button's size at 2x.
+func _round_group() -> String:
+	var d:=minf(size.x,size.y)/2
+	var best:="ui_round_34";var gap:=INF
+	for n in [34,37,50]:
+		if absf(d-n)<gap:gap=absf(d-n);best="ui_round_%d"%n
+	return best
+
+func _caption(baseline: float) -> void:
+	var width:=FONT.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,label_size).x
+	var at:=Vector2(roundf(size.x/2-width/2),baseline)
+	draw_string_outline(FONT,at,caption,HORIZONTAL_ALIGNMENT_LEFT,-1,label_size,4,PIXEL.INK)
+	draw_string(FONT,at,caption,HORIZONTAL_ALIGNMENT_LEFT,-1,label_size,PIXEL.TEXT)
+
+## The Fire stick: the big round base, a dashed ring where firing starts, and a knob that follows the thumb. Inside the
+## ring the knob is plain (looking); past it the knob is pressed and the ring turns solid (firing). Shape and fill both
+## change, never colour alone.
+func _draw_stick(state: String,center: Vector2) -> void:
+	var k:=PIXEL.fit(Vector2(50,50),size)
+	var rad:=25.0*k
+	# Drawn inside the base, so a full push never leaves the screen: the finger may travel further than the knob.
+	var span:=rad*.62
+	var firing:=stick.length()>=fire_at and state!="disabled"
+	PIXEL.frame(self,"ui_round_50","disabled" if state=="disabled" else ("pressed" if firing else "normal"),Rect2(Vector2.ZERO,size))
+	var ring:=span*fire_at;var light: Color=PIXEL.R[6] if firing else PIXEL.R[5]
+	# The ring in art pixels: solid when firing, every other step when only looking.
+	var steps:=maxi(12,int(TAU*ring/k))
+	for i in steps:
+		if not firing and (i*16/steps)%2==1:continue
+		var p:=(center+Vector2.from_angle(i*TAU/steps)*ring)/k
+		draw_rect(Rect2(p.floor()*k,Vector2.ONE*k),light)
+	var knob:=((center+stick*span)/k).round()*k
+	var r:=11.0*k
+	PIXEL.frame(self,"ui_knob","pressed" if firing else "normal",Rect2(knob-Vector2.ONE*r,Vector2.ONE*r*2))
+	if glyph:
+		var side:=16.0*k
+		draw_texture_rect(glyph,Rect2(knob-Vector2.ONE*side/2,Vector2.ONE*side),false,Color(1,1,1,.55 if state=="disabled" else 1.0))
+	if stick.is_zero_approx() and not caption.is_empty():_caption(size.y-3)
+
+func _draw_selected_mark() -> void:
+	if not selected:return
+	# A dark tick in a light square, top right: selection does not rest on the rim colour alone.
+	var k:=2.0;var at:=(Vector2(size.x*.78,size.y*.18)/k).round()*k-Vector2(2,2)*k
+	draw_rect(Rect2(at-Vector2.ONE*k,Vector2(6,6)*k),PIXEL.INK)
+	draw_rect(Rect2(at,Vector2(4,4)*k),PIXEL.TEXT)
+	for p in [Vector2(0,1),Vector2(1,2),Vector2(2,1),Vector2(3,0)]:draw_rect(Rect2(at+p*k,Vector2.ONE*k),PIXEL.INK)

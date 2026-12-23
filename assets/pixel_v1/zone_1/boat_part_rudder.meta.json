@@ -1,0 +1,12 @@
+{
+  "group": "boat_part_rudder",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-27, -12, 54, 24],
+  "clips": {
+    "idle_pickup": {"loop": true},
+    "carry": {"loop": true}
+  }
+}

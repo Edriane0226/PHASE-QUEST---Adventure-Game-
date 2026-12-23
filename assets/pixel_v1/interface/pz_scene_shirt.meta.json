@@ -1,0 +1,17 @@
+{
+  "group": "pz_scene_shirt",
+  "class": "interface",
+  "palette": "master",
+  "cell": [144, 96],
+  "pivot": [72, 48],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_s0": {},
+    "idle_s1": {},
+    "idle_s2": {},
+    "idle_s3": {},
+    "idle_s4": {},
+    "idle_s5": {}
+  }
+}

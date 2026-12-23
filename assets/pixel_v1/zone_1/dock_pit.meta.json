@@ -1,0 +1,2 @@
+{"group": "dock_pit", "class": "machine", "palette": "gardens", "cell": [208, 112], "pivot": [136, 104], "footprint": [-130, -95, 200, 100],
+ "clips": {"idle_dry": {"loop": true}, "to_full_from_dry": {"loop": false, "next": "idle_full"}, "idle_full": {"loop": true}, "to_frozen_from_full": {"loop": false, "next": "idle_frozen"}, "idle_frozen": {"loop": true}, "to_full_from_frozen": {"loop": false, "next": "idle_full"}}}

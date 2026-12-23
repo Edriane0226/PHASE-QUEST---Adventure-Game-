@@ -1,0 +1,11 @@
+{
+  "group": "workshop_bench",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-37, -18, 74, 36],
+  "clips": {
+    "idle_idle": {"loop": true}
+  }
+}

@@ -31,17 +31,23 @@ func configure(model: RefCounted) -> void:
 	platforms.clear();bins.clear();source_platforms.clear();_blocks.clear();_slopes.clear();_borders.clear()
 	_read_borders(model)
 	for source in model.data.get("sources",[]):
+		# A source may switch its pedestal off: its ground is authored at its own heights.
+		if not source.get("pedestal",true):continue
 		var polygon: PackedVector2Array=model.polygon(source.protected_envelope)
 		var record:={"kind":"source","region":source.subregion,"polygon":polygon,"height":80.0,"radius":320.0}
 		source_platforms.append(record);_index(record,model.box_of(polygon).grow(record.radius))
 	for station in model.data.stations:
 		if station.kind not in PLATEAU:continue
+		# A station on a bridge deck asks for none: the deck keeps its own level.
+		if station.has("plateau") and is_zero_approx(station.plateau):continue
 		var at: Vector2=model.v(station.ground_xy);var owned_by_source:=false
 		for source in source_platforms:
 			if Geometry2D.is_point_in_polygon(at,source.polygon):owned_by_source=true;break
 		if owned_by_source:continue
 		var half:=Vector2(float(station.footprint[2])*.5+96,float(station.footprint[3])*.5+72)
-		var record:={"kind":"station","region":station.subregion,"station":station.id,"center":at,"half":half,"height":20.0+20.0*posmod(str(station.id).hash(),2)}
+		# A station may name its plateau's height (ADV-05: the sunny shelf 20, the bathhouse 40); otherwise 20 or 40.
+		var raised: float=float(station.plateau) if station.has("plateau") else 20.0+20.0*posmod(str(station.id).hash(),2)
+		var record:={"kind":"station","region":station.subregion,"station":station.id,"center":at,"half":half,"height":raised}
 		_index(record,Rect2(at-half*2,half*4).grow(PAD_REACH))
 	# No step runs through a checkpoint hut, a professor or a landmark: flat ground, not raised.
 	for station in model.data.stations:

@@ -1,0 +1,46 @@
+{
+  "group": "collector_tank",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -16,
+    -12,
+    32,
+    24
+  ],
+  "chain": true,
+  "clips": {
+    "idle_empty": {
+      "loop": true
+    },
+    "to_collecting_from_empty": {
+      "loop": false,
+      "next": "idle_collecting"
+    },
+    "idle_collecting": {
+      "loop": true
+    },
+    "to_full_from_collecting": {
+      "loop": false,
+      "next": "idle_full"
+    },
+    "idle_full": {
+      "loop": true
+    },
+    "to_float_latched_from_full": {
+      "loop": false,
+      "next": "idle_float_latched"
+    },
+    "idle_float_latched": {
+      "loop": true
+    }
+  }
+}

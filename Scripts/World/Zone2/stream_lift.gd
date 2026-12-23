@@ -58,7 +58,7 @@ func _anchor(at: Vector2, elevation: float) -> Node2D:
 	var anchor := ANCHOR.new()
 	anchor.position = at
 	anchor.elevation = ground_height+elevation
-	_world.get_node("GroundSort").add_child(anchor)
+	_world.district_art_parent(_chunk).add_child(anchor)
 	_visuals.append(anchor)
 	return anchor
 

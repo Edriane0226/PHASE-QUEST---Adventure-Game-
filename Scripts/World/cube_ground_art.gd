@@ -84,20 +84,26 @@ func view() -> Rect2:
 	var inverse := get_canvas_transform().affine_inverse()
 	return inverse*Rect2(Vector2.ZERO,get_viewport_rect().size)
 
+func _enter_tree() -> void:
+	# Pages on screen are drawn even while the game is paused (PX-08 review): a camera move far away, then a panel
+	# that pauses, left the ground near the player undrawn until the panel closed. Water stays still while paused.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
 func _process(delta: float) -> void:
 	if surface.models.is_empty() or not is_visible_in_tree(): return
 	if _refresh_due: refresh_now()
 	var seen := view()
 	_show_pages(seen)
+	var start := Vector2(floorf(seen.position.x/320.0)*320.0,floorf(seen.position.y/160.0)*160.0)
+	_sea.position = start
+	_sea.region_rect = Rect2(Vector2.ZERO,Vector2(ceilf((seen.end.x-start.x)/320.0)*320.0,ceilf((seen.end.y-start.y)/160.0)*160.0))
+	if get_tree().paused: return
 	if not still: _clock += delta
 	var frame := int(_clock/FRAME_SECONDS)%4
 	if frame != _frame:
 		_frame = frame
 		_sea.texture = _sea_textures[frame]
 		_water_material.set_shader_parameter("frame",frame)
-	var start := Vector2(floorf(seen.position.x/320.0)*320.0,floorf(seen.position.y/160.0)*160.0)
-	_sea.position = start
-	_sea.region_rect = Rect2(Vector2.ZERO,Vector2(ceilf((seen.end.x-start.x)/320.0)*320.0,ceilf((seen.end.y-start.y)/160.0)*160.0))
 
 func _pages_in(area: Rect2) -> Array:
 	var result: Array = []

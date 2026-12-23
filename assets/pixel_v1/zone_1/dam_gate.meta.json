@@ -1,0 +1,13 @@
+{
+  "group": "dam_gate",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [64, 192],
+  "pivot": [32, 184],
+  "footprint": [-9, -128, 18, 128],
+  "clips": {
+    "idle_up": {"loop": true},
+    "to_down_from_up": {"loop": false, "next": "idle_down", "reverse": true},
+    "idle_down": {"loop": true}
+  }
+}

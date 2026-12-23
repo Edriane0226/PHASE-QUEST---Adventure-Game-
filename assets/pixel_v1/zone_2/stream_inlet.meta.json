@@ -1,0 +1,39 @@
+{
+  "group": "stream_inlet",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -22,
+    -12,
+    44,
+    24
+  ],
+  "chain": true,
+  "clips": {
+    "idle_frozen": {
+      "loop": true
+    },
+    "to_thawed_from_frozen": {
+      "loop": false,
+      "next": "idle_thawed"
+    },
+    "idle_thawed": {
+      "loop": true
+    },
+    "to_flowing_from_thawed": {
+      "loop": false,
+      "next": "idle_flowing"
+    },
+    "idle_flowing": {
+      "loop": true
+    }
+  }
+}

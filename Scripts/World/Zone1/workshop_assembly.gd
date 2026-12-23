@@ -1,83 +1,32 @@
 extends "res://Scripts/World/Zone1/stillwater_assembly.gd"
-## Workshop kit pieces. The jig and wooden frame have independent state.
+## Z1L5 Snowbound Workshop (ADV-04, 6 December 2026, from adv-09/puzzles.md): the workshop's saved parts.
+##   pipe/water     flowing, frozen               the water in the pipe along the north-east wall
+##   pipe/tap       broken, removed, fitted       what is on the pipe's end: the cracked tap, nothing, the new tap
+##   pipe/barrel    empty, full                   the barrel under the tap
+##   bench/new_tap  bench, carried, fitted        the new tap from Finn's bench (the item "new_tap")
+##   desk/bench, desk/blueprint                   Finn's bench and the boat plan, kept from the old workshop
+## The pipe's parts are pixel sheets drawn by workshop_pipeworks.gd; their kit sprites here only hold the places.
+## The device targets are made by workshop_world.gd.
+const LAYOUT = preload("res://Scripts/World/Zone1/workshop_layout.gd")
+const ITEM := "new_tap"
+const BENCH_OWNER := "world:bench/new_tap"
+const FITTED_OWNER := "installed:pipe/tap"
 
 static func definition(points: Dictionary) -> Dictionary:
-	var mirrors := {}
-	for index in range(8):
-		mirrors[str(index)] = visual("mirror_%d" % index, .72)
-	var lamp := site("storage", points.court1, [
-		part("source", [1, 3, 0], 1.5, {"phase":"sun"}, {"sun":visual("receiver_on", .75)}),
-		part("mirror_a", [2, 3, 0], 1.6, {"phase":"0"}, mirrors),
-		part("mirror_b", [4, 3, 0], 1.6, {"phase":"0"}, mirrors),
-		part("receiver", [4, 1, 0], 1.5, {"phase":"off"}, {
-			"off":visual("receiver_off", .8), "on":visual("receiver_on", .8)}),
-		part("heater", [5, 4, 0], 1.5, {"phase":"off"}, {
-			"off":visual("heater_empty", .7), "on":visual("heater_active", .7)}),
-		part("latch", [3.25, 5, 0], 1.5, {"phase":"solid"}, {
-			"solid":visual("storage_latch_frozen"), "liquid":visual("storage_latch_thawed"), "open":visual("storage_latch_open")}),
+	var origin: Vector2 = points.origin
+	var at: Dictionary = LAYOUT.PLACES
+	var pipe := spread("pipe", at.tap, [
+		placed(held("water", 0.4, {"phase":"flowing"}, ["flowing", "frozen"]), at.pipe_target, origin),
+		placed(held("tap", 0.4, {"phase":"broken"}, ["broken", "removed", "fitted"]), at.tap_stand, origin),
+		placed(held("barrel", 0.4, {"phase":"empty"}, ["empty", "full"]), at.barrel, origin)])
+	var new_tap := held("new_tap", 0.4, {"phase":"bench"}, ["bench", "carried", "fitted"])
+	new_tap.item_id = ITEM
+	var bench := spread("bench", at.bench_stand, [placed(new_tap, at.bench_stand, origin)])
+	var plan := part("blueprint", [], 1.6, {"phase":"recorded"}, {"recorded":visual("boat_blueprint", .8)})
+	var desk := spread("desk", at.bench, [
+		placed(part("bench", [], 2.2, {"phase":"bench"}, {"bench":visual("workshop_bench", .85)}), at.bench, origin),
+		placed(plan, at.bench + Vector2(10, -4), origin),
 	])
-	var plank := part("plank", [1.25, 4.75, 0], 1.7, {"phase":"rough"}, {
-		"rough":visual("practice_plank", .8), "finished":visual("practice_plank", .8)})
-	plank.item_id = "practice_plank"
-	var jig_variants := {}
-	for phase in ["empty", "liquid", "solid", "fitted", "released", "drained"]:
-		jig_variants[phase] = visual("workshop_jig_" + phase, .88)
-	var gate := part("gate", [3, 3, 0], 1.3, {"phase":"closed"}, {
-		"closed":visual("maintenance_gate_closed", .55), "open":visual("maintenance_gate_open", .55)})
-	gate.collision_bounds = [[-5,-26],[5,-26],[5,26],[-5,26]]
-	gate.collision_layer = 2
-	var rig := site("rig", points.court2, [
-		plank, gate,
-		part("rack", [1.25, 4.75, 0], 1.65, {"phase":"rack"}, {"rack":visual("sample_frame", .68)}),
-		part("valve", [3.4, 1.1, 0], 1.5, {"phase":"closed"}, {
-			"closed":visual("canal_diverter_main", .68), "open":visual("canal_diverter_side", .68)}),
-		part("supply", [1.4, 1.4, 0], 1.8, {"phase":"liquid"}, {
-			"liquid":visual("supply_liquid", .68), "empty":visual("cooling_tray_drained", .68)}),
-		part("jig", [4.6, 2.45, 0], 2.15, {"phase":"empty"}, jig_variants),
-		part("frame", [4.65, 2.05, 0], 1.7, {"phase":"frame"}, {"frame":visual("sample_frame", .72)}),
-		part("drain", [4.8, 4.8, 0], 1.5, {"phase":"closed"}, {
-			"closed":visual("drain_closed", .76), "open":visual("drain_open", .76)}),
-		part("basin", [3.1, 4.9, 0], 1.65, {"phase":"empty"}, {
-			"empty":visual("cooling_tray_empty", .62), "liquid":visual("cooling_tray_liquid", .62)}),
-	])
-	var plan := part("blueprint", [4.5, 2.6, 0], 1.6, {"phase":"recorded"}, {"recorded":visual("boat_blueprint", .8)})
-	var desk := site("desk", points.court3, [
-		part("bench", [3, 3, 0], 2.2, {"phase":"bench"}, {"bench":visual("workshop_bench", .85)}),
-		plan,
-	])
-	return {
-		"subregion":"Z1L5", "assemblies":[lamp, rig, desk],
-		"items":{"practice_plank":{"source":"rig/plank", "initial_owner":"world:rig/rack"}},
-		"targets":{"freeze_jig":transition("freezing"), "melt_jig":transition("melting")},
-		"actions":{
-			"mirror_a":control("storage/mirror_a", "Rotate first mirror", "next"),
-			"mirror_b":control("storage/mirror_b", "Rotate second mirror", "next"),
-			"open":control("storage/latch", "Open thawed storage latch", "open"),
-			"walkback":control("rig/gate", "Open walkback gate", "open"),
-			"fill":control("rig/valve", "Fill jig from reservoir", "open"),
-			"take":cargo("rig/rack", "Pick up practice plank", "pickup"),
-			"put_back":cargo("rig/rack", "Return plank to rack", "place"),
-			"fit":cargo("rig/frame", "Fit plank into frozen jig", "place"),
-			"drain":control("rig/drain", "Drain meltwater into basin", "open"),
-			"retrieve":cargo("rig/frame", "Pick up released workpiece", "pickup"),
-			"stow":cargo("rig/rack", "Set finished sample on rack", "place"),
-			"draft":control("desk/bench", "Record boat blueprint", "recorded"),
-		},
-	}
-
-static func control(component: String, caption: String, value: String) -> Dictionary:
-	return {"component":component, "caption":caption, "kind":"set", "field":"phase", "value":value}
-
-static func cargo(component: String, caption: String, kind: String) -> Dictionary:
-	return {"component":component, "caption":caption, "kind":kind, "item":"practice_plank"}
-
-static func transition(process: String) -> Dictionary:
-	var melts := process == "melting"
-	return {
-		"component":"rig/jig",
-		"spec":{"zone":"melting_and_freezing", "level":5, "material":"water", "process":process,
-			"allowed_modes":["thermal" if melts else "cryo"], "required_exposure":3.0, "max_range":105.0,
-			"required_flags":["ready"]},
-		"sample":{"material":"water", "amount":1, "phase_region":process, "heat_flow":"in" if melts else "out"},
-		"flags":{"ready":{"component":"rig/jig", "field":"phase", "value":"fitted" if melts else "liquid"}},
-	}
+	return {"subregion":"Z1L5", "assemblies":[pipe, bench, desk],
+		"items":{ITEM:{"source":"bench/new_tap", "initial_owner":BENCH_OWNER}},
+		"actions":{}, "targets":{}, "guide_topics":["freezing", "melting"]}

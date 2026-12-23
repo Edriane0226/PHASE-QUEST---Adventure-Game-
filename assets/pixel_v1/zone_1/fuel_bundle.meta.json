@@ -1,0 +1,12 @@
+{
+  "group": "fuel_bundle",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-23, -10, 46, 20],
+  "clips": {
+    "idle_pickup": {"loop": true},
+    "carry": {"loop": true}
+  }
+}

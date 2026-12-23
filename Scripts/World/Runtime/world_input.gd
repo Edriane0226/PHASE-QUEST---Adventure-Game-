@@ -3,6 +3,15 @@ extends Node
 const EMITTER=preload("res://Scripts/World/phase_device_emitter.gd")
 const TEACHING=preload("res://Scripts/World/Learning/professor_content.gd")
 const REDUCED_EFFECTS := "level1_reduced_effects"
+const OVERLAYS=preload("res://Scripts/UI/WorldHUD/world_overlays.gd")
+const REGIONS=preload("res://Scripts/Content/world_subregions.gd")
+## Below this warmth the explorer's thought is the cold, whatever the level hint says.
+const COLD_THOUGHT := 35.0
+## Pause, death screen and arrival title, drawn over the world under the shared panels.
+var overlays: Control
+var _falls_seen:=0
+var _level_region:=""
+var _level_name:=""
 var world: Node
 var profile: Node
 var view: Control
@@ -19,6 +28,7 @@ var _focused:=true
 var _suspended:=false
 var _was_allowed:=false
 var guide_preview: Control
+var map_screen: Control
 var _learning_provider: Node
 var _learning_attempt:=""
 var _learning_key:=""
@@ -28,33 +38,137 @@ var _deferred_explanations: Dictionary={}
 var _offered_intros: Dictionary={}
 var _panel_owner: Node
 var _panel_handler: Callable
+## First-use demonstrations (ADV-11, plan D21). Waiting ids, the panel, and the interaction the first one held back.
+const DEMOS=preload("res://Scripts/Content/demonstrations.gd")
+const DEMO_PANEL=preload("res://Scripts/UI/demonstration_panel.gd")
+var demo_panel: Control
+## The Lens's particle view (ADV-14, section 5.1). Lens never fires: Fire with Lens selected opens this instead.
+const PARTICLE_VIEW=preload("res://Scripts/UI/particle_view.gd")
+const TARGET_2D=preload("res://Scripts/World/phase_device_target_2d.gd")
+var particle_view: Control
+## The diagram board and the flowchart builder (ADV-14, sections 5.2 and 5.3), and the Journal record of both (5.4).
+const HEAT_PARTICLES=preload("res://Scripts/Content/heat_particles.gd")
+const DIAGRAM_BOARD=preload("res://Scripts/UI/diagram_board.gd")
+const FLOWCHART_BUILDER=preload("res://Scripts/UI/flowchart_builder.gd")
+var diagram_board: Control
+var flowchart_builder: Control
+## The Zone 3 puzzle that is open (Scripts/UI/Puzzles), owned by its level, and what the level hears when it closes.
+var puzzle: Control
+var _puzzle_left: Callable
+## What a level asked to hear about the open board: called with the result once it is checked correct.
+var _tool_done: Callable
+var _tool_replay:=false
+var _demo_queue: Array[String]=[]
+var _demo_resume:=""
+var _demo_was_carrying:=false
+var _demo_falls:=0
+## Leave on completion (ADV-12, plan D22): the completion card and the move to the next level.
+const HANDOFF=preload("res://Scripts/World/Runtime/level_handoff.gd")
+var handoff: Node
+## The story (ADV-08, plan D18): the director picks scenes; this script opens them like any other panel.
+const STORY=preload("res://Scripts/Content/story.gd")
+const STORY_DIRECTOR=preload("res://Scripts/World/Runtime/story_director.gd")
+var story: Node
+var _story_id:=""
+var _story_lines: Array=[]
+var _story_page:=0
 func bind(host: Node,store: Node,hud: Control,support: Control) -> void:
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	world=host;profile=store;view=hud;panels=support
 	emitter=EMITTER.new();emitter.name="Emitter";add_child(emitter)
-	emitter.bind(world.player,profile,allowed)
+	emitter.bind(world.player,profile,device_allowed)
 	view.preview_input=true # Exactly one raw touch acquisition surface, no old TouchControls/FireInput.
-	view.movement_preview.connect(_move);view.hold_preview.connect(_hold)
+	view.movement_preview.connect(_move);view.hold_preview.connect(_hold);view.aim_preview.connect(_aim_stick)
+	view.zoom_requested.connect(_zoom)
 	view.mode_requested.connect(select_mode);view.selector_canceled.connect(cancel_selector)
 	view.action_requested.connect(action);panels.intent_requested.connect(_panel_intent)
 	profile.changed.connect(_profile_changed);profile.restored.connect(_restored)
 	world.subregion_changed.connect(_district_changed)
+	overlays=OVERLAYS.new();overlays.name="WorldOverlays";panels.get_parent().add_child(overlays);panels.get_parent().move_child(overlays,panels.get_index())
+	overlays.bind(world);overlays.pause_chosen.connect(_pause_choice)
+	world.subregion_changed.connect(overlays.arrive)
+	overlays.arrive.call_deferred(str(world.get("active_subregion_id")))
+	_falls_seen=int(world.get("fall_count")) if world.get("fall_count")!=null else 0
+	_demo_falls=_falls_seen
+	demo_panel=DEMO_PANEL.new();demo_panel.name="DemonstrationPanel";panels.get_parent().add_child(demo_panel)
+	demo_panel.finished.connect(_demo_finished)
+	particle_view=PARTICLE_VIEW.new();particle_view.name="ParticleView";panels.get_parent().add_child(particle_view)
+	particle_view.closed.connect(_lens_closed)
+	diagram_board=DIAGRAM_BOARD.new();diagram_board.name="DiagramBoard";panels.get_parent().add_child(diagram_board)
+	diagram_board.closed.connect(_tool_closed);diagram_board.checked.connect(_diagram_checked)
+	flowchart_builder=FLOWCHART_BUILDER.new();flowchart_builder.name="FlowchartBuilder";panels.get_parent().add_child(flowchart_builder)
+	flowchart_builder.closed.connect(_tool_closed);flowchart_builder.checked.connect(_flowchart_checked)
+	handoff=HANDOFF.new();handoff.name="LevelHandoff";add_child(handoff);handoff.bind(self,world,profile,panels.get_parent())
+	story=STORY_DIRECTOR.new();story.name="StoryDirector";add_child(story);story.bind(self,world,profile)
 	refresh()
 func allowed() -> bool:
 	return is_instance_valid(world) and world.is_node_ready() and _focused and not _suspended and world.player_controls_allowed()
+## Work in a level starts when its beacon is awake. Moving, pausing, help and leaving never wait for it.
+func work_allowed() -> bool:
+	return not is_instance_valid(world) or not world.has_method("waypoint_ready") or world.waypoint_ready()
+func device_allowed() -> bool:return allowed() and work_allowed()
+static func free_in_fog(record: Dictionary) -> bool:
+	return record.get("leaving",false) or str(record.get("key","")).get_slice(":",1) in ["professor","help","exit","waypoint"]
 func _move(value: Vector2) -> void:
 	if is_instance_valid(world):world.player.set_touch_movement(value if allowed() else Vector2.ZERO)
+## Looking nearer or wider needs no permission. It changes nothing in the world.
+func _zoom(step: int) -> void:
+	if modal.is_empty() and is_instance_valid(world.pixel_camera):world.pixel_camera.zoom(step)
 func _hold(id: String,held: bool) -> void:
 	if id=="run":world.player.set_touch_sprinting(held and allowed() and not world.player.carrying)
-	elif id=="fire":
-		if held:
-			if _fire_down:return
-			_fire_down=true
-			if allowed() and emitter.available() and not emitter.requires_release and not world.player.device_rig.requires_release:emitter.press()
-		else:_fire_down=false;emitter.release()
+	elif id=="fire":_key_fire=held;_steer()
+## Analog Fire (ADV-13, plan D24). One aim and one trigger from whichever input is in use, in this order:
+##   the Fire stick on screen: a push under FIRE_AT only looks, FIRE_AT to full fires;
+##   a gamepad's right stick, with the same rule;
+##   the mouse: it aims while it is moving, and for MOUSE_LOOK seconds after, or while a shot it aimed goes on.
+##   The left button on the world or the Fire key (F) fires. With no mouse look, F fires where the explorer faces.
+const MOUSE_LOOK:=1.5
+const PAD_DEAD:=0.2
+var _aim_touch:=Vector2.ZERO
+var _key_fire:=false
+var _mouse_fire:=false
+var _mouse_look:=false
+var _mouse_seen:=-INF
+var _time:=0.0
+func _aim_stick(value: Vector2) -> void:
+	_aim_touch=value;_steer()
+func pad_aim() -> Vector2:
+	for pad in Input.get_connected_joypads():
+		var value:=Vector2(Input.get_joy_axis(pad,JOY_AXIS_RIGHT_X),Input.get_joy_axis(pad,JOY_AXIS_RIGHT_Y)).limit_length()
+		if value.length()>=PAD_DEAD:return value
+	return Vector2.ZERO
+## The aim and trigger the inputs ask for now: [aim, fire, hint].
+func wanted_aim() -> Array:
+	var pad:=pad_aim()
+	if _aim_touch.length()>=view.AIM_DEAD:return [_aim_touch,_aim_touch.length()>=view.FIRE_AT,"PUSH TO FIRE"]
+	if not pad.is_zero_approx():return [pad,pad.length()>=view.FIRE_AT,"PUSH TO FIRE"]
+	if _mouse_look and not _fire_down and _time-_mouse_seen>MOUSE_LOOK and not _mouse_fire:_mouse_look=false
+	var aim:=Vector2.ZERO
+	if _mouse_look and is_instance_valid(world.player):aim=world.player.get_global_mouse_position()-world.player.global_position
+	return [aim,_key_fire or _mouse_fire,"HOLD FIRE"]
+func _steer() -> void:
+	if not is_instance_valid(emitter) or not is_instance_valid(world) or not is_instance_valid(view):return
+	var wanted:=wanted_aim()
+	var ok:=allowed()
+	emitter.fire_hint=wanted[2]
+	emitter.set_aim(wanted[0] if ok else Vector2.ZERO)
+	_fire(bool(wanted[1]) and ok)
+func _fire(held: bool) -> void:
+	if held:
+		if _fire_down:return
+		_fire_down=true
+		# The first use of a mode shows what it does. Nothing fires; the next press does.
+		if allowed() and emitter.available() and request_demonstration(DEMOS.for_mode(str(profile.selected_device_mode()))):return
+		if str(profile.selected_device_mode())=="lens":
+			if allowed() and emitter.available():look()
+			return
+		if allowed() and emitter.available() and not emitter.requires_release and not world.player.device_rig.requires_release:emitter.press()
+	elif _fire_down:_fire_down=false;emitter.release()
 func stop_all(cause: String,cancel_motion:=false) -> void:
 	if _stopping or not is_instance_valid(view):return
 	_stopping=true;view.reset_preview();_fire_down=false
+	_aim_touch=Vector2.ZERO;_key_fire=false;_mouse_fire=false;_mouse_look=false
+	if is_instance_valid(emitter):emitter.set_aim(Vector2.ZERO)
 	if is_instance_valid(emitter):emitter.interrupt(cause);emitter.release()
 	world.player.set_touch_movement(Vector2.ZERO);world.player.set_touch_sprinting(false)
 	if cancel_motion and world.player.is_node_ready():world.player.cancel_motion()
@@ -68,7 +182,7 @@ func select_mode(mode: String) -> void:
 func cancel_selector() -> void:
 	# Cancel other pending mode touches too; releasing one cannot commit after center cancel.
 	for id in view.pointers.keys():
-		if view.pointers[id] in ["thermal","cryo","vacuum","pressure"]:view.route_touch(id,Vector2.ZERO,false,true)
+		if view.pointers[id] in ["thermal","cryo","lens"]:view.route_touch(id,Vector2.ZERO,false,true)
 	view.preview_mode="";feedback="";view.labels.feedback.text=""
 func _profile_changed() -> void:
 	if is_instance_valid(emitter):emitter.interrupt("profile_changed")
@@ -77,6 +191,7 @@ func _restored() -> void:
 	close_panel()
 	_deferred_explanations.clear()
 	_offered_intros.clear()
+	_demo_queue.clear();_demo_resume=""
 	stop_all("profile_restored",true);refresh()
 
 func _district_changed(id: String) -> void:
@@ -86,12 +201,15 @@ func _district_changed(id: String) -> void:
 		interrupt_learning()
 
 func interrupt_learning() -> void:
-	if modal in ["lesson","explanation","provider","optional_activity","mill_question","stillwater_question"]:
+	if modal in ["lesson","explanation","provider","optional_activity","mill_question","stillwater_question","stillwater_prediction","canal_prediction"]:
 		close_panel()
 func _current_context() -> Dictionary:
 	var chunk: Node=world.active_chunk()
 	if chunk==null:return {}
-	var record: Dictionary=chunk.context_record().duplicate()
+	var record: Dictionary=world.waypoint_context() if world.has_method("waypoint_context") else {}
+	if record.is_empty():record=chunk.context_record().duplicate()
+	if not record.is_empty() and not work_allowed() and not free_in_fog(record):
+		record.caption="Wake the beacon first";record.enabled=false;record.allowed=work_allowed
 	var target=record.get("target")
 	if not is_instance_valid(target) or not target is Node2D or not target.is_inside_tree() or target.is_queued_for_deletion():return {}
 	if not chunk.is_ancestor_of(target) or str(record.get("key","")).is_empty():return {}
@@ -106,6 +224,9 @@ func interact() -> bool:
 	# Recheck domain predicate at release, not only the last rendered state.
 	var gate: Callable=current.get("allowed",Callable())
 	if not gate.is_valid() or not gate.call():return false
+	# The first time with this kind of object, its demonstration plays first; the same action follows when it closes.
+	if request_demonstration(DEMOS.for_context(str(current.key))):
+		_demo_resume=str(current.identity);return false
 	var result: bool=invoke.call();refresh();return result
 func action(id: String) -> void:
 	if not allowed():return
@@ -113,15 +234,44 @@ func action(id: String) -> void:
 		"jump":world.player.request_jump()
 		"interact":interact()
 		"guides":open_panel("guides")
+		"journal":open_panel("journal")
 		"pause":open_panel("pause")
+		"map":open_map()
 func refresh() -> void:
 	if not is_instance_valid(view) or not view.is_node_ready() or not is_instance_valid(world.player):return
 	var chunk: Node=world.active_chunk();_context=_current_context()
 	var actor: Node2D=world.player
 	var enabled:=allowed()
+	var quests: Array=chunk.quests if chunk else []
+	var tutorial: String=chunk.tutorial if chunk else ""
+	if chunk and not work_allowed():
+		quests=[{"text":"Wake the beacon","state":"active"}]+quests.map(func(quest):return {"text":quest.text,"state":"blocked"})
+		tutorial="Follow the clear path through the fog to the old beacon."
 	var context_point: Vector2=_context.target.get_global_transform_with_canvas().origin if not _context.is_empty() else view.size/2
 	var context_gate: Callable=_context.get("allowed",Callable())
-	view.present({"name":profile.data.get("player_name","Explorer"),"hp":world.hp,"warmth":world.warmth,"device":profile.device_state(),"quests":chunk.quests if chunk else [],"quest_title":"Current objective","tutorial":chunk.tutorial if chunk else "","feedback":feedback,"modal":not modal.is_empty() or not _focused or _suspended or world.dead or world.hp<=0,"run_enabled":enabled and not actor.carrying,"jump_enabled":enabled and not actor.carrying and actor.jump_elapsed<0 and actor.action_elapsed<0 and actor.context_progress<0,"fire_enabled":enabled and emitter.available() and not emitter.requires_release and not actor.device_rig.requires_release,"context":_context.get("caption",""),"context_key":str(_context.get("identity","")),"context_enabled":enabled and _context.get("enabled",false) and context_gate.is_valid() and context_gate.call(),"context_at":context_point,"reduced_effects":profile.data.get("extras",{}).get("level1_reduced_effects",false),"minimap":{"heading":Vector2.DOWN.angle_to(Vector2.RIGHT.rotated(actor.DIRECTIONS.find(actor._facing)*PI/4))}})
+	# The explorer's thoughts float over their head. The cold comes first when it bites.
+	if float(world.warmth)<COLD_THOUGHT and work_allowed():tutorial="It's getting cold. I should find a shelter or a fire."
+	# The head: the drawn sprite's centre, less about 40% of its drawn height (frames have room around the figure).
+	var head: Vector2=actor.get_global_transform_with_canvas().origin
+	var sprite=actor.get("animated_sprite")
+	if sprite is AnimatedSprite2D and sprite.sprite_frames!=null:
+		var frame: Texture2D=sprite.sprite_frames.get_frame_texture(sprite.animation,sprite.frame)
+		var drawn: Transform2D=sprite.get_global_transform_with_canvas()
+		head=drawn.origin-Vector2(0,(frame.get_height() if frame else 160.0)*drawn.get_scale().y*0.4)
+	var region: String=str(world.get("active_subregion_id"))
+	if region!=_level_region:_level_region=region;_level_name=str(REGIONS.definition(region).get("name",""))
+	var level_name: String=_level_name
+	var tracker: Dictionary=chunk.get_meta("tracker",{}) if chunk and work_allowed() else {}
+	view.present({"name":profile.data.get("player_name","Explorer"),"hp":world.hp,"warmth":world.warmth,"device":profile.device_state(),"quests":quests,"quest_title":level_name if not level_name.is_empty() else "Current objective","goal":STORY.goal(region),"tracker":tracker,"player_head":head,"moving":not actor.movement_input().is_zero_approx(),"tutorial":tutorial,"feedback":feedback,"feedback_kind":(world.puzzle_feedback.kind_on_line() if world.get("puzzle_feedback") else ""),"modal":not modal.is_empty() or not _focused or _suspended or world.dead or world.hp<=0,"run_enabled":enabled and not actor.carrying,"jump_enabled":enabled and not actor.carrying and actor.jump_elapsed<0 and actor.action_elapsed<0 and actor.context_progress<0,"fire_enabled":enabled and emitter.available() and not emitter.requires_release and not actor.device_rig.requires_release,"context":_context.get("caption",""),"context_key":str(_context.get("identity","")),"context_enabled":enabled and _context.get("enabled",false) and context_gate.is_valid() and context_gate.call(),"context_at":context_point,"reduced_effects":profile.data.get("extras",{}).get("level1_reduced_effects",false),"minimap":{"heading":Vector2.DOWN.angle_to(Vector2.RIGHT.rotated(actor.DIRECTIONS.find(actor._facing)*PI/4))}})
+## A short scene (camera_tour.gd): controls and the HUD rest, but the world keeps running, so water moves and
+## wheels turn. Nothing is paused. Panels and explanations wait until it ends.
+func begin_cutscene(kind: String) -> bool:
+	if not modal.is_empty() or not allowed():return false
+	_paused_before=get_tree().paused
+	stop_all("cutscene",true);modal=kind;refresh();return true
+func end_cutscene(kind: String) -> void:
+	if modal!=kind:return
+	modal="";stop_all("cutscene_end");refresh()
 func _begin_modal(kind: String) -> void:
 	if modal.is_empty():_paused_before=get_tree().paused
 	stop_all("modal",true);modal=kind;get_tree().paused=true;refresh()
@@ -135,6 +285,10 @@ func open_lesson(topic: String,milestone_id: String="") -> bool:
 	panels.open_panel("guides.library",{"title":content.title,"speaker":content.role,"expression":"explaining","body":"\n\n".join(content.paragraphs),"search":false,"rows":[],"actions":[{"id":"lesson_ack","label":"Continue","enabled":true}]})
 	return true
 func offer_intro(topic: String,milestone_id: String) -> void:
+	# The player sees the fog lift before a panel stops the world.
+	if not work_allowed() or (world.has_method("fog_rolling") and world.fog_rolling()): return
+	# The level's story Start, and any scene waiting, come before its first lesson.
+	if is_instance_valid(story) and story.holds_lessons(): return
 	var attempt: String = profile.data.active_run.get("attempt_id","")
 	var key := attempt + ":" + milestone_id
 	if not _offered_intros.has(key) and open_lesson(topic,milestone_id):
@@ -159,18 +313,251 @@ func _show_pending_explanation(include_deferred := false) -> void:
 	if content.is_empty(): return
 	_explanation = content
 	_begin_modal("explanation")
-	panels.open_panel("guides.library",{"title":"What changed?","speaker":content.role,"expression":"explaining","body":content.text,"search":false,"rows":[],"actions":[{"id":"explanation_ack","label":"Understood","enabled":true}]})
+	panels.open_panel("guides.library",{"title":"What changed?","speaker":content.role,"expression":"explaining","body":content.text,"dialogue":true,"search":false,"rows":[],"actions":[{"id":"explanation_ack","label":"Understood","enabled":true}]})
 
 func _dismiss_panel() -> void:
+	if modal in ["lens","lens_replay"]:_lens_closed();return
+	if modal in ["diagram","flowchart"]:_tool_closed();return
+	if modal=="puzzle":_puzzle_closed();return
+	if modal in ["demonstration","demonstration_replay"]:
+		_demo_finished(demo_panel.demo_id,"back" if modal=="demonstration_replay" else "skip");return
+	if modal=="completion":
+		handoff._chosen("stay" if handoff.card.can_go else "close");return
+	if modal in ["story","story_replay"]:_end_story();return
 	if modal == "explanation": _deferred_explanations[_explanation.type] = true
 	close_panel()
 
 func close_panel() -> void:
 	if modal.is_empty():return
+	if is_instance_valid(demo_panel):demo_panel.close()
+	if is_instance_valid(particle_view):particle_view.close()
+	if is_instance_valid(diagram_board):diagram_board.close()
+	if is_instance_valid(flowchart_builder):flowchart_builder.close()
+	if is_instance_valid(puzzle):puzzle.close_screen()
+	puzzle=null;_puzzle_left=Callable()
+	if is_instance_valid(handoff) and modal=="completion":handoff.card.close()
+	if is_instance_valid(story):story.scene_closed()
 	_clear_preview()
+	_drop_map()
 	_panel_owner=null;_panel_handler=Callable()
 	_learning_provider=null;_learning_attempt="";_learning_key="";_learning_topic="";_explanation={}
 	panels.hide();modal="";get_tree().paused=_paused_before;stop_all("modal_closed");refresh()
+	if is_instance_valid(overlays):overlays.hide_pause()
+## Demonstrations play only in a window, like the fall scene, so headless route checks keep their timing. A check
+## that tests demonstrations sets the world meta "force_demonstrations".
+func demonstrations_enabled() -> bool:
+	if not is_instance_valid(world) or world.demonstration_mode or world.get("development_preview")==true:return false
+	return DisplayServer.get_name()!="headless" or world.get_meta("force_demonstrations",false)
+## Queues a demonstration the save has not seen. True when it was queued, so the caller holds its action back.
+func request_demonstration(id: String) -> bool:
+	if id.is_empty() or not demonstrations_enabled() or DEMOS.definition(id).is_empty():return false
+	if not DEMOS.supported(profile.data.get("extras",{})) or DEMOS.seen(profile.data,id):return false
+	if not _demo_queue.has(id):_demo_queue.append(id)
+	return true
+## Nothing else on screen and nothing in motion: no panel, lesson, toast, arrival title, fall, jump, action or
+## fog lifting.
+func demonstration_ready() -> bool:
+	if not modal.is_empty() or not allowed() or world.dead or world.hp<=0 or world.get("_falling")==true:return false
+	var actor: Node=world.player
+	if actor.jump_elapsed>=0 or actor.action_elapsed>=0 or actor.context_progress>=0:return false
+	if world.has_method("fog_rolling") and world.fog_rolling():return false
+	if is_instance_valid(overlays) and (overlays.arrival.visible or overlays.death_layer.visible):return false
+	var toast: Node=profile.get_node_or_null("AchievementToast")
+	if toast!=null and toast.has_node("Banner") and toast.get_node("Banner").visible:return false
+	return pending_feedback().is_empty()
+## Records the demonstration as seen when it opens, so a reload in the middle never shows it twice.
+func _open_demonstration(id: String) -> void:
+	var extras: Dictionary=profile.data.extras
+	var previous: Variant=extras.get(DEMOS.SAVE_KEY)
+	var record: Dictionary=DEMOS.record(extras).duplicate(true)
+	record.seen[id]=true
+	extras[DEMOS.SAVE_KEY]=record
+	if not profile.save_profile():
+		# Not saved: it still plays now and may play once more later. Nothing else depends on it.
+		if previous==null:extras.erase(DEMOS.SAVE_KEY)
+		else:extras[DEMOS.SAVE_KEY]=previous
+	_begin_modal("demonstration")
+	demo_panel.present(id,profile.data.extras.get(REDUCED_EFFECTS,false))
+## A story scene (ADV-08): one line at a time in the dialogue box, with the speaker's portrait. Skip ends it at once.
+## replay: from the Field Log in the Journal; it records nothing and returns to the Journal.
+func open_story(id: String,replay:=false) -> bool:
+	var lines: Array=STORY.lines_for(id,profile.data,str(profile.data.get("player_name","Explorer")))
+	if lines.is_empty():return false
+	_story_id=id;_story_lines=lines;_story_page=0
+	if replay:
+		panels.hide();modal="story_replay"
+	else:
+		story.mark_seen(id)
+		_begin_modal("story")
+		story.scene_opened(id)
+	_story_show()
+	return true
+func _story_show() -> void:
+	var line: Array=_story_lines[_story_page]
+	var last:=_story_page>=_story_lines.size()-1
+	var replay:=modal=="story_replay"
+	story.line_shown(line)
+	panels.open_panel("guides.library",{"title":str(STORY.scene(_story_id,profile.data).get("title","")),"speaker":str(line[0]),"expression":str(line[2]) if line.size()>2 else "neutral",
+		"body":str(line[1]),"dialogue":true,"search":false,"rows":[],"actions":[{"id":"story_skip","label":"Back" if replay else "Skip","enabled":true},{"id":"story_next","label":"Continue" if last else "Next","enabled":true}]})
+func _end_story() -> void:
+	var replay:=modal=="story_replay"
+	_story_id="";_story_lines=[];_story_page=0
+	if is_instance_valid(story):story.scene_closed()
+	if replay:modal="journal";open_panel("journal")
+	else:close_panel()
+## The completion card pauses the world like any panel (level_handoff.gd fills it).
+func open_completion() -> void:
+	_begin_modal("completion")
+## From the Journal: the same clip with Watch again and Back. Back returns to the Journal.
+func replay_demonstration(id: String) -> bool:
+	if DEMOS.definition(id).is_empty() or not DEMOS.seen(profile.data,id):return false
+	panels.hide()
+	modal="demonstration_replay"
+	return demo_panel.present(id,profile.data.extras.get(REDUCED_EFFECTS,false),true)
+## Lens (ADV-14): what the explorer looks at, as a particle view sample (particle_view.gd). A level may name its own
+## samples with lens_sample(player) -> Dictionary on its provider; otherwise the nearest device target in front shows its change.
+func lens_sample() -> Dictionary:
+	var provider: Node=world.learning_provider()
+	if provider!=null and provider.has_method("lens_sample"):
+		var named: Dictionary=provider.lens_sample(world.player)
+		if not named.is_empty():return named
+	var muzzle: Node2D=world.player.device_muzzle()
+	var best: Node2D=null;var best_distance:=INF
+	for target in get_tree().get_nodes_in_group(TARGET_2D.TARGET_GROUP):
+		if not target is TARGET_2D or not target.belongs_to(world,profile):continue
+		var offset: Vector2=target.global_position-muzzle.global_position
+		if offset.length()>emitter.RANGE or absf(emitter.facing.angle_to(offset))>emitter.HALF_CONE:continue
+		if offset.length()<best_distance:best=target;best_distance=offset.length()
+	if best==null:return {}
+	var process:=str(best.definition().get("process",""))
+	if process=="boiling":process="evaporation"
+	return {"title":"Lens","change":process}
+## Opens the particle view on what the explorer faces, or says there is nothing to look at. A level may open something
+## of its own instead (Z3L1: the particle board) with lens_look() -> bool.
+func look() -> bool:
+	if not modal.is_empty():return false
+	# A quick push looks at once, before the emitter's next tick turns the explorer.
+	if emitter.aiming():emitter.facing=emitter.aim
+	var provider: Node=world.learning_provider()
+	if provider!=null and provider.has_method("lens_look") and provider.lens_look():return true
+	var sample:=lens_sample()
+	if sample.is_empty():
+		feedback="Nothing to look at here. Face a sample and look again.";refresh();return false
+	return open_lens(sample)
+## The particle view on one sample, for the Lens and for a level's explanation card.
+func open_lens(sample: Dictionary) -> bool:
+	if not modal.is_empty():return false
+	_begin_modal("lens")
+	if not particle_view.present(sample,profile.data.extras.get(REDUCED_EFFECTS,false)):close_panel();return false
+	feedback=""
+	# The Journal keeps what was looked at; the first look earns A Closer Look.
+	var seen:=str(sample.get("change",sample.get("state","")))
+	if not HEAT_PARTICLES.record(profile.data.extras).looked.has(seen):
+		HEAT_PARTICLES.remember_look(profile.data.extras,seen);profile.save_profile()
+	profile.record_achievement_progress("closer_look","lens",[],world)
+	return true
+func _lens_closed() -> void:
+	if modal=="lens":close_panel()
+	elif modal=="lens_replay":particle_view.close();modal="journal";open_panel("journal")
+## Opens a Zone 3 puzzle on its own screen (ADV-14, decision D8). The level owns the screen and listens to its signals;
+## start() presents it, and left() is called when the player closes it. The world waits behind it like any panel.
+func open_puzzle(screen: Control,start: Callable,left:=Callable()) -> bool:
+	if not modal.is_empty() or not allowed():return false
+	if screen.get_parent()==null:
+		panels.get_parent().add_child(screen);screen.closed.connect(_puzzle_closed)
+	_begin_modal("puzzle");puzzle=screen;_puzzle_left=left
+	start.call()
+	# The view closes in on the block: the screen grows out of its middle.
+	if not screen.reduced:
+		screen.pivot_offset=screen.size/2;screen.scale=Vector2.ONE*.7;screen.modulate.a=0.0
+		var tween:=screen.create_tween().set_parallel()
+		tween.tween_property(screen,"scale",Vector2.ONE,.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tween.tween_property(screen,"modulate:a",1.0,.18)
+	return true
+func _puzzle_closed() -> void:
+	if modal!="puzzle":return
+	var left:=_puzzle_left
+	close_panel()
+	if left.is_valid():left.call()
+## Opens the diagram board for a level (Z3L3, Z3L5). done(result, placed) is called once it is checked correct;
+## the diagram is then kept for the Journal.
+func open_diagram(done: Callable,start:={},heading:="Change-of-state diagram") -> bool:
+	if not modal.is_empty():return false
+	_tool_done=done;_tool_replay=false
+	_begin_modal("diagram");diagram_board.present(start,false,heading);return true
+## Opens a flowchart of heat_particles.gd for a level (Z3L4, Z3L6). done(result, placed) as for the diagram.
+func open_flowchart(id: String,done: Callable) -> bool:
+	if not modal.is_empty() or not HEAT_PARTICLES.FLOWCHARTS.has(id):return false
+	_tool_done=done;_tool_replay=false
+	_begin_modal("flowchart");return flowchart_builder.present(id)
+func _diagram_checked(result: Dictionary,placed: Dictionary) -> void:
+	if not result.correct or _tool_replay:return
+	HEAT_PARTICLES.remember_diagram(profile.data.extras,placed);profile.save_profile()
+	if _tool_done.is_valid():_tool_done.call(result,placed)
+func _flowchart_checked(result: Dictionary,placed: Array) -> void:
+	if not result.correct or _tool_replay:return
+	HEAT_PARTICLES.remember_flowchart(profile.data.extras,flowchart_builder.chart_id,placed);profile.save_profile()
+	if _tool_done.is_valid():_tool_done.call(result,placed)
+func _tool_closed() -> void:
+	if _tool_replay:
+		diagram_board.close();flowchart_builder.close();_tool_replay=false;modal="journal";open_panel("journal");return
+	_tool_done=Callable()
+	if modal in ["diagram","flowchart"]:close_panel()
+## Journal (ADV-14, 5.4): the saved diagram, flowcharts and Lens views, opened again from the Heat and Particles page.
+func replay_heat_particles(id: String) -> bool:
+	if modal!="journal":return false
+	var saved: Dictionary=HEAT_PARTICLES.record(profile.data.extras)
+	panels.hide()
+	if id=="diagram":
+		modal="diagram";_tool_replay=true;diagram_board.present(saved.diagram,true,"Your diagram");return true
+	if id.begins_with("flowchart_"):
+		var chart:=id.trim_prefix("flowchart_")
+		modal="flowchart";_tool_replay=true;return flowchart_builder.present(chart,saved.flowcharts.get(chart,[]),true)
+	if id.begins_with("look_"):
+		var key:=id.trim_prefix("look_")
+		modal="lens_replay"
+		var sample:={"title":"Lens","change":key} if HEAT_PARTICLES.CHANGES.has(key) else {"title":"Lens","state":key}
+		return particle_view.present(sample,profile.data.extras.get(REDUCED_EFFECTS,false))
+	return false
+func _demo_finished(_id: String,action_id: String) -> void:
+	if modal=="demonstration_replay":
+		demo_panel.close();modal="journal";open_panel("journal");return
+	if modal!="demonstration" or action_id not in ["skip"]:return
+	close_panel()
+	# Several at once play one after another. The held-back action runs after the last, if it is still there.
+	if not _demo_queue.is_empty() or _demo_resume.is_empty():return
+	var identity:=_demo_resume;_demo_resume=""
+	refresh()
+	if str(_context.get("identity",""))==identity:interact()
+
+## A fall (phase_world.traversal_fall): the explorer sinks out of sight, the world stops, and the death screen counts
+## down. `done` then returns them to the checkpoint. The reason line is the current message, if any ("Too cold...").
+func play_fall(done: Callable) -> void:
+	stop_all("fall",true)
+	if not modal.is_empty():close_panel()
+	var reason:=feedback
+	modal="death";_paused_before=false;refresh()
+	var sprite: Node2D=world.player.get("animated_sprite")
+	var tween:=create_tween();tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	if is_instance_valid(sprite):
+		var reduced: bool=profile.data.extras.get(REDUCED_EFFECTS,false)
+		tween.tween_property(sprite,"modulate:a",0.0,0.15 if reduced else 0.55)
+		if not reduced:tween.parallel().tween_property(sprite,"offset:y",sprite.offset.y+40.0,0.55).set_ease(Tween.EASE_IN)
+	else:tween.tween_interval(0.3)
+	tween.tween_callback(func():
+		get_tree().paused=true
+		overlays.show_death(reason,func():_end_fall(done,sprite)))
+func _end_fall(done: Callable,sprite: Node2D) -> void:
+	get_tree().paused=false
+	if is_instance_valid(sprite):sprite.modulate.a=1.0;sprite.offset.y=0.0
+	if modal=="death":modal=""
+	done.call();refresh()
+func _pause_choice(id: String) -> void:
+	if modal!="pause" or not _focused or _suspended:return
+	match id:
+		"continue":close_panel()
+		"settings":open_panel("settings")
+		"save_exit":world.save_and_menu()
 func open_provider_panel(owner: Node,handler: Callable,layout: String,model: Dictionary) -> bool:
 	if owner != world.learning_provider() or not is_instance_valid(owner) or not owner.active() or not handler.is_valid():
 		return false
@@ -189,30 +576,60 @@ func open_optional_activity(title: String,objective: String,cue: String) -> bool
 func open_panel(kind: String) -> void:
 	if not world.is_node_ready():return
 	_clear_preview()
+	_drop_map()
 	_begin_modal(kind)
 	var rows: Array=[]
-	var actions: Array=[{"id":"return","label":"Back to Pause","enabled":true}]
+	# Settings opens from the pause menu and goes back to it; Guides, the Journal and the rest open from the HUD.
+	var actions: Array=[{"id":"return","label":"Back to Pause","enabled":true}] if kind=="settings" else [{"id":"close","label":"Back to game","enabled":true}]
+	if is_instance_valid(overlays):overlays.hide_pause()
 	match kind:
 		"pause":
-			panels.open_panel("pause.open",{"rows":[{"title":"Objectives","text":"Full current task list","action":"objectives"},{"title":"Guides","text":"Discovered learning references","action":"guides"},{"title":"Journal","text":"Retained discoveries and progress","action":"journal"},{"title":"Checkpoint map","text":"Previously attuned local destinations","action":"travel"},{"title":"Settings","text":"Audio and accessibility","action":"settings"}],"actions":[{"id":"resume","label":"Resume","enabled":true},{"id":"save_menu","label":"Save & Menu","enabled":true}]})
+			# The title menu's style: PAUSED over the scene, then Continue, Settings and Save & Exit. The map opens from
+			# the minimap, Guides and the Journal from their HUD buttons (G, J; M for the map).
+			panels.hide()
+			if is_instance_valid(overlays):overlays.show_pause()
 		"objectives":
 			var chunk: Node=world.active_chunk()
 			if chunk:
 				for quest in chunk.quests:rows.append({"title":quest.get("text",""),"text":quest.get("state","active")})
 			panels.open_panel("journal.empty",{"title":"Current objectives","body":"All tasks remain accessible here.","rows":rows,"actions":actions})
 		"guides":
-			if not pending_feedback(true).is_empty():
-				rows.append({"title":"First-success feedback","text":"Review pending explanations","action":"review_feedback"})
-			for key in profile.guide_records():
-				var record: Dictionary=profile.guide_records()[key]
-				var guide := TEACHING.guide(record)
-				var district := TEACHING.REGISTRY.definition(TEACHING.region_for(record.zone,record.level))
-				rows.append({"id":key,"title":guide.title,"text":district.get("name",""),"action":"open_guide"})
-			panels.open_panel("guides.library",{"title":"Guides","body":"Free lessons and demonstrations","rows":rows,"search":false,"actions":actions})
+			_guides_library("")
 		"journal":
+			# Two panes: progress and badges on the left, the chosen one on the right.
 			var journal: Dictionary = panels.journal_model(profile)
-			journal.actions = actions
-			panels.open_panel("journal.empty",journal)
+			var entries: Array = [{"section":true,"title":"PROGRESS"},{"id":"rank","title":"%s" % journal.body,"subtitle":"Your rank","detail_title":profile.rank_name(),"detail_text":"%d stars so far. Each level finished adds a star." % profile.total_stars()}]
+			for row: Dictionary in journal.rows:entries.append({"id":"row_"+str(entries.size()),"title":row.title,"subtitle":row.text,"detail_text":row.text})
+			entries.append({"section":true,"title":"BADGES"})
+			for badge: Dictionary in journal.badges:
+				var found: Array=panels.BADGES.DEFINITIONS.filter(func(item):return item.id==badge.id)
+				if found.is_empty():continue
+				var item: Dictionary=found[0];var hidden: bool=item.get("hidden",false) and not badge.earned
+				entries.append({"id":"badge_"+str(badge.id),"title":"Hidden discovery" if hidden else item.name,"subtitle":"Earned" if badge.earned else ("Locked" if hidden else "Locked · %d / %d" % [int(badge.count),panels.BADGES.target(item)]),
+					"detail_text":"Keep exploring to discover this achievement." if hidden else item.condition,"badge":{"kind":"hidden" if hidden else item.icon,"earned":badge.earned}})
+			# The Field Log: every story scene seen so far, in the order it played, to read again.
+			var scenes: Array=STORY.seen_ids(profile.data).filter(func(id):return not STORY.scene(id,profile.data).get("lines",[]).is_empty())
+			if not scenes.is_empty():entries.append({"section":true,"title":"FIELD LOG"})
+			for id: String in scenes:
+				var lines: Array=STORY.scene(id,profile.data).lines
+				entries.append({"id":"story_"+id,"title":str(STORY.scene(id,profile.data).title),"subtitle":"Read again · "+str(lines[0][1]).left(40)+("…" if str(lines[0][1]).length()>40 else ""),"action":"replay_story"})
+			# Heat and Particles (ADV-14, 5.4): the diagram, the flowcharts and the Lens views the learner has made.
+			var heat_record: Dictionary=HEAT_PARTICLES.record(profile.data.extras)
+			if not heat_record.diagram.is_empty() or not heat_record.flowcharts.is_empty() or not heat_record.looked.is_empty():
+				entries.append({"section":true,"title":"HEAT AND PARTICLES"})
+			if not heat_record.diagram.is_empty():
+				entries.append({"id":"hp_diagram","title":"Your change-of-state diagram","subtitle":"Open it again","action":"replay_heat_particles"})
+			for chart: String in heat_record.flowcharts:
+				entries.append({"id":"hp_flowchart_"+chart,"title":str(HEAT_PARTICLES.FLOWCHARTS.get(chart,{}).get("title",chart)),"subtitle":"Your flowchart · open it again","action":"replay_heat_particles"})
+			for key: String in heat_record.looked:
+				entries.append({"id":"hp_look_"+key,"title":"Lens · "+HEAT_PARTICLES.token_name(key),"subtitle":"See the particles again","action":"replay_heat_particles"})
+			# Every demonstration seen so far, to watch again.
+			var demos: Array=DEMOS.seen_ids(profile.data)
+			if not demos.is_empty():entries.append({"section":true,"title":"DEMONSTRATIONS"})
+			for id: String in demos:
+				var demo: Dictionary=DEMOS.definition(id)
+				entries.append({"id":"demo_"+id,"title":str(demo.title),"subtitle":"Watch again","action":"replay_demo"})
+			panels.open_panel("journal.empty",{"title":"Journal","library":true,"entries":entries,"selected":"rank","body":"","rows":[],"badges":[],"actions":actions})
 		"travel":
 			var chunk: Node=world.active_chunk()
 			if chunk:
@@ -248,17 +665,57 @@ func _set_reduced_effects(value: bool) -> void:
 	panels.status.text = "Reduced effects could not be saved. Try again."
 	panels.status.show()
 func _open_guide(key: String) -> void:
-	var record: Dictionary=profile.guide_records().get(key,{})
-	if record.is_empty():return
+	if profile.guide_records().has(key):_guides_library(key)
+## Guides in two panes: every guide found on the left, the chosen one on the right with its demonstration.
+func _guides_library(selected: String) -> void:
 	_clear_preview()
-	var guide := TEACHING.guide(record)
-	guide.actions = [{"id":"guides","label":"Back to Guides","enabled":true}]
-	panels.open_panel("guides.library",guide)
-	guide_preview = TEACHING.preview(record)
-	panels.attach_guide_demo(guide_preview)
+	var entries: Array=[]
+	if not pending_feedback(true).is_empty():entries.append({"id":"feedback","title":"First-success feedback","subtitle":"Review pending explanations","action":"review_feedback"})
+	var records: Dictionary=profile.guide_records()
+	for key in records:
+		var record: Dictionary=records[key]
+		# A lesson the game no longer has (ADV-14 changed Zone 3's topics) has nothing to read.
+		if str(TEACHING.guide(record).body).strip_edges().is_empty():continue
+		var district := TEACHING.REGISTRY.definition(TEACHING.region_for(record.zone,record.level))
+		entries.append({"id":key,"title":TEACHING.guide(record).title,"subtitle":district.get("name",""),"action":"open_guide"})
+		if selected.is_empty():selected=key
+	var model:={"title":"Guides","library":true,"entries":entries,"selected":selected,"search":false,"rows":[],"actions":[{"id":"close","label":"Back to game","enabled":true}]}
+	if entries.any(func(entry):return entry.id==selected) and records.has(selected):
+		var guide := TEACHING.guide(records[selected])
+		model.merge({"detail_title":guide.title,"speaker":guide.get("speaker",""),"expression":"explaining","body":guide.body},true)
+	else:model.body="No guides yet. Professors add one each time they teach you something."
+	panels.open_panel("guides.library",model)
+	if records.has(selected):
+		guide_preview = TEACHING.preview(records[selected])
+		panels.attach_guide_demo(guide_preview)
 func _clear_preview() -> void:
 	if is_instance_valid(guide_preview):guide_preview.queue_free()
 	guide_preview=null
+## Full screen, without the shared card. The same modal rules hold: the world pauses and one key or button closes it.
+func open_map() -> bool:
+	if not world.has_method("map_state"):return false
+	var value: Dictionary=world.map_state()
+	if value.is_empty() or (modal.is_empty() and not allowed()):return false
+	var from_pause:=modal=="pause"
+	_clear_preview()
+	_begin_modal("map")
+	panels.hide()
+	_drop_map()
+	map_screen=preload("res://Scripts/UI/WorldHUD/world_map_screen.gd").new();map_screen.name="WorldMapScreen"
+	panels.get_parent().add_child(map_screen)
+	map_screen.present(value,from_pause)
+	map_screen.travel_requested.connect(_travel_waypoint)
+	map_screen.close_requested.connect(close_panel)
+	map_screen.pause_requested.connect(func():open_panel("pause"))
+	return true
+func _drop_map() -> void:
+	if is_instance_valid(map_screen):map_screen.hide();map_screen.queue_free()
+	map_screen=null
+func _travel_waypoint(id: String) -> bool:
+	if modal!="map" or not _focused or _suspended:return false
+	if world.waypoints.travel(id):close_panel();return true
+	map_screen.say(feedback if not feedback.is_empty() else "This journey is not possible now.")
+	return false
 func _travel(id: String) -> bool:
 	if modal!="travel" or not _focused or _suspended or world.dead or world.hp<=0:return false
 	var chunk: Node=world.active_chunk()
@@ -296,12 +753,26 @@ func _panel_intent(_panel: String,id: String,payload: Dictionary) -> void:
 		"save_menu":world.save_and_menu()
 		"close","resume":_dismiss_panel()
 		"return":open_panel("pause")
+		"map":open_map()
 		"guides","journal","travel","settings","objectives":open_panel(id)
 		"open_guide":_open_guide(str(payload.get("value","")))
 		"review_feedback":
 			close_panel()
 			if allowed(): _show_pending_explanation(true)
 		"request_travel":_travel(str(payload.get("value","")))
+		"replay_demo":
+			if modal=="journal":replay_demonstration(str(payload.get("value","")).trim_prefix("demo_"))
+		"replay_heat_particles":
+			if modal=="journal":replay_heat_particles(str(payload.get("value","")).trim_prefix("hp_"))
+		"replay_story":
+			if modal=="journal":open_story(str(payload.get("value","")).trim_prefix("story_"),true)
+		"story_next":
+			if modal in ["story","story_replay"]:
+				_story_page+=1
+				if _story_page>=_story_lines.size():_end_story()
+				else:_story_show()
+		"story_skip":
+			if modal in ["story","story_replay"]:_end_story()
 		"setting":
 			var setting := str(payload.get("setting_id",""))
 			var value := bool(payload.get("value",false))
@@ -309,8 +780,18 @@ func _panel_intent(_panel: String,id: String,payload: Dictionary) -> void:
 				get_node("/root/GameAudio").set_enabled(setting,value)
 			elif setting=="reduced_effects" and modal=="settings":
 				_set_reduced_effects(value)
+## The mouse aims and its left button fires (ADV-13). Touches that Godot copies into mouse events are not the mouse.
+func _unhandled_input(event: InputEvent) -> void:
+	if not event is InputEventMouse or event.device==InputEvent.DEVICE_ID_EMULATION:return
+	if event is InputEventMouseMotion:_mouse_look=true;_mouse_seen=_time
+	elif event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
+		if event.pressed and not (modal.is_empty() and allowed()):return
+		_mouse_fire=event.pressed
+		if event.pressed:_mouse_look=true;_mouse_seen=_time
+		_steer();get_viewport().set_input_as_handled()
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or event.echo:return
+	if modal in ["death","mill_tour"]:return # The death screen and camera moves take their own skip.
 	if event.physical_keycode==KEY_ESCAPE and event.pressed:
 		if modal.is_empty():action("pause")
 		else:_dismiss_panel()
@@ -319,14 +800,47 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		_hold("fire",event.pressed);get_viewport().set_input_as_handled()
 	elif event.pressed and event.physical_keycode==KEY_E:action("interact");get_viewport().set_input_as_handled()
 	elif event.pressed and event.physical_keycode==KEY_G:action("guides");get_viewport().set_input_as_handled()
+	elif event.pressed and event.physical_keycode==KEY_J:action("journal");get_viewport().set_input_as_handled()
+	elif event.pressed and event.physical_keycode==KEY_M:action("map");get_viewport().set_input_as_handled()
+## PERF-01: a puzzle screen that has opened fully hides the whole view behind its opaque background (puzzle_screen.gd
+## _draw fills its rect with BACK first, and close_screen hides it at once, with no fade). The world's pictures are not
+## drawn then: they are hidden in the RenderingServer only, so every node keeps running, keeps its own visible flag and
+## gets no visibility change, and the world looks the same when the screen closes. A phone drew the world under the
+## puzzle at full cost (53 fps with Reduced Effects off).
+var _world_covered:=false
+func _puzzle_covers_view() -> bool:
+	if modal!="puzzle" or not is_instance_valid(puzzle) or not puzzle.is_visible_in_tree():return false
+	if puzzle.scale!=Vector2.ONE or puzzle.modulate.a<1.0 or puzzle.self_modulate.a<1.0:return false
+	return puzzle.get_global_rect().encloses(puzzle.get_viewport_rect())
+func _cover_world(covered: bool) -> void:
+	if covered==_world_covered or not is_instance_valid(world):return
+	_world_covered=covered
+	var items: Array=[world]
+	for child in world.get_children():
+		if child is CanvasItem:items.append(child)
+	for item: CanvasItem in items:RenderingServer.canvas_item_set_visible(item.get_canvas_item(),item.visible and not covered)
+func _exit_tree() -> void:_cover_world(false)
 func _process(delta: float) -> void:
 	if not is_instance_valid(world):return
+	_cover_world(_puzzle_covers_view())
 	if world.dead or world.hp <= 0: close_panel()
 	var enabled:=allowed()
 	if _was_allowed and not enabled:stop_all("input_blocked",true)
 	elif not enabled and (_fire_down or not world.player.touch_movement.is_zero_approx() or world.player.touch_sprinting):stop_all("input_blocked")
 	_was_allowed=enabled
+	_time+=delta
+	if enabled:_steer()
+	# Picking something up for the first time, and the first return after a fall.
+	var carrying: bool=world.player.carrying
+	if carrying and not _demo_was_carrying:request_demonstration("carry")
+	_demo_was_carrying=carrying
+	var falls:=int(world.get("fall_count")) if world.get("fall_count")!=null else 0
+	if falls>_demo_falls:request_demonstration("fall")
+	_demo_falls=falls
 	if enabled and modal.is_empty():_show_pending_explanation()
+	# A story scene goes first, then a waiting demonstration. Both wait for the same quiet moment.
+	if enabled and modal.is_empty() and is_instance_valid(story) and not story.next_scene().is_empty() and demonstration_ready():open_story(story.pop())
+	if enabled and modal.is_empty() and not _demo_queue.is_empty() and demonstration_ready():_open_demonstration(_demo_queue.pop_front())
 	_clock+=delta
 	if _clock>=0.08:_clock=0;refresh()
 func _notification(what: int) -> void:

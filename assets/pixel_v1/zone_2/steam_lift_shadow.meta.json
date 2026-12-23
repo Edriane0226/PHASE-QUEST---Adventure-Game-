@@ -1,0 +1,27 @@
+{
+  "group": "steam_lift_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    132,
+    137
+  ],
+  "pivot": [
+    56,
+    104
+  ],
+  "footprint": [
+    -36,
+    -18,
+    72,
+    36
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

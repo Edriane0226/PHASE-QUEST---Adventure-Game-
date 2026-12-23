@@ -1,0 +1,2 @@
+{"group": "whistle_kettle", "class": "machine", "palette": "vale", "cell": [64, 64], "pivot": [20, 56], "footprint": [-10, -5, 20, 10],
+ "clips": {"idle_empty": {"loop": true}, "idle_full": {"loop": true}, "idle_sun": {"loop": true}, "idle_warm": {"loop": true}, "idle_boiling": {"loop": true}, "idle_whistling": {"loop": true}, "idle_steaming": {"loop": true}, "idle_held": {"loop": true}}}

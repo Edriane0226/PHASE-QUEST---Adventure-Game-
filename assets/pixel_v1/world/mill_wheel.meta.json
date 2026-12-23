@@ -1,0 +1,14 @@
+{
+  "group": "mill_wheel",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [224, 224],
+  "pivot": [112, 176],
+  "footprint": [-80, -20, 160, 40],
+  "clips": {
+    "idle_stopped": {"loop": true},
+    "to_turn_from_stopped": {"loop": false},
+    "idle_turn": {"loop": true},
+    "to_stopped_from_turn": {"loop": false}
+  }
+}

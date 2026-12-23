@@ -1,0 +1,24 @@
+{
+  "group": "cryo",
+  "class": "machine",
+  "palette": "master",
+  "cell": [48, 48],
+  "pivot": [24, 24],
+  "clips": {
+    "start": {
+      "loop": false
+    },
+    "impact": {
+      "loop": true
+    },
+    "blocked": {
+      "loop": true
+    },
+    "stop": {
+      "loop": false
+    },
+    "variant_badge": {
+      "loop": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "group": "pool",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [240, 112],
+  "pivot": [120, 56],
+  "footprint": [-118, -55, 236, 110],
+  "clips": {
+    "idle_flowing": {"loop": true},
+    "to_still_from_flowing": {"loop": false, "next": "idle_still", "reverse": true},
+    "idle_still": {"loop": true},
+    "to_frozen_from_still": {"loop": false, "next": "idle_frozen", "reverse": true},
+    "idle_frozen": {"loop": true}
+  }
+}

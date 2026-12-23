@@ -1,0 +1,2 @@
+{"group": "four_change_chart", "class": "card", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-12, -6, 24, 12],
+ "clips": {"idle": {"loop": true}}}

@@ -29,7 +29,7 @@
 				941
 			],
 			"geography": "Staged shared mainland: snow terraces, river lowlands, pale lab ridge; final actual world viewpoints remain021",
-			"label": "Phaseworks Laboratory",
+			"label": "Heat and Particles Laboratory",
 			"painting": "res://assets/ui/main_menu/r3_v1/laboratory_painting.png",
 			"runtime_layers": [
 				"painting",
@@ -40,7 +40,7 @@
 			"spoilers": "Exterior scenery only; no puzzle mechanisms/targets/routes/discovery state",
 			"static": "res://assets/ui/main_menu/r3_v1/laboratory_static.png",
 			"veil": "res://assets/ui/main_menu/r3_v1/laboratory_veil.png",
-			"zone_id": "sublimation_and_deposition"
+			"zone_id": "heat_and_particles"
 		},
 		"vale": {
 			"atmosphere": "res://assets/ui/main_menu/r3_v1/vale_atmosphere.png",

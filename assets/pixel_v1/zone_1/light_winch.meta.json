@@ -1,0 +1,14 @@
+{
+  "group": "light_winch",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-27, -13, 54, 26],
+  "clips": {
+    "idle_idle": {"loop": true},
+    "to_turning_from_idle": {"loop": false, "next": "idle_turning"},
+    "idle_turning": {"loop": true},
+    "to_idle_from_turning": {"loop": false, "next": "idle_idle"}
+  }
+}

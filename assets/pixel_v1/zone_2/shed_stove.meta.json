@@ -1,0 +1,2 @@
+{"group": "shed_stove", "class": "machine", "palette": "vale", "cell": [64, 80], "pivot": [40, 64], "footprint": [-10, -5, 20, 10],
+ "clips": {"idle": {"loop": true}}}

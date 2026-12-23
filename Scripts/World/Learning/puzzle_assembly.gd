@@ -26,7 +26,7 @@ func configure(definition: Dictionary,host: Node2D,owner_chunk: Node2D) -> bool:
 	world=host;chunk=owner_chunk;assembly_id=definition.id;origin=vector2(definition.get("origin_ground"));footprint=vector2(definition.get("footprint_cubes"))
 	if not origin.is_finite() or not footprint.is_finite() or footprint.x<=0 or footprint.y<=0 or not definition.get("components") is Array:return false
 	var ground: Dictionary=world.raised_surface(origin)
-	if ground.is_empty():error="Assembly requires real supported ground.";return false
+	if ground.is_empty():error="Assembly %s requires real supported ground at %s." % [assembly_id, origin.round()];return false
 	elevation=float(ground.height)
 	# Validate every component before creating any art/body. No texture stretching/snapping.
 	for spec in definition.components:
@@ -55,7 +55,7 @@ func configure(definition: Dictionary,host: Node2D,owner_chunk: Node2D) -> bool:
 		for corner in [Vector2.ZERO,Vector2(size.x,0),size,Vector2(0,size.y),size*.5]:
 			var at: Vector2=point+ROOM.project(corner-pivot)
 			var support: Dictionary=world.raised_surface(at)
-			if support.is_empty() or absf(float(support.height)-part_height)>.5 or not _supported(at):error="Component %s lacks matching stacked support."%spec.id;return false
+			if support.is_empty() or absf(float(support.height)-part_height)>.5 or not _supported(at):error="Component %s/%s at %s lacks matching stacked support."%[assembly_id,spec.id,point.round()];return false
 		for field in ["collision_bounds","support_bounds","interaction_bounds"]:
 			var polygon:=_polygon(spec.get(field,[]))
 			if spec.get(field,[])!=[] and (polygon.size()<3 or Geometry2D.triangulate_polygon(polygon).is_empty()):return false
@@ -86,6 +86,7 @@ func _build(spec: Dictionary) -> void:
 	var sprite: Node2D=Polygon2D.new() if spec.get("kind","")=="state_effect" else Sprite2D.new();sprite.name="Artwork"
 	if sprite is Sprite2D:sprite.centered=false
 	anchor.visuals.add_child(sprite)
+	if sprite is Sprite2D and is_instance_valid(world.get("prop_art")):world.prop_art.attach(sprite)
 	var polygon:=_polygon(spec.get("collision_bounds",[]))
 	if not polygon.is_empty():
 		var body:=StaticBody2D.new();body.name=(assembly_id+"_"+spec.id+"_Solid").validate_node_name();body.position=anchor.position-chunk.ground_origin;body.collision_layer=int(spec.get("collision_layer",1));body.collision_mask=4

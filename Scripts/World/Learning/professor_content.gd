@@ -6,19 +6,17 @@ const DISTRICTS=preload("res://Scripts/World/Learning/district_teaching.gd")
 const RULES=preload("res://Scripts/Content/phase_transition_rules.gd")
 const GARDEN_DEMO=preload("res://Scripts/UI/Support/garden_guide_preview.gd")
 const PHASE_EXPLANATIONS := {
-	"freeze_controlled": "A prepared sample of liquid water lost heat and became solid ice. The substance stayed water.",
-	"evaporate_surface": "Water escaped as invisible vapor from the liquid surface. Heat supplied energy without bringing the whole liquid to a boil.",
-	"boil_volume": "Heat brought the water to boiling conditions. Vapor bubbles formed throughout the liquid.",
-	"condense_collect": "Water vapor lost heat and became liquid droplets. The collector measured liquid water.",
-	"sublime_controlled": "In the sealed low-pressure chamber, ice gained heat and became water vapor directly. The liquid sensor stayed at zero.",
-	"deposit_frost": "The regulated cold collector removed heat from supplied water vapor. Ice grew directly from the gas without liquid.",
+	"freeze_controlled": "The liquid water lost heat and froze into solid ice. It is still water.",
+	"evaporate_surface": "Water left the top of the liquid as vapor, a gas you can't see. It had enough heat to leave, but the water did not boil.",
+	"boil_volume": "Heat made the water boil. Bubbles of vapor formed all through the liquid.",
+	"condense_collect": "Water vapor lost heat and turned into drops of liquid water. The collector caught the water.",
 }
 const WORLD_REFERENCES := {
-	"map": ["Checkpoint map", ["Open Pause, then Checkpoint map. Choose a previously attuned checkpoint in this district."]],
+	"map": ["Map and travel", ["Tap the small map, or open Pause and then Map. Stand at an awake beacon to travel to another awake beacon. Pause also has the Checkpoint map of this district."]],
 	"task_sidebar": ["Current objectives", ["Read the objectives below your nameplate. Open Pause, then Objectives for the full list."]],
 	"professor": ["Professor", ["Ask your district Professor for free lessons and puzzle help."]],
 	"exit": ["District exits", ["Finish the required tasks, then use the exit. Follow the trail or transit to the next district."]],
-	"movement": ["Moving and running", ["Use the movement stick. Hold Run to move faster. Approach equipment to use its contextual action."]],
+	"movement": ["Moving and running", ["Use the movement stick to walk. Hold Run to move faster. Walk up to a machine, and its action button appears."]],
 	"crystals": ["Collecting crystals", ["In the Melting Garden, approach a crystal and interact. If frost covers it, stay nearby while it warms, then interact again to collect it."]],
 	"vaporization": ["Evaporation and boiling", ["Liquid water gains energy and becomes invisible water vapor. Evaporation takes place at the surface. Boiling forms vapor bubbles throughout the liquid."]],
 }
@@ -28,7 +26,7 @@ static func speaker(subregion: String) -> Dictionary:
 	if row.is_empty():return {}
 	if _cast.is_empty():_cast=JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/professors/r3_v1/cast_registry.json"))
 	# Zone role comes from preserved zone order, never location/highest completion.
-	var zones: Array=["melting_and_freezing","vaporization_and_condensation","sublimation_and_deposition"]
+	var zones: Array=["melting_and_freezing","vaporization_and_condensation","heat_and_particles"]
 	var role: String="professor_z%d"%(zones.find(row.zone_id)+1)
 	var actor: Dictionary=_cast.actors.get(role,{})
 	return {"role":role,"character_id":actor.get("character_id",""),"name":actor.get("display_name",""),"portrait":actor.get("portraits",{}).get(role+"_portrait_explaining",""),"subregion":subregion}
@@ -100,7 +98,8 @@ static func preview(record: Dictionary) -> Control:
 				var model=load("res://Scripts/World/Zone1/stillwater_guide_preview.gd").new()
 				model.topic=record.topic
 				return model
-	if {"Z2L3":"condensation","Z3L1":"sublimation","Z3L3":"deposition"}.get(region) == record.topic:
+	# ADV-14: the sublimation and deposition previews are gone; Zone 3 gets its particle views in step 3.
+	if {"Z2L3":"condensation"}.get(region) == record.topic:
 		return load("res://Scripts/UI/Support/%s_preview.gd" % record.topic).new()
 	if region == "Z1L1" and GARDEN_DEMO.supports(record.topic):
 		var model := GARDEN_DEMO.new()

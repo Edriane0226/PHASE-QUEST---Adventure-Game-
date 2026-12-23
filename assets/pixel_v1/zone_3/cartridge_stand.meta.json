@@ -1,0 +1,1 @@
+{"group": "cartridge_stand", "class": "prop", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-6, -3, 12, 6], "clips": {"idle_empty": {"loop": true}, "idle_holding": {"loop": true}}}

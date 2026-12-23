@@ -2,7 +2,9 @@ extends Node
 ## All durable player data lives here. Add future save fields under data["extras"].
 signal changed
 signal restored
-const ZONES := ["melting_and_freezing","vaporization_and_condensation","sublimation_and_deposition"]
+## A level was completed and saved (finish_level succeeded). Leave on completion (ADV-12) listens.
+signal level_finished(zone: String, level: int)
+const ZONES := ["melting_and_freezing","vaporization_and_condensation","heat_and_particles"]
 const LEVELS_PER_ZONE := 6
 const STARS_PER_RANK := 6
 const ACHIEVEMENTS = preload("res://Scripts/Autoload/achievement_registry.gd")
@@ -11,6 +13,7 @@ const WORLD_SOURCE = preload("res://Scripts/Content/world_source_authority.gd")
 const WORLD_SAVE = preload("res://Scripts/Content/world_save.gd")
 const MENU_CAMPAIGN = preload("res://Scripts/Content/menu_campaign.gd")
 const DEVICE = preload("res://Scripts/Content/phase_device_progress.gd")
+const WAYPOINTS = preload("res://Scripts/Content/world_waypoints.gd")
 const DEVICE_TARGET = preload("res://Scripts/World/phase_device_target_2d.gd")
 const STANDARD_SAVE := "user://phasequest_profile.save"
 var save_path := STANDARD_SAVE
@@ -21,14 +24,11 @@ var requested_zone := ""
 var last_error := ""
 var read_only := false
 var recovered_backup := false
-var retained_document: Variant
 var world_entry_request: Dictionary = {}
-var last_new_game_archive := ""
 var _loaded_path := ""
 var _loaded_checksum := ""
 var _disk_document: Dictionary = {}
 var _campaign_rollback: Dictionary = {}
-var _legacy_campaign_attempt := false
 
 func campaign_staging_enabled() -> bool:
 	return not OS.has_feature("phasequest_android_export") and OS.get_cmdline_user_args().has("--stage-campaign-garden")
@@ -57,16 +57,11 @@ func begin_campaign_continue(resume: Dictionary) -> void:
 	_campaign_rollback = {"data":data.duplicate(true),"session":session_active,"resume":resume_requested}
 	var id: String = resume.subregion
 	var run: Dictionary = resume.attempt.duplicate(true)
-	var world := world_record()
-	_legacy_campaign_attempt = not world.has("campaign_layout_version") and id in ["Z1L1","Z1L2"] and not run.state.has("modular_puzzles")
 	if not run.get("attempt_id") is String or run.get("attempt_id","").is_empty():
 		run.attempt_id=Crypto.new().generate_random_bytes(16).hex_encode()
 		run.achievement_history_known=false
 	data.active_run=run
 	data=WORLD_SAVE.migrate(data)
-	if _legacy_campaign_attempt:
-		# Old local coordinates never select an authored campaign landing.
-		data.extras[WORLD_SAVE.KEY].location.grounded = false
 	session_active=true
 	resume_requested=true
 
@@ -76,7 +71,6 @@ func finish_campaign_continue(committed: bool) -> void:
 		session_active = _campaign_rollback.session
 		resume_requested = _campaign_rollback.resume
 	_campaign_rollback.clear()
-	_legacy_campaign_attempt = false
 
 # Retained standalone controllers call these methods when launched for review.
 # Only the authored campaign district can continue or complete a live attempt.
@@ -97,19 +91,12 @@ func start_new_world(player_name: String, expected_context: String) -> String:
 	if clean.is_empty() or not menu_world_ready("Z1L1"):
 		last_error = "Enter a name and ensure the starting world is available."
 		return ""
-	# Keep a durable, uniquely named whole-profile archive before replacement.
-	var original: String = save_path + ".bak" if recovered_backup else save_path
-	var archive := save_path + ".before-new-" + Crypto.new().generate_random_bytes(8).hex_encode() + ".save"
-	if FileAccess.file_exists(original) and DirAccess.copy_absolute(original, archive) != OK:
-		last_error = "Cannot preserve the current adventure. New Game cancelled."
-		return ""
 	var previous := data.duplicate(true)
-	data = {"version":1,"player_name":clean,"completed":{},"active_run":{"zone":ZONES[0],"level":1,"state":{},"attempt_id":Crypto.new().generate_random_bytes(16).hex_encode(),"achievement_history_known":true},"extras":{DEVICE.SAVE_KEY:DEVICE.defaults()}}
+	data = {"version":1,"player_name":clean,"completed":{},"active_run":{"zone":ZONES[0],"level":1,"state":{},"attempt_id":Crypto.new().generate_random_bytes(16).hex_encode(),"achievement_history_known":true},"extras":{DEVICE.SAVE_KEY:DEVICE.defaults(),WAYPOINTS.KEY:WAYPOINTS.fresh()}}
 	if previous.extras.has("level1_reduced_effects"):data.extras.level1_reduced_effects=previous.extras.level1_reduced_effects
 	if not save_profile():
 		data = previous
 		return ""
-	last_new_game_archive = archive if FileAccess.file_exists(archive) else ""
 	session_active = true
 	resume_requested = false
 	world_entry_request = {"context":menu_context(),"subregion":"Z1L1"}
@@ -118,17 +105,44 @@ func start_new_world(player_name: String, expected_context: String) -> String:
 func _init() -> void:
 	data.extras[DEVICE.SAVE_KEY] = DEVICE.defaults()
 
+## PERF-01: the device state is asked for dozens of times a physics tick (aim, targets, cue) and rebuilding it costs
+## about 0.1 ms on a phone. It is kept with a deep copy of every save value it is built from and rebuilt when any of
+## them differs (deep ==), so a write from anywhere, inside this script or not, is seen on the next call.
+var _device_inputs: Array = []
+var _device_cache: Dictionary = {}
+
+func _device_state_inputs() -> Array:
+	var extras: Variant = data.get("extras",{})
+	if not extras is Dictionary: extras = {}
+	return [data.get("completed"),extras.get(DEVICE.SAVE_KEY),extras.get("lessons_seen"),extras.get("melting_gardens_welcome_seen"),
+		extras.get("solved_puzzle_ids"),extras.get(DEVICE.WORLD_INTRO.KEY),extras.get("independent_phase_evidence")]
+
 func device_state() -> Dictionary:
-	return DEVICE.state_for_profile(data, LEVEL_REGISTRY)
+	return _device_view().duplicate(true)
+
+## PERF-01: the cached state itself, for the getters below that only read one value from it. The emitter, the device
+## rig and the samples ask for the mode many times each physics tick, and the deep copy cost a phone time. Never
+## change or hand out what this returns; device_state() gives a copy.
+func _device_view() -> Dictionary:
+	var inputs := _device_state_inputs()
+	if _device_cache.is_empty() or inputs != _device_inputs:
+		_device_cache = DEVICE.state_for_profile(data, LEVEL_REGISTRY)
+		_device_inputs = inputs.duplicate(true)
+	return _device_cache
 
 func is_device_mode_unlocked(mode: String) -> bool:
-	return device_state().unlocked_modes.has(mode)
+	return _device_view().unlocked_modes.has(mode)
 
 func has_device_capability(capability: String) -> bool:
-	return device_state().learned_capabilities.has(capability)
+	return _device_view().learned_capabilities.has(capability)
 
 func selected_device_mode() -> String:
-	return device_state().selected_mode
+	return _device_view().selected_mode
+
+## PERF-01: whether the selected mode is set and unlocked, from one look at the state (the rig asked three times).
+func selected_device_mode_ready() -> bool:
+	var state := _device_view()
+	return not str(state.selected_mode).is_empty() and state.unlocked_modes.has(state.selected_mode)
 
 func select_device_mode(mode: String) -> bool:
 	last_error = ""
@@ -302,15 +316,6 @@ func guide_records() -> Dictionary:
 			var entry: Variant = records[id]
 			if id is String and entry is Dictionary and entry.get("zone", "") in ZONES and entry.get("level", 0) is int and entry.level in range(1, 7) and entry.get("object") is String and entry.get("topic") is String:
 				result[instance_id(entry.zone, entry.level, entry.object) + ":" + entry.topic] = entry.duplicate()
-	# Old discoveries originated in Zone 1. They establish reference access only.
-	var legacy: Variant = data.extras.get("discovered_guides", {})
-	if legacy is Dictionary:
-		for topic: Variant in legacy:
-			var entry: Variant = legacy[topic]
-			if topic is String and entry is Dictionary and entry.get("level", 0) is int and entry.level in range(1, 7) and entry.get("object") is String:
-				var id: String = instance_id(ZONES[0], entry.level, entry.object) + ":" + topic
-				if not result.has(id):
-					result[id] = {"zone": ZONES[0], "level": entry.level, "object": entry.object, "topic": topic}
 	return result
 
 func discovered_guides() -> Dictionary:
@@ -324,8 +329,12 @@ func discover_guide(topic: String, number: int, object_id: String, zone := "melt
 	if topic.is_empty() or zone not in ZONES or number<1 or number>6:
 		last_error = "Invalid guide discovery."
 		return false
-	var entries := _stored_guides()
 	var id: String = instance_id(zone, number, object_id) + ":" + topic
+	# PERF-01: a Guide already in the save is found without copying every Guide first. Levels ask for theirs every
+	# frame (subregion_adapter.gd discover_each), and the copy cost a phone time. The full list below still decides.
+	var raw: Variant = data.extras.get("guides_unlocked",{})
+	if raw is Dictionary and raw.has(id): return true
+	var entries := _stored_guides()
 	if entries.has(id): return true
 	entries[id] = {"zone":zone, "level":number, "object":object_id, "topic":topic}
 	var extras: Dictionary = data.extras.duplicate(true)
@@ -518,6 +527,22 @@ func achievement_state() -> Dictionary:
 				result.toasts.append(id)
 	return result
 
+## PERF-01: achievement_state().toasts alone, by the same rules, without rebuilding every achievement's progress.
+## The toast banner asks for it every frame.
+func achievement_toasts() -> Array:
+	var toasts: Array = []
+	var queue: Variant = data.extras.get("achievement_toasts", [])
+	if not queue is Array or queue.is_empty(): return toasts
+	var unlocks: Variant = data.extras.get("achievement_unlocks", {})
+	if not unlocks is Dictionary: return toasts
+	for id: Variant in queue:
+		if not id is String or toasts.has(id) or not unlocks.get(id) is Dictionary: continue
+		var stamp: Variant = unlocks[id].get("timestamp", 0)
+		if not (stamp is int and stamp > 0): continue
+		for item: Dictionary in ACHIEVEMENTS.DEFINITIONS:
+			if item.id == id: toasts.append(id); break
+	return toasts
+
 func achievement_count(id: String) -> int:
 	var item: Dictionary = ACHIEVEMENTS.definition(id)
 	if item.is_empty(): return 0
@@ -564,7 +589,7 @@ func _apply_achievement_progress(state: Dictionary, context: String, id: String,
 	if state.progress[id].events.has(event_key): return true
 	state.progress[id].events[event_key] = true
 	for member: String in members:
-		state.progress[id].values[member] = true
+		state.progress[id].values[ACHIEVEMENTS.member(item, member)] = true
 	var field := "values" if mode == "set" else "events"
 	if state.progress[id][field].size() >= ACHIEVEMENTS.target(item):
 		_award_achievement(state, id)
@@ -631,7 +656,6 @@ func load_profile() -> void:
 	last_error = ""
 	read_only = false
 	recovered_backup = false
-	retained_document = null
 	_loaded_path = ""
 	_loaded_checksum = ""
 	_disk_document = {}
@@ -657,12 +681,8 @@ func load_profile() -> void:
 		file.seek(0)
 		var loaded: Variant = file.get_var(false)
 		file.close()
-		if loaded is Dictionary and loaded.has("version") and not WORLD_SAVE.version_one(loaded.version):
-			retained_document = loaded
-			read_only = true
-			last_error = "Unknown profile version retained; writing disabled."
-			restored.emit()
-			return
+		# ADV-14: old saves are not supported. A save of another version, or one that is broken, is skipped, and the
+		# game starts a new profile instead of crashing or refusing to write.
 		if not loaded is Dictionary or not WORLD_SAVE.version_one(loaded.get("version")):
 			continue
 		if not loaded.get("player_name",null) is String or not loaded.get("completed",null) is Dictionary:
@@ -671,43 +691,22 @@ func load_profile() -> void:
 		_loaded_path = path
 		_loaded_checksum = FileAccess.get_sha256(path)
 		_disk_document = loaded.duplicate(true)
-		# Retain unknown root/completion/extras keys and exact legacy item receipts.
+		if not WORLD_SAVE.supported_campaign_profile(loaded):
+			_loaded_path = ""
+			_loaded_checksum = ""
+			_disk_document = {}
+			continue
 		data = loaded.duplicate(true)
 		data.active_run = loaded.get("active_run", {}).duplicate(true)
 		data.extras = loaded.get("extras", {}).duplicate(true)
-		if not WORLD_SAVE.supported_campaign_profile(data):
-			retained_document = loaded
-			read_only = true
-			last_error = "Unsupported campaign record retained; writing disabled."
-			restored.emit()
-			return
 		data = WORLD_SAVE.migrate(data)
 		recovered_backup = path == source+".bak"
 		_stage_device_evidence()
 		_stage_completion_badge()
 		restored.emit()
 		return
-	if FileAccess.file_exists(source) or FileAccess.file_exists(source + ".bak"):
-		read_only = true
-		last_error = "Invalid profile retained; writing disabled."
-	else:
-		data = WORLD_SAVE.migrate({"version":1,"player_name":"","completed":{},"active_run":{},"extras":{DEVICE.SAVE_KEY:DEVICE.defaults()}})
+	data = WORLD_SAVE.migrate({"version":1,"player_name":"","completed":{},"active_run":{},"extras":{DEVICE.SAVE_KEY:DEVICE.defaults()}})
 	restored.emit()
-
-func _archive_campaign_source() -> bool:
-	if _loaded_path.is_empty() or _loaded_checksum.is_empty() or FileAccess.get_sha256(_loaded_path) != _loaded_checksum:
-		last_error = "Source save changed. Relaunch before migrating."
-		return false
-	var archive := save_path+".before-campaign-"+_loaded_checksum+".save"
-	if FileAccess.file_exists(archive):
-		if FileAccess.get_sha256(archive) == _loaded_checksum:return true
-		last_error = "Migration backup does not match the source save."
-		return false
-	var pending := archive+".pending"
-	if DirAccess.copy_absolute(_loaded_path,pending) != OK or FileAccess.get_sha256(pending) != _loaded_checksum or DirAccess.rename_absolute(pending,archive) != OK:
-		last_error = "Could not verify a recovery copy. Save retained."
-		return false
-	return true
 
 func save_profile() -> bool:
 	last_error = ""
@@ -722,8 +721,6 @@ func save_profile() -> bool:
 		if _loaded_path.is_empty() or FileAccess.get_sha256(_loaded_path) != _loaded_checksum:
 			last_error = "Source save changed. Relaunch before continuing."
 			return false
-		var previous_world: Variant = _disk_document.get("extras",{}).get(WORLD_SAVE.KEY,{})
-		if (_loaded_path != save_path or not previous_world is Dictionary or not previous_world.has("campaign_layout_version")) and not _archive_campaign_source():return false
 	var file := FileAccess.open(save_path+".tmp",FileAccess.WRITE)
 	if file == null:
 		last_error = "Cannot write save. Please try again."
@@ -796,14 +793,6 @@ func enter_world_subregion(source, id: String) -> bool:
 		data.active_run = record.attempt.duplicate(true)
 	else:
 		data.active_run = {"zone":row.zone_id,"level":int(row.level),"state":{},"attempt_id":Crypto.new().generate_random_bytes(16).hex_encode(),"achievement_history_known":true}
-	if _legacy_campaign_attempt and not _campaign_rollback.is_empty():
-		var provider: Node = source.learning_provider()
-		var converted: Dictionary = provider.campaign_legacy_snapshot() if provider and provider.has_method("campaign_legacy_snapshot") else {}
-		if converted.is_empty():
-			data = previous
-			last_error = "Legacy attempt could not be restored. Save retained."
-			return false
-		data.active_run.state = converted
 	world.campaign_layout_version = WORLD_SAVE.CAMPAIGN_LAYOUT_VERSION
 	world.active_zone = row.zone_id
 	world.active_subregion = id
@@ -931,6 +920,7 @@ func finish_level(zone: String, level: int, events: Array = [], source = null) -
 		return false
 	session_active = false
 	resume_requested = false
+	level_finished.emit(zone, level)
 	return true
 
 func _stage_completion_badge() -> void:

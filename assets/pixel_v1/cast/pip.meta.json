@@ -1,0 +1,111 @@
+{
+  "group": "pip",
+  "class": "character",
+  "palette": "master",
+  "cell": [
+    24,
+    24
+  ],
+  "pivot": [
+    12,
+    22
+  ],
+  "footprint": [
+    -5,
+    -2,
+    10,
+    4
+  ],
+  "clips": {
+    "idle_drop": {
+      "loop": true
+    },
+    "follow_drop": {
+      "loop": true
+    },
+    "talk_drop": {
+      "loop": true
+    },
+    "idle_ice": {
+      "loop": true
+    },
+    "follow_ice": {
+      "loop": true
+    },
+    "talk_ice": {
+      "loop": true
+    },
+    "idle_vapour": {
+      "loop": true
+    },
+    "follow_vapour": {
+      "loop": true
+    },
+    "talk_vapour": {
+      "loop": true
+    },
+    "idle_dew": {
+      "loop": true
+    },
+    "follow_dew": {
+      "loop": true
+    },
+    "talk_dew": {
+      "loop": true
+    },
+    "to_ice_from_drop": {
+      "loop": false,
+      "next": "idle_ice"
+    },
+    "to_drop_from_ice": {
+      "loop": false,
+      "next": "idle_drop"
+    },
+    "to_vapour_from_drop": {
+      "loop": false,
+      "next": "idle_vapour"
+    },
+    "to_dew_from_vapour": {
+      "loop": false,
+      "next": "idle_dew"
+    },
+    "to_drop_from_dew": {
+      "loop": false,
+      "next": "idle_drop"
+    },
+    "idle_frost": {
+      "loop": true
+    },
+    "follow_frost": {
+      "loop": true
+    },
+    "talk_frost": {
+      "loop": true
+    },
+    "idle_rain": {
+      "loop": true
+    },
+    "follow_rain": {
+      "loop": true
+    },
+    "talk_rain": {
+      "loop": true
+    },
+    "to_frost_from_drop": {
+      "loop": false,
+      "next": "idle_frost"
+    },
+    "to_drop_from_frost": {
+      "loop": false,
+      "next": "idle_drop"
+    },
+    "to_rain_from_drop": {
+      "loop": false,
+      "next": "idle_rain"
+    },
+    "to_drop_from_rain": {
+      "loop": false,
+      "next": "idle_drop"
+    }
+  }
+}

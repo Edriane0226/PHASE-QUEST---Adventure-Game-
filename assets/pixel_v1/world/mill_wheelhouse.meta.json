@@ -1,0 +1,27 @@
+{
+  "group": "mill_wheelhouse",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [
+    192,
+    160
+  ],
+  "pivot": [
+    96,
+    132
+  ],
+  "footprint": [
+    -60,
+    -40,
+    120,
+    80
+  ],
+  "clips": {
+    "idle_cold": {
+      "loop": true
+    },
+    "idle_working": {
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "group": "heater",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -24,
+    -12,
+    48,
+    24
+  ],
+  "chain": true,
+  "clips": {
+    "idle_empty": {
+      "loop": true
+    },
+    "to_fueled_from_empty": {
+      "loop": false,
+      "next": "idle_fueled"
+    },
+    "idle_fueled": {
+      "loop": true
+    },
+    "to_active_from_fueled": {
+      "loop": false,
+      "next": "idle_active"
+    },
+    "idle_active": {
+      "loop": true
+    },
+    "to_isolated_from_active": {
+      "loop": false,
+      "next": "idle_isolated",
+      "reverse": true
+    },
+    "idle_isolated": {
+      "loop": true
+    }
+  }
+}

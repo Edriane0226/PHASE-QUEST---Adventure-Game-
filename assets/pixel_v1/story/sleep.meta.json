@@ -1,0 +1,24 @@
+{
+  "group": "sleep",
+  "class": "prop",
+  "palette": "master",
+  "cell": [
+    16,
+    16
+  ],
+  "pivot": [
+    8,
+    15
+  ],
+  "footprint": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "clips": {
+    "idle_asleep": {
+      "loop": true
+    }
+  }
+}

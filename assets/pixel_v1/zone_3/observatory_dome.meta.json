@@ -1,0 +1,2 @@
+{"group": "observatory_dome", "class": "machine", "palette": "laboratory", "cell": [256, 208], "pivot": [128, 170], "footprint": [-64, -32, 128, 64],
+ "clips": {"idle_snowed": {"loop": true}, "idle_melting1": {"loop": true}, "idle_melting2": {"loop": true}, "idle_wet": {"loop": true}, "idle_clear": {"loop": true}, "idle_opening": {"loop": true}, "idle_open": {"loop": true}, "idle_front": {"loop": true}}}

@@ -1,0 +1,30 @@
+{
+  "group": "worktop",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -34,
+    -17,
+    68,
+    34
+  ],
+  "clips": {
+    "idle_clear": {
+      "loop": true
+    },
+    "idle_sample": {
+      "loop": true
+    },
+    "idle_tools": {
+      "loop": true
+    }
+  }
+}

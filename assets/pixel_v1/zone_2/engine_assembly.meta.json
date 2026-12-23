@@ -1,0 +1,81 @@
+{
+  "group": "engine_assembly",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    192,
+    160
+  ],
+  "pivot": [
+    96,
+    132
+  ],
+  "footprint": [
+    -58,
+    -29,
+    116,
+    58
+  ],
+  "chain": true,
+  "clips": {
+    "idle_frame": {
+      "loop": true
+    },
+    "to_assembled_from_frame": {
+      "loop": false,
+      "next": "idle_assembled"
+    },
+    "idle_assembled": {
+      "loop": true
+    },
+    "to_supplied_from_assembled": {
+      "loop": false,
+      "next": "idle_supplied"
+    },
+    "idle_supplied": {
+      "loop": true
+    },
+    "to_heated_from_supplied": {
+      "loop": false,
+      "next": "idle_heated"
+    },
+    "idle_heated": {
+      "loop": true
+    },
+    "to_turning_from_heated": {
+      "loop": false,
+      "next": "idle_turning"
+    },
+    "idle_turning": {
+      "loop": true
+    },
+    "to_condensing_from_turning": {
+      "loop": false,
+      "next": "idle_condensing"
+    },
+    "idle_condensing": {
+      "loop": true
+    },
+    "to_returning_from_condensing": {
+      "loop": false,
+      "next": "idle_returning"
+    },
+    "idle_returning": {
+      "loop": true
+    },
+    "to_tested_from_returning": {
+      "loop": false,
+      "next": "idle_tested"
+    },
+    "idle_tested": {
+      "loop": true
+    },
+    "to_off_from_tested": {
+      "loop": false,
+      "next": "idle_off"
+    },
+    "idle_off": {
+      "loop": true
+    }
+  }
+}

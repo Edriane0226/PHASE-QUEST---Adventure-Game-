@@ -31,8 +31,9 @@ static func matches(source,zone: String,number: int,profile: Node) -> bool:
 	if not is_instance_valid(source) or not source.is_inside_tree():return false
 	if source.scene_file_path == REGISTRY.CAMPAIGN_SCENE:
 		var id := str(source.get("active_subregion_id"))
-		var district := REGISTRY.definition(id)
-		return not district.is_empty() and district.zone_id == zone and district.level == number and profile.session_active and profile.data.active_run.get("zone","") == zone and profile.data.active_run.get("level",0) == number and not str(profile.data.active_run.get("attempt_id","")).is_empty() and campaign_district(source, id, profile)
+		# PERF-01: two plain fields instead of a deep copy of the row; this runs many times a frame.
+		var district_zone: Variant = REGISTRY.field(id,"zone_id")
+		return district_zone != null and district_zone == zone and REGISTRY.field(id,"level") == number and profile.session_active and profile.data.active_run.get("zone","") == zone and profile.data.active_run.get("level",0) == number and not str(profile.data.active_run.get("attempt_id","")).is_empty() and campaign_district(source, id, profile)
 	if source!=profile.get_tree().current_scene or source.scene_file_path!=REGISTRY.WORLD_SCENE:return false
 	if source.get_script()==null or source.get_script().resource_path!="res://Scripts/World/Runtime/phase_world.gd":return false
 	if source.get("development_preview")!=false or source.get("demonstration_mode")!=false:return false

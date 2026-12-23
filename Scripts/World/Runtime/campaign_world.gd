@@ -7,6 +7,16 @@ const GEOMETRY_MODELS := [
 	preload("res://Scripts/World/Zone3/zone3_geometry.gd")
 ]
 const GROUND = preload("res://Scripts/World/cube_ground_art.gd")
+const WEATHER = preload("res://Scripts/World/weather_layer.gd")
+const WILDLIFE = preload("res://Scripts/World/wildlife_layer.gd")
+const LIGHTS = preload("res://Scripts/World/Art/light_service.gd")
+var lights: Node
+const LIGHT_PASS = preload("res://Scripts/World/Art/light_pass.gd")
+var light_pass: Node2D
+const TRAIL_DRESSING = preload("res://Scripts/World/Art/trail_dressing.gd")
+var trail_dressing: Node
+const PUZZLE_FEEDBACK = preload("res://Scripts/World/Art/puzzle_feedback.gd")
+var puzzle_feedback: Node
 const PROVIDERS := {
 	"Z1L1":["melting_garden_world","bind_garden"],
 	"Z1L2":["frozen_mill_world","bind_mill"],
@@ -55,6 +65,44 @@ func _apply_menu_entry() -> void:
 		if continuing:profile.finish_campaign_continue(false)
 		_entry_unavailable()
 		return
+	waypoints = WAYPOINTS.new()
+	waypoints.name = "Waypoints"
+	add_child(waypoints)
+	waypoints.bind(self)
+	landmarks = LANDMARKS.new()
+	landmarks.name = "Landmarks"
+	add_child(landmarks)
+	landmarks.bind(self)
+	# PX-16 step 4: lamps on the way to each level's goals (light_service.gd).
+	lights = LIGHTS.new()
+	lights.name = "Lights"
+	add_child(lights)
+	lights.bind(self)
+	# ADV-07: the world's light, ambient per district and the nearest lights, one pass over the picture (light_pass.gd).
+	light_pass = LIGHT_PASS.new()
+	add_child(light_pass)
+	light_pass.bind(self)
+	# ADV-07 step 3: the Vale's foliage bends in the wind; the explorer leaves footprints that fade.
+	var wind: Node = preload("res://Scripts/World/Art/foliage_wind.gd").new()
+	add_child(wind)
+	wind.bind(self)
+	var footprints: Node2D = preload("res://Scripts/World/Art/footprints.gd").new()
+	add_child(footprints)
+	footprints.bind(self)
+	# PX-16 step 6: small groups of the level's own dressing beside long plain stretches of trail (trail_dressing.gd).
+	trail_dressing = TRAIL_DRESSING.new()
+	trail_dressing.name = "TrailDressing"
+	add_child(trail_dressing)
+	trail_dressing.bind(self)
+	# PX-19: a right step and a wrong try sound and look different (puzzle_feedback.gd). Levels call said(line).
+	puzzle_feedback = PUZZLE_FEEDBACK.new()
+	puzzle_feedback.name = "PuzzleFeedback"
+	add_child(puzzle_feedback)
+	puzzle_feedback.bind(self)
+	var cold: Node2D = preload("res://Scripts/World/Runtime/zone_warmth.gd").new()
+	cold.name = "ZoneWarmth"
+	add_child(cold)
+	cold.bind(self)
 	sync_permissions()
 	# Location authority is available only once the real title request has been consumed.
 	entry_authorized = true
@@ -64,16 +112,15 @@ func _apply_menu_entry() -> void:
 		entry_authorized = false
 		_entry_unavailable()
 		return
-	discovery = DISCOVERY.new()
-	discovery.bind_profile(profile)
+	waypoints.remember()
 	map_provider = MAP.new()
 	map_provider.name = "AtmosphericFog"
 	add_child(map_provider)
 	map_provider.bind(self)
 	profile.changed.connect(sync_permissions)
 	profile.restored.connect(sync_permissions)
+	profile.restored.connect(map_provider.settle)
 	_composing = false
-	_update_discovery()
 	input_adapter.refresh()
 
 func _bind_authored_map(profile: Node) -> bool:
@@ -104,7 +151,10 @@ func _bind_authored_map(profile: Node) -> bool:
 		source_bodies.merge(district.source_bodies)
 		gate_bodies.append_array(district.gate_bodies)
 		permissions[id] = district.permission_bodies
-		props.append_array(district.get_node("Scenery").get_children())
+		for prop in district.get_node("Scenery").get_children():
+			props.append(prop)
+			var art := prop.get_node_or_null("Visuals/Artwork") as Sprite2D
+			if art != null: prop_art.attach_known(art)
 	access = ACCESS.new()
 	access.bind(profile, false, polygons)
 	geometry = GEOMETRY.new()
@@ -113,6 +163,8 @@ func _bind_authored_map(profile: Node) -> bool:
 		DISTRICT.prepare_terrain(models[index])
 		_load_zone_kit(index)
 	_bind_ground()
+	_bind_weather()
+	_bind_wildlife()
 	_read_connections()
 	for district in chunks.values():
 		for room in district.get_children().filter(func(child):return child.has_meta("room")):
@@ -148,7 +200,23 @@ func _bind_ground() -> void:
 	if draw_terrain:
 		ground.configure_all(models,GROUND.BIOMES,models.map(func(model):return model.data.review_routes))
 		ground.follow_effects(get_node("/root/PlayerSave"))
+		var cover: Node2D = preload("res://Scripts/World/Runtime/cover_fade.gd").new()
+		cover.name = "CoverFade"
+		add_child(cover)
+		cover.bind(self, ground.surface)
 	art_layers.append(ground)
+
+## PX-13: the weather of the level the explorer is in (weather_layer.gd).
+func _bind_weather() -> void:
+	var weather: Node2D = WEATHER.new()
+	add_child(weather)
+	weather.bind(self)
+
+## PX-13: small animals near the explorer, sorted with the people and props (wildlife_layer.gd).
+func _bind_wildlife() -> void:
+	var wildlife: Node2D = WILDLIFE.new()
+	get_node("GroundSort").add_child(wildlife)
+	wildlife.bind(self)
 
 func _read_connections() -> void:
 	for line in $Connections.get_children():
@@ -216,8 +284,4 @@ func _update_nearby(at: Vector2) -> void:
 
 func save_and_menu() -> bool:
 	if not get_node("/root/PlayerSave").world_navigation_source(self, active_subregion_id):return false
-	if discovery and not discovery.save_ledger():
-		input_adapter.feedback = "Map discovery could not be saved. Stay here and try again."
-		input_adapter.refresh()
-		return false
 	return super.save_and_menu()

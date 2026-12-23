@@ -9,10 +9,10 @@ const LEVELS := {
 		"checkpoints":{"C0":"Checkpoints/C0/SafeSpawn","C1":"Checkpoints/C1/SafeSpawn","C2":"Checkpoints/C2/SafeSpawn"},
 		"question_bank":1,
 		"practice_question":{
-			"text":"What changed when the heater warmed the frozen parts?",
-			"choices":["Solid water becomes liquid water.","The heater created new water.","The wheel created water."],
+			"text":"What changed when Thermal warmed the race ice and the sluice hinges?",
+			"choices":["Solid water became liquid water.","Thermal created new water.","The iron hinges melted too."],
 			"correct":0,
-			"feedback":"Ice gained heat and became liquid water. The metal parts remained solid."
+			"feedback":"Ice gained heat and became liquid water. The iron hinges stayed solid."
 		}
 	},
 	"melting_and_freezing:1": {

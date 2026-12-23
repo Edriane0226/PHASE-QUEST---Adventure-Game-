@@ -1,0 +1,3 @@
+{"group": "airlock", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-50, -25, 100, 50],
+ "clips": {"idle_back": {"loop": true}, "idle_open": {"loop": true}, "to_sealed_from_open": {"loop": false, "next": "idle_sealed", "reverse": true},
+  "idle_sealed": {"loop": true}, "idle_vent": {"loop": true}}}

@@ -3,19 +3,19 @@
 	"outputs": [
 		{
 			"file": "campaign.res",
-			"sha256": "39ec60ddf003aaae515f49a1325b78a82c6a55666d39ba975a7d4772f137c890",
-			"signature": "50ddfadc8e85b1259277955b871b06658c8f39982c8c83039cff6d6a64c6d77a",
+			"sha256": "b075f6ae9a785fcf6212b8561540d25d5b3421232d2dbc0a9bac650dc232ca38",
+			"signature": "78d90ebde258ff77003054ec255326d1f633d9342b2030bbab4822dfea0d5cfb",
 			"stats": {
-				"build_ms": 82479,
-				"image_bytes": 4642088,
-				"pages": 583
+				"build_ms": 125471,
+				"image_bytes": 3259140,
+				"pages": 481
 			}
 		},
 		{
 			"file": "tiles.res",
-			"sha256": "aeefab3e2e20a7cb756eaa19daa3dbd6f2412645ed8d35796e0e778857122714"
+			"sha256": "1c5bfae8d026c17728091a2bfa18ec68053588a6b2bba81d74325e2648f6099f"
 		}
 	],
 	"source": "World/CampaignWorld.tscn",
-	"version": 3
+	"version": 9
 }

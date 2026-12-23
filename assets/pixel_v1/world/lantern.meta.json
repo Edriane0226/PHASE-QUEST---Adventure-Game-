@@ -1,0 +1,31 @@
+{
+  "group": "lantern",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -4,
+    -2,
+    8,
+    4
+  ],
+  "clips": {
+    "idle_off": {
+      "loop": true
+    },
+    "to_on_from_off": {
+      "loop": false,
+      "next": "idle_on"
+    },
+    "idle_on": {
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"group": "fire_pit", "class": "machine", "palette": "vale", "cell": [48, 40], "pivot": [24, 28], "footprint": [-14, -7, 28, 14],
+ "clips": {"idle_cold": {"loop": true}, "to_burning_from_cold": {"loop": false, "next": "idle_burning"}, "idle_burning": {"loop": true}}}

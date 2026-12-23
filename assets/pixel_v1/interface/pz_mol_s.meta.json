@@ -1,0 +1,19 @@
+{
+  "group": "pz_mol_s",
+  "class": "interface",
+  "palette": "master",
+  "cell": [14, 14],
+  "pivot": [7, 7],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_r0": {},
+    "idle_r1": {},
+    "idle_r2": {},
+    "idle_r3": {},
+    "idle_r4": {},
+    "idle_r5": {},
+    "idle_r6": {},
+    "idle_r7": {}
+  }
+}

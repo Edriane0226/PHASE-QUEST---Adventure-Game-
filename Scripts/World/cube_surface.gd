@@ -12,11 +12,21 @@ const REACH := 440
 ## Floors this close can touch the cells of a page or their neighbour lookups.
 const PAGE_MARGIN := 64.0
 ## Raise after any change to the painter or the tiles, then run tools/world/terrain_bake/bake.gd.
-const BAKE_VERSION := 3
+const BAKE_VERSION := 9 # 9: whole gravel strip where the kerb runs up the screen (PX-16); 8: bands between zones (PX-16); 7: straight edges, rows of V teeth cut clean (PX-04B); 6: weathered cliff tips (PX-08 review L1)
 const BAKE_DIR := "res://assets/world/terrain_bake_v3/"
 const SHEETS := "res://assets/pixel_v1/terrain/"
 const SETS := ["cap","patch_a","patch_b","over","path","path_over","foot","edge","side","corner","ramp","decal"]
-const SHARED := ["water_cap","water_deep","water_reflect","water_over","bridge_cap"]
+const SHARED := ["water_cap","water_deep","water_reflect","water_over","bridge_cap","channel_cap","channel_side","channel_foot",
+	"band_snow_thin","band_thaw_over","band_grass_melt","band_worn","band_gravel","band_kerb_edge"]
+## PX-16: near another zone a cell takes a band cap instead of its plain cap. Keyed by the biome the cell shows >
+## the biome across the border, then by the distance to the border in cells (1, 2, 3).
+const BANDS := {
+	"snow>grass":["band_snow_thin","band_snow_thin",""],
+	"grass>snow":["band_grass_melt","band_grass_melt",""],
+	"grass>lab":["band_gravel","band_worn","band_worn"],
+	"lab>grass":["","",""]}
+## Only snow and grass interlock across their border; grass and the lab floor meet at a kerb.
+const INTERLOCK := ["snow","grass"]
 const NE := 1
 const SE := 2
 const SW := 4
@@ -48,11 +58,17 @@ var pages: Dictionary = {}
 var stats: Dictionary = {}
 var dirty := true
 var bake_loaded := false
+## PERF-01: counts the changes to what a paint reads: refresh() (its caches of what each cell holds change only then),
+## configure() and set_routes() (the floors and the roads). A reader can keep its own answers until this moves (the
+## weather's water map and the terrain cover in cover_fade.gd do).
+var generation := 0
 var _roads_ready := false
 var _patches := FastNoiseLite.new()
 var _border := FastNoiseLite.new()
 var _info: Dictionary = {}
+var _raw: Dictionary = {}
 var _kinds: Dictionary = {}
+var _bands: Dictionary = {}
 var _shallow: Dictionary = {}
 static var _tiles: Dictionary = {}
 static var _head := PackedInt32Array()
@@ -69,6 +85,7 @@ func _init() -> void:
 			_foot.append(10+(u-1)/2 if u > 0 else 9)
 
 func configure(values: Array, kinds: Array) -> void:
+	generation += 1 # PERF-01: what a paint reads has changed (see generation)
 	models = values; biomes = kinds; dirty = true
 	pages.clear(); _roads_ready = false
 	routes.resize(models.size())
@@ -76,6 +93,7 @@ func configure(values: Array, kinds: Array) -> void:
 		if routes[i] == null: routes[i] = []
 
 func set_routes(index: int, values: Array) -> void:
+	generation += 1 # PERF-01: the roads a paint reads have changed (see generation)
 	routes[index] = values; dirty = true
 	pages.clear(); _roads_ready = false
 
@@ -132,6 +150,8 @@ static func tiles() -> Dictionary:
 	if _tiles.is_empty():
 		var path := BAKE_DIR+"tiles.res"
 		_tiles = load(path).get_meta("sheets") if ResourceLoader.exists(path) else pack_tiles().get_meta("sheets")
+		# A packed set from before a sheet was added: take the loose sheets instead.
+		if SHARED.any(func(name: String) -> bool: return not _tiles.has(name)): _tiles = pack_tiles().get_meta("sheets")
 	return _tiles
 
 # ---------------------------------------------------------------- pages
@@ -142,7 +162,7 @@ func current_signatures() -> Dictionary:
 	for index in models.size():
 		var model: RefCounted = models[index]
 		for floor in model.floors:
-			if floor.conditional and not model.science_open: continue
+			if (floor.conditional and not model.science_open) or floor.get("unpainted",false): continue
 			var box: Rect2 = floor.bounds.grow(PAGE_MARGIN)
 			box = box.expand(box.position-Vector2(0,REACH))
 			var mark := hash([index,floor.kind,float(floor.height),floor.polygon])
@@ -155,9 +175,10 @@ func current_signatures() -> Dictionary:
 ## Signatures of the pages as they are now. The caches of the painter are dropped, because floors may have changed.
 func refresh() -> Dictionary:
 	var started := Time.get_ticks_msec()
+	generation += 1
 	if dirty and not restore_bake(): pages.clear(); bake_loaded = false
 	dirty = false
-	_info.clear(); _kinds.clear(); _shallow.clear()
+	_info.clear(); _raw.clear(); _kinds.clear(); _shallow.clear(); _bands.clear()
 	var wanted := current_signatures()
 	var kept := 0
 	for page in wanted:
@@ -181,7 +202,7 @@ func bake_page(page: Vector2i, signature: int) -> Dictionary:
 
 func begin(page: Vector2i) -> Dictionary:
 	_prepare_roads()
-	_info.clear(); _kinds.clear(); _shallow.clear()
+	_info.clear(); _raw.clear(); _kinds.clear(); _shallow.clear(); _bands.clear()
 	var rect := Rect2i(page*PAGE,PAGE)
 	return {"page":page,"rect":rect,"image":Image.create(PAGE.x,PAGE.y,false,Image.FORMAT_RGBA8),"water":PackedInt32Array(),
 		"row":ceili((rect.position.y-40)/10.0),"last":floori((rect.end.y+REACH+10)/10.0)}
@@ -196,8 +217,23 @@ func advance(job: Dictionary, budget_usec: int) -> bool:
 			if posmod(d+s,2) != 0: continue
 			_paint_cell(job,Vector2i((s+d)>>1,(s-d)>>1))
 		job.row += 1
-		if Time.get_ticks_usec() >= until: return job.row > job.last
+		_apply_fillets(job,false)
+		if Time.get_ticks_usec() >= until:
+			if job.row > job.last:_apply_fillets(job,true)
+			return job.row > job.last
+	_apply_fillets(job,true)
 	return true
+
+## Fillets wait until the two rows in front of their cell are painted, so ground there cannot cover them.
+func _apply_fillets(job: Dictionary,all: bool) -> void:
+	var queue: Array = job.get("fillets",[])
+	while not queue.is_empty() and (all or int(queue[0][0]) < int(job.row)-2):
+		var item: Array = queue.pop_front()
+		_fillet(job,item[1],item[2],item[3],item[4],item[5])
+	var faces: Array = job.get("faces",[])
+	while not faces.is_empty() and (all or int(faces[0][0]) < int(job.row)-2):
+		var face: Array = faces.pop_front()
+		_dot(job,face[1],face[2],face[3])
 
 # ---------------------------------------------------------------- what stands where
 
@@ -233,9 +269,65 @@ func _on_road(point: Vector2) -> bool:
 func info(cell: Vector2i) -> Dictionary:
 	var known: Variant = _info.get(cell)
 	if known != null: return known
-	var result := _look(cell)
+	var result := _straighten(cell,_raw_info(cell))
 	_info[cell] = result
 	return result
+
+## What the floors give a cell, before edges are straightened.
+func _raw_info(cell: Vector2i) -> Dictionary:
+	var known: Variant = _raw.get(cell)
+	if known != null: return known
+	var result := _look(cell)
+	_raw[cell] = result
+	return result
+
+## PX-04B (plan D25): a whole cell with two neighbouring sides open to lower ground sticks out as a tooth. One tooth is
+## a corner and stays. A tooth beside another of the same kind along the edge is part of a row of V teeth: its cap is
+## cut back to its middle line, and the lower ground of each open side fills the rest, so the row becomes one straight
+## edge. Paint only: support and collision still come from the floors.
+const TEETH := {"S":[SW,SE,Vector2i(1,-1)],"N":[NE,NW,Vector2i(1,-1)],"E":[NE,SE,Vector2i(1,1)],"W":[NW,SW,Vector2i(1,1)]}
+func _tooth(cell: Vector2i) -> String:
+	var data := _raw_info(cell)
+	if data.k != WHOLE or data.deck: return ""
+	var lower := 0
+	for bit: int in SIDES:
+		var side := _raw_info(cell+SIDES[bit])
+		if side.k == EMPTY or (side.k == WHOLE and side.h < data.h): lower |= bit
+	# Open on three or four sides, the cell is part of a thin wall or a point: it keeps its shape.
+	if [0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4][lower] != 2: return ""
+	for kind: String in TEETH:
+		if lower & TEETH[kind][0] and lower & TEETH[kind][1]: return kind
+	return ""
+
+func _straighten(cell: Vector2i, data: Dictionary) -> Dictionary:
+	if data.k != WHOLE or data.deck: return data
+	var kind := _tooth(cell)
+	if kind == "": return data
+	var step: Vector2i = TEETH[kind][2]
+	if _tooth(cell+step) != kind and _tooth(cell-step) != kind: return data
+	# The foot or head of a ramp keeps its shape.
+	for bit in [NE,NW,SE,SW]:
+		var next: Vector2i = cell+SIDES[bit]
+		var side := _raw_info(next)
+		if side.k == WHOLE and absi(side.h-data.h) == 20 and _on_road(GRID.center(next)) and _on_road(GRID.center(cell)): return data
+	var low := {}
+	for bit: int in SIDES:
+		var side := _raw_info(cell+SIDES[bit])
+		low[bit] = side.h if side.k == WHOLE else NONE
+	var heights := PackedInt32Array(); heights.resize(800); heights.fill(NONE)
+	var decks := PackedByteArray(); decks.resize(800)
+	for y in 20:
+		var half := 2*y+1 if y < 10 else 2*(19-y)+1
+		for x in range(20-half,20+half):
+			var keep: bool
+			var fill: int
+			match kind:
+				"S": keep = y <= 9; fill = low[SW] if x < 20 else low[SE]
+				"N": keep = y >= 10; fill = low[NW] if x < 20 else low[NE]
+				"E": keep = x <= 20; fill = low[NE] if y < 10 else low[SE]
+				_: keep = x >= 19; fill = low[NW] if y < 10 else low[SW]
+			heights[y*40+x] = data.h if keep else fill
+	return {"k":CUT,"h":data.h,"deck":false,"mi":data.mi,"heights":heights,"decks":decks,"boards":0,"straight":kind,"low":low,"bed":data.get("bed",false)}
 
 func _look(cell: Vector2i) -> Dictionary:
 	var at: Vector2 = GRID.center(cell)
@@ -250,7 +342,7 @@ func _look(cell: Vector2i) -> Dictionary:
 				if seen.has(id): continue
 				seen[id] = true
 				var floor: Dictionary = model.floors[id]
-				if floor.conditional and not model.science_open: continue
+				if (floor.conditional and not model.science_open) or floor.get("unpainted",false): continue
 				if not floor.bounds.intersects(box): continue
 				var inside := 0
 				for p: Vector2 in HALF:
@@ -260,7 +352,7 @@ func _look(cell: Vector2i) -> Dictionary:
 					var diamond := PackedVector2Array()
 					for p: Vector2 in HALF: diamond.append(at+p)
 					if Geometry2D.intersect_polygons(diamond,floor.polygon).is_empty(): continue
-				var entry := {"h":roundi(model.surface_height(floor,at)),"floor":floor,"mi":index,"all":inside == 4 and centre,"centre":centre,"deck":floor.kind == "bridge"}
+				var entry := {"h":roundi(model.surface_height(floor,at)),"floor":floor,"mi":index,"all":inside == 4 and centre,"centre":centre,"deck":floor.kind == "bridge","bed":floor.kind == "channel"}
 				found.append(entry)
 				# Land wins over a deck at the same height: planks show only over water.
 				if entry.all and (best.is_empty() or entry.h > best.h or (entry.h == best.h and best.deck and not entry.deck)): best = entry
@@ -312,10 +404,10 @@ func _look(cell: Vector2i) -> Dictionary:
 	var planks := 0
 	for entry in found:
 		if entry.deck: planks = _boards(entry.floor)
-	return {"k":CUT,"h":main,"deck":owner.deck,"mi":owner.mi,"heights":heights,"decks":decks,"boards":planks}
+	return {"k":CUT,"h":main,"deck":owner.deck,"mi":owner.mi,"heights":heights,"decks":decks,"boards":planks,"bed":owner.get("bed",false)}
 
 func _whole(entry: Dictionary) -> Dictionary:
-	return {"k":WHOLE,"h":entry.h,"deck":entry.deck,"mi":entry.mi,"boards":_boards(entry.floor) if entry.deck else 0}
+	return {"k":WHOLE,"h":entry.h,"deck":entry.deck,"mi":entry.mi,"boards":_boards(entry.floor) if entry.deck else 0,"bed":entry.get("bed",false)}
 
 ## Boards lie across the longest side of a deck. First frame of the matching set.
 static func _boards(floor: Dictionary) -> int:
@@ -382,7 +474,8 @@ static func scatter(c: Vector2i, salt: int) -> int:
 	h = ((h ^ (h >> 13))*1274126177) & 0x7fffffff
 	return h >> 8
 
-## Biome of a cell. Near a border it wanders by up to three cells, so there is no straight line.
+## Biome of a cell. Near a snow and grass border it wanders by up to three cells, so there is no straight line.
+## PX-16: grass and the lab floor do not wander; they meet at a kerb.
 func biome_of(cell: Vector2i, data: Dictionary) -> String:
 	if models.size() < 2: return biomes[0]
 	var own: int = data.mi
@@ -390,9 +483,45 @@ func biome_of(cell: Vector2i, data: Dictionary) -> String:
 		for side: Vector2i in SIDES.values():
 			var other := info(cell+side*d)
 			if other.k == EMPTY or other.mi == own: continue
+			if not (biomes[own] in INTERLOCK and biomes[other.mi] in INTERLOCK): return biomes[own]
 			if _border.get_noise_2d(cell.x,cell.y) > [.05,.25,.42][d-1]: return biomes[other.mi]
 			return biomes[own]
 	return biomes[own]
+
+## The band sheet of a cell near another zone, or "". The width wanders by a cell with the border noise.
+func band_of(cell: Vector2i, data: Dictionary) -> String:
+	var known: Variant = _bands.get(cell)
+	if known != null: return known
+	var result := ""
+	if models.size() > 1 and data.k != EMPTY:
+		var own: int = data.mi
+		for d in range(1,4):
+			var other := -1
+			for side: Vector2i in SIDES.values():
+				var next := _raw_info(cell+side*d)
+				if next.k != EMPTY and next.mi != own: other = next.mi; break
+			# PX-16: where the border runs up the screen the cells of one row touch only at their corners, so a
+			# strip one cell wide breaks into a chain of diamonds. Across a kerb a cell that meets the other zone
+			# at a corner counts as next to it, which keeps the gravel strip whole.
+			if other < 0:
+				for corner_step: Vector2i in [Vector2i(1,1),Vector2i(1,-1),Vector2i(-1,1),Vector2i(-1,-1)]:
+					var next := _raw_info(cell+corner_step*d)
+					if next.k != EMPTY and next.mi != own and not (biomes[own] in INTERLOCK and biomes[next.mi] in INTERLOCK):
+						other = next.mi; break
+			if other < 0: continue
+			var shown := biome_of(cell,data)
+			var across: String = biomes[other] if shown == biomes[own] else biomes[own]
+			var row: Array = BANDS.get(shown+">"+across,["","",""])
+			var n := _border.get_noise_2d(cell.x,cell.y)
+			var step := clampi(d-1+(1 if n > .3 else (-1 if n < -.3 else 0)),0,2)
+			# The kerb always has gravel against it; the noise only widens the strip, never opens a gap in it.
+			if not (shown in INTERLOCK and across in INTERLOCK) and d == 1: step = 0
+			result = row[step]
+			break
+	_bands[cell] = result
+	return result
+
+
 
 ## deck, path, a (warm patch), b (cool patch) or plain.
 func kind_of(cell: Vector2i, data: Dictionary) -> String:
@@ -401,6 +530,7 @@ func kind_of(cell: Vector2i, data: Dictionary) -> String:
 	var result := "plain"
 	if data.k != EMPTY:
 		if data.deck: result = "deck"
+		elif data.get("bed",false): result = "bed"
 		else:
 			var at: Vector2 = GRID.center(cell)
 			if _on_road(at): result = "path"
@@ -432,7 +562,7 @@ func _stamp(job: Dictionary, name: String, frame: int, at: Vector2i) -> void:
 
 func _dot(job: Dictionary, x: int, y: int, colour: Color) -> void:
 	x -= job.rect.position.x; y -= job.rect.position.y
-	if x >= 0 and y >= 0 and x < PAGE.x and y < PAGE.y: job.image.set_pixel(x,y,colour)
+	if x >= 0 and y >= 0 and x < job.image.get_width() and y < job.image.get_height(): job.image.set_pixel(x,y,colour)
 
 func _paint_cell(job: Dictionary, cell: Vector2i) -> void:
 	var data := info(cell)
@@ -486,16 +616,37 @@ func _paint_whole(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionar
 			for bit: int in SIDES:
 				if other_kind & bit and kind_of(cell+SIDES[bit],info(cell+SIDES[bit])) != "deck": banks |= bit
 			if banks and up == 0: _stamp(job,biome+"_path_over",banks,corner)
+		"bed":
+			# PX-04B: a dried waterway. Damp, darker mud next to water; dry, cracked mud elsewhere.
+			var damp := false
+			for bit: int in SIDES:
+				if info(cell+SIDES[bit]).k == EMPTY: damp = true
+			_stamp(job,"channel_cap",scatter(cell,1)%8+(8 if damp else 0),corner)
 		_:
 			var roll := scatter(cell,2)%16
 			# Most ground stays calm: plan rule 6 keeps about 70% of it empty.
-			if kind == "plain": _stamp(job,biome+"_cap",[0,1,0,1,0,1,0,1,0,1,2,3,4,5,6,7][roll],corner)
+			var band := band_of(cell,data)
+			if band != "":
+				_stamp(job,band,roll%4,corner)
+				# The grass grows ragged over the gravel strip, so the strip has no sawtooth on its grass side.
+				if band == "band_gravel":
+					var grown := 0
+					for bit: int in SIDES:
+						var side := info(cell+SIDES[bit])
+						if side.k == WHOLE and side.h == h and biome_of(cell+SIDES[bit],side) == "grass" and band_of(cell+SIDES[bit],side) != "band_gravel": grown |= bit
+					if grown: _stamp(job,"grass_over",grown,corner)
+			elif kind == "plain": _stamp(job,biome+"_cap",[0,1,0,1,0,1,0,1,0,1,2,3,4,5,6,7][roll],corner)
 			else:
 				_stamp(job,biome+"_patch_"+kind,[0,0,0,1,1,2,0,3][roll%8],corner)
 				if other_kind: _stamp(job,biome+"_over",other_kind,corner)
-	for theirs in other_biome:
-		if kind != "deck": _stamp(job,theirs+"_over",other_biome[theirs],corner)
-	if higher & (NE|NW) and kind != "deck": _stamp(job,biome+"_foot",higher & (NE|NW),corner)
+	# PX-16: snow melts into a wet line over the grass; the lab floor ends at a kerb where it meets the grass.
+	if kind != "deck" and kind != "bed":
+		for theirs in other_biome:
+			if theirs == "snow" and biome == "grass": _stamp(job,"band_thaw_over",other_biome[theirs],corner)
+			elif theirs == "grass" and biome == "lab": _stamp(job,"band_kerb_edge",other_biome[theirs],corner)
+			else: _stamp(job,theirs+"_over",other_biome[theirs],corner)
+	# A bed shows the wet line where the water stood against its banks.
+	if higher & (NE|NW) and kind != "deck": _stamp(job,"channel_foot" if kind == "bed" else biome+"_foot",higher & (NE|NW),corner)
 	# Walls, one cube at a time.
 	for bit in [SW,SE]:
 		if lower & bit:
@@ -505,12 +656,17 @@ func _paint_whole(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionar
 				for x in _face(bit): _deck_wall(job,at.x-20+x,at.y-10+_foot[x],h,base)
 			else:
 				var level := h
+				# The bank of a dry channel is the damp stone the water ran along.
+				var wall: String = "channel_side" if side.get("bed",false) else biome+"_side"
 				while level > base:
-					_stamp(job,biome+"_side",(0 if bit == SW else 4)+scatter(cell,5+level)%4,at-Vector2i(20,10+level))
+					_stamp(job,wall,(0 if bit == SW else 4)+scatter(cell,5+level)%4,at-Vector2i(20,10+level))
 					level -= 20
 				if side.k == EMPTY: _shore(job,at,bit)
 				_close_wall(job,cell,at,bit,h,base,side.k == EMPTY,biome)
 		elif cut & bit:
+			# PX-04B: beside an edge cut straight up the screen, the cut draws the cliff face itself; a wall here would
+			# bring the V teeth back.
+			if info(cell+SIDES[bit]).get("straight","") in ["E","W"]: continue
 			for x in _face(bit):
 				var wx: int = at.x-20+x
 				var wy: int = at.y-10+_foot[x]
@@ -521,12 +677,113 @@ func _paint_whole(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionar
 		if (higher & NE) and (higher & NW) and _ramp(cell,h) == 0: _stamp(job,biome+"_corner",1,corner-Vector2i(0,20))
 		if lower & ~climbed and kind == "path": _path_edge(job,corner,lower & ~climbed,biome)
 		elif lower & ~climbed: _stamp(job,biome+"_edge",lower & ~climbed,corner)
+		if kind != "path":
+			_shape_tips(job,cell,corner,lower & ~climbed,biome)
+			_queue_fillets(job,cell,corner,lower & ~climbed,h,biome)
 		if kind != "path" and lower == 0 and higher == 0 and cut == 0 and other_biome.is_empty():
 			var roll := scatter(cell,7)%200
 			if roll < 6: _stamp(job,biome+"_decal",roll,corner+Vector2i(0,-18))
 	elif lower & (NE|NW):
 		for x in range(1,39):
 			if lower & (NW if x < 20 else NE): _dot(job,corner.x+x,corner.y+_head[x],WOOD[0])
+
+## PX-08 review (L1): a cliff that runs up the screen is a staircase of diamond tips, which read as a row of identical
+## sharp teeth. Each exposed west or east tip gets its own shape from the cell's seed: about a third stay sharp, the
+## rest are rounded off or broken back to rock, so the edge reads as weathered ground. Paint only; support and
+## collision come from the floors and do not change.
+static var _rock_looks: Dictionary = {}
+static func _rock_look(biome: String) -> Dictionary:
+	if _rock_looks.has(biome): return _rock_looks[biome]
+	var look := {"rock":Color("8f6a50"),"dark":Color("3a1f24"),"rim":Color("fcfdf5")}
+	var side: Image = tiles().get(biome+"_side")
+	if side != null:
+		var counts := {}
+		var darkest := Color.WHITE
+		for y in 40:
+			for x in 40:
+				var c := side.get_pixel(x,y)
+				if c.a < .5: continue
+				counts[c] = int(counts.get(c,0))+1
+				if c.get_luminance() < darkest.get_luminance(): darkest = c
+		var best := 0
+		for c: Color in counts:
+			if counts[c] > best: best = counts[c]; look.rock = c
+		look.dark = darkest
+	var edge: Image = tiles().get(biome+"_edge")
+	if edge != null:
+		var brightest := Color.BLACK
+		# Mask NW|SW (12): the lit lip along a west edge.
+		for y in 24:
+			for x in 40:
+				var c := edge.get_pixel(4*40+x,1*24+y)
+				if c.a > .5 and c.get_luminance() > brightest.get_luminance(): brightest = c
+		if brightest != Color.BLACK: look.rim = brightest
+	_rock_looks[biome] = look
+	return look
+
+## The inner corner of the staircase: this cell and the one south of it (same height) meet at this cell's south tip,
+## with a lower cell in the notch on the west (SW lower) or the east (SE lower). The wall face showing there is the
+## sharp tooth. Most notches get a rounded fillet of this cell's ground, each its own size; some stay as drawn.
+func _queue_fillets(job: Dictionary, cell: Vector2i, corner: Vector2i, lower: int, h: int, biome: String) -> void:
+	var south := info(cell+Vector2i(1,1))
+	if south.k != WHOLE or south.h != h: return
+	for east in [false,true]:
+		if lower & (SE if east else SW) == 0: continue
+		var roll := scatter(cell,31+int(east))%5
+		if roll == 0: continue
+		var reach: float = [0.0,9.0,12.0,15.0,18.0][roll]
+		if not job.has("fillets"): job.fillets = []
+		# A job painted in one go (no row counter) applies its fillet at once.
+		if not job.has("row"):_fillet(job,corner,east,reach,biome,_cap_colour(job,corner));continue
+		job.fillets.append([int(job.row),corner,east,reach,biome,_cap_colour(job,corner)])
+
+## The most common colour of this cell's painted cap, read from a few points inside it.
+func _cap_colour(job: Dictionary, corner: Vector2i) -> Color:
+	var counts := {}
+	var best := Color(0,0,0,0);var most := 0
+	for p in [Vector2i(14,13),Vector2i(20,14),Vector2i(26,13),Vector2i(18,11),Vector2i(22,11)]:
+		var x: int = corner.x+p.x-job.rect.position.x;var y: int = corner.y+p.y-job.rect.position.y
+		if x < 0 or y < 0 or x >= job.image.get_width() or y >= job.image.get_height():continue
+		var c: Color = job.image.get_pixel(x,y)
+		if c.a < .5:continue
+		counts[c] = int(counts.get(c,0))+1
+		if counts[c] > most:most = counts[c];best = c
+	return best
+
+func _fillet(job: Dictionary, corner: Vector2i, east: bool, reach: float, biome: String, cap: Color) -> void:
+	# The ground beside the tooth (past the notch, by the cliff's foot) is what the fillet shows; else this cell's cap.
+	var beside := Vector2i(corner.x+(42 if east else -3)-job.rect.position.x,corner.y+20-job.rect.position.y)
+	if beside.x >= 0 and beside.y >= 0 and beside.x < job.image.get_width() and beside.y < job.image.get_height():
+		var ground: Color = job.image.get_pixelv(beside)
+		if ground.a > .5:cap = ground
+	if cap.a < .5:return
+	var look := _rock_look(biome)
+	# The notch lies between this cell's lower edge and the south cell's upper edge, beside the shared tip (20, 20).
+	for u in range(0,int(reach)+2):
+		var x: int = 20+u if east else 19-u
+		for y in range(20-u/2-1,20+u/2+2):
+			var d: float = float(u)+absf(y-20)*1.0
+			if d < reach:_dot(job,corner.x+x,corner.y+y,cap)
+			elif d < reach+1.2 and y <= 20:_dot(job,corner.x+x,corner.y+y,look.rim)
+
+func _shape_tips(job: Dictionary, cell: Vector2i, corner: Vector2i, lower: int, biome: String) -> void:
+	for east in [false,true]:
+		var both: int = (NE|SE) if east else (NW|SW)
+		if lower & both != both: continue
+		var roll := scatter(cell,23+int(east))%6
+		if roll < 2: continue # sharp, as drawn
+		var reach: float = [0.0,0.0,5.0,7.0,9.0,7.0][roll]
+		var broken := roll == 5
+		var look := _rock_look(biome)
+		for u in range(0,int(reach)+2):
+			var x: int = 39-u if east else u
+			for y in range(_head[x],_foot[x]+1):
+				# Rounded: a curve across the tip. Broken: a step, the upper half bitten deeper than the lower.
+				var d: float = float(u)+absf(y-9.5)*(0.35 if broken else 0.9)
+				if broken and y < 10: d -= 2.5
+				if d < reach-1.0: _dot(job,corner.x+x,corner.y+y,look.rock)
+				elif d < reach: _dot(job,corner.x+x,corner.y+y,look.dark if y >= 10 else look.rock)
+				elif d < reach+1.2: _dot(job,corner.x+x,corner.y+y,look.rim)
 
 ## A path keeps its own colour at a step: a lit tread, not the lip of the ground beside it.
 func _path_edge(job: Dictionary, corner: Vector2i, mask: int, biome: String) -> void:
@@ -536,8 +793,11 @@ func _path_edge(job: Dictionary, corner: Vector2i, mask: int, biome: String) -> 
 			_dot(job,corner.x+x,corner.y+_foot[x]-1,TREAD[biome])
 			_dot(job,corner.x+x,corner.y+_foot[x],TREAD[biome])
 
-## A path cell whose neighbour behind is the same path one cube higher becomes a ramp.
+## A path cell whose neighbour behind is the same path one cube higher could be drawn as a ramp. Ramps are off:
+## every step is drawn as a cube with its wall, which reads more clearly. Walking is unchanged: it follows the floors.
+const RAMPS := false
 func _ramp(cell: Vector2i, h: int) -> int:
+	if not RAMPS: return 0
 	for bit in [NE,NW]:
 		var next: Vector2i = cell+SIDES[bit]
 		var side := info(next)
@@ -584,7 +844,8 @@ func _shore_column(job: Dictionary, x: int, y: int) -> void:
 ## One column of wall under a cut edge.
 func _column(job: Dictionary, x: int, y: int, h: int, base: int, water: bool, left: bool, biome: String, deck: bool) -> void:
 	if deck: _deck_wall(job,x,y,h,base); return
-	var side: Image = tiles()[biome+"_side"]
+	# PX-04B: a wall that drops into a dry channel is the damp stone the water ran along.
+	var side: Image = tiles()["channel_side"] if info(owner(x,y+1)).get("bed",false) else tiles()[biome+"_side"]
 	var u := posmod(x,20)
 	var c := (1 if left else 19)+u
 	var d := 0
@@ -627,8 +888,9 @@ func _paint_cut(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionary)
 	var heights: PackedInt32Array = data.heights
 	var decks: PackedByteArray = data.decks
 	var kind := kind_of(cell,data)
-	var land: Image = tiles()[biome+{"path":"_path","a":"_patch_a","b":"_patch_b"}.get(kind,"_cap")]
-	var frame := scatter(cell,1)%2
+	var band := band_of(cell,data) if kind in ["plain","a","b"] else ""
+	var land: Image = tiles()["channel_cap"] if kind == "bed" else (tiles()[band] if band != "" else tiles()[biome+{"path":"_path","a":"_patch_a","b":"_patch_b"}.get(kind,"_cap")])
+	var frame := scatter(cell,1)%(8 if kind == "bed" else (4 if band != "" else 2))
 	var banks := 0
 	for bit: int in SIDES:
 		var side := info(cell+SIDES[bit])
@@ -668,6 +930,27 @@ func _paint_cut(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionary)
 			if deck and above == h and not deck_at(wx,origin.y+y-1):
 				_end_beam(job,wx,origin.y+y-h,1,mini(4,end-y+1))
 			y = end+1
+	# PX-04B: an edge cut straight up the screen shows no wall in this view, so the drop gets a narrow cliff face on the
+	# lower ground beside it: shaded where the high ground lies west (the face looks away from the light), lit where it
+	# lies east. Wider for a higher drop.
+	var straight: String = data.get("straight","")
+	if straight == "E" or straight == "W":
+		var side: Image = tiles()[biome+"_side"]
+		var face: Color = side.get_pixel(4*40+30,24) if straight == "E" else side.get_pixel(10,24)
+		var dark: Color = side.get_pixel(4*40+30,36)
+		var sides: Dictionary = data.low
+		if not job.has("faces"): job.faces = []
+		for y in 20:
+			var cut_x := 21 if straight == "E" else 18
+			var low: int = sides[(NE if y < 10 else SE) if straight == "E" else (NW if y < 10 else SW)]
+			if low == NONE: low = WATER
+			if low >= data.h: continue
+			var width := clampi((data.h-low)/8,2,6)
+			for k in width:
+				var x: int = cut_x+k if straight == "E" else cut_x-k
+				# Queued: the lower cells beside the edge paint later and would cover it.
+				if job.has("row"): job.faces.append([job.row,origin.x+x,origin.y+y-low,dark if k == 0 else face])
+				else: _dot(job,origin.x+x,origin.y+y-low,dark if k == 0 else face)
 
 ## The end cap of a deck: a dark line on the ground side, then a lit beam.
 func _end_beam(job: Dictionary, x: int, y: int, step: int, count: int) -> void:

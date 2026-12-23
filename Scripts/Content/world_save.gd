@@ -1,13 +1,9 @@
 extends RefCounted
-## Additive world envelope. Legacy originals remain available to the campaign providers.
+## Additive world envelope. Saves made before ADV-14 (18 December 2026) are not supported.
 ## No scene, position, discovery cell or checkpoint is proof of earned progress.
 const KEY := "world_state"
 const CAMPAIGN_LAYOUT_VERSION := 1
 const REGISTRY = preload("res://Scripts/Content/world_subregions.gd")
-const LEGACY_GARDEN_MILL_SCENES := {
-	"res://Zone_1/Levels/wrld_lvl_1.tscn": 1,
-	"res://Zone_1/Levels/wrld_lvl_2.tscn": 2
-}
 
 static func version_one(value: Variant) -> bool:
 	return (value is int or value is float) and value == 1
@@ -31,18 +27,9 @@ static func supported(value: Variant) -> bool:
 			if not cp is Dictionary or not version_one(cp.get("version", 1)): return false
 	return true
 
-static func resolve_legacy_scene(run: Dictionary) -> bool:
-	if not run.has("scene_path"):return true
-	var zone := "melting_and_freezing"
-	var level: int = LEGACY_GARDEN_MILL_SCENES.get(run.scene_path,0)
-	if level == 0 or run.get("zone",zone) != zone or run.get("level",level) != level:return false
-	run.zone = zone
-	run.level = level
-	return true
-
 static func supported_campaign_profile(profile: Dictionary) -> bool:
 	var world: Variant = profile.extras.get(KEY)
-	if not supported(world) or not resolve_legacy_scene(profile.active_run) or not supported_campaign_run(profile.active_run):
+	if not supported(world) or profile.active_run.has("scene_path") or not supported_campaign_run(profile.active_run):
 		return false
 	if world == null:return true
 	for id in world.get("attempts",{}):
@@ -50,7 +37,7 @@ static func supported_campaign_profile(profile: Dictionary) -> bool:
 		var record: Dictionary = world.attempts[id]
 		if not record.has("attempt"):continue
 		var run: Variant = record.attempt
-		if not run is Dictionary or not resolve_legacy_scene(run) or region_for_run(run) != id or not supported_campaign_run(run):return false
+		if not run is Dictionary or run.has("scene_path") or region_for_run(run) != id or not supported_campaign_run(run):return false
 	return true
 
 static func supported_campaign_run(run: Dictionary) -> bool:
@@ -66,7 +53,8 @@ static func supported_campaign_run(run: Dictionary) -> bool:
 			var garden: Variant = state.get("current",state.get("checkpoint",{}))
 			return version_one(state.get("garden_thermal_world",1)) and garden is Dictionary and version_one(garden.get("device_retrofit_version",1)) and garden.get("expedition_version",2) in [1,2]
 		"Z1L2":
-			return version_one(state.get("mill_thermal_world",1)) and version_one(state.get("workshop_version",1)) and state.get("route_version",2) in [0,1,2]
+			# Workshop version 2 is the reworked Mill (PX-08 review: the race and the sluice).
+			return version_one(state.get("mill_thermal_world",1)) and state.get("workshop_version",1) in [1,2] and state.get("route_version",2) in [0,1,2]
 	return true
 
 static func region_for_run(run: Dictionary) -> String:
@@ -93,24 +81,10 @@ static func checkpoint_progress(id: String, state: Dictionary, previous: Diction
 	var sequence: Array = ["C0"]
 	var context: String = row.completion_key
 	var value: Variant = state.get("checkpoint_progress", {})
-	var legacy: Array = []
 	if not state.get("checkpoint_context", context) is String or state.get("checkpoint_context", context) != context:
 		value = {}
-	elif id == "Z1L1":
-		var current: Variant = state.get("current", {})
-		if current is Dictionary:
-			var melted: Variant = current.get("melted", [])
-			var waypoints: Variant = current.get("waypoints", [])
-			for i in range(3):
-				if melted is Array and melted.size() > i and (melted[i] is float or melted[i] is int) and melted[i] >= 1.0:
-					legacy.append("C%d" % (i + 1))
-				elif i < 2 and waypoints is Array and waypoints.size() > i + 1 and truth(waypoints[i + 1]):
-					legacy.append("C%d" % (i + 1))
-	elif id == "Z1L2":
-		if truth(state.get("clear")): legacy.append("C1")
-		if truth(state.get("clear")) and truth(state.get("gear_thawed")) and truth(state.get("latch_thawed")): legacy.append("C2")
 	# Existing order wins. Revisits/snapshots may add first unlocks, never reorder.
-	for source in [previous.get("unlock_sequence", []), value.get("unlock_sequence", []) if value is Dictionary else [], legacy if not (value is Dictionary and value.get("unlock_sequence") is Array) else []]:
+	for source in [previous.get("unlock_sequence", []), value.get("unlock_sequence", []) if value is Dictionary else []]:
 		if source is Array:
 			for cp in source:
 				if cp is String and ids.has(cp) and not sequence.has(cp): sequence.append(cp)

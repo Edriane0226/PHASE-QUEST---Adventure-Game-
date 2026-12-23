@@ -1,0 +1,42 @@
+{
+  "group": "mill_sluice",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -44,
+    -4,
+    88,
+    8
+  ],
+  "clips": {
+    "idle_frozen": {
+      "loop": true
+    },
+    "idle_thawed_a": {
+      "loop": true
+    },
+    "idle_thawed_b": {
+      "loop": true
+    },
+    "idle_thawed": {
+      "loop": true
+    },
+    "wrong": {
+      "loop": false
+    },
+    "to_raised_from_thawed": {
+      "loop": false
+    },
+    "idle_raised": {
+      "loop": true
+    }
+  }
+}

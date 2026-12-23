@@ -1,0 +1,145 @@
+{ "frames": [
+   {
+    "filename": "dock_pit 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 1000
+   },
+   {
+    "filename": "dock_pit 1.aseprite",
+    "frame": { "x": 208, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 500
+   },
+   {
+    "filename": "dock_pit 2.aseprite",
+    "frame": { "x": 416, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 500
+   },
+   {
+    "filename": "dock_pit 3.aseprite",
+    "frame": { "x": 624, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 500
+   },
+   {
+    "filename": "dock_pit 4.aseprite",
+    "frame": { "x": 832, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 500
+   },
+   {
+    "filename": "dock_pit 5.aseprite",
+    "frame": { "x": 1040, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 500
+   },
+   {
+    "filename": "dock_pit 6.aseprite",
+    "frame": { "x": 1248, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 380
+   },
+   {
+    "filename": "dock_pit 7.aseprite",
+    "frame": { "x": 1456, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 380
+   },
+   {
+    "filename": "dock_pit 8.aseprite",
+    "frame": { "x": 0, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 380
+   },
+   {
+    "filename": "dock_pit 9.aseprite",
+    "frame": { "x": 208, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 450
+   },
+   {
+    "filename": "dock_pit 10.aseprite",
+    "frame": { "x": 416, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 450
+   },
+   {
+    "filename": "dock_pit 11.aseprite",
+    "frame": { "x": 624, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 1000
+   },
+   {
+    "filename": "dock_pit 12.aseprite",
+    "frame": { "x": 832, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 450
+   },
+   {
+    "filename": "dock_pit 13.aseprite",
+    "frame": { "x": 1040, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 450
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "dock_pit.png",
+  "format": "I8",
+  "size": { "w": 1664, "h": 224 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_dry", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_full_from_dry", "from": 1, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_full", "from": 6, "to": 8, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_frozen_from_full", "from": 9, "to": 10, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_frozen", "from": 11, "to": 11, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_full_from_frozen", "from": 12, "to": 13, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

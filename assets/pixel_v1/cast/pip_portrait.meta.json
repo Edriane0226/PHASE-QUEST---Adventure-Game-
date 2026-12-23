@@ -1,0 +1,30 @@
+{
+  "group": "pip_portrait",
+  "class": "card",
+  "palette": "master",
+  "cell": [
+    32,
+    32
+  ],
+  "pivot": [
+    16,
+    31
+  ],
+  "footprint": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "clips": {
+    "neutral": {
+      "loop": true
+    },
+    "happy": {
+      "loop": true
+    },
+    "worried": {
+      "loop": true
+    }
+  }
+}

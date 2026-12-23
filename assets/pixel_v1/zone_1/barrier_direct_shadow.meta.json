@@ -1,0 +1,36 @@
+{
+  "group": "barrier_direct_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    160,
+    144
+  ],
+  "pivot": [
+    80,
+    136
+  ],
+  "footprint": [
+    -60,
+    -45,
+    120,
+    90
+  ],
+  "clips": {
+    "idle_solid": {
+      "loop": true
+    },
+    "idle_melting_early": {
+      "loop": true
+    },
+    "idle_melting_late": {
+      "loop": true
+    },
+    "idle_liquid": {
+      "loop": true
+    },
+    "idle_cleared": {
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "group": "bell_sequence",
+  "class": "card",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-24, -12, 48, 24],
+  "clips": {
+    "idle_steps_0": {"loop": true},
+    "idle_steps_1": {"loop": true},
+    "idle_steps_2": {"loop": true},
+    "idle_steps_3": {"loop": true}
+  }
+}

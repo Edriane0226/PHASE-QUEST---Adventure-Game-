@@ -71,6 +71,11 @@ func _solid(a: Vector2,b: Vector2) -> void:
 	var shape:=CollisionPolygon2D.new();var local:=PackedVector2Array()
 	for p in polygon:local.append(p-from)
 	shape.polygon=local;body.add_child(shape);add_child(body);bodies.append(body);walls.append(polygon)
+## PX-14: pixel art for the pieces; art only, it never touches bodies or cutaway flags.
+func dress(world: Node) -> void:
+	if has_node("BuildingArt"):return
+	var art=preload("res://Scripts/World/Runtime/building_art.gd").new();art.name="BuildingArt"
+	add_child(art);art.bind(self,world)
 func contains_ground(at: Vector2,height: float,retain:=false) -> bool:
 	if not is_finite(height) or absf(height-elevation)>.5:return false
 	var uv:=coordinates(at);var inset: float=-.08 if retain else .08

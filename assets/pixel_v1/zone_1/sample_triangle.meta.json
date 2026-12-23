@@ -1,0 +1,12 @@
+{
+  "group": "sample_triangle",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-14, -10, 28, 20],
+  "clips": {
+    "idle_solid": {"loop": true},
+    "carry": {"loop": true}
+  }
+}

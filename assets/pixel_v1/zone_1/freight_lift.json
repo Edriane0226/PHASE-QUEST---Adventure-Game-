@@ -1,0 +1,144 @@
+{ "frames": [
+   {
+    "filename": "freight_lift 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 1000
+   },
+   {
+    "filename": "freight_lift 1.aseprite",
+    "frame": { "x": 224, "y": 0, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 120
+   },
+   {
+    "filename": "freight_lift 2.aseprite",
+    "frame": { "x": 448, "y": 0, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 120
+   },
+   {
+    "filename": "freight_lift 3.aseprite",
+    "frame": { "x": 672, "y": 0, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 120
+   },
+   {
+    "filename": "freight_lift 4.aseprite",
+    "frame": { "x": 896, "y": 0, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 120
+   },
+   {
+    "filename": "freight_lift 5.aseprite",
+    "frame": { "x": 1120, "y": 0, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 120
+   },
+   {
+    "filename": "freight_lift 6.aseprite",
+    "frame": { "x": 1344, "y": 0, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 1000
+   },
+   {
+    "filename": "freight_lift 7.aseprite",
+    "frame": { "x": 1568, "y": 0, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 110
+   },
+   {
+    "filename": "freight_lift 8.aseprite",
+    "frame": { "x": 0, "y": 256, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 110
+   },
+   {
+    "filename": "freight_lift 9.aseprite",
+    "frame": { "x": 224, "y": 256, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 110
+   },
+   {
+    "filename": "freight_lift 10.aseprite",
+    "frame": { "x": 448, "y": 256, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 110
+   },
+   {
+    "filename": "freight_lift 11.aseprite",
+    "frame": { "x": 672, "y": 256, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 260
+   },
+   {
+    "filename": "freight_lift 12.aseprite",
+    "frame": { "x": 896, "y": 256, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 220
+   },
+   {
+    "filename": "freight_lift 13.aseprite",
+    "frame": { "x": 1120, "y": 256, "w": 224, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 256 },
+    "sourceSize": { "w": 224, "h": 256 },
+    "duration": 300
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "freight_lift.png",
+  "format": "I8",
+  "size": { "w": 1792, "h": 512 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_lowered", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_raised_from_lowered", "from": 1, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_raised", "from": 6, "to": 6, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_secured_from_raised", "from": 7, "to": 10, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_secured", "from": 11, "to": 13, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

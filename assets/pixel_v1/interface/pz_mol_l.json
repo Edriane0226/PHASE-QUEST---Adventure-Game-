@@ -1,0 +1,93 @@
+{ "frames": [
+   {
+    "filename": "pz_mol_l 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 26, "h": 26 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 26, "h": 26 },
+    "sourceSize": { "w": 26, "h": 26 },
+    "duration": 100
+   },
+   {
+    "filename": "pz_mol_l 1.aseprite",
+    "frame": { "x": 26, "y": 0, "w": 26, "h": 26 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 26, "h": 26 },
+    "sourceSize": { "w": 26, "h": 26 },
+    "duration": 100
+   },
+   {
+    "filename": "pz_mol_l 2.aseprite",
+    "frame": { "x": 52, "y": 0, "w": 26, "h": 26 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 26, "h": 26 },
+    "sourceSize": { "w": 26, "h": 26 },
+    "duration": 100
+   },
+   {
+    "filename": "pz_mol_l 3.aseprite",
+    "frame": { "x": 78, "y": 0, "w": 26, "h": 26 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 26, "h": 26 },
+    "sourceSize": { "w": 26, "h": 26 },
+    "duration": 100
+   },
+   {
+    "filename": "pz_mol_l 4.aseprite",
+    "frame": { "x": 104, "y": 0, "w": 26, "h": 26 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 26, "h": 26 },
+    "sourceSize": { "w": 26, "h": 26 },
+    "duration": 100
+   },
+   {
+    "filename": "pz_mol_l 5.aseprite",
+    "frame": { "x": 130, "y": 0, "w": 26, "h": 26 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 26, "h": 26 },
+    "sourceSize": { "w": 26, "h": 26 },
+    "duration": 100
+   },
+   {
+    "filename": "pz_mol_l 6.aseprite",
+    "frame": { "x": 156, "y": 0, "w": 26, "h": 26 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 26, "h": 26 },
+    "sourceSize": { "w": 26, "h": 26 },
+    "duration": 100
+   },
+   {
+    "filename": "pz_mol_l 7.aseprite",
+    "frame": { "x": 182, "y": 0, "w": 26, "h": 26 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 26, "h": 26 },
+    "sourceSize": { "w": 26, "h": 26 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "pz_mol_l.png",
+  "format": "I8",
+  "size": { "w": 208, "h": 26 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_r0", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_r1", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_r2", "from": 2, "to": 2, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_r3", "from": 3, "to": 3, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_r4", "from": 4, "to": 4, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_r5", "from": 5, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_r6", "from": 6, "to": 6, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_r7", "from": 7, "to": 7, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

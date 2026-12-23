@@ -1,0 +1,24 @@
+{
+  "group": "lab_planter",
+  "class": "prop",
+  "palette": "laboratory",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -18,
+    -9,
+    36,
+    18
+  ],
+  "clips": {
+    "idle": {
+      "loop": true
+    }
+  }
+}

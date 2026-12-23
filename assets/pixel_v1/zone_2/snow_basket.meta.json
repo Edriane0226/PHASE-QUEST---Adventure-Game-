@@ -1,0 +1,2 @@
+{"group": "snow_basket", "class": "prop", "palette": "vale", "cell": [32, 32], "pivot": [16, 26], "footprint": [-6, -3, 12, 6],
+ "clips": {"idle_full": {"loop": true}, "idle_held": {"loop": true}}}

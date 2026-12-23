@@ -1,0 +1,41 @@
+{
+  "group": "bell_bridge",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [
+    192,
+    144
+  ],
+  "pivot": [
+    96,
+    92
+  ],
+  "footprint": [
+    -70,
+    -45,
+    140,
+    90
+  ],
+  "chain": true,
+  "clips": {
+    "idle_intact": {
+      "loop": true
+    },
+    "to_fractured_from_intact": {
+      "loop": false,
+      "next": "idle_fractured"
+    },
+    "idle_fractured": {
+      "loop": true
+    },
+    "to_clear_from_fractured": {
+      "loop": false,
+      "next": "idle_clear"
+    },
+    "idle_clear": {
+      "loop": true
+    }
+  },
+  "flat": true,
+  "flat_reason": "The ford ice dam: anchored at the ford middle, its station; the dam spreads over the causeway."
+}

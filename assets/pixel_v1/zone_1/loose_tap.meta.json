@@ -1,0 +1,2 @@
+{"group": "loose_tap", "class": "prop", "palette": "gardens", "cell": [32, 24], "pivot": [16, 18], "footprint": [-7, -3, 14, 6],
+ "clips": {"idle_new": {"loop": true}, "idle_old": {"loop": true}}}

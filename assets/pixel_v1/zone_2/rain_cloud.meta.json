@@ -1,0 +1,2 @@
+{"group": "rain_cloud", "class": "machine", "palette": "vale", "cell": [192, 176], "pivot": [96, 164], "footprint": [-4, -2, 8, 4],
+ "clips": {"idle_wisp": {"loop": true}, "idle_forming": {"loop": true}, "idle_grown": {"loop": true}, "idle_dark": {"loop": true}, "idle_raining": {"loop": true}, "idle_light": {"loop": true}}}

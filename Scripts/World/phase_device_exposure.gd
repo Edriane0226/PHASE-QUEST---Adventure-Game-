@@ -23,6 +23,20 @@ func exposure() -> float:
 func outcome() -> Dictionary:
 	return _outcome.duplicate(true)
 
+## PERF-01: one plain value of the spec, without copying the whole spec as definition() does.
+func spec_value(key: String, default: Variant = null) -> Variant:
+	var value: Variant = _spec.get(key, default)
+	assert(not (value is Dictionary or value is Array), "spec_value() returns plain values only")
+	return value
+
+## PERF-01: the spec itself, for checks that only read it. Never change what this returns.
+func spec_read_only() -> Dictionary:
+	return _spec
+
+## PERF-01: the same test as not outcome().is_empty(), without the copy.
+func has_outcome() -> bool:
+	return not _outcome.is_empty()
+
 func advance(delta: float, mode: String, device: Dictionary, sample: Dictionary, flags: Dictionary, introduction_authorized := false) -> Dictionary:
 	if _spec.is_empty(): return {"reason":"invalid_definition", "new_outcome":false}
 	if not _outcome.is_empty(): return {"reason":"complete", "new_outcome":false}

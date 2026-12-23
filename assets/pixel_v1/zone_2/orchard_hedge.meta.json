@@ -1,0 +1,2 @@
+{"group": "orchard_hedge", "class": "prop", "palette": "vale", "cell": [80, 56], "pivot": [40, 32], "footprint": [-30, -15, 60, 30],
+ "clips": {"idle_a": {"loop": true}, "idle_b": {"loop": true}}}

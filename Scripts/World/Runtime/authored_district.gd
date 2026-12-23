@@ -44,6 +44,9 @@ func append_geometry(model: RefCounted) -> void:
 		var polygon := world_polygon(floor)
 		var kind: String = floor.get_meta("kind")
 		model.add_floor(polygon, subregion_id, kind, floor.get_meta("height",0.0), floor.get_meta("conditional",false), floor.get_meta("body_path",""))
+		# PX-08B: a deck whose art draws it (a bridge, a hoist platform) holds the player but is not painted as ground,
+		# so the water or the gap under it shows.
+		if floor.get_meta("art_deck", false):model.floors[-1].unpainted = true
 		if kind == "bridge":model.bridges.append(polygon)
 	for body in $Collision.find_children("*", "StaticBody2D", true, false):
 		if body.get_meta("permission_edge", false):
@@ -69,8 +72,10 @@ func legacy_layout() -> Dictionary:
 	var conditional: Array = []
 	for floor in $Layout/ConditionalSupport.get_children():
 		conditional.append({"source_path":floor.get_meta("source_path"),"polygon":points(world_polygon(floor),-ground_origin)})
+	# A source that is ordinary land now keeps only its record (jumps, conditional floors): no pedestal.
 	return {"subregion":subregion_id,"protected_envelope":points(world_polygon($Layout/ProtectedSource)),
-		"portal_routes":read_routes($Layout/Routes/Portals),"jumps":jumps,"conditional_floors":conditional}
+		"portal_routes":read_routes($Layout/Routes/Portals),"jumps":jumps,"conditional_floors":conditional,
+		"pedestal":$Layout/ProtectedSource.get_meta("pedestal",true)}
 
 func index_collision(body: StaticBody2D) -> void:
 	var path: String = body.get_meta("source_path","")
@@ -99,8 +104,16 @@ func ground_polygons() -> Array:
 		if floor.region==subregion_id and (not floor.conditional or geometry.science_open):result.append(floor.polygon)
 	return result
 
+var _nearby := true
+var _shown := true
+
+func set_shown(shown: bool) -> void:
+	_shown = shown
+	visible = _nearby and _shown
+
 func set_nearby(nearby: bool) -> void:
-	visible = nearby
+	_nearby = nearby
+	visible = _nearby and _shown
 	process_mode = Node.PROCESS_MODE_INHERIT if nearby else Node.PROCESS_MODE_DISABLED
 
 static func world_polygon(node: Node2D) -> PackedVector2Array:

@@ -1,0 +1,14 @@
+{
+  "group": "title_vale",
+  "class": "backdrop",
+  "palette": "vale",
+  "cell": [800, 360],
+  "pivot": [400, 180],
+  "flat": true,
+  "flat_reason": "a title background fills the screen; it is placed by its rectangle, not by a point on the ground",
+  "clips": {
+    "idle_scene": {},
+    "idle_veil": {},
+    "idle_atmosphere": {}
+  }
+}

@@ -1,0 +1,2 @@
+{"group": "water_trough", "class": "machine", "palette": "vale", "cell": [64, 48], "pivot": [32, 32], "footprint": [-22, -11, 44, 22],
+ "clips": {"idle_belt": {"loop": true}, "idle_empty": {"loop": true}}}

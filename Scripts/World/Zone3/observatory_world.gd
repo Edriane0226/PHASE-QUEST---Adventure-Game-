@@ -1,480 +1,552 @@
 extends "res://Scripts/World/Learning/subregion_adapter.gd"
-
-const PARTS = preload("res://Scripts/World/Zone3/observatory_assembly.gd")
-const WORLD_SAVE = preload("res://Scripts/Content/world_save.gd")
-const REGION := PARTS.OBSERVATORY
-const CHECKPOINTS := ["C0","C1","C2"]
-const BLUEPRINT := {"version":1,"id":"frost_cartridge_blueprint"}
-const TITLES := {"solid_liquid":"Solid–liquid","liquid_gas":"Liquid–gas","solid_gas":"Solid–gas"}
-const SETTINGS := {"standby":"STANDBY","sublime":"LOW · HEAT IN","deposit":"REGULATED · HEAT OUT"}
-const LINKS := {"melt":"freeze","boil":"wheel","wheel":"condense","sublime":"deposit"}
-const QUESTIONS := {
-	"solid_liquid":{"process":"freezing","prompt":"Which path held the plate in the jig?",
-		"choices":["Liquid → solid · heat out","Liquid → solid · heat in","Solid → liquid · heat out"],"correct":0},
-	"liquid_gas":{"process":"condensation","prompt":"What happened at the measuring cup?",
-		"choices":["Liquid → gas · heat in","Gas → liquid · heat out","Gas → solid · heat out"],"correct":1},
-	"solid_gas":{"process":"sublimation","prompt":"Which path supplied the sealed vapor line?",
-		"choices":["Solid → liquid · heat in","Gas → solid · heat out","Solid → gas · heat in"],"correct":2},
+## Z3L5 The Four-Change Observatory (ADV-14, 21 December 2026, adv-14/z3l5/report.md): choosing the right change, and
+## the answer to "Ice is broken water". Finn's observatory stands on the knoll. Its dome is snowed shut and the
+## telescope's mirror is fogged. Finn's three torn log pages lead down to it from the arrival; Aster stands on the
+## knoll's front and gives the lesson. At the telescope the player clears the glass (the action button, or the Lens on
+## the mirror) and the wipe and reveal opens on its own screen (Scripts/UI/Puzzles/wipe_reveal.gd): the dome, the mirror,
+## four jobs, then Aster's question about the old page. Finished rooms are kept, and the player may leave at any time.
+## In the world, room 1 clears the snow and the slit slides open; room 2 clears the mirror and shows the last page of
+## Finn's log (log_read: the story's clue); room 3 lights Finn's desk. Once the question is answered the story's Solve
+## plays, the telescope rises to the slit and the level completes by itself.
+## Wrong tries in the world: Thermal and Cryo on the mirror do nothing, and the game says why. The screen has its own.
+## Saved: opened (C1), rooms (0 to 3; C2 from 2), log_read, solved, wrong (a hand that changed nothing, a wrong change, a
+## wrong answer), deaths. Record observatory_version 3. The room being played, the slit sliding and the telescope rising
+## are never saved. The ground and its pictures are dome_works.gd's. Aster is the Zone 3 professor figure, on the knoll.
+const PARTS = preload("res://Scripts/World/Zone3/dome_assembly.gd")
+const WORKS = preload("res://Scripts/World/Zone3/dome_works.gd")
+const LAYOUT = preload("res://Scripts/World/Zone3/dome_layout.gd")
+const BOARD = preload("res://Scripts/UI/Puzzles/wipe_reveal.gd")
+const REGION := "Z3L5"
+const ZONE := "heat_and_particles"
+const LEVEL := 5
+const TOPIC := "observatory"
+const RECORD := "observatory_version"
+const VERSION := 3
+const ROOMS := 3
+const CHECKPOINTS := ["C0", "C1", "C2"]
+const NOTE_SECONDS := 4.0
+const ACTIONS := ["mirror", "desk", "chart", "page1", "page2", "page3"]
+## How far the Lens sees the mirror, and how near its line must pass.
+const LOOK_REACH := 110.0
+const LOOK_WIDTH := 24.0
+## The explorer's thought at each stage: the next question, never the answer.
+const THOUGHTS := {
+	"start":"The dome is snowed shut, and the mirror is fogged.",
+	"mirror":"The slit is open. The mirror is still fogged.",
+	"jobs":"There is writing on the mirror's last page. And more jobs to do.",
+	"question":"The old page says ice is broken water. Is it?",
+	"solved":"The telescope looks out through the slit.",
 }
+## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
+const NUDGES := {
+	"start":"Stand at the telescope and clear the glass.",
+	"mirror":"Go back to the telescope. Fog is tiny drops of water. What must they become?",
+	"jobs":"Go back to the telescope. Which hand does each job need: heat in, or heat out?",
+	"question":"Go back to the telescope. Aster has one more question.",
+	"solved":"Follow the cable on to the Core.",
+}
+const PRINCIPLE := "Heat in: melting and evaporation. Heat out: freezing and condensation. Choose the change the job needs. Ice and water are the same particles, arranged differently."
+const MIRROR_HOT := "Aster: \"Not the beam! It is too strong for the mirror. Use the warm hand on the glass.\""
+const MIRROR_COLD := "The mirror is cold already. Cold will not clear fog."
+const PAGES := {
+	"page1":"A torn page of Finn's log: \"The Core's ice looked cracked. Broken.\"",
+	"page2":"Another torn page: \"Took the cartridge to fix it. Kept it cold.\"",
+	"page3":"The last torn page: \"It's water now. I made it worse.\"",
+}
+const LOG := "Finn's log. The last page is in older handwriting: \"Ice is broken water.\""
+const LOG_MISSING := "Finn's log. Its last page is missing. Finn says he wrote on the mirror's glass."
+const CHART_TITLE := "Finn's chart: four changes"
+const CHART_ROWS := [
+	["Melting", "Ice to water. Heat in.", ["melting"]],
+	["Freezing", "Water to ice. Heat out.", ["freezing"]],
+	["Evaporation", "Water to vapor. Heat in.", ["evaporation", "boiling"]],
+	["Condensation", "Vapor to water. Heat out.", ["condensation"]],
+]
 
-var points := {}
-var _labels := {}
-var _links := {}
-var _hidden_reserves: Array[Node2D] = []
-var _disabled_reserves: Array[Dictionary] = []
-var _help: Marker2D
-var _progress_art := {}
-var _wheel_spin := 0.0
+var points: Dictionary = {}
+var markers: Dictionary = {}
+var works: Node
+var travel: Node
+var _reservation_art: Array = []
+var _reservation_footprints: Array = []
+var _note := 0.0
+var _said := ""
+var _help_stage := ""
+var _help_step := 0
+var _help_opened := 0
+var _retry := 0.0
+var _fall_recovery := false
+var _death_saved := false
+var _device_said := ""
+var _migrated := false
+var _offered := ""
+## Seconds left of the slit sliding open and of the telescope rising.
+var _crank := 0.0
+var _rise := 0.0
+## The wipe and reveal screen. Made when it is first opened.
+var board: Control
 
 func bind_observatory(host: Node2D) -> bool:
+	var owner: Node = get_parent()
+	travel = owner.context_provider
 	var model: RefCounted = host.geometry.region_models[REGION]
-	for site in model.data.stations:
-		if site.subregion == REGION:
-			points[site.id.get_slice(".",1)] = model.v(site.ground_xy)
-	points.merge({
-		"melt":points.court1+Vector2(-58,-32),"freeze":points.court1+Vector2(36,-18),
-		"heater":points.court1+Vector2(99,25),"plate":points.court1+Vector2(16,34),
-		"dock":points.court1+Vector2(-64,45),"solid_liquid":points.court1+Vector2(-100,16),
-		"evap":points.court2+Vector2(-42,-89),"boil":points.court2+Vector2(45,-55),
-		"condense":points.court2+Vector2(38,71),"wheel":points.court2+Vector2(88,2),
-		"liquid_gas":points.court2+Vector2(-45,59),
-		"sublime":points.court3+Vector2(-60,-69),"deposit":points.court3+Vector2(67,-63),
-		"sublime_setup":points.court3+Vector2(-70,8),"deposit_setup":points.court3+Vector2(82,23),
-		"solid_gas":points.court3+Vector2(-58,91),"blueprint":points.court3+Vector2(48,86),
-	})
-	if not bind(host,get_parent(),PARTS.observatory_definition(points),_completion_ready):
-		return false
-	_replace_reserves(model)
-	_help = Marker2D.new()
-	_help.position = points.professor-chunk.ground_origin-Vector2(0,world.raised_surface(points.professor).height)
-	chunk.add_child(_help)
-	for id in assemblies:
-		if id == "plate": continue
-		var label := Label.new()
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.position = Vector2(-76,8)
-		label.size.x = 152
-		label.z_index = 1
-		label.add_theme_font_size_override("font_size",10)
-		label.add_theme_color_override("font_outline_color",Color("26383a"))
-		label.add_theme_constant_override("outline_size",4)
-		component(id+"/control").visuals.add_child(label)
-		_labels[id] = label
-	for id in LINKS:
-		var from: Node2D = component(id+"/control")
-		var to: Node2D = component(LINKS[id]+"/control")
-		var offset := to.position-from.position-Vector2(0,to.elevation-from.elevation)
-		var line := Line2D.new()
-		line.points = PackedVector2Array([Vector2.ZERO,Vector2(offset.x*.5,offset.y),offset])
-		line.width = 4
-		line.z_index = -1
-		line.antialiased = true
-		from.visuals.add_child(line)
-		_links[id] = line
+	for station in model.data.stations:
+		if station.subregion == REGION: points[station.id.get_slice(".", 1)] = model.v(station.ground_xy)
+	if not bind(host, owner, PARTS.definition(), _completion_ready): return false
+	bind_professor_help(LAYOUT.PLACES.aster, TOPIC)
+	works = WORKS.new()
+	works.name = "ObservatoryWorks"
+	add_child(works)
+	works.install(host, owner)
 	chunk.checkpoint_provider = self
+	for id in ACTIONS:
+		points[id] = LAYOUT.STANDS[id]
+		_marker(id, LAYOUT.PLACES[id])
+	# The 2026 observatory's three courts are hidden reservations: their machines and their footprints go.
+	for record in model.blockers:
+		if _retired(str(record.get("station", ""))):
+			_reservation_footprints.append(record)
+			record.layer = 0
+			if is_instance_valid(record.get("body")): record.body.collision_layer = 0
+	for art in world.props:
+		if _retired(str(art.get_meta("station_id", ""))):
+			_reservation_art.append(art)
+			art.hide()
 	sync_world_permissions()
 	return true
 
-func _replace_reserves(model: RefCounted) -> void:
-	for placement in model.data.equipment:
-		if placement.station not in [REGION+".court1",REGION+".court2",REGION+".court3"]:
-			continue
-		var at: Vector2 = model.v(placement.at)
-		for prop in world.props:
-			if (prop.get_meta("station_id","") == placement.station and prop.get_meta("asset_id","") == placement.asset
-					and prop.position.distance_to(at) < 1):
-				prop.hide()
-				_hidden_reserves.append(prop)
-		for record in model.blockers:
-			if (record.get("station","") == placement.station and record.bounds.get_center().distance_to(at) < 1
-					and is_instance_valid(record.get("body"))):
-				record.layer = 0
-				record.body.collision_layer = 0
-				_disabled_reserves.append(record)
+func _retired(station: String) -> bool: return station.begins_with(REGION + ".court")
 
-func phase(state: Dictionary, id: String) -> String:
-	return state.components[id+"/control"].phase
+func _marker(id: String, at: Vector2) -> void:
+	var marker := Marker2D.new()
+	marker.position = at - chunk.ground_origin - Vector2(0, float(world.raised_surface(at).get("height", 0)) + 10)
+	chunk.add_child(marker)
+	markers[id] = marker
 
-func _set_phase(state: Dictionary, id: String, value: String) -> void:
-	state.components[id+"/control"].phase = value
+func _reduced() -> bool:
+	return store != null and store.data.get("extras", {}).get("level1_reduced_effects", false)
 
-static func reading(process: String) -> Dictionary:
-	var rule: Dictionary = RULES.PROCESSES[process]
-	var result := {"material":"water","states":[rule.from,rule.to],"heat_flow":rule.heat}
-	match process:
-		"evaporation": result.origin = "cloth_surface"
-		"boiling": result.origin = "boiler_bulk"
-		"condensation": result.merge({"origin":"boiler_exhaust","pane_c":PARTS.PANE_C,"measured_liquid":1})
-		"sublimation": result.merge({"pressure_regime":"low","liquid_present":false})
-		"deposition": result.merge({"pressure_regime":"high","liquid_present":false})
-	return result
-
-static func _proof_for(run_state: Dictionary, process: String) -> bool:
-	var module: Variant = run_state.get(STATE_KEY)
-	var proof: Variant = run_state.get("device_outcomes")
-	if not module is Dictionary or not proof is Dictionary:
-		return false
-	var readings: Variant = module.get("readings")
-	var rule: Dictionary = RULES.PROCESSES[process]
-	var id := PARTS.target_id(process)
-	return (readings is Dictionary and readings.get(process) == reading(process)
-		and proof.get(id) == {"version":1,"id":id,"material":"water","process":process,"from_state":rule.from,
-			"to_state":rule.to,"capability":rule.capability,"puzzle_type":rule.type})
-
+## Z3L6's frost cartridge needs this level done. The 2026 observatory recorded a blueprint in its own module; now the
+## completed level is the proof.
 static func cartridge_blueprint_unlocked(profile: Dictionary) -> bool:
-	var extras: Variant = profile.get("extras")
-	if not extras is Dictionary:
-		return false
-	var record: Variant = extras.get(WORLD_SAVE.KEY)
-	if not record is Dictionary or not WORLD_SAVE.supported(record):
-		return false
-	var attempt: Variant = record.get("attempts",{}).get(REGION,{}).get("attempt")
-	if not attempt is Dictionary or not attempt.get("state") is Dictionary:
-		return false
-	var state: Dictionary = attempt.state
-	var module: Variant = state.get(STATE_KEY)
-	return (module is Dictionary and module.get("version") == 1 and module.get("subregion") == REGION and module.get("blueprint") == BLUEPRINT
-		and module.get("items") is Dictionary and module.items.get(PARTS.PLATE) == PARTS.DOCKED
-		and PARTS.VESSELS.keys().all(func(process): return _proof_for(state,process)))
+	var completed: Variant = profile.get("completed")
+	return completed is Dictionary and completed.get("%s:%d" % [ZONE, LEVEL], false) == true
+
+# ---------------------------------------------------------------- saved state
+
+func default_state() -> Dictionary:
+	var state := super.default_state()
+	state.merge({"opened":false, "rooms":0, "log_read":false, "solved":false, "wrong":false, "deaths":0, "death_pending":false})
+	return state
 
 func _supported_state(raw: Variant) -> bool:
-	if not super._supported_state(raw) or raw.items.get(PARTS.PLATE) not in [PARTS.CRADLE,"player",PARTS.DOCKED]:
-		return false
-	var readings := {}
-	for process in PARTS.VESSELS:
-		if phase(raw,PARTS.VESSELS[process]) in PARTS.FINISHED_PHASES[process]:
-			readings[process] = reading(process)
-	var filled := phase(raw,"freeze") != "empty"
-	var released := phase(raw,"freeze") == "released"
-	var routed := phase(raw,"boil") == "spent"
-	var vented := phase(raw,"sublime") == "routed"
-	var blueprint := phase(raw,"blueprint") == "recorded"
-	return (raw.get("readings",{}) == readings and filled == (phase(raw,"melt") == "drained")
-		and released == (phase(raw,"heater") == "used")
-		and (released or raw.items[PARTS.PLATE] == PARTS.CRADLE)
-		and ((phase(raw,"evap") == "folded" and phase(raw,"boil") == "unguarded") or raw.items[PARTS.PLATE] == PARTS.DOCKED)
-		and routed == (phase(raw,"wheel") == "driven") and routed == (phase(raw,"condense") != "empty")
-		and vented == (phase(raw,"deposit") != "empty")
-		and (phase(raw,"sublime") == "solid" or (readings.has("evaporation") and readings.has("condensation")))
-		and (not blueprint or (readings.size() == PARTS.VESSELS.size() and raw.items[PARTS.PLATE] == PARTS.DOCKED))
-		and raw.get("blueprint",{}) == (BLUEPRINT if blueprint else {})
-		and (phase(raw,"exit") == "waiting" or blueprint))
+	# The record version is settled by _migrate before a saved state is read: an old record has other fields.
+	if not super._supported_state(raw): return false
+	for key in ["opened", "log_read", "solved", "wrong", "death_pending"]:
+		if not raw.get(key) is bool: return false
+	if not raw.get("deaths") is int or raw.deaths < 0: return false
+	if not raw.get("rooms") is int or raw.rooms < 0 or raw.rooms > ROOMS: return false
+	return (raw.rooms == ROOMS or not raw.solved) and (raw.opened or raw.rooms == 0) and raw.log_read == (raw.rooms >= 2)
 
-func _observed(state: Dictionary, group: String) -> bool:
-	var readings: Dictionary = state.get("readings",{})
-	return PARTS.GROUPS[group].all(func(process): return readings.get(process) == reading(process))
+## A save from an earlier build of this level (the 2026 observatory, or ADV-06's six-change one) starts it again at its
+## entry. Modes, lessons, stars and completed levels are kept: they live outside this record.
+func refresh_binding() -> void:
+	if world != null and is_instance_valid(chunk): _migrate()
+	super.refresh_binding()
 
-func _verified(process: String) -> bool:
-	return _proof_for(store.data.active_run.get("state",{}),process)
+func _migrate() -> void:
+	var run: Dictionary = store.data.active_run
+	if REGISTRY.definition(subregion_id).completion_key != "%s:%d" % [run.get("zone", ""), int(run.get("level", 0))]: return
+	if str(run.get("attempt_id", "")).is_empty() or not run.get("state") is Dictionary: return
+	if int(run.state.get(RECORD, 1)) == VERSION and run.state.has(STATE_KEY): return
+	run.state[RECORD] = VERSION
+	# A finished level loads solved: the slit open, the telescope raised.
+	if store.is_level_complete(ZONE, LEVEL):
+		run.state[STATE_KEY] = solved_state()
+		run.state.checkpoint_progress = store.normalize_checkpoint_progress({}, CHECKPOINTS, CHECKPOINTS)
+		for id in CHECKPOINTS: run.state.checkpoint_progress = store.unlock_checkpoint(run.state.checkpoint_progress, id, CHECKPOINTS)
+		run.state.checkpoint = "C2"
+		run.state.erase("position")
+		return
+	run.state[STATE_KEY] = default_state()
+	run.state.checkpoint_progress = store.normalize_checkpoint_progress({}, CHECKPOINTS, ["C0"])
+	run.state.checkpoint = "C0"
+	run.state.erase("position")
+	_migrated = true
 
-func _group_ready(state: Dictionary, group: String) -> bool:
-	return _observed(state,group) and PARTS.GROUPS[group].all(_verified)
-
-func _plate_verified(state: Dictionary) -> bool:
-	return state.items[PARTS.PLATE] == PARTS.DOCKED and _group_ready(state,"solid_liquid")
-
-func _all_verified(state: Dictionary) -> bool:
-	return _plate_verified(state) and _group_ready(state,"liquid_gas") and _group_ready(state,"solid_gas")
+func solved_state() -> Dictionary:
+	var state := default_state()
+	state.opened = true
+	state.rooms = ROOMS
+	state.log_read = true
+	state.solved = true
+	return state
 
 func snapshot(next: Dictionary = {}) -> Dictionary:
-	var state := _state if next.is_empty() else next
-	var result := super.snapshot(state)
-	if _pending_finish:
-		_set_phase(result[STATE_KEY],"exit","recorded")
-	var earned := ["C0"]
-	if state.items[PARTS.PLATE] == PARTS.DOCKED: earned.append("C1")
-	if _observed(state,"liquid_gas"): earned.append("C2")
-	result.checkpoint_progress = store.normalize_checkpoint_progress({},CHECKPOINTS,earned)
-	result.checkpoint = earned.back()
-	result.position = REGISTRY.ground_to_local(REGION,world.player.safe_save_position())
+	var value: Dictionary = _state if next.is_empty() else next
+	var result := super.snapshot(value)
+	result[RECORD] = VERSION
+	var earned: Array = ["C0"]
+	if value.opened: earned.append("C1")
+	if value.rooms >= 2: earned.append("C2")
+	result.checkpoint_progress = store.normalize_checkpoint_progress(result.get("checkpoint_progress", {}), CHECKPOINTS, earned)
+	for id in earned: result.checkpoint_progress = store.unlock_checkpoint(result.checkpoint_progress, id, CHECKPOINTS)
+	result.checkpoint = result.checkpoint_progress.latest_unlocked_checkpoint_id
 	return result
 
-func _near(id: String) -> bool:
-	var ground: Vector2 = world.player.position
-	var at: Vector2 = points[id]
-	if ground.distance_to(at) > 43 or not world.world_contact_allowed(ground,at):
+## Where the player is in the level. Read from the state, never saved.
+func _stage() -> String:
+	if _state.solved: return "solved"
+	return ["start", "mirror", "jobs", "question"][int(_state.rooms)]
+
+# ---------------------------------------------------------------- saving
+
+func _failed() -> void:
+	last_error = store.last_error
+	world.input_adapter.feedback = "The game couldn't save. Your progress is kept. Try again. " + last_error
+
+func _commit(next: Dictionary, successes: Array = [], events: Array = []) -> bool:
+	if not _supported_state(next): return false
+	if not store.update_run_with_events(snapshot(next), successes, events, world):
+		_failed()
 		return false
-	var exclude: Array[RID] = [world.player.get_rid()]
-	if assemblies.has(id) and assemblies[id].bodies.has("control"):
-		exclude.append(assemblies[id].bodies.control.get_rid())
-	var query := PhysicsRayQueryParameters2D.create(ground,at,1|8,exclude)
+	world.input_adapter.feedback = ""
+	return true
+
+# ---------------------------------------------------------------- the wipe and reveal
+
+## Opens the screen at the first room not finished, or at the question once all three are. The first time lights C1.
+func open_wipe() -> bool:
+	if not _can_write() or _state.solved: return false
+	if not _state.opened:
+		var next := _state.duplicate(true)
+		next.opened = true
+		if not _commit(next): return false
+	if not is_instance_valid(board):
+		board = BOARD.new()
+		board.name = "WipeReveal"
+		board.room_finished.connect(_room_done)
+		board.predicted.connect(_answered)
+		board.solved.connect(_gone_through)
+	var start: int = _state.rooms
+	return world.input_adapter.open_puzzle(board, func(): board.present(start, _reduced()), _wipe_left)
+
+## A finished room is saved at once, while the screen is still open, and the world shows it: room 1 opens the slit,
+## room 2 clears the mirror and finds the log's last page.
+func _room_done(index: int) -> void:
+	var next := _state.duplicate(true)
+	var before: int = next.rooms
+	next.rooms = maxi(before, index + 1)
+	next.log_read = next.rooms >= 2
+	if board.wrong > 0: next.wrong = true
+	if not _commit(next): return
+	if before == 0 and not _reduced(): _crank = LAYOUT.CRANK
+	present()
+
+## Aster's question about the old page is answered (either way: a wrong answer is explained on the screen). The Solve,
+## saved at once. The telescope starts to rise.
+func _answered(_right: bool) -> void:
+	if _state.solved or _state.rooms < ROOMS: return
+	var next := _state.duplicate(true)
+	next.solved = true
+	if board.wrong > 0: next.wrong = true
+	var entries: Array = []
+	if next.wrong: entries.append({"id":"try_another_way", "members":[]})
+	if not _commit(next, [], _events(entries, "observatory")): return
+	# The slit has had its time: it stands open for the Solve.
+	_crank = 0.0
+	_rise = 0.0 if _reduced() else LAYOUT.RISE
+	present()
+
+## Out of the screen: the world again, where the story's Solve waits.
+func _gone_through() -> void: world.input_adapter.close_panel()
+
+## Left early: a wrong try still counts as a first try.
+func _wipe_left() -> void:
+	if not active() or _state.is_empty() or _state.wrong or _state.solved or not is_instance_valid(board) or board.wrong == 0: return
+	var next := _state.duplicate(true)
+	next.wrong = true
+	_commit(next)
+
+func _facing_mirror() -> bool:
+	return _off_beam(LAYOUT.PLACES.mirror, LOOK_REACH) < LOOK_WIDTH
+
+## The Lens on the mirror opens the wipe and reveal (world_input.gd look()).
+func lens_look() -> bool:
+	return not _state.is_empty() and not _state.solved and _facing_mirror() and open_wipe()
+
+# ---------------------------------------------------------------- actions and help
+
+## Near enough to reach: the explorer stands by it and nothing is in between.
+func _near(id: String) -> bool:
+	if _state.is_empty() or not markers.has(id) or world.player.jump_elapsed >= 0 or world.player.action_elapsed >= 0: return false
+	var at: Vector2 = points[id]
+	if world.player.position.distance_to(at) >= 30 or not world.world_contact_allowed(world.player.position, at): return false
+	var query := PhysicsRayQueryParameters2D.create(world.player.position, at, 1 | 2 | 8, [world.player.get_rid()])
 	query.hit_from_inside = true
 	return world.get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
-func world_context() -> Dictionary:
-	if is_instance_valid(_help) and action_allowed("professor"):
-		return {"key":REGION+":professor","caption":"Ask Professor Aster","target":_help,"enabled":true,
-			"allowed":action_allowed.bind("professor"),"invoke":commit_action.bind("professor")}
-	return super.world_context()
-
 func action_allowed(id: String) -> bool:
-	if id == "professor":
-		return (_can_write() and not world.player.carrying and world.player.jump_elapsed < 0
-			and world.player.action_elapsed < 0 and _near(id))
-	if not super.action_allowed(id) or not _near(contract.actions[id].component.get_slice("/",0)):
-		return false
+	# PERF-01: _near first (it tests the distance early); both only read and both must pass, so the answer is the same.
+	if not _near(id) or not _can_write() or world.player.carrying: return false
+	if id == "mirror": return not _state.solved
+	return id in ACTIONS
+
+func _caption(id: String) -> String:
 	match id:
-		"fill": return _verified("melting")
-		"release","take","dock": return _group_ready(_state,"solid_liquid")
-		"spread","guard": return _plate_verified(_state)
-		"wheel": return _plate_verified(_state) and _verified("boiling")
-		"sublime_setup": return _group_ready(_state,"liquid_gas") and phase(_state,"sublime") == "solid"
-		"deposit_setup": return _group_ready(_state,"liquid_gas") and phase(_state,"deposit") == "gas"
-		"route": return _group_ready(_state,"liquid_gas") and _verified("sublimation")
-		"blueprint": return _all_verified(_state)
-		"exit": return not world.access.completed(REGION) and _completion_ready(_state)
-	return true
+		"page1", "page2", "page3": return "Read the torn page"
+		"desk": return "Read Finn's log"
+		"chart": return "Look at Finn's chart"
+		"mirror": return "Clear the glass"
+	return ""
 
-func sample_for(id: String) -> Dictionary:
-	var sample := super.sample_for(id)
-	var process: String = contract.targets[id].spec.process
-	var ready: bool = sample.state == RULES.PROCESSES[process].from
-	if process in PARTS.GROUPS.liquid_gas:
-		ready = ready and _plate_verified(_state)
-	if process in PARTS.GROUPS.solid_gas:
-		ready = ready and _group_ready(_state,"liquid_gas")
-		var selected := phase(_state,PARTS.VESSELS[process]+"_setup")
-		var setup: Array = PARTS.CIRCUIT.CONDITIONS[selected]
-		sample.merge({"sealed":selected != "standby","instrumented":true,"temperature_controlled":selected != "standby",
-			"pressure_regime":setup[0],"heat_flow":setup[1],"liquid_present":false,
-			"phase_region":{"standby":"unqualified","sublime":"solid_gas","deposit":"gas_solid"}[selected]},true)
-	if process == "condensation":
-		sample.pane_c = PARTS.PANE_C
-		sample.pressure_regime = "normal"
-	sample.amount = 1 if ready else 0
-	return sample
-
-func _completion_ready(state: Dictionary) -> bool:
-	return state.get("blueprint") == BLUEPRINT and _all_verified(state)
-
-func completion_authorized() -> bool:
-	return super.completion_authorized() and _near("exit")
-
-func commit_target(target: Node) -> bool:
-	if not _can_write() or not owns_target(target):
-		return false
-	var outcome: Dictionary = target.verified_outcome(store,world)
-	if outcome.is_empty():
-		return false
-	var next := _state.duplicate(true)
-	_set_phase(next,PARTS.VESSELS[outcome.process],outcome.to_state)
-	var readings: Dictionary = next.get("readings",{}).duplicate(true)
-	readings[outcome.process] = reading(outcome.process)
-	next.readings = readings
-	var events := _events([{"id":"six_changes","members":[outcome.process]}],outcome.id)
-	if _supported_state(next) and store.commit_device_outcome(target,snapshot(next),world,[],events):
-		return true
-	target.reset_after_restore(world,store)
-	present()
-	_feedback("Reading could not be saved. Try Fire again.")
-	return false
+func world_context() -> Dictionary:
+	if not active() or _state.is_empty(): return travel.world_context() if is_instance_valid(travel) else {}
+	var chosen := ""
+	var distance := INF
+	for id in markers:
+		if action_allowed(id) and world.player.position.distance_to(points[id]) < distance:
+			chosen = id
+			distance = world.player.position.distance_to(points[id])
+	if chosen.is_empty():
+		var help := _professor_context()
+		if not help.is_empty(): return help
+		return travel.world_context() if is_instance_valid(travel) else {}
+	return {"key":REGION + ":" + chosen, "caption":_caption(chosen), "target":markers[chosen], "enabled":true,
+		"allowed":Callable(self, "action_allowed").bind(chosen), "invoke":Callable(self, "commit_action").bind(chosen)}
 
 func commit_action(id: String) -> bool:
-	if not action_allowed(id):
-		return false
-	if PARTS.GROUPS.has(id):
-		return _open_review(id)
+	if not action_allowed(id): return false
 	match id:
-		"professor": return world.input_adapter.open_lesson("observatory")
-		"sublime_setup","deposit_setup": return _open_conditions(id)
-		"exit":
-			if finish():
-				return true
-			_feedback("Completion could not be saved.")
-			return false
-		"take","dock": return super.commit_action(id)
-	world.input_adapter.stop_all("observatory_action",true)
-	if not action_allowed(id):
-		return false
-	var next := _state.duplicate(true)
-	var action: Dictionary = contract.actions[id]
-	next.components[action.component].phase = action.value
-	match id:
-		"fill": _set_phase(next,"melt","drained")
-		"release": _set_phase(next,"freeze","released")
-		"wheel":
-			_set_phase(next,"boil","spent")
-			_set_phase(next,"condense","gas")
-		"route": _set_phase(next,"sublime","routed")
-		"blueprint": next.blueprint = BLUEPRINT.duplicate()
-	if not _save(next):
-		return false
-	if id == "wheel": _wheel_spin = 1.25
+		"mirror": return open_wipe()
+		"chart": return _open_chart()
+		"desk": _think(LOG if _state.log_read else LOG_MISSING)
+		_: _think(PAGES[id])
 	return true
 
-func _open_conditions(id: String) -> bool:
-	var title := "Source conditions" if id == "sublime_setup" else "Collector conditions"
-	return world.input_adapter.open_provider_panel(self,_set_conditions.bind(id),"guides.library",{
-		"title":title,"body":"Current setting · "+SETTINGS[phase(_state,id)],"rows":[],"search":false,"actions":[
-			{"id":"standby","label":"Standby"},{"id":"sublime","label":"Low pressure · heat in"},
-			{"id":"deposit","label":"Regulated pressure · heat out"}]})
+## Finn's wall chart: the four changes, each ticked from the Field Log.
+func _open_chart() -> bool:
+	var values: Dictionary = store.achievement_state().progress.get("four_changes", {}).get("values", {})
+	var rows: Array = []
+	for row in CHART_ROWS:
+		var ticked: bool = row[2].any(func(member): return values.has(member))
+		rows.append({"title":("✓ " if ticked else "") + str(row[0]), "text":str(row[1]) + (" Ticked in your Field Log." if ticked else "")})
+	return world.input_adapter.open_provider_panel(self, func(_id, _payload): world.input_adapter.close_panel(), "guides.library",
+		{"title":CHART_TITLE, "body":"Heat in or heat out decides which way water changes.", "rows":rows, "search":false, "actions":[]})
 
-func _set_conditions(value: String, _payload: Dictionary, id: String) -> void:
-	if not SETTINGS.has(value):
-		return
-	world.input_adapter.close_panel()
-	if not action_allowed(id) or phase(_state,id) == value:
-		return
-	var next := _state.duplicate(true)
-	_set_phase(next,id,value)
-	_save(next)
+func _completion_ready(state: Dictionary) -> bool:
+	return not state.is_empty() and state.get("solved", false)
 
-func _open_review(group: String, feedback := "") -> bool:
-	var rows := []
-	for process in PARTS.GROUPS[group]:
-		var route := _reading_label(process).replace("\n"," · ")
-		rows.append({"title":process.capitalize(),"text":route if _verified(process) else "Awaiting observation"})
-	var question: Dictionary = QUESTIONS[group]
-	var actions := []
-	if _verified(question.process):
-		for i in question.choices.size():
-			actions.append({"id":str(i),"label":question.choices[i]})
-	return world.input_adapter.open_provider_panel(self,_answer_review.bind(group),"guides.library",{
-		"title":TITLES[group]+" evidence","body":question.prompt if feedback.is_empty() and not actions.is_empty() else feedback,
-		"search":false,"rows":rows,"actions":actions})
+func _professor_context() -> Dictionary:
+	var context := super._professor_context()
+	if context.is_empty(): return context
+	context.caption = "Ask Professor Aster"
+	context.invoke = func():
+		if not _professor_reachable(): return false
+		_next_help()
+		return world.input_adapter.open_lesson(_professor_topic)
+	return context
 
-func _answer_review(id: String, _payload: Dictionary, group: String) -> void:
-	if not active() or not _near(group) or not id.is_valid_int():
-		return
-	var question: Dictionary = QUESTIONS[group].duplicate()
-	if not _verified(question.process): return
-	var route := _reading_label(question.process).replace("\n"," · ")
-	question.feedback = "The instrument recorded "+route+"."
-	var answer := CONTENT.answer(REGION,question,id.to_int())
-	if not answer.is_empty(): _open_review(group,answer.feedback)
+func _next_help() -> void:
+	_help_opened += 1
+	var stage := _stage()
+	if stage != _help_stage:
+		_help_stage = stage
+		_help_step = 0
+	_help_step = mini(3, _help_step + 1)
 
-func _save(next: Dictionary) -> bool:
-	if _supported_state(next) and store.update_run_with_events(snapshot(next),[],[],world):
-		return true
-	_feedback("Setting could not be saved. Try again.")
-	return false
+## The first visit keeps the whole lesson. After it: nudge, principle, full steps.
+func lesson(topic: String) -> Dictionary:
+	var content := super.lesson(topic)
+	if topic != TOPIC or _state.is_empty() or content.get("paragraphs", []).size() < 2 or _help_opened < 1: return content
+	var all: Array = content.paragraphs
+	var said: Array = [NUDGES[_stage()]]
+	if _help_step >= 2: said.append(PRINCIPLE)
+	if _help_step >= 3: said.append_array(all.slice(1))
+	content.paragraphs = said
+	return content
 
-func _feedback(message: String) -> void:
-	world.input_adapter.feedback = message
-	world.input_adapter.refresh()
+# ---------------------------------------------------------------- presenting
 
-func _reading_label(process: String) -> String:
-	var rule: Dictionary = RULES.PROCESSES[process]
-	return "%s → %s\nHEAT %s" % [rule.from.to_upper(),rule.to.to_upper(),rule.heat.to_upper()]
-
-func _apparatus(state: Dictionary) -> void:
-	if _labels.is_empty():
-		return
-	var view := state.duplicate(true)
-	var plate_in_place: bool = state.items[PARTS.PLATE] == PARTS.DOCKED
-	var liquids := _observed(state,"liquid_gas")
-	var done := phase(state,"exit") == "recorded"
-	var released := phase(state,"freeze") == "released"
-	for group in PARTS.GROUPS:
-		var unlocked: bool = {"solid_liquid":true,"liquid_gas":plate_in_place,"solid_gas":liquids}[group]
-		var status := "complete" if _observed(state,group) and (group != "solid_liquid" or plate_in_place) else ("ready" if unlocked else "locked")
-		_set_phase(view,group,status)
-		_labels[group].text = TITLES[group].to_upper()+"\n"+status.to_upper()
-	var locations := {}
-	for id in assemblies:
-		locations[id+"/control"] = points[id]
-	for assembly in assemblies.values():
-		assembly.present(view.components,view.items,locations)
-	component("plate/control").visible = released and state.items[PARTS.PLATE] != "player"
-	var labels := {"melt":"MELTWATER INLET","freeze":"EMPTY PLATE JIG","evap":"DAMP LABEL CLOTH",
-		"boil":"WATER BOILER","condense":"MEASURING CUP","sublime":"SEALED ICE SOURCE","deposit":"COLD COLLECTOR",
-		"dock":"PLATE STAND","heater":"JIG HEATER","wheel":"MODEL WHEEL","blueprint":"BLUEPRINT DESK","exit":"OBSERVATORY EXIT"}
-	for id in labels: _labels[id].text = labels[id]
-	for process in PARTS.VESSELS:
-		if state.get("readings",{}).has(process):
-			_labels[PARTS.VESSELS[process]].text = _reading_label(process)
-	if phase(state,"freeze") == "liquid": _labels.freeze.text = "JIG FILLED"
-	if released: _labels.heater.text = "PLATE RELEASED · HEAT IN"
-	if plate_in_place: _labels.dock.text = "PLATE SEATED"
-	if phase(state,"evap") == "gas": _labels.evap.text = "SURFACE · LIQUID → GAS\nHEAT IN"
-	if phase(state,"boil") == "gas" or phase(state,"boil") == "spent": _labels.boil.text = "BULK · LIQUID → GAS\nHEAT IN"
-	if phase(state,"wheel") == "driven": _labels.wheel.text = "WHEEL TESTED\nEXHAUST ROUTED"
-	if phase(state,"condense") == "gas": _labels.condense.text = "BOILER VAPOR RECEIVED"
-	if phase(state,"condense") == "liquid": _labels.condense.text = "GAS → LIQUID · HEAT OUT\n+8°C · CUP 1"
-	if phase(state,"sublime") == "routed": _labels.sublime.text = "VAPOR SENT\nLIQUID 0"
-	if phase(state,"deposit") == "gas": _labels.deposit.text = "VAPOR RECEIVED"
-	if phase(state,"deposit") == "solid": _labels.deposit.text = "GAS → SOLID · HEAT OUT\nLIQUID 0"
-	var supplied := {"melt":phase(state,"melt") == "drained","boil":phase(state,"boil") == "gas",
-		"wheel":phase(state,"condense") == "gas","sublime":phase(state,"deposit") == "gas"}
-	for id in LINKS:
-		_links[id].default_color = Color("8bd3e2") if supplied[id] else Color("647a84")
-	for id in ["sublime_setup","deposit_setup"]: _labels[id].text = SETTINGS[phase(state,id)]
-	if phase(state,"blueprint") == "recorded": _labels.blueprint.text = "BLUEPRINT RECORDED"
-	if done: _labels.exit.text = "OBSERVATORY COMPLETE"
-	var task := "Solid–liquid · prepare and seat the plate"
-	if plate_in_place: task = "Liquid–gas · dry cloth, drive wheel, fill cup"
-	if liquids: task = "Solid–gas · supply vapor and match frost"
-	if _observed(state,"solid_gas"): task = "Record the frost-cartridge blueprint"
-	if phase(state,"blueprint") == "recorded": task = "Return to the Observatory exit"
-	chunk.quests = [{"text":"Observatory complete" if done else task,"state":"done" if done else "active"}]
-	chunk.tutorial = ""
-
-func present() -> void:
-	if _state.is_empty():
-		return
-	_progress_art.clear()
-	_apparatus(_state)
-	_update_carry()
-
-func _process(delta: float) -> void:
-	if not _can_write() or _labels.is_empty():
-		return
-	if _wheel_spin > 0.0:
-		_wheel_spin = maxf(0.0,_wheel_spin-delta)
-		var variant := "driven" if _wheel_spin == 0.0 else ("spin_a" if int(_wheel_spin*18)%2 == 0 else "spin_b")
-		_apply_sprite("wheel",assemblies.wheel.specs.control.variants[variant])
-	for process in PARTS.PROGRESS_ART:
-		var target: Node = targets.get(PARTS.target_id(process))
-		if not is_instance_valid(target) or target.is_committed() or target.exposure() <= 0:
-			continue
-		var index := int(target.exposure() >= target.definition().required_exposure*.55)
-		if _progress_art.get(process,-1) == index:
-			continue
-		_progress_art[process] = index
-		_apply_sprite(PARTS.VESSELS[process],PARTS.art(PARTS.PROGRESS_ART[process][index]))
-
-func _apply_sprite(id: String, art: Dictionary) -> void:
-	var sprite: Sprite2D = component(id+"/control").visuals.get_node("Artwork")
-	sprite.texture = load(art.path)
-	sprite.scale = Vector2.ONE*float(art.scale)
-	sprite.position = -Vector2(art.pivot_px[0],art.pivot_px[1])*sprite.scale
+func _view(source: Variant = null) -> Dictionary:
+	var state: Dictionary = _state if source == null else source
+	var live: bool = source == null
+	var rooms := int(state.get("rooms", 0))
+	var solved: bool = state.get("solved", false)
+	var view := {"dome":"open" if rooms >= 1 else "snowed", "dome_words":"clear" if rooms >= 1 else "snowed",
+		"drain":"wet" if rooms >= 1 else "dry", "telescope":"raised" if solved else "parked",
+		"mirror":"" if solved else ("clear" if rooms >= 2 else "fogged"), "crank":"open" if rooms >= 1 else "closed",
+		"desk":"lit" if rooms >= ROOMS else "quiet", "finn":"waiting"}
+	if not live: return view
+	if rooms >= 1 and _crank > 0:
+		view.dome = "opening"
+		view.crank = "turning"
+	if solved and _rise > 0:
+		view.telescope = "rising"
+		view.mirror = ""
+	return view
 
 func sync_world_permissions() -> void:
 	if world.active_chunk() == chunk:
 		refresh_binding()
-		if active() and not _state.is_empty():
-			return
-	var raw: Variant = store.world_record().get("attempts",{}).get(REGION,{}).get("attempt",{}).get("state",{}).get(STATE_KEY)
-	_apparatus(raw if _supported_state(raw) else default_state())
+		if active() and not _state.is_empty(): return
+	# Seen from elsewhere: a finished level is open, with the telescope raised; any other shows its saved state or the start.
+	if not is_instance_valid(works): return
+	var view: Dictionary
+	if store.is_level_complete(ZONE, LEVEL): view = _view(solved_state())
+	else:
+		var saved: Variant = store.world_record().get("attempts", {}).get(REGION, {}).get("attempt", {}).get("state", {}).get(STATE_KEY, {})
+		view = _view(saved if saved is Dictionary and _supported_state(saved) else default_state())
+	view.instant = true
+	works.present(view)
+	_place_aster()
 
-func _checkpoint_attuned(id: String) -> bool:
-	return active() and not _state.is_empty() and id in snapshot().checkpoint_progress.unlock_sequence
+## The Zone 3 professor figure stands on the knoll's front, between the dome and Finn's desk.
+func _place_aster() -> void:
+	var cast: Variant = world.get("professors")
+	if not cast is Array or cast.size() < 3 or not is_instance_valid(cast[2]): return
+	if world.get("active_subregion_id") != REGION: return
+	cast[2].visible = true
+	cast[2].global_position = LAYOUT.PLACES.aster
+	cast[2].elevation = float(world.raised_surface(LAYOUT.PLACES.aster).get("height", 220))
 
-func _checkpoint_allowed(id: String) -> bool:
-	return _checkpoint_attuned(id) and not world.player.carrying
+func present() -> void:
+	if _state.is_empty(): return
+	super.present()
+	if is_instance_valid(works):
+		works.still = _reduced()
+		works.present(_view())
+	_place_aster()
+	var task := "Clear the glass (%d of %d)" % [_state.rooms + 1, ROOMS]
+	if _state.rooms == ROOMS: task = "Answer Aster's question at the telescope"
+	if _state.solved: task = "The telescope looks at the stars"
+	chunk.quests = [{"text":task, "state":"done" if _state.solved else "active"}]
+	chunk.tutorial = THOUGHTS[_stage()]
 
-func world_checkpoints() -> Array:
-	var result := []
-	for id in CHECKPOINTS:
-		result.append({"id":id,"name":id,"position":world.checkpoint_anchor(REGION,id),
-			"attuned":_checkpoint_attuned(id),"allowed":_checkpoint_allowed.bind(id)})
-	return result
+func _think(line: String) -> void:
+	world.input_adapter.feedback = line
+	# PX-19: right and wrong tries sound and look different (puzzle_feedback.gd).
+	if world.get("puzzle_feedback"): world.puzzle_feedback.said(line)
+	_said = line
+	_note = NOTE_SECONDS
 
-func world_travel_checkpoint(id: String) -> bool:
-	return _checkpoint_allowed(id) and world.activate(REGION,world.checkpoint_anchor(REGION,id))
+func _process(delta: float) -> void:
+	if _note > 0:
+		_note -= delta
+		if is_instance_valid(world) and world.input_adapter.feedback.is_empty() and _note > 0: world.input_adapter.feedback = _said
+		if _note <= 0 and is_instance_valid(world): world.input_adapter.feedback = ""
+	if _fall_recovery:
+		_retry = maxf(0, _retry - delta)
+		if _retry == 0: _save_death()
+		return
+	# The slit and the telescope go on moving after the level is complete.
+	var moving := _crank > 0 or _rise > 0
+	_crank = maxf(0, _crank - delta)
+	_rise = maxf(0, _rise - delta)
+	if not _can_write():
+		if moving and active() and not _state.is_empty(): present()
+		return
+	if store.data.active_run.state.get(RECORD) != VERSION and not _commit(_state): return
+	if _migrated:
+		_migrated = false
+		if world.player.position.distance_to(world.checkpoint_anchor(REGION, "C0")) > 48: world.activate(REGION, world.checkpoint_anchor(REGION, "C0"))
+	if _state.death_pending:
+		var next := _state.duplicate(true)
+		next.death_pending = false
+		var events := []
+		var checkpoint: String = snapshot().checkpoint_progress.latest_unlocked_checkpoint_id
+		if checkpoint != "C0" and world.safe_ground.is_equal_approx(world.checkpoint_anchor(subregion_id, checkpoint)):
+			events = _events([{"id":"safe_return", "event":str(next.deaths), "members":[]}], "respawn")
+		if not _commit(next, [], events): return
+	_retry = maxf(0, _retry - delta)
+	_watch_device()
+	_offer_lesson()
+	auto_finish(_state.solved and _rise == 0, delta)
+	present()
+
+## Aster's lesson is offered once a visit, the first time the explorer comes near, after the story's scenes.
+func _offer_lesson() -> void:
+	if _offered == _attempt or _state.solved or _state.rooms > 0: return
+	if world.player.position.distance_to(LAYOUT.PLACES.aster) >= 50: return
+	var input: Node = world.input_adapter
+	if not input.work_allowed() or (world.has_method("fog_rolling") and world.fog_rolling()): return
+	var story: Node = input.get("story")
+	if is_instance_valid(story) and story.holds_lessons(): return
+	if input.open_lesson(TOPIC): _offered = _attempt
+
+## The beam's ray from where the explorer stands: how far from it the place lies, or INF if it is behind or too far.
+func _off_beam(at: Vector2, reach: float) -> float:
+	var emitter: Node = world.input_adapter.emitter
+	var here: Vector2 = world.player.position
+	if here.distance_to(at) > reach: return INF
+	# Behind the explorer, or beside them, is not aimed at, however near.
+	if emitter.facing.normalized().dot(at - here) <= 0: return INF
+	var end: Vector2 = here + emitter.facing.normalized() * reach
+	var closest := Geometry2D.get_closest_point_to_segment(at, here, end)
+	return closest.distance_to(at)
+
+## Thermal and Cryo on the mirror: nothing changes, and the game says why, once for each press.
+func _watch_device() -> void:
+	var emitter: Node = world.input_adapter.emitter
+	if not is_instance_valid(emitter) or not emitter.held or not emitter.available():
+		_device_said = ""
+		return
+	if _state.solved or not _facing_mirror(): return
+	var line: String = {"thermal":MIRROR_HOT, "cryo":MIRROR_COLD}.get(store.selected_device_mode(), "")
+	if line.is_empty() or line == _device_said: return
+	_device_said = line
+	_think(line)
+
+# ---------------------------------------------------------------- falls and checkpoints
 
 func recover_world_fall() -> bool:
-	if active() and _state.get("items",{}).get(PARTS.PLATE) == "player":
+	if not active() or _state.is_empty(): return world.recover_world_checkpoint(world.access)
+	world.input_adapter.stop_all("observatory_fall", true)
+	world.dead = true
+	_fall_recovery = true
+	_death_saved = false
+	_retry = 0
+	_save_death()
+	return true
+
+func _save_death() -> void:
+	if not _death_saved:
 		var next := _state.duplicate(true)
-		next.items[PARTS.PLATE] = PARTS.CRADLE
-		_save(next)
-	return world.recover_world_checkpoint(world.access)
+		next.deaths += 1
+		next.death_pending = true
+		_death_saved = _commit(next)
+		if not _death_saved:
+			_retry = 1
+			return
+	_fall_recovery = false
+	if not world.recover_world_checkpoint(world.access):
+		_fall_recovery = true
+		world.dead = true
+		_retry = 1
+
+func world_checkpoints() -> Array:
+	var result: Array = []
+	if _state.is_empty(): return result
+	for id in CHECKPOINTS:
+		result.append({"id":id, "name":id, "position":world.checkpoint_anchor(REGION, id), "attuned":_travel_allowed(id),
+			"allowed":Callable(self, "_travel_allowed").bind(id)})
+	return result
+
+func _travel_allowed(id: String) -> bool:
+	return active() and not _state.is_empty() and not world.player.carrying and id in snapshot().checkpoint_progress.unlock_sequence
+
+func world_travel_checkpoint(id: String) -> bool:
+	return _travel_allowed(id) and world.activate(REGION, world.checkpoint_anchor(REGION, id))
 
 func _exit_tree() -> void:
-	for record in _disabled_reserves:
-		record.layer = record.original_layer
-		if is_instance_valid(record.body): record.body.set_deferred("collision_layer",record.layer)
-	for prop in _hidden_reserves:
-		if is_instance_valid(prop): prop.show()
-	if is_instance_valid(_help): _help.queue_free()
+	for record in _reservation_footprints:
+		record.layer = record.get("original_layer", 8)
+		if is_instance_valid(record.get("body")): record.body.collision_layer = record.layer
+	for art in _reservation_art:
+		if is_instance_valid(art): art.show()
+	for marker in markers.values():
+		if is_instance_valid(marker): marker.queue_free()
+	if is_instance_valid(board): board.queue_free()
 	super._exit_tree()
+
+func warm_points() -> Array: return []

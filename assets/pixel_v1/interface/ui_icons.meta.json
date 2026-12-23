@@ -1,0 +1,25 @@
+{
+  "group": "ui_icons",
+  "class": "interface",
+  "palette": "master",
+  "cell": [16, 16],
+  "pivot": [8, 8],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "variant_book": {},
+    "variant_guide": {},
+    "variant_pause": {},
+    "variant_run": {},
+    "variant_jump": {},
+    "variant_use": {},
+    "variant_lock": {},
+    "variant_flame": {},
+    "variant_snow": {},
+    "variant_heart": {},
+    "variant_drop": {},
+    "variant_arrow": {},
+    "variant_star": {},
+    "variant_star_empty": {}
+  }
+}

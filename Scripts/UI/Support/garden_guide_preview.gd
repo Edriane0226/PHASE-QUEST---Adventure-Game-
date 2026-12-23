@@ -20,7 +20,7 @@ const ART := {
 	"movement": ["sign", "jump_log", "waypoint_on"],
 }
 const CAPTIONS := {
-	"melting": ["Solid ice blocks the path.", "Select Thermal. Aim at the ice and hold Fire to transfer heat into it.", "The ice becomes liquid water. The water stays the same substance."],
+	"melting": ["Solid ice blocks the path.", "Select Thermal. Aim at the ice and push the Fire stick past its ring to transfer heat into it.", "The ice becomes liquid water. The water stays the same substance."],
 	"movement": ["Use the joystick to follow the trail.", "Hold Run to move faster and use Jump to cross a marked gap.", "Approach equipment to reveal its nearby action."],
 	"exit": ["The exit checks the district objectives.", "Finish the puzzles and collect all six crystals.", "Use the exit, then follow the trail to the next district."],
 }

@@ -1,0 +1,1 @@
+{"group": "circle_rain", "class": "prop", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-2, -1, 4, 2], "flat": true, "flat_reason": "A rain cloud seen high over the Skybridge in the ending tour; it stands on nothing and has no footprint.", "clips": {"idle": {"loop": true}}}

@@ -1,0 +1,2 @@
+{"group": "telescope_mirror", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-4, -2, 8, 4],
+ "clips": {"idle_frosted": {"loop": true}, "idle_melting": {"loop": true}, "idle_streaked": {"loop": true}, "idle_thinning1": {"loop": true}, "idle_thinning2": {"loop": true}, "idle_freezing": {"loop": true}, "idle_clear": {"loop": true}, "idle_fogged": {"loop": true}, "idle_cover_open": {"loop": true}, "idle_cover_shut": {"loop": true}}}

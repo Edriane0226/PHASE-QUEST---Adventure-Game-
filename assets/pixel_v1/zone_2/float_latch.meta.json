@@ -1,0 +1,40 @@
+{
+  "group": "float_latch",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -11,
+    -7,
+    22,
+    14
+  ],
+  "chain": true,
+  "clips": {
+    "idle_covered": {
+      "loop": true
+    },
+    "to_revealed_from_covered": {
+      "loop": false,
+      "next": "idle_revealed",
+      "reverse": true
+    },
+    "idle_revealed": {
+      "loop": true
+    },
+    "to_latched_from_revealed": {
+      "loop": false,
+      "next": "idle_latched"
+    },
+    "idle_latched": {
+      "loop": true
+    }
+  }
+}

@@ -6,5 +6,5 @@
 script = ExtResource("art")
 catalog_path = "res://assets/zones/zone_3/world_v1/kit_catalog.json"
 atlas_path = "res://assets/zones/zone_3/world_v1/kit_atlas.tres"
-asset_id = "sublimation_solid"
+asset_id = "worktop_clear"
 

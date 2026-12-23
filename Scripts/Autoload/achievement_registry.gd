@@ -23,15 +23,16 @@ const DEFINITIONS := [
 		"condition":"Manually collect the required amount of condensed water in a condensation puzzle."},
 	{"id":"round_trip", "name":"Round Trip", "icon":"loop",
 		"condition":"Manually complete boiling → condensation → reservoir return in one working circuit."},
-	{"id":"no_liquid_needed", "name":"No Liquid Needed", "icon":"gas",
-		"condition":"Manually complete controlled sublimation with no intermediate liquid state."},
-	{"id":"frost_from_air", "name":"Frost from Air", "icon":"frost",
-		"condition":"Manually complete deposition using water vapor with no intermediate liquid."},
-	{"id":"direct_return", "name":"Direct Return", "icon":"transfer",
-		"condition":"Manually complete sublimation → deposition transfer in the same tracked apparatus."},
-	{"id":"six_changes", "name":"Six Changes Understood", "icon":"six",
-		"condition":"Record an independent verified solve for all six phase changes. Vaporization requires both evaporation and boiling. This game achievement is not a validated assessment result.",
-		"mode":"set", "members":["melting","freezing","evaporation","boiling","condensation","sublimation","deposition"]},
+	# ADV-14 (18 December 2026): Zone 3 teaches heat and particles. These replace the sublimation and deposition awards.
+	{"id":"closer_look", "name":"A Closer Look", "icon":"lens",
+		"condition":"Look at a sample's particles with the Lens for the first time."},
+	{"id":"heat_ledger", "name":"Heat In, Heat Out", "icon":"gas",
+		"condition":"Sort all four changes by where the heat goes: in for melting and evaporation, out for freezing and condensation."},
+	{"id":"changed_and_back", "name":"Changed and Back", "icon":"transfer",
+		"condition":"Carry the same water round a reversible flowchart: melting, evaporation, condensation and freezing."},
+	{"id":"four_changes", "name":"Four Changes Understood", "icon":"four",
+		"condition":"Record a verified solve for each of the four changes of state: melting, freezing, evaporation and condensation. Boiling counts as evaporation. This game achievement is not a validated assessment result.",
+		"mode":"set", "members":["melting","freezing","evaporation","condensation"], "aliases":{"boiling":"evaporation"}},
 	{"id":"chilled_to_death", "name":"Chilled to death", "icon":"mitten", "hidden":true,
 		"condition":"First actual game-over caused by cold when warmth reaches zero. Falling, pause, reload and visual frost effects do not qualify."},
 	{"id":"back_to_fire", "name":"Back to the Fire", "icon":"fire",
@@ -47,8 +48,8 @@ const DEFINITIONS := [
 		"condition":"Activate three distinct non-entry waypoints across the campaign. Revisits and fast travel do not count.",
 		"mode":"set", "target":3, "validation":"waypoint"},
 	{"id":"field_notes", "name":"Field Notes", "icon":"book",
-		"condition":"Unlock all six phase-change lesson Guides through required lessons or observations. Discovery does not establish independent mastery.",
-		"mode":"set", "members":["melting","freezing","vaporization","condensation","sublimation","deposition"]},
+		"condition":"Unlock all four change-of-state lesson Guides through required lessons or observations. Discovery does not establish independent mastery.",
+		"mode":"set", "members":["melting","freezing","vaporization","condensation"]},
 	{"id":"good_question", "name":"Good Question", "icon":"question",
 		"condition":"Open free contextual help for an active unresolved puzzle and acknowledge its guidance. Automatic introductions and empty help panels do not count."},
 	{"id":"try_another_way", "name":"Try Another Way", "icon":"retry",
@@ -58,15 +59,15 @@ const DEFINITIONS := [
 	{"id":"boatwright", "name":"Boatwright", "icon":"boat",
 		"condition":"Complete the Frozen Dock recovery puzzles, assemble the boat and pass its launch test."},
 	{"id":"steam_engineer", "name":"Steam Engineer", "icon":"engine",
-		"condition":"Assemble the Skybridge engine and pass the full vapor/condensate return test."},
+		"condition":"Make it rain at the Skybridge Engine: heat the water below and cool the top of the rain tower."},
 	{"id":"frost_engineer", "name":"Frost Engineer", "icon":"cartridge",
-		"condition":"Assemble the Phaseworks Core cartridge and verify its deposited sample."},
+		"condition":"Restart the Phaseworks Core: its cartridge frozen into ice again."},
 	{"id":"snow_scholar", "name":"Snow Scholar", "icon":"snow_seal",
 		"condition":"Pass the Frozen Dock craft test, answer all 3 Finn questions correctly, and board the boat."},
 	{"id":"sun_scholar", "name":"Sun Scholar", "icon":"sun_seal",
-		"condition":"Pass the Skybridge Engine craft test, answer all 4 Finn questions correctly, and depart on the lift."},
+		"condition":"Make it rain at the Skybridge Engine and answer all 4 Finn questions correctly."},
 	{"id":"lab_scholar", "name":"Lab Scholar", "icon":"lab_seal",
-		"condition":"Pass the Phaseworks Core craft test, answer all 6 Finn questions correctly, use the scanner and complete the desk result."},
+		"condition":"Restart the Phaseworks Core and answer all 6 of Finn's questions correctly on their first attempt."},
 	{"id":"phase_explorer", "name":"Phase Explorer", "icon":"crest",
 		"condition":"Complete all 18 unique districts across the three zones.",
 		"mode":"set", "target":18, "validation":"level"},
@@ -88,14 +89,18 @@ static func progress_count(item: Dictionary, state: Dictionary) -> int:
 	var field := "values" if item.get("mode", "count") == "set" else "events"
 	return mini(target(item), state.progress[item.id][field].size())
 
+## A member another name stands for, such as boiling for evaporation in four_changes.
+static func member(item: Dictionary, value: String) -> String:
+	return str(item.get("aliases", {}).get(value, value))
+
 static func valid_member(item: Dictionary, value: String, context: String) -> bool:
-	if item.has("members"): return value in item.members
+	if item.has("members"): return member(item, value) in item.members
 	var rule: String = item.get("validation", "")
 	if rule == "crystal":
 		return context == "melting_and_freezing:1" and value in range(6).map(func(i): return "melting_and_freezing:1:crystal%d" % i)
 	if rule == "level":
 		var parts := value.split(":")
-		return parts.size() == 2 and parts[0] in ["melting_and_freezing","vaporization_and_condensation","sublimation_and_deposition"] and parts[1] in ["1","2","3","4","5","6"]
+		return parts.size() == 2 and parts[0] in ["melting_and_freezing","vaporization_and_condensation","heat_and_particles"] and parts[1] in ["1","2","3","4","5","6"]
 	if rule == "waypoint":
 		if not value.begins_with(context + ":waypoint"): return false
 		var index := value.trim_prefix(context + ":waypoint")

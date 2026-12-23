@@ -1,0 +1,13 @@
+{
+  "group": "ice_skin",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [24, 16],
+  "pivot": [12, 8],
+  "footprint": [-8, -4, 16, 8],
+  "clips": {
+    "to_drift_from_none": {"loop": false, "next": "idle_drift"},
+    "idle_drift": {"loop": true},
+    "to_none_from_drift": {"loop": false}
+  }
+}

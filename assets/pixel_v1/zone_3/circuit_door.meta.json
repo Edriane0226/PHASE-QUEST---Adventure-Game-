@@ -1,0 +1,3 @@
+{"group": "circuit_door", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-12, -6, 24, 12],
+ "flat": true, "flat_reason": "The door panel stands in the doorway of a gallery end wall and slides into the wall; anchored at the doorway's middle so it sorts with the wall's pieces.",
+ "clips": {"idle_shut": {"loop": true}, "idle_opening": {"loop": false}, "idle_open": {"loop": true}}}

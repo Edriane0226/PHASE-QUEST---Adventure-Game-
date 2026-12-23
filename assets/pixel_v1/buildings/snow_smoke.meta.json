@@ -1,0 +1,12 @@
+{
+  "group": "snow_smoke",
+  "class": "prop",
+  "palette": "master",
+  "cell": [40, 60],
+  "pivot": [10, 52],
+  "clips": {
+    "loop": {
+      "loop": true
+    }
+  }
+}

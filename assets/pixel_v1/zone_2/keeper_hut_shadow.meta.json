@@ -1,0 +1,27 @@
+{
+  "group": "keeper_hut_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    107,
+    104
+  ],
+  "pivot": [
+    48,
+    76
+  ],
+  "footprint": [
+    -36,
+    -18,
+    72,
+    36
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

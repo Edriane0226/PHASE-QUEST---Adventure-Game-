@@ -1,0 +1,39 @@
+{
+  "group": "parts_locker",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -12,
+    -9,
+    24,
+    18
+  ],
+  "chain": true,
+  "clips": {
+    "idle_locked": {
+      "loop": true
+    },
+    "to_open_from_locked": {
+      "loop": false,
+      "next": "idle_open"
+    },
+    "idle_open": {
+      "loop": true
+    },
+    "to_empty_from_open": {
+      "loop": false,
+      "next": "idle_empty"
+    },
+    "idle_empty": {
+      "loop": true
+    }
+  }
+}

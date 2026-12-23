@@ -1,0 +1,2 @@
+{"group": "clothes_line", "class": "machine", "palette": "vale", "cell": [80, 72], "pivot": [40, 56], "footprint": [-26, -13, 52, 26],
+ "clips": {"idle_empty": {"loop": true}, "idle_wet": {"loop": true}, "idle_damp": {"loop": true}, "idle_dry": {"loop": true}, "idle_frost": {"loop": true}, "idle_empty_wind": {"loop": true}, "idle_wet_wind": {"loop": true}, "idle_damp_wind": {"loop": true}, "idle_dry_wind": {"loop": true}}}

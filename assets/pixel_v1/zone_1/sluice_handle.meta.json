@@ -1,0 +1,2 @@
+{"group": "sluice_handle", "class": "machine", "palette": "gardens", "cell": [64, 64], "pivot": [32, 56], "footprint": [-24, -8, 40, 12],
+ "clips": {"idle_out": {"loop": true}, "idle_empty": {"loop": true}}}

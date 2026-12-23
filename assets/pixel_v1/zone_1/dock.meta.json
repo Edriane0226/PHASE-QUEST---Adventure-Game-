@@ -1,0 +1,13 @@
+{
+  "group": "dock",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [192, 160],
+  "pivot": [96, 132],
+  "footprint": [-55, -27, 110, 54],
+  "clips": {
+    "idle": {"loop": true},
+    "to_boarding_from_idle": {"loop": false, "next": "idle_boarding", "reverse": true},
+    "idle_boarding": {"loop": true}
+  }
+}

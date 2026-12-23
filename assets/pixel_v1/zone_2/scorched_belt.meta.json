@@ -1,0 +1,2 @@
+{"group": "scorched_belt", "class": "machine", "palette": "vale", "cell": [64, 64], "pivot": [32, 48], "footprint": [-16, -8, 32, 16],
+ "clips": {"idle": {"loop": true}}}

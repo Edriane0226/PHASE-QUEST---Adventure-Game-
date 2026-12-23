@@ -1,0 +1,46 @@
+{
+  "group": "return_reservoir",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -16,
+    -12,
+    32,
+    24
+  ],
+  "chain": true,
+  "clips": {
+    "idle_empty": {
+      "loop": true
+    },
+    "to_supplied_from_empty": {
+      "loop": false,
+      "next": "idle_supplied"
+    },
+    "idle_supplied": {
+      "loop": true
+    },
+    "to_returning_from_supplied": {
+      "loop": false,
+      "next": "idle_returning"
+    },
+    "idle_returning": {
+      "loop": true
+    },
+    "to_full_from_returning": {
+      "loop": false,
+      "next": "idle_full"
+    },
+    "idle_full": {
+      "loop": true
+    }
+  }
+}

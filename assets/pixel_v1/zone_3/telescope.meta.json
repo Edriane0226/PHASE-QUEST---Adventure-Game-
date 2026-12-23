@@ -1,0 +1,2 @@
+{"group": "telescope", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-8, -4, 16, 8],
+ "clips": {"idle_parked": {"loop": true}, "idle_rising": {"loop": true}, "idle_raised": {"loop": true}}}

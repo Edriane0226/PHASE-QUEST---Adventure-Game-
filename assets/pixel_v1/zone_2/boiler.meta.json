@@ -1,0 +1,80 @@
+{
+  "group": "boiler",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -18,
+    -14,
+    36,
+    28
+  ],
+  "states": {
+    "boil_a": "boil",
+    "boil_b": "boil"
+  },
+  "chain": true,
+  "order": [
+    "empty",
+    "filled",
+    "cover_open",
+    "covered",
+    "warm",
+    "boil",
+    "cooled"
+  ],
+  "clips": {
+    "idle_empty": {
+      "loop": true
+    },
+    "to_filled_from_empty": {
+      "loop": false,
+      "next": "idle_filled"
+    },
+    "idle_filled": {
+      "loop": true
+    },
+    "to_cover_open_from_filled": {
+      "loop": false,
+      "next": "idle_cover_open"
+    },
+    "idle_cover_open": {
+      "loop": true
+    },
+    "to_covered_from_cover_open": {
+      "loop": false,
+      "next": "idle_covered"
+    },
+    "idle_covered": {
+      "loop": true
+    },
+    "to_warm_from_covered": {
+      "loop": false,
+      "next": "idle_warm"
+    },
+    "idle_warm": {
+      "loop": true
+    },
+    "to_boil_from_warm": {
+      "loop": false,
+      "next": "idle_boil"
+    },
+    "idle_boil": {
+      "loop": true
+    },
+    "to_cooled_from_boil": {
+      "loop": false,
+      "next": "idle_cooled"
+    },
+    "idle_cooled": {
+      "loop": true
+    }
+  }
+}

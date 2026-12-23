@@ -1,0 +1,2 @@
+{"group": "finn_desk", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-22, -11, 44, 22],
+ "clips": {"idle_quiet": {"loop": true}, "idle_lit": {"loop": true}}}

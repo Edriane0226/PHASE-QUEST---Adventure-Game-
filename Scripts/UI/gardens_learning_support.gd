@@ -154,7 +154,7 @@ func _object_topic(id: String) -> String:
 	if id == "player":
 		return "movement"
 	if id == "Camp" or id.begins_with("WarmShelter"):
-		return "warmth" if level.SAVE_LEVEL <= 2 else "coat"
+		return "warmth" if _cold_zone() else "coat"
 	if id.begins_with("crystal"):
 		return "crystals"
 	if id == "wood":
@@ -248,9 +248,9 @@ func _check_discovery() -> void:
 			topic = candidate
 	if not topic.is_empty():
 		discover(topic, object_id)
-	elif not unlocked.has("warmth") and level.SAVE_LEVEL <= 2 and level.warmth < 85:
+	elif not unlocked.has("warmth") and _cold_zone() and level.warmth < 85:
 		discover("warmth", "Camp")
-	elif not unlocked.has("coat") and level.SAVE_LEVEL >= 3:
+	elif not unlocked.has("coat") and not _cold_zone():
 		discover("coat", "player")
 	elif not unlocked.has("map") and level.overview:
 		discover("map", "waypoint0")
@@ -823,3 +823,9 @@ func level_questions() -> Array:
 	var configured: Array = preload("res://Scripts/Content/level_registry.gd").questions(level.SAVE_ZONE, level.SAVE_LEVEL)
 	return configured if not configured.is_empty() else BANKS.get(level.SAVE_LEVEL, []).duplicate(true)
 
+
+## Zone 1 drains warmth everywhere. Older single-level scenes have no zone and keep the old rule: Levels 1 and 2 only.
+func _cold_zone() -> bool:
+	var zone: Variant = level.get("SAVE_ZONE")
+	if zone is String and not zone.is_empty(): return zone == "melting_and_freezing"
+	return level.SAVE_LEVEL <= 2

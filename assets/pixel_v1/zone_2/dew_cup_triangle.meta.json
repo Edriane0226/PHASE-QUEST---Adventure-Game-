@@ -1,0 +1,51 @@
+{
+  "group": "dew_cup_triangle",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -8,
+    -6,
+    16,
+    12
+  ],
+  "clips": {
+    "idle_empty": {
+      "loop": true
+    },
+    "to_filling_from_empty": {
+      "loop": false,
+      "next": "idle_filling"
+    },
+    "idle_filling": {
+      "loop": true
+    },
+    "to_full_from_filling": {
+      "loop": false,
+      "next": "idle_full"
+    },
+    "idle_full": {
+      "loop": true
+    },
+    "idle_carried": {
+      "loop": true
+    },
+    "idle_placed": {
+      "loop": true
+    },
+    "to_poured_from_placed": {
+      "loop": false,
+      "next": "idle_poured"
+    },
+    "idle_poured": {
+      "loop": true
+    }
+  }
+}

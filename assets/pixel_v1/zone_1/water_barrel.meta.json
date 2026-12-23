@@ -1,0 +1,2 @@
+{"group": "water_barrel", "class": "machine", "palette": "gardens", "cell": [48, 48], "pivot": [24, 40], "footprint": [-10, -5, 20, 10],
+ "clips": {"idle_empty": {"loop": true}, "to_full_from_empty": {"loop": false, "next": "idle_full"}, "idle_full": {"loop": true}}}

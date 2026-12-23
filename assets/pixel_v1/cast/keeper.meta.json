@@ -1,0 +1,82 @@
+{
+  "group": "keeper",
+  "class": "character",
+  "palette": "cast",
+  "cell": [64, 64],
+  "pivot": [32, 55],
+  "footprint": [-10, -5, 20, 10],
+  "clips": {
+    "idle_south": {
+      "loop": true
+    },
+    "idle_south_east": {
+      "loop": true
+    },
+    "idle_east": {
+      "loop": true
+    },
+    "idle_north_east": {
+      "loop": true
+    },
+    "idle_north": {
+      "loop": true
+    },
+    "idle_north_west": {
+      "loop": true
+    },
+    "idle_west": {
+      "loop": true
+    },
+    "idle_south_west": {
+      "loop": true
+    },
+    "use_south": {
+      "loop": true
+    },
+    "use_south_east": {
+      "loop": true
+    },
+    "use_east": {
+      "loop": true
+    },
+    "use_north_east": {
+      "loop": true
+    },
+    "use_north": {
+      "loop": true
+    },
+    "use_north_west": {
+      "loop": true
+    },
+    "use_west": {
+      "loop": true
+    },
+    "use_south_west": {
+      "loop": true
+    },
+    "idle_cold_south": {
+      "loop": true
+    },
+    "idle_cold_south_east": {
+      "loop": true
+    },
+    "idle_cold_east": {
+      "loop": true
+    },
+    "idle_cold_north_east": {
+      "loop": true
+    },
+    "idle_cold_north": {
+      "loop": true
+    },
+    "idle_cold_north_west": {
+      "loop": true
+    },
+    "idle_cold_west": {
+      "loop": true
+    },
+    "idle_cold_south_west": {
+      "loop": true
+    }
+  }
+}

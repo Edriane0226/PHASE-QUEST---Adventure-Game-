@@ -1,28 +1,29 @@
 extends RefCounted
-## Durable device vocabulary and conservative evidence migration. No runtime controls.
+## Durable device vocabulary. No runtime controls.
 const VERSION := 1
 const WORLD_INTRO=preload("res://Scripts/World/Learning/world_intro_evidence.gd")
 const SAVE_KEY := "phase_device"
 const MODE_THERMAL := "thermal"
 const MODE_CRYO := "cryo"
-const MODE_VACUUM := "vacuum"
-const MODE_PRESSURE := "pressure"
-const MODES := [MODE_THERMAL, MODE_CRYO, MODE_VACUUM, MODE_PRESSURE]
+## ADV-14 (18 December 2026): Lens replaces Vacuum and Pressure. It never fires: aimed at a sample, it opens the
+## particle view (Scripts/UI/water_molecules.gd) and changes nothing.
+const MODE_LENS := "lens"
+const MODES := [MODE_THERMAL, MODE_CRYO, MODE_LENS]
+## Modes that change a sample. Lens only looks.
+const FIRING_MODES := [MODE_THERMAL, MODE_CRYO]
 # Vaporization includes evaporation and boiling. Plasma is deliberately absent.
 const MILESTONES := {
 	"z1l1_melting":{"zone":"melting_and_freezing", "level":1, "lesson":"melting", "mode":MODE_THERMAL, "capability":"melting"},
 	"z1l3_freezing":{"zone":"melting_and_freezing", "level":3, "lesson":"freezing", "mode":MODE_CRYO, "capability":"freezing"},
 	"z2l1_vaporization":{"zone":"vaporization_and_condensation", "level":1, "lesson":"vaporization", "mode":MODE_THERMAL, "capability":"vaporization"},
 	"z2l3_condensation":{"zone":"vaporization_and_condensation", "level":3, "lesson":"condensation", "mode":MODE_CRYO, "capability":"condensation"},
-	"z3l1_sublimation":{"zone":"sublimation_and_deposition", "level":1, "lesson":"sublimation", "mode":MODE_VACUUM, "capability":"sublimation"},
-	"z3l3_deposition":{"zone":"sublimation_and_deposition", "level":3, "lesson":"deposition", "mode":MODE_PRESSURE, "capability":"deposition"}
+	"z3l1_particles":{"zone":"heat_and_particles", "level":1, "lesson":"particles", "mode":MODE_LENS, "capability":"particle_view"}
 }
 
 static func defaults() -> Dictionary:
 	return {"version":VERSION, "unlocked_modes":{}, "learned_capabilities":{}, "selected_mode":""}
 
 static func supports_record(value: Variant) -> bool:
-	# An absent/unversioned record is legacy. Preserve unknown versioned records.
 	return not value is Dictionary or not value.has("version") or (value.version is int and value.version == VERSION)
 
 static func normalize(value: Variant) -> Dictionary:

@@ -1,0 +1,22 @@
+{
+  "group": "pz_pipe",
+  "class": "interface",
+  "palette": "master",
+  "cell": [48, 48],
+  "pivot": [24, 24],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_h": {},
+    "idle_v": {},
+    "idle_ne": {},
+    "idle_nw": {},
+    "idle_se": {},
+    "idle_sw": {},
+    "idle_end_n": {},
+    "idle_end_e": {},
+    "idle_end_s": {},
+    "idle_end_w": {},
+    "idle_dot": {}
+  }
+}

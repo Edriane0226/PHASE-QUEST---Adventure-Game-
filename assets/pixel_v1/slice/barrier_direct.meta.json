@@ -16,6 +16,7 @@
     76,
     36
   ],
+  "chain": true,
   "clips": {
     "idle_solid": {
       "loop": true

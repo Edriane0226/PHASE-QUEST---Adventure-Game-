@@ -1,0 +1,12 @@
+{
+  "group": "snow_wall_v_in",
+  "class": "prop",
+  "palette": "master",
+  "cell": [32, 80],
+  "pivot": [29, 68],
+  "flat": true,
+  "flat_reason": "a building piece is anchored at its room-grid corner, where it joins its neighbours; the room places and sorts it",
+  "clips": {
+    "variant": {}
+  }
+}

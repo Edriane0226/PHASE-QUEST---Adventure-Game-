@@ -1,0 +1,2 @@
+{"group": "orchard_belt", "class": "machine", "palette": "vale", "cell": [32, 28], "pivot": [16, 24], "footprint": [-10, -5, 20, 10],
+ "clips": {"idle_wet": {"loop": true}, "idle_damp": {"loop": true}, "idle_dry": {"loop": true}}}

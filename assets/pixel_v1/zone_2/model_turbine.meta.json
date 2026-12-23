@@ -1,0 +1,49 @@
+{
+  "group": "model_turbine",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -12,
+    -7,
+    24,
+    14
+  ],
+  "states": {
+    "turn_a": "turn",
+    "turn_b": "turn"
+  },
+  "chain": true,
+  "order": [
+    "idle",
+    "turn",
+    "latched"
+  ],
+  "clips": {
+    "idle_idle": {
+      "loop": true
+    },
+    "to_turn_from_idle": {
+      "loop": false,
+      "next": "idle_turn",
+      "reverse": true
+    },
+    "idle_turn": {
+      "loop": true
+    },
+    "to_latched_from_turn": {
+      "loop": false,
+      "next": "idle_latched"
+    },
+    "idle_latched": {
+      "loop": true
+    }
+  }
+}

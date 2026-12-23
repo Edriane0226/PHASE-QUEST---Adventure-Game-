@@ -1,0 +1,10 @@
+{
+  "group": "vale_chimney",
+  "class": "prop",
+  "palette": "master",
+  "cell": [16, 36],
+  "pivot": [8, 30],
+  "clips": {
+    "idle": {}
+  }
+}

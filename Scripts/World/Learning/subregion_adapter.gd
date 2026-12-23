@@ -98,8 +98,8 @@ func _supported_state(raw: Variant) -> bool:
 func active() -> bool:
 	if not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(world) or not is_instance_valid(chunk) or chunk.is_queued_for_deletion():return false
 	if chunk.runtime_provider!=self or not chunk.frame_valid() or world.active_chunk()!=chunk or world.active_subregion_id!=subregion_id or world.demonstration_mode:return false
-	var row:=REGISTRY.definition(subregion_id)
-	return store.session_active and not store.read_only and not _attempt.is_empty() and _attempt==store.data.active_run.get("attempt_id","") and store.campaign_source(world,row.zone_id,int(row.level))
+	# PERF-01: plain fields, not a deep copy of the row (active() runs many times a frame).
+	return store.session_active and not store.read_only and not _attempt.is_empty() and _attempt==store.data.active_run.get("attempt_id","") and store.campaign_source(world,str(REGISTRY.field(subregion_id,"zone_id")),int(REGISTRY.field(subregion_id,"level")))
 func refresh_binding() -> void:
 	if world==null:return
 	var run: Dictionary=store.data.active_run
@@ -279,6 +279,29 @@ func _update_carry() -> void:
 		_held=Sprite2D.new();_held.name="WorldCarriedPart";_held.texture=original.texture;_held.scale=original.scale;_held.set_meta("unique_item_id",id)
 		world.player.get_node("CarriedModule").add_child(_held);world.player._fit_carried_objects();world.player.carrying=true
 func completion_authorized() -> bool:return _pending_finish and active() and not _state.is_empty() and completion_verifier.is_valid() and completion_verifier.call(_state.duplicate(true))==true
+## Play test 2 (you, 17 December 2026; plan D22): a level completes by itself once its puzzle is done (ready) and its
+## story's Solve has played (or the story is off), as Zone 3 already did. The player no longer has to reach the exit
+## and press "Leave". Never while carrying, jumping, acting, in a panel or after a fall; a failed save waits 2 seconds.
+var _auto_wait:=0.0
+func auto_finish(ready: bool,delta: float) -> void:
+	_auto_wait=maxf(0.0,_auto_wait-delta)
+	if not ready or _auto_wait>0.0 or not active() or not _can_write():return
+	var row:=REGISTRY.definition(subregion_id)
+	if store.is_level_complete(row.zone_id,int(row.level)):return
+	if world.player.carrying or world.dead or not world.input_adapter.modal.is_empty():return
+	if world.player.jump_elapsed>=0 or world.player.action_elapsed>=0 or not world.valid_landing(world.player.position):return
+	var story: Node=world.input_adapter.get("story")
+	if story!=null and story.enabled() and not story.seen(subregion_id+".solve"):return
+	if not finish():
+		_auto_wait=2.0
+		if has_method("_failed"):call("_failed")
+		return
+	# ADV-14 step 2 (18 December 2026): the explorer is still standing in the finished level (and stays there after
+	# "Stay here"), so its attempt is opened again at once, as the Phaseworks Core does. Without this the level's
+	# objects stopped saving until the explorer left and came back. The solved state is restored from the save.
+	# ADV-07 finish (22 December 2026): and drawn once at once. The world is paused under the completion card, so the
+	# level's own present() would not run until it shuts, and the picture behind the card stayed as it was at the solve.
+	if store.enter_world_subregion(world,subregion_id):refresh_binding();present()
 func finish() -> bool:
 	if not _can_write() or not completion_verifier.is_valid() or completion_verifier.call(_state.duplicate(true))!=true:return false
 	var previous: Dictionary=store.data.duplicate(true);var session: bool=store.session_active
@@ -306,7 +329,17 @@ func acknowledge_explanation(type_id: String) -> bool:
 	return okay
 func discover(topic: String,object_id: String) -> bool:
 	if not _can_write() or topic not in contract.get("guide_topics",[]):return false
-	var row:=REGISTRY.definition(subregion_id);return store.discover_guide(topic,int(row.level),object_id,row.zone_id)
+	return store.discover_guide(topic,int(REGISTRY.field(subregion_id,"level")),object_id,str(REGISTRY.field(subregion_id,"zone_id"))) # PERF-01: plain fields
+## PERF-01: discover() for several topics with one _can_write() check, not one per topic. The check runs again only
+## after a real write, which replaces store.data.extras, so the result is the same as calling discover() for each.
+func discover_each(pairs: Array) -> void:
+	var open:=_can_write()
+	for pair in pairs:
+		if not open:return
+		if pair[0] not in contract.get("guide_topics",[]):continue
+		var extras: Dictionary=store.data.extras
+		store.discover_guide(pair[0],int(REGISTRY.field(subregion_id,"level")),pair[1],str(REGISTRY.field(subregion_id,"zone_id")))
+		if not is_same(extras,store.data.extras):open=_can_write()
 func suspend() -> void:
 	if is_instance_valid(world) and is_instance_valid(world.input_adapter):world.input_adapter.stop_all("provider_suspended",true)
 	for target in targets.values():

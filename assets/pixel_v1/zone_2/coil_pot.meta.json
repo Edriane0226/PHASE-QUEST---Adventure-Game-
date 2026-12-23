@@ -1,0 +1,2 @@
+{"group": "coil_pot", "class": "machine", "palette": "vale", "cell": [64, 48], "pivot": [32, 40], "footprint": [-24, -8, 48, 16],
+ "clips": {"idle_cold": {"loop": true}, "idle_steaming": {"loop": true}}}

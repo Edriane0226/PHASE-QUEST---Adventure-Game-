@@ -1,0 +1,2 @@
+{"group": "plan_desk", "class": "prop", "palette": "vale", "cell": [48, 48], "pivot": [24, 40], "footprint": [-12, -6, 24, 12],
+ "clips": {"idle_plan": {"loop": true}, "idle_taken": {"loop": true}}}

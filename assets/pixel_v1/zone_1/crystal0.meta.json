@@ -1,0 +1,46 @@
+{
+  "group": "crystal0",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -11,
+    -6,
+    22,
+    12
+  ],
+  "chain": true,
+  "clips": {
+    "idle_locked": {
+      "loop": true
+    },
+    "to_warming_from_locked": {
+      "loop": false,
+      "next": "idle_warming"
+    },
+    "idle_warming": {
+      "loop": true
+    },
+    "to_ready_from_warming": {
+      "loop": false,
+      "next": "idle_ready"
+    },
+    "idle_ready": {
+      "loop": true
+    },
+    "to_collected_from_ready": {
+      "loop": false,
+      "next": "idle_collected"
+    },
+    "idle_collected": {
+      "loop": true
+    }
+  }
+}

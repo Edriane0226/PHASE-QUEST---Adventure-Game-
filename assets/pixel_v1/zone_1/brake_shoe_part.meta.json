@@ -1,0 +1,12 @@
+{
+  "group": "brake_shoe_part",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-18, -9, 36, 18],
+  "clips": {
+    "idle_released": {"loop": true},
+    "carry": {"loop": true}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "group": "ui_joystick",
+  "class": "interface",
+  "palette": "master",
+  "cell": [82, 82],
+  "pivot": [41, 41],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle": {}
+  }
+}

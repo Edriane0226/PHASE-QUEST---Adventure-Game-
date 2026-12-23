@@ -1,0 +1,50 @@
+{ "frames": [
+   {
+    "filename": "lab_wall_v_out 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 32, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 80 },
+    "sourceSize": { "w": 32, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "lab_wall_v_out 1.aseprite",
+    "frame": { "x": 32, "y": 0, "w": 32, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 80 },
+    "sourceSize": { "w": 32, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "lab_wall_v_out 2.aseprite",
+    "frame": { "x": 64, "y": 0, "w": 32, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 80 },
+    "sourceSize": { "w": 32, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "lab_wall_v_out 3.aseprite",
+    "frame": { "x": 96, "y": 0, "w": 32, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 80 },
+    "sourceSize": { "w": 32, "h": 80 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "lab_wall_v_out.png",
+  "format": "I8",
+  "size": { "w": 128, "h": 80 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "variant", "from": 0, "to": 3, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

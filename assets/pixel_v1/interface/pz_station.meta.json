@@ -1,0 +1,17 @@
+{
+  "group": "pz_station",
+  "class": "interface",
+  "palette": "master",
+  "cell": [64, 64],
+  "pivot": [32, 32],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_solid": {},
+    "idle_liquid": {},
+    "idle_gas": {},
+    "idle_plain": {},
+    "idle_next0": {},
+    "idle_next1": {}
+  }
+}

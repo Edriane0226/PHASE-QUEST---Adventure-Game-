@@ -1,0 +1,27 @@
+{
+  "group": "engine_part_return_tank",
+  "class": "prop",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -12,
+    -7,
+    24,
+    14
+  ],
+  "clips": {
+    "idle_pickup": {
+      "loop": true
+    },
+    "carry": {
+      "loop": true
+    }
+  }
+}

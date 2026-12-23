@@ -1,0 +1,2 @@
+{"group": "crest_grass", "class": "prop", "palette": "vale", "cell": [32, 24], "pivot": [16, 20], "footprint": [-8, -4, 16, 8],
+ "clips": {"idle_still": {"loop": true}, "idle_windy": {"loop": true}}}

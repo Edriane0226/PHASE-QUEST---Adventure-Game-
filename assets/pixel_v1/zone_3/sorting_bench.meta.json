@@ -1,0 +1,2 @@
+{"group": "sorting_bench", "class": "prop", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-49, -25, 98, 50],
+ "clips": {"idle": {"loop": true}, "idle_divider": {"loop": true}}}

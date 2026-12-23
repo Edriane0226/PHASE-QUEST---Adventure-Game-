@@ -1,0 +1,2 @@
+{"group": "rain_tower", "class": "machine", "palette": "vale", "cell": [96, 192], "pivot": [48, 168], "footprint": [-42, -21, 84, 42],
+ "clips": {"idle_cold": {"loop": true}, "idle_burning": {"loop": true}, "idle_steaming": {"loop": true}}}

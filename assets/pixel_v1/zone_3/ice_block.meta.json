@@ -1,0 +1,2 @@
+{"group": "ice_block", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-3, -15, 32, 16],
+ "clips": {"idle_solid": {"loop": true}, "idle_smaller": {"loop": true}, "idle_smallest": {"loop": true}}}

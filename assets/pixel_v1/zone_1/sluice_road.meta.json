@@ -1,0 +1,2 @@
+{"group": "sluice_road", "class": "machine", "palette": "gardens", "cell": [160, 112], "pivot": [80, 72], "footprint": [-75, -38, 150, 76],
+ "clips": {"idle_open": {"loop": true}, "idle_shut": {"loop": true}}}

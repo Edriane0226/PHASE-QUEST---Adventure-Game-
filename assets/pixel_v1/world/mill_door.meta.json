@@ -1,0 +1,15 @@
+{
+  "group": "mill_door",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [128, 160],
+  "pivot": [48, 104],
+  "footprint": [-40, -45, 80, 90],
+  "flat": true,
+  "flat_reason": "Stop logs filling the cut through the race wall: anchored at the middle of the cut floor, its station.",
+  "clips": {
+    "idle_closed": {"loop": true},
+    "to_open_from_closed": {"loop": false, "reverse": true},
+    "idle_open": {"loop": true}
+  }
+}

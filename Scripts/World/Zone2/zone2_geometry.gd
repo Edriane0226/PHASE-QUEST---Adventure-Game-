@@ -116,6 +116,8 @@ func surface_height(floor: Dictionary,point: Vector2) -> float:
 	var at: Vector2=grid.center(grid.cell_at(point))
 	if floor.kind=="mainland":return height_mainland(at)
 	if floor.kind in ["bridge","source portal"]:return base_height_mainland(at)
+	# A moving deck (the Steamworks' steam lift, ADV-05 Z2L5) keeps its exact height, never a step of 20.
+	if floor.kind=="platform" and floor.get("exact",false):return height_mainland(at)+float(floor.height)
 	if floor.kind=="platform":return height_mainland(at)+ceilf(float(floor.height)/20.0)*20.0
 	return ceilf(float(floor.height)/20.0)*20.0+(terraces.offset_at(at) if terraces!=null else 0.0)
 func nearby(point: Vector2,list: Array,bins: Dictionary) -> Array:

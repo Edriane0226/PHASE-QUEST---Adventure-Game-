@@ -6,15 +6,15 @@ const PROCESSES := {
 	"freezing":{"modes":["cryo"], "capability":"freezing", "from":"liquid", "to":"solid", "region":"freezing", "heat":"out", "type":"freeze_controlled"},
 	"evaporation":{"modes":["thermal"], "capability":"vaporization", "from":"liquid", "to":"gas", "region":"evaporating_surface", "heat":"in", "type":"evaporate_surface"},
 	"boiling":{"modes":["thermal"], "capability":"vaporization", "from":"liquid", "to":"gas", "region":"boiling_bulk", "heat":"in", "type":"boil_volume"},
-	"condensation":{"modes":["cryo","pressure"], "capability":"condensation", "from":"gas", "to":"liquid", "region":"condensing", "heat":"out", "type":"condense_collect"},
-	"sublimation":{"modes":["vacuum"], "capability":"sublimation", "from":"solid", "to":"gas", "region":"solid_gas", "heat":"in", "type":"sublime_controlled"},
-	"deposition":{"modes":["pressure"], "capability":"deposition", "from":"gas", "to":"solid", "region":"gas_solid", "heat":"out", "type":"deposit_frost"}
+	"condensation":{"modes":["cryo"], "capability":"condensation", "from":"gas", "to":"liquid", "region":"condensing", "heat":"out", "type":"condense_collect"}
 }
+## ADV-14 (18 December 2026): the four changes of the Grade 6 competency only. Sublimation and deposition, and the
+## Vacuum and Pressure modes that made them, are gone.
 
 static func definition_error(spec: Dictionary) -> String:
 	for field: String in ["id", "zone", "material", "process"]:
 		if not spec.get(field) is String or spec[field].is_empty(): return "invalid_definition"
-	if spec.zone not in ["melting_and_freezing","vaporization_and_condensation","sublimation_and_deposition"]: return "invalid_definition"
+	if spec.zone not in ["melting_and_freezing","vaporization_and_condensation","heat_and_particles"]: return "invalid_definition"
 	if not spec.get("level") is int or spec.level < 1 or spec.level > 6: return "invalid_definition"
 	if spec.material != "water" or not PROCESSES.has(spec.process): return "unsupported_transition"
 	for field: String in ["required_exposure", "max_range"]:
@@ -42,7 +42,6 @@ static func eligibility(spec: Dictionary, mode: String, device: Dictionary, samp
 	if mode not in spec.allowed_modes: return "unsupported_mode"
 	if not access.unlocked_modes.has(mode): return "locked_mode"
 	if not access.learned_capabilities.has(rule.capability) and not introduction_authorized: return "locked_capability"
-	if mode == "pressure" and spec.process == "condensation" and not access.learned_capabilities.has("deposition"): return "locked_capability"
 	for flag: String in spec.required_flags:
 		if flags.get(flag) != true: return "prerequisite_missing"
 	if sample.get("material") != spec.material: return "wrong_material"
@@ -50,10 +49,4 @@ static func eligibility(spec: Dictionary, mode: String, device: Dictionary, samp
 	var amount: Variant = sample.get("amount")
 	if not (amount is float or amount is int) or not is_finite(float(amount)) or amount <= 0: return "empty_sample"
 	if sample.get("phase_region") != rule.region or sample.get("heat_flow") != rule.heat: return "unsuitable_conditions"
-	# Pressure control works only through an instrumented, sealed chamber whose
-	# controller has verified the material's phase region and heat exchange.
-	if mode in ["vacuum", "pressure"]:
-		if sample.get("sealed") != true or sample.get("instrumented") != true or sample.get("temperature_controlled") != true: return "controlled_chamber_required"
-		if sample.get("pressure_regime") != ("low" if mode == "vacuum" else "high"): return "unsuitable_pressure"
-	if spec.process in ["sublimation", "deposition"] and sample.get("liquid_present") != false: return "intermediate_liquid"
 	return ""

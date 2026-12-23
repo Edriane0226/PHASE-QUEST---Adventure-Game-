@@ -22,6 +22,7 @@ var _suspended:=false
 var restoration_pending:=false
 var room_cutaway: Node
 var pixel_camera: Node
+var prop_art: Node
 var achievement_events:
 	get:
 		var provider:=learning_provider()
@@ -37,6 +38,7 @@ func _ready() -> void:
 	camera.limit_left=floori(bounds.position.x);camera.limit_top=floori(bounds.position.y)
 	camera.limit_right=ceili(bounds.end.x);camera.limit_bottom=ceili(bounds.end.y)
 	pixel_camera=preload("res://Scripts/World/Runtime/pixel_camera.gd").new();pixel_camera.name="PixelCamera";player.add_child(pixel_camera);pixel_camera.bind(self)
+	prop_art=preload("res://Scripts/World/Art/prop_director.gd").new();prop_art.name="PropArt";add_child(prop_art);prop_art.bind(self)
 	input_adapter.bind(self,get_node("/root/PlayerSave"),hud,panels)
 	if not transform.is_equal_approx(Transform2D.IDENTITY):last_error="World root must retain the authored ground frame.";set_physics_process(false)
 	if not development_preview and not get_node("/root/PlayerSave").world_entry_request.is_empty():_apply_menu_entry.call_deferred()
@@ -203,8 +205,18 @@ func valid_landing(point: Vector2) -> bool:
 			uncovered=next
 	return uncovered.is_empty()
 func unsupported_fall(point: Vector2) -> bool:return raised_surface(point).is_empty()
+## A fall plays out before the return (PX-08 review): the explorer sinks, the death screen counts down 15 seconds
+## (skippable after 3), then the checkpoint return runs as before. Without a window (tests) it returns at once.
+var _falling:=false
 func traversal_fall() -> void:
+	if _falling:return
 	fall_count+=1
+	if DisplayServer.get_name()!="headless" and is_instance_valid(input_adapter) and input_adapter.has_method("play_fall") and not demonstration_mode:
+		_falling=true
+		input_adapter.play_fall(func():_falling=false;_return_after_fall())
+		return
+	_return_after_fall()
+func _return_after_fall() -> void:
 	var chunk:=active_chunk()
 	if chunk and is_instance_valid(chunk.runtime_provider) and chunk.runtime_provider.has_method("recover_world_fall"):
 		if chunk.runtime_provider.recover_world_fall():return

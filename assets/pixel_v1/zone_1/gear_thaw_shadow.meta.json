@@ -1,0 +1,33 @@
+{
+  "group": "gear_thaw_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -27,
+    -13,
+    54,
+    26
+  ],
+  "clips": {
+    "idle_solid": {
+      "loop": true
+    },
+    "idle_melting_early": {
+      "loop": true
+    },
+    "idle_melting_late": {
+      "loop": true
+    },
+    "idle_released": {
+      "loop": true
+    }
+  }
+}

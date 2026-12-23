@@ -1,0 +1,32 @@
+{
+  "group": "bell_bridge_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    192,
+    144
+  ],
+  "pivot": [
+    96,
+    92
+  ],
+  "footprint": [
+    -70,
+    -45,
+    140,
+    90
+  ],
+  "clips": {
+    "idle_intact": {
+      "loop": true
+    },
+    "idle_fractured": {
+      "loop": true
+    },
+    "idle_clear": {
+      "loop": true
+    }
+  },
+  "flat": true,
+  "flat_reason": "Shadow of the ford ice dam, anchored as the dam is."
+}

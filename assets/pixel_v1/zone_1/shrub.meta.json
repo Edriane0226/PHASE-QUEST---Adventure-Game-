@@ -1,0 +1,11 @@
+{
+  "group": "shrub",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-14, -7, 28, 14],
+  "clips": {
+    "idle": {"loop": true}
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "group": "waypoint",
+  "class": "machine",
+  "palette": "master",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -24,
+    -12,
+    48,
+    24
+  ],
+  "clips": {
+    "idle_asleep": {
+      "loop": true
+    },
+    "to_awake_from_asleep": {
+      "loop": false,
+      "next": "idle_awake"
+    },
+    "idle_awake": {
+      "loop": true
+    }
+  }
+}

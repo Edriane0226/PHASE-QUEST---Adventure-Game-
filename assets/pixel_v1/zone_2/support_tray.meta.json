@@ -1,0 +1,46 @@
+{
+  "group": "support_tray",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -27,
+    -13,
+    54,
+    26
+  ],
+  "chain": true,
+  "clips": {
+    "idle_empty": {
+      "loop": true
+    },
+    "to_liquid_from_empty": {
+      "loop": false,
+      "next": "idle_liquid"
+    },
+    "idle_liquid": {
+      "loop": true
+    },
+    "to_solid_from_liquid": {
+      "loop": false,
+      "next": "idle_solid"
+    },
+    "idle_solid": {
+      "loop": true
+    },
+    "to_latched_from_solid": {
+      "loop": false,
+      "next": "idle_latched"
+    },
+    "idle_latched": {
+      "loop": true
+    }
+  }
+}

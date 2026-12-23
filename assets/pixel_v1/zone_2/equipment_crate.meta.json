@@ -1,0 +1,39 @@
+{
+  "group": "equipment_crate",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -14,
+    -8,
+    28,
+    16
+  ],
+  "chain": true,
+  "clips": {
+    "idle_frozen": {
+      "loop": true
+    },
+    "to_melting_from_frozen": {
+      "loop": false,
+      "next": "idle_melting"
+    },
+    "idle_melting": {
+      "loop": true
+    },
+    "to_open_from_melting": {
+      "loop": false,
+      "next": "idle_open"
+    },
+    "idle_open": {
+      "loop": true
+    }
+  }
+}

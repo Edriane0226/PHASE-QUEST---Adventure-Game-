@@ -1,0 +1,2 @@
+{"group": "wall_tap", "class": "machine", "palette": "gardens", "cell": [96, 96], "pivot": [56, 72], "footprint": [-12, -6, 24, 12],
+ "clips": {"idle_broken": {"loop": true}, "idle_broken_dry": {"loop": true}, "idle_plug": {"loop": true}, "idle_spray": {"loop": true}, "idle_new": {"loop": true}, "idle_running": {"loop": true}}}

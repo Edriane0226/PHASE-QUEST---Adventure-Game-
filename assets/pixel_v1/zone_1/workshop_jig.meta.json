@@ -1,0 +1,24 @@
+{
+  "group": "workshop_jig",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-34, -16, 68, 32],
+  "chain": true,
+  "clips": {
+    "idle_empty": {"loop": true},
+    "to_liquid_from_empty": {"loop": false, "next": "idle_liquid"},
+    "idle_liquid": {"loop": true},
+    "to_solid_from_liquid": {"loop": false, "next": "idle_solid"},
+    "idle_solid": {"loop": true},
+    "to_fitted_from_solid": {"loop": false, "next": "idle_fitted"},
+    "idle_fitted": {"loop": true},
+    "to_melting_from_fitted": {"loop": false, "next": "idle_melting"},
+    "idle_melting": {"loop": true},
+    "to_released_from_melting": {"loop": false, "next": "idle_released"},
+    "idle_released": {"loop": true},
+    "to_drained_from_released": {"loop": false, "next": "idle_drained"},
+    "idle_drained": {"loop": true}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "group": "weir",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [32, 144],
+  "pivot": [16, 140],
+  "footprint": [-9, -124, 18, 124],
+  "clips": {
+    "idle_spill": {"loop": true},
+    "idle_dry": {"loop": true}
+  }
+}

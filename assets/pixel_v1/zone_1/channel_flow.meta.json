@@ -1,0 +1,2 @@
+{"group": "channel_flow", "class": "prop", "palette": "gardens", "cell": [40, 24], "pivot": [20, 12], "footprint": [-17, -8, 34, 16],
+ "clips": {"idle_se": {"loop": true}, "idle_sw": {"loop": true}, "idle_still": {"loop": true}}}

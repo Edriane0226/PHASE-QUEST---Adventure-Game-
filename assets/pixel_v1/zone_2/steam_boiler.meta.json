@@ -1,0 +1,2 @@
+{"group": "steam_boiler", "class": "machine", "palette": "vale", "cell": [96, 112], "pivot": [48, 84], "footprint": [-32, -16, 64, 32],
+ "clips": {"idle_empty_cold": {"loop": true}, "idle_empty_glow": {"loop": true}, "idle_full_cold": {"loop": true}, "idle_full_burning": {"loop": true}, "idle_boiling": {"loop": true}, "idle_low_cold": {"loop": true}, "idle_low_burning": {"loop": true}}}

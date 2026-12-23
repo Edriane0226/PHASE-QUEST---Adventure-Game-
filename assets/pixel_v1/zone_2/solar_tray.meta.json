@@ -1,0 +1,60 @@
+{
+  "group": "solar_tray",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -27,
+    -14,
+    54,
+    28
+  ],
+  "chain": true,
+  "clips": {
+    "idle_empty": {
+      "loop": true
+    },
+    "to_supplied_from_empty": {
+      "loop": false,
+      "next": "idle_supplied"
+    },
+    "idle_supplied": {
+      "loop": true
+    },
+    "to_evap_a_from_supplied": {
+      "loop": false,
+      "next": "idle_evap_a"
+    },
+    "idle_evap_a": {
+      "loop": true
+    },
+    "to_evap_b_from_evap_a": {
+      "loop": false,
+      "next": "idle_evap_b"
+    },
+    "idle_evap_b": {
+      "loop": true
+    },
+    "to_low_from_evap_b": {
+      "loop": false,
+      "next": "idle_low"
+    },
+    "idle_low": {
+      "loop": true
+    },
+    "to_observed_from_low": {
+      "loop": false,
+      "next": "idle_observed"
+    },
+    "idle_observed": {
+      "loop": true
+    }
+  }
+}

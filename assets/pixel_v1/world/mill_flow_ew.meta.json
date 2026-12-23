@@ -1,0 +1,27 @@
+{
+  "group": "mill_flow_ew",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [
+    48,
+    96
+  ],
+  "pivot": [
+    24,
+    48
+  ],
+  "footprint": [
+    -24,
+    -48,
+    48,
+    96
+  ],
+  "clips": {
+    "idle_still": {
+      "loop": true
+    },
+    "idle_running": {
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "group": "engine_blueprint",
+  "class": "card",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -26,
+    -6,
+    52,
+    12
+  ],
+  "clips": {
+    "idle_unlocked": {
+      "loop": true
+    }
+  }
+}

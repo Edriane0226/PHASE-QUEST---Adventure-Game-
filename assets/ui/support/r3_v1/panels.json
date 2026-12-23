@@ -564,22 +564,22 @@
 				{
 					"count": 0,
 					"earned": true,
-					"id": "no_liquid_needed"
+					"id": "closer_look"
 				},
 				{
 					"count": 0,
 					"earned": true,
-					"id": "frost_from_air"
+					"id": "heat_ledger"
 				},
 				{
 					"count": 0,
 					"earned": true,
-					"id": "direct_return"
+					"id": "changed_and_back"
 				},
 				{
 					"count": 0,
 					"earned": true,
-					"id": "six_changes"
+					"id": "four_changes"
 				},
 				{
 					"count": 0,
@@ -742,22 +742,22 @@
 				{
 					"count": 0,
 					"earned": false,
-					"id": "no_liquid_needed"
+					"id": "closer_look"
 				},
 				{
 					"count": 0,
 					"earned": false,
-					"id": "frost_from_air"
+					"id": "heat_ledger"
 				},
 				{
 					"count": 0,
 					"earned": false,
-					"id": "direct_return"
+					"id": "changed_and_back"
 				},
 				{
 					"count": 0,
 					"earned": false,
-					"id": "six_changes"
+					"id": "four_changes"
 				},
 				{
 					"count": 0,
@@ -920,22 +920,22 @@
 				{
 					"count": 0,
 					"earned": false,
-					"id": "no_liquid_needed"
+					"id": "closer_look"
 				},
 				{
 					"count": 0,
 					"earned": false,
-					"id": "frost_from_air"
+					"id": "heat_ledger"
 				},
 				{
 					"count": 0,
 					"earned": false,
-					"id": "direct_return"
+					"id": "changed_and_back"
 				},
 				{
 					"count": 0,
 					"earned": false,
-					"id": "six_changes"
+					"id": "four_changes"
 				},
 				{
 					"count": 0,
@@ -1098,22 +1098,22 @@
 				{
 					"count": 1,
 					"earned": false,
-					"id": "no_liquid_needed"
+					"id": "closer_look"
 				},
 				{
 					"count": 1,
 					"earned": false,
-					"id": "frost_from_air"
+					"id": "heat_ledger"
 				},
 				{
 					"count": 1,
 					"earned": false,
-					"id": "direct_return"
+					"id": "changed_and_back"
 				},
 				{
 					"count": 1,
 					"earned": false,
-					"id": "six_changes"
+					"id": "four_changes"
 				},
 				{
 					"count": 1,
@@ -2036,7 +2036,7 @@
 					"label": "Return"
 				}
 			],
-			"body": "Select an available mode. Face a nearby suitable sample; hold Fire with a clear path. Release to stop.",
+			"body": "Select an available mode. Face a nearby suitable sample; push the Fire stick toward it, past its ring, with a clear path. Let go to stop.",
 			"expression": "neutral",
 			"family": "dialogue",
 			"id": "dialogue.instruction",
@@ -2127,8 +2127,8 @@
 					"label": "Continue"
 				}
 			],
-			"body": "In suitable controlled conditions, solid water changes directly to gas, or vapor directly to frost. These paths have no intermediate liquid. Keep the apparatus contained.",
-			"diagram": "sublimation",
+			"body": "Heat going in makes the particles move faster; heat going out slows them down. That is what changes ice, water and vapor into each other.",
+			"diagram": "melting",
 			"expression": "explaining",
 			"family": "dialogue",
 			"id": "dialogue.professor_z3",
@@ -2568,18 +2568,6 @@
 					"id": "condensation",
 					"text": "Discovered lesson · Replay demonstration",
 					"title": "Condensation"
-				},
-				{
-					"action": "open_guide",
-					"id": "sublimation",
-					"text": "Discovered lesson · Replay demonstration",
-					"title": "Sublimation"
-				},
-				{
-					"action": "open_guide",
-					"id": "deposition",
-					"text": "Discovered lesson · Replay demonstration",
-					"title": "Deposition"
 				}
 			],
 			"search": true,
@@ -2643,7 +2631,7 @@
 					"label": "Return"
 				}
 			],
-			"body": "Face nearby first ice with a clear path; hold Fire to add heat. Release to stop. Solid ice melts into liquid water.",
+			"body": "Face nearby first ice with a clear path; push the Fire stick toward it, past its ring, to add heat. Let go to stop. Solid ice melts into liquid water.",
 			"diagram": "melting",
 			"family": "help",
 			"id": "help.contextual",
@@ -3160,34 +3148,6 @@
 			"status": "Step 1 of 3",
 			"title": "Condensation"
 		},
-		"science.deposition": {
-			"actions": [
-				{
-					"enabled": true,
-					"id": "demo_previous",
-					"label": "Previous step"
-				},
-				{
-					"enabled": true,
-					"id": "demo_next",
-					"label": "Next step"
-				},
-				{
-					"enabled": true,
-					"id": "return",
-					"label": "Return"
-				}
-			],
-			"body": "Gas → solid. Heat flows out. The substance remains water. Suitable controlled chamber conditions are required. There is no intermediate liquid. Deposited frost is a measured sample, not a load-bearing platform. Water vapor is invisible; dots in this particle diagram are a model.",
-			"demo_stage": 0,
-			"diagram": "deposition",
-			"family": "science",
-			"id": "science.deposition",
-			"origin": "Endpoints/heat from actual phase_transition_rules; new explanatory model copy pending teacher review",
-			"owner": "R3 010",
-			"status": "Step 1 of 3",
-			"title": "Deposition"
-		},
 		"science.evaporation": {
 			"actions": [
 				{
@@ -3271,34 +3231,6 @@
 			"owner": "R3 010",
 			"status": "Step 1 of 3",
 			"title": "Melting"
-		},
-		"science.sublimation": {
-			"actions": [
-				{
-					"enabled": true,
-					"id": "demo_previous",
-					"label": "Previous step"
-				},
-				{
-					"enabled": true,
-					"id": "demo_next",
-					"label": "Next step"
-				},
-				{
-					"enabled": true,
-					"id": "return",
-					"label": "Return"
-				}
-			],
-			"body": "Solid → gas. Heat flows in. The substance remains water. Suitable controlled chamber conditions are required. There is no intermediate liquid. Water vapor is invisible; dots in this particle diagram are a model.",
-			"demo_stage": 0,
-			"diagram": "sublimation",
-			"family": "science",
-			"id": "science.sublimation",
-			"origin": "Endpoints/heat from actual phase_transition_rules; new explanatory model copy pending teacher review",
-			"owner": "R3 010",
-			"status": "Step 1 of 3",
-			"title": "Sublimation"
 		},
 		"settings.accessible": {
 			"actions": [
@@ -3536,23 +3468,11 @@
 			"from": "gas",
 			"heat": "out",
 			"modes": [
-				"cryo",
-				"pressure"
+				"cryo"
 			],
 			"region": "condensing",
 			"to": "liquid",
 			"type": "condense_collect"
-		},
-		"deposition": {
-			"capability": "deposition",
-			"from": "gas",
-			"heat": "out",
-			"modes": [
-				"pressure"
-			],
-			"region": "gas_solid",
-			"to": "solid",
-			"type": "deposit_frost"
 		},
 		"evaporation": {
 			"capability": "vaporization",
@@ -3586,17 +3506,6 @@
 			"region": "melting",
 			"to": "liquid",
 			"type": "melt_direct"
-		},
-		"sublimation": {
-			"capability": "sublimation",
-			"from": "solid",
-			"heat": "in",
-			"modes": [
-				"vacuum"
-			],
-			"region": "solid_gas",
-			"to": "gas",
-			"type": "sublime_controlled"
 		}
 	},
 	"scope": "Opt-in asset/default-state catalog; provider-supplied content remains authoritative"

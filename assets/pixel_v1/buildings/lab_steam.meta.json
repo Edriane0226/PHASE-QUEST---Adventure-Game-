@@ -1,0 +1,12 @@
+{
+  "group": "lab_steam",
+  "class": "prop",
+  "palette": "master",
+  "cell": [24, 40],
+  "pivot": [6, 36],
+  "clips": {
+    "loop": {
+      "loop": true
+    }
+  }
+}

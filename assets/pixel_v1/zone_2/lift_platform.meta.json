@@ -1,0 +1,2 @@
+{"group": "lift_platform", "class": "machine", "palette": "vale", "cell": [96, 112], "pivot": [48, 32], "footprint": [-36, -18, 72, 36],
+ "clips": {"idle_h00": {"loop": true}, "idle_h06": {"loop": true}, "idle_h12": {"loop": true}, "idle_h18": {"loop": true}, "idle_h24": {"loop": true}, "idle_h30": {"loop": true}, "idle_h36": {"loop": true}, "idle_h42": {"loop": true}, "idle_h48": {"loop": true}, "idle_h54": {"loop": true}, "idle_h60": {"loop": true}}}

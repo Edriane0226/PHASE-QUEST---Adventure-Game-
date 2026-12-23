@@ -1,0 +1,12 @@
+{
+  "group": "snow_floor",
+  "class": "prop",
+  "palette": "master",
+  "cell": [40, 20],
+  "pivot": [20, 0],
+  "flat": true,
+  "flat_reason": "a building piece is anchored at its room-grid corner, where it joins its neighbours; the room places and sorts it",
+  "clips": {
+    "variant": {}
+  }
+}

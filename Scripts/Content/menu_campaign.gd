@@ -2,7 +2,7 @@ extends RefCounted
 ## Read-only menu eligibility. Geography/readiness and earned permissions remain separate.
 const WORLD=preload("res://Scripts/Content/world_subregions.gd")
 const SAVE=preload("res://Scripts/Content/world_save.gd")
-const REGIONS={"melting_and_freezing":"gardens","vaporization_and_condensation":"vale","sublimation_and_deposition":"laboratory"}
+const REGIONS={"melting_and_freezing":"gardens","vaporization_and_condensation":"vale","heat_and_particles":"laboratory"}
 static func resume(profile: Node) -> Dictionary:
 	if profile.read_only or not profile.has_player_name():return {}
 	var raw: Variant=profile.data.extras.get(SAVE.KEY)

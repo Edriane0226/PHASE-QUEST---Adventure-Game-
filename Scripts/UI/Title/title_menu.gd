@@ -24,14 +24,17 @@ var supported:=true
 var _before_modal_reduce:=true
 
 func _ready() -> void:
+	# PX-15: smooth text (the project's nearest filter breaks text up under 1280x720). The backdrop keeps nearest
+	# through its own texture, and the logo is set to nearest below.
+	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	backdrop=BACKDROP.new();backdrop.name="RegionalBackdrop";add_child(backdrop);backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	logo=TextureRect.new();logo.name="PhaseQuestTitle";logo.texture=LOGO;logo.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;logo.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;logo.mouse_filter=Control.MOUSE_FILTER_IGNORE;add_child(logo)
+	logo=TextureRect.new();logo.name="PhaseQuestTitle";logo.texture=LOGO;logo.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;logo.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;logo.mouse_filter=Control.MOUSE_FILTER_IGNORE;logo.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST;add_child(logo)
 	menu=VBoxContainer.new();menu.name="QuietActions";menu.add_theme_constant_override("separation",0);add_child(menu)
 	for id in ["continue","new_game","options","exit"]:
 		var button:=ACTION.new();button.name=id.capitalize();button.text={"continue":"Continue","new_game":"New Game","options":"Options","exit":"Exit"}[id];button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;menu.add_child(button);buttons[id]=button;button.pressed.connect(_activate.bind(id))
 	version=Label.new();version.name="Version";region_label=Label.new();region_label.name="Region";orientation=Label.new();orientation.name="RotateHint"
 	for view in [version,region_label,orientation]:
-		view.add_theme_font_override("font",FONT);view.add_theme_color_override("font_color",Color("e4e8dd"));view.add_theme_color_override("font_outline_color",Color("14262a"));view.add_theme_constant_override("outline_size",2);view.mouse_filter=Control.MOUSE_FILTER_IGNORE;add_child(view)
+		view.add_theme_font_override("font",FONT);view.add_theme_color_override("font_color",Color("dcefff"));view.add_theme_color_override("font_outline_color",Color("08183f"));view.add_theme_constant_override("outline_size",2);view.mouse_filter=Control.MOUSE_FILTER_IGNORE;add_child(view)
 	orientation.text="Rotate device to landscape";orientation.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;orientation.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	dialog=SUPPORT.instantiate();dialog.name="SupportingDialogs";add_child(dialog);dialog.intent_requested.connect(_dialog_intent)
 	var path:="res://assets/ui/main_menu/r3_v1/dialogs.json"

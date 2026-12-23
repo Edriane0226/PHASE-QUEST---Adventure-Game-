@@ -1,34 +1,40 @@
 extends Node2D
 ## Read-only presentation of an authorized emitter shot. No target/world writes.
-const SHIMMER = preload("res://assets/shaders/world/thermal_local_shimmer.gdshader")
-const PARTICLE_LIMIT := 18
-const TILE_LIMIT := 8
-const RELEASE_DURATION := 0.17
+## PX-13: the pixel art effects of set D. The start, impact, blocked and stop clips come from the mode's sheet
+## (assets/pixel_v1/effects/<mode>.png, tools/art/pixel_v1/build_effects.lua); the stream between the lens and the end
+## of the shot is drawn pixel by pixel along the analog aim (device_effect_pixels.gd), so nothing is rotated or scaled
+## (D8). Reduced Effects: the stream keeps its shape but stands still and drops its scatter, and every clip holds one
+## frame instead of looping.
+const PIXELS = preload("res://Scripts/World/device_effect_pixels.gd")
+const CELL := 48
+const PIVOT := Vector2(24,24)
+## First frame, frame count and seconds a frame of each clip, in the sheet's fixed order (build_effects.lua).
+const CLIPS := {"start":[0,4,0.06],"impact":[4,6,0.1],"blocked":[10,4,0.1],"stop":[14,3,0.06],"badge":[17,1,0.1]}
+const STREAM_FRAME := 0.1 # seconds a stream frame; the stream loops every PIXELS.F frames
+const STREAM_GROWTH := 600.0 # pixels a second the stream reaches out when the shot starts
+const ANGLE_STEPS := 256 # the aim is drawn to the nearest of these directions: under 1.3 pixels off at full reach
+const CACHE_LIMIT := 48
+const RELEASE_DURATION := 0.18 # the stop clip: 3 frames of 60 ms
 var emitter: Node
 var state := "idle"
 var clock := 0.0
 var elapsed := 0.0
 var reduced := false
-var particles: Array[Dictionary] = []
-var _particle_pool: Array[Dictionary] = []
 var frame: Dictionary = {}
 var _model: Dictionary = {}
 var _before_stop: Dictionary = {}
 var _frozen := false
-var _spawn := 0.0
-var _serial := 0
-var _anchors: Array = []
-var _shimmers: Array[Sprite2D] = []
+var _streams := {}
 var sound: AudioStreamPlayer
 var loop_stream: AudioStreamWAV
 var last_update_usec := 0
 var _release_audio_pending := false
 
 func mode_id() -> String: return ""
-func art_frames() -> SpriteFrames: return null
-func atlas_texture() -> Texture2D: return null
+func sheet() -> Texture2D: return null
 func audio_clip(_phase: String) -> AudioStreamWAV: return null
-func has_shimmer() -> bool: return false
+## Whether the shot is working on its target, so the impact clip plays there. Chambers ask for a sealed sample.
+func impact_allowed(model: Dictionary) -> bool: return bool(model.get("target",false)) and bool(model.get("active",false))
 
 func bind(owner_emitter: Node) -> void:
 	emitter = owner_emitter
@@ -38,7 +44,6 @@ func bind(owner_emitter: Node) -> void:
 	global_transform = Transform2D.IDENTITY
 	z_index = 1 # Explorer's head and grip occluders remain above the muzzle fan.
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_anchors = art_frames().get_meta("start_origins")
 	sound = AudioStreamPlayer.new()
 	sound.name = mode_id().capitalize()+"Voice"
 	sound.max_polyphony = 1
@@ -47,20 +52,6 @@ func bind(owner_emitter: Node) -> void:
 	loop_stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	loop_stream.loop_begin = 0
 	loop_stream.loop_end = loop_stream.data.size()/2
-	for i in PARTICLE_LIMIT:
-		_particle_pool.append({"active":false,"age":0.0,"life":0.0,"fraction":0.0,"side":0.0,"seed":0})
-	var pixel := Image.create(1,1,false,Image.FORMAT_RGBA8)
-	pixel.fill(Color.WHITE)
-	var white := ImageTexture.create_from_image(pixel)
-	for i in (2 if has_shimmer() else 0):
-		var patch := Sprite2D.new()
-		patch.texture = white
-		var material := ShaderMaterial.new()
-		material.shader = SHIMMER
-		patch.material = material
-		patch.visible = false
-		add_child(patch)
-		_shimmers.append(patch)
 	emitter.shot_started.connect(_begin)
 	emitter.shot_stopped.connect(_stop)
 	visible = false
@@ -85,8 +76,6 @@ func _begin() -> void:
 	state = "start"
 	clock = 0
 	elapsed = 0
-	_spawn = 0
-	_clear_particles()
 	_before_stop.clear()
 	_frozen = false
 	_release_audio_pending = false
@@ -97,8 +86,6 @@ func _begin() -> void:
 func _stop(cause: String) -> void:
 	if state == "idle" and frame.is_empty(): return
 	if _before_stop.is_empty(): _before_stop = frame.duplicate(true)
-	_clear_particles()
-	_spawn = 0
 	sound.stop()
 	_release_audio_pending = false
 	var sample: Dictionary = emitter.snapshot() if emitter.is_inside_tree() else {}
@@ -118,7 +105,6 @@ func _stop(cause: String) -> void:
 
 func clear() -> void:
 	state = "idle"
-	_clear_particles()
 	frame.clear()
 	_before_stop.clear()
 	_frozen = false
@@ -132,20 +118,10 @@ func _refresh_frame() -> void:
 	frame["clock"] = clock
 	frame["elapsed"] = elapsed
 	frame["reduced"] = reduced
-	frame["motes"] = particles.duplicate(true)
 	_present()
 
 func _present() -> void:
 	visible = not frame.is_empty()
-	for patch in _shimmers: patch.hide()
-	if not frame.is_empty() and frame.stage == "sustain" and not frame.reduced:
-		var axis: Vector2 = frame.point-frame.origin
-		for i in _shimmers.size():
-			var patch := _shimmers[i]
-			patch.position = frame.origin+axis*(0.55 if i == 0 else 0.94)
-			patch.scale = Vector2(18,10) if i == 0 else Vector2(12,12)
-			patch.material.set_shader_parameter("effect_time",frame.clock)
-			patch.show()
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -159,10 +135,9 @@ func _tick_effects(delta: float) -> void:
 		if not _frozen:
 			if not _before_stop.is_empty(): frame = _before_stop.duplicate(true)
 			_frozen = true
-			_clear_particles()
 			sound.stop()
 			_present()
-		return # Explicit clock and shader uniform freeze; shader never uses TIME.
+		return # The clock stands still while paused, so the picture freezes.
 	if _frozen:
 		clear() # Pause cleared input; never replay the frozen shot on resume.
 		return
@@ -171,10 +146,7 @@ func _tick_effects(delta: float) -> void:
 		_release_audio_pending = false
 		if state == "release": _play(audio_clip("release"),-27)
 	if not _audio_allowed(): sound.stop()
-	var next_reduced: bool = emitter.store.data.get("extras",{}).get("level1_reduced_effects",false)
-	if next_reduced != reduced:
-		reduced = next_reduced
-		if reduced: _clear_particles()
+	reduced = emitter.store.data.get("extras",{}).get("level1_reduced_effects",false)
 	if state == "idle": return
 	var sample: Dictionary = emitter.snapshot()
 	if sample.is_empty() or sample.mode != mode_id(): clear(); return
@@ -188,50 +160,70 @@ func _tick_effects(delta: float) -> void:
 			state = "sustain"
 			elapsed = 0
 			_play(loop_stream,-55)
-		if state == "sustain":
-			if sound.stream == loop_stream: sound.volume_db = lerpf(-55,-22,minf(elapsed/0.04,1))
-			_update_particles(step)
+		if state == "sustain" and sound.stream == loop_stream: sound.volume_db = lerpf(-55,-22,minf(elapsed/0.04,1))
 	elif state == "release" and elapsed >= RELEASE_DURATION:
 		clear()
 		return
 	_refresh_frame()
 
-func _clear_particles() -> void:
-	for mote in _particle_pool: mote.active = false
-	particles.clear()
+# ---------------------------------------------------------------- drawing
 
-func _update_particles(delta: float) -> void:
-	for i in range(particles.size()-1,-1,-1):
-		particles[i].age += delta
-		if particles[i].age >= particles[i].life:
-			particles[i].active = false
-			particles.remove_at(i)
-	if reduced: return
-	_spawn += delta*28
-	var count := mini(floori(_spawn),4)
-	_spawn -= count
-	for i in count:
-		if particles.size() >= PARTICLE_LIMIT: break
-		_serial += 1
-		for mote in _particle_pool:
-			if mote.active: continue
-			mote.active = true
-			mote.age = 0.0
-			mote.life = 0.24+(_serial%5)*0.035
-			mote.fraction = 0.18+(_serial%7)*0.09
-			mote.side = -1.0 if _serial%2 else 1.0
-			mote.seed = _serial
-			particles.append(mote)
-			break
+## The frame of a clip at a time; looping clips repeat, the others hold their last frame. Reduced Effects holds one
+## frame, the clip's last.
+func clip_frame(clip: String, time: float, still := false) -> int:
+	var c: Array = CLIPS[clip]
+	var count: int = c[1]
+	if still: return c[0]+count-1
+	var k := floori(time/float(c[2]))
+	return c[0]+(posmod(k,count) if clip in ["impact","blocked"] else mini(k,count-1))
 
-func _texture(row: int, index: int, rectangle: Rect2, tint := Color.WHITE, fraction := 1.0) -> void:
-	draw_texture_rect_region(atlas_texture(),rectangle,Rect2(index%4*128,row*128,128*fraction,128),tint)
+## One cell of the sheet with its pivot on a whole pixel at `at`. flip mirrors it left to right (blocked, aimed left).
+func _cell(index: int, at: Vector2, flip := false) -> void:
+	var source := Rect2((index%8)*CELL,(index/8)*CELL,CELL,CELL)
+	var spot := at.round()
+	if flip:
+		draw_set_transform(spot,0,Vector2(-1,1))
+		draw_texture_rect_region(sheet(),Rect2(-PIVOT,Vector2(CELL,CELL)),source)
+		draw_set_transform(Vector2.ZERO)
+	else:
+		draw_texture_rect_region(sheet(),Rect2(spot-PIVOT,Vector2(CELL,CELL)),source)
+
+## The stream as a texture, kept while the aim, reach and frame stay the same.
+func stream_texture(angle: float, length: int, t: int, quiet: bool) -> Dictionary:
+	var step := posmod(roundi(angle/TAU*ANGLE_STEPS),ANGLE_STEPS)
+	var key := "%d|%d|%d|%s" % [step,length,t,quiet]
+	if not _streams.has(key):
+		if _streams.size() >= CACHE_LIMIT: _streams.clear()
+		_streams[key] = PIXELS.texture(mode_id(),step*TAU/ANGLE_STEPS,length,t,quiet)
+	return _streams[key]
+
+func _draw() -> void:
+	if frame.is_empty(): return
+	var origin: Vector2 = frame.origin
+	var axis: Vector2 = frame.point-origin
+	var still: bool = frame.reduced
+	var stage: String = frame.stage
+	if stage == "release":
+		_cell(clip_frame("stop",frame.elapsed,still),origin)
+		return
+	if stage == "sustain" and axis.length() > 1:
+		var reach := minf(axis.length(),PIXELS.F+frame.elapsed*STREAM_GROWTH)
+		var t := 0 if still else posmod(floori(frame.clock/STREAM_FRAME),PIXELS.F)
+		var drawn := stream_texture(axis.angle(),roundi(reach),t,still)
+		if not drawn.is_empty(): draw_texture(drawn.texture,origin.round()+drawn.offset)
+		if reach >= axis.length():
+			if impact_allowed(frame):
+				_cell(clip_frame("impact",frame.elapsed,still),frame.get("sample_point",frame.point))
+			elif frame.get("hit",false):
+				_cell(clip_frame("blocked",frame.elapsed,still),frame.point,axis.x < 0)
+	# The lens flares as the shot starts, over the root of the stream.
+	if frame.clock < CLIPS.start[1]*CLIPS.start[2]:
+		_cell(clip_frame("start",frame.clock,still),origin)
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_EXIT_TREE]:
 		if is_instance_valid(sound): sound.stop()
 		state = "idle"
-		_clear_particles()
 		frame.clear()
 		_before_stop.clear()
 		_frozen = false

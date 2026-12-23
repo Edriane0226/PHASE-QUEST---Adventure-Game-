@@ -1,0 +1,12 @@
+{
+  "group": "bell_sequence_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-24, -12, 48, 24],
+  "clips": {
+    "idle_contact": {"loop": true},
+    "idle_cast": {"loop": true}
+  }
+}

@@ -1,0 +1,2 @@
+{"group": "drag_marks", "class": "prop", "palette": "master", "cell": [64, 32], "pivot": [32, 16], "footprint": [0, 0, 0, 0],
+ "clips": {"idle_drag": {"loop": true}}}

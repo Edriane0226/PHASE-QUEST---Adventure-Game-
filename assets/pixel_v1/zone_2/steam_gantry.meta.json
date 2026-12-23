@@ -1,0 +1,2 @@
+{"group": "steam_gantry", "class": "machine", "palette": "vale", "cell": [176, 144], "pivot": [64, 112], "footprint": [-10, -53, 116, 58],
+ "clips": {"idle_shut": {"loop": true}, "idle_open": {"loop": true}}}

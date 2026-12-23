@@ -1,0 +1,46 @@
+{
+  "group": "crank_thaw",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -27,
+    -13,
+    54,
+    26
+  ],
+  "chain": true,
+  "clips": {
+    "idle_solid": {
+      "loop": true
+    },
+    "to_melting_early_from_solid": {
+      "loop": false,
+      "next": "idle_melting_early"
+    },
+    "idle_melting_early": {
+      "loop": true
+    },
+    "to_melting_late_from_melting_early": {
+      "loop": false,
+      "next": "idle_melting_late"
+    },
+    "idle_melting_late": {
+      "loop": true
+    },
+    "to_released_from_melting_late": {
+      "loop": false,
+      "next": "idle_released"
+    },
+    "idle_released": {
+      "loop": true
+    }
+  }
+}

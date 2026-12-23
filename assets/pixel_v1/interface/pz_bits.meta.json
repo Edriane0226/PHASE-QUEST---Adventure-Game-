@@ -1,0 +1,12 @@
+{
+  "group": "pz_bits",
+  "class": "interface",
+  "palette": "master",
+  "cell": [8, 8],
+  "pivot": [4, 4],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_flake": {}
+  }
+}

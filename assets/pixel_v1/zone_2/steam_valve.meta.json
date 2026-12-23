@@ -1,0 +1,2 @@
+{"group": "steam_valve", "class": "machine", "palette": "vale", "cell": [64, 112], "pivot": [32, 96], "footprint": [-8, -4, 16, 8],
+ "clips": {"idle_closed": {"loop": true}, "idle_venting": {"loop": true}, "idle_open": {"loop": true}}}

@@ -1,0 +1,24 @@
+{
+  "group": "cartridge_blueprint",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -34,
+    -17,
+    68,
+    34
+  ],
+  "clips": {
+    "idle_unlocked": {
+      "loop": true
+    }
+  }
+}

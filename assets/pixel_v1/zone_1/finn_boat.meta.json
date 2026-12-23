@@ -1,0 +1,2 @@
+{"group": "finn_boat", "class": "machine", "palette": "gardens", "cell": [128, 120], "pivot": [64, 88], "footprint": [-40, -20, 80, 40],
+ "clips": {"idle_blocks": {"loop": true}, "to_floating_from_blocks": {"loop": false, "next": "idle_floating"}, "idle_floating": {"loop": true}, "idle_held": {"loop": true}}}

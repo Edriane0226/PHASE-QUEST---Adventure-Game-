@@ -1,0 +1,11 @@
+{
+  "group": "observation_square",
+  "class": "card",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-16, -8, 32, 16],
+  "clips": {
+    "idle": {"loop": true}
+  }
+}

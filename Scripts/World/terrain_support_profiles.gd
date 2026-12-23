@@ -10,6 +10,7 @@ const LAYER_LOW := 2
 const LAYER_PLAYER := 4
 const LAYER_GATE := 8
 const EPSILON := 0.0001
+const BOUNDS_MARGIN := 0.01 # PERF-01: slack on segment bounds before the pairwise crossing test
 const DIAMOND := [[0,-20],[40,0],[0,20],[-40,0]]
 const BRIDGE_NE := [[-140,30],[-60,70],[140,-30],[60,-70]]
 const BRIDGE_SE := [[-60,-70],[-140,-30],[60,70],[140,30]]
@@ -142,25 +143,75 @@ static func _inside_or_edge(point: Vector2, polygon: PackedVector2Array) -> bool
 		if point.distance_to(Geometry2D.get_closest_point_to_segment(point,polygon[index],polygon[(index+1)%polygon.size()])) <= EPSILON: return true
 	return false
 
-static func _rectangle_covered(rect: Rect2, polygons: Array[PackedVector2Array]) -> bool:
-	if polygons.is_empty(): return false
+static func _convex(polygon: PackedVector2Array) -> bool:
+	# Up to four corners only: a five-point star turns the same way at every corner but is not convex.
+	if polygon.size() > 4: return false
+	var sign := 0.0
+	for index in polygon.size():
+		var a := polygon[index]
+		var b := polygon[(index+1)%polygon.size()]
+		var c := polygon[(index+2)%polygon.size()]
+		var turn := (b-a).cross(c-b)
+		if absf(turn) <= EPSILON: continue
+		if sign == 0.0: sign = signf(turn)
+		elif signf(turn) != sign: return false
+	return true
+
+## PERF-01: the last few answers. The answer depends only on the rectangle and the polygons, so an equal rectangle with
+## equal polygons (compared by value, in the same order) gets the same answer. The explorer standing still on a seam
+## between floors asks the same question every physics tick, and the exact pass below is costly on a phone.
+const _COVERED_KEEP := 4
+static var _covered_memo: Array = [] # [rect, input copy, answer], newest last
+
+static func _rectangle_covered(rect: Rect2, input: Array[PackedVector2Array]) -> bool:
+	if input.is_empty(): return false
+	for entry: Array in _covered_memo:
+		if entry[0] == rect and entry[1] == input: return entry[2]
+	var answer := _rectangle_covered_now(rect,input)
+	_covered_memo.append([rect,input.duplicate(),answer])
+	if _covered_memo.size() > _COVERED_KEEP: _covered_memo.pop_front()
+	return answer
+
+static func _rectangle_covered_now(rect: Rect2, input: Array[PackedVector2Array]) -> bool:
 	var corners := [rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)]
+	# PERF-01: a convex polygon that holds all four corners holds the whole rectangle. Cube floors are convex tiles,
+	# so this answers almost every foot check without the exact pass below. Repeated identical polygons (stacked
+	# floors) are dropped before that pass; they do not change the union.
+	var polygons: Array[PackedVector2Array] = []
+	var seen: Dictionary = {}
+	for polygon in input:
+		if seen.has(polygon): continue
+		seen[polygon] = true
+		polygons.append(polygon)
+		var inside := true
+		for corner: Vector2 in corners:
+			if not Geometry2D.is_point_in_polygon(corner,polygon): inside = false; break
+		if inside and _convex(polygon): return true
 	for corner: Vector2 in corners:
 		var covered := false
+		# PERF-01: the native inside test on every polygon first; the edge-distance loop only when no polygon holds it.
 		for polygon in polygons:
-			if _inside_or_edge(corner,polygon): covered = true; break
+			if Geometry2D.is_point_in_polygon(corner,polygon): covered = true; break
+		if not covered:
+			for polygon in polygons:
+				if _inside_or_edge(corner,polygon): covered = true; break
 		if not covered: return false
 	# Exact planar subdivision: vertical-slice ordering changes at vertices,
 	# polygon-edge intersections and where an edge crosses rectangle top/bottom.
 	# Every open slab therefore has the same coverage topology; a midpoint slice
 	# detects even an interior seam/hole that center/corners alone would miss.
+	# PERF-01: leaving out edges that miss the rectangle was tried and is not used: on seams where floors overlap by
+	# less than EPSILON it moves the slices and changed 8 answers in 40,272 (tools/perf01/check_support.gd).
 	var xs: Array[float] = [rect.position.x,rect.end.x]
 	var segments: Array[PackedVector2Array] = []
-	for polygon in polygons:
+	var owners: PackedInt32Array = []
+	for p in polygons.size():
+		var polygon := polygons[p]
 		for index in polygon.size():
 			var a := polygon[index]
 			var b := polygon[(index+1)%polygon.size()]
 			segments.append(PackedVector2Array([a,b]))
+			owners.append(p)
 			if a.x > rect.position.x and a.x < rect.end.x: xs.append(a.x)
 			if not is_equal_approx(a.y,b.y):
 				for y in [rect.position.y,rect.end.y]:
@@ -168,19 +219,61 @@ static func _rectangle_covered(rect: Rect2, polygons: Array[PackedVector2Array])
 					if factor > 0 and factor < 1:
 						var x: float = lerpf(a.x,b.x,factor)
 						if x > rect.position.x and x < rect.end.x: xs.append(x)
-	for i in segments.size():
-		for j in range(i+1,segments.size()):
-			var intersection: Variant = Geometry2D.segment_intersects_segment(segments[i][0],segments[i][1],segments[j][0],segments[j][1])
+	# PERF-01: only a crossing inside the rectangle's x range adds an x, and it lies on both segments. So each segment
+	# is cut to that x range, and a pair is tested only when both cut pieces exist and their bounds overlap. Long
+	# parallel floor strips no longer meet every other strip; the list of x values is unchanged. BOUNDS_MARGIN keeps
+	# rounding at a shared end from dropping a crossing.
+	var near: Array[PackedVector2Array] = []
+	var bounds: Array[Rect2] = []
+	var reach: PackedVector2Array = [] # each polygon's lowest and highest y within the rectangle's x range
+	reach.resize(polygons.size())
+	reach.fill(Vector2(INF,-INF))
+	for s in segments.size():
+		var segment := segments[s]
+		var a := segment[0]
+		var b := segment[1]
+		var low := maxf(rect.position.x,minf(a.x,b.x))
+		var high := minf(rect.end.x,maxf(a.x,b.x))
+		if low > high+BOUNDS_MARGIN: continue
+		var box: Rect2
+		if absf(b.x-a.x) <= BOUNDS_MARGIN: box = Rect2(minf(a.x,b.x),minf(a.y,b.y),absf(b.x-a.x),absf(b.y-a.y))
+		else:
+			var y_low := lerpf(a.y,b.y,(low-a.x)/(b.x-a.x))
+			var y_high := lerpf(a.y,b.y,(high-a.x)/(b.x-a.x))
+			box = Rect2(low,minf(y_low,y_high),maxf(high-low,0.0),absf(y_high-y_low))
+		near.append(segment)
+		bounds.append(box.grow(BOUNDS_MARGIN))
+		var p := owners[s]
+		reach[p] = Vector2(minf(reach[p].x,box.position.y),maxf(reach[p].y,box.end.y))
+	for i in near.size():
+		for j in range(i+1,near.size()):
+			if not bounds[i].intersects(bounds[j],true): continue
+			var intersection: Variant = Geometry2D.segment_intersects_segment(near[i][0],near[i][1],near[j][0],near[j][1])
 			if intersection is Vector2 and intersection.x > rect.position.x and intersection.x < rect.end.x: xs.append(intersection.x)
 	xs.sort()
+	# PERF-01: the slices only need polygons that reach the rectangle's band within its x range. An interval wholly
+	# above the band is always skipped by _slice_covered and one wholly below it is only met once the answer is
+	# already false, so polygons whose part in the x range lies wholly above or below change no slice. A polygon adds
+	# crossings to a slice only where its x range holds the slice (min <= x < max).
+	var relevant: Array[PackedVector2Array] = []
+	var spans: PackedVector2Array = []
+	for p in polygons.size():
+		if reach[p].x > rect.end.y+EPSILON+BOUNDS_MARGIN or reach[p].y < rect.position.y-EPSILON-BOUNDS_MARGIN: continue
+		var polygon := polygons[p]
+		var span := Vector2(INF,-INF)
+		for point in polygon: span = Vector2(minf(span.x,point.x),maxf(span.y,point.x))
+		relevant.append(polygon)
+		spans.append(span)
 	for index in range(xs.size()-1):
 		if xs[index+1]-xs[index] <= EPSILON: continue
-		if not _slice_covered((xs[index+1]+xs[index])*0.5,rect,polygons): return false
+		if not _slice_covered((xs[index+1]+xs[index])*0.5,rect,relevant,spans): return false
 	return true
 
-static func _slice_covered(x: float, rect: Rect2, polygons: Array[PackedVector2Array]) -> bool:
+static func _slice_covered(x: float, rect: Rect2, polygons: Array[PackedVector2Array], spans: PackedVector2Array) -> bool:
 	var intervals: Array[Vector2] = []
-	for polygon in polygons:
+	for p in polygons.size():
+		if x < spans[p].x or x >= spans[p].y: continue
+		var polygon := polygons[p]
 		var ys: Array[float] = []
 		for index in polygon.size():
 			var a := polygon[index]

@@ -1,0 +1,27 @@
+{
+  "group": "engine_assembly_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    192,
+    160
+  ],
+  "pivot": [
+    96,
+    132
+  ],
+  "footprint": [
+    -58,
+    -29,
+    116,
+    58
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

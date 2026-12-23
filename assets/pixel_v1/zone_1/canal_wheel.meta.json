@@ -1,0 +1,15 @@
+{
+  "group": "canal_wheel",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-28, -15, 56, 30],
+  "states": {"turn_a": "turn", "turn_b": "turn"},
+  "clips": {
+    "idle_stopped": {"loop": true},
+    "to_turn_from_stopped": {"loop": false, "next": "idle_turn"},
+    "idle_turn": {"loop": true},
+    "to_stopped_from_turn": {"loop": false, "next": "idle_stopped"}
+  }
+}

@@ -1,0 +1,2 @@
+{"group": "ice_glass", "class": "machine", "palette": "vale", "cell": [48, 48], "pivot": [24, 40], "footprint": [-8, -4, 16, 8],
+ "clips": {"idle_dry": {"loop": true}, "idle_misted": {"loop": true}, "idle_beaded": {"loop": true}}}

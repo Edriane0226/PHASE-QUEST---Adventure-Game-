@@ -1,0 +1,16 @@
+{
+  "group": "supply",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-28, -14, 56, 28],
+  "chain": true,
+  "clips": {
+    "idle_solid": {"loop": true},
+    "to_melting_from_solid": {"loop": false, "next": "idle_melting"},
+    "idle_melting": {"loop": true},
+    "to_liquid_from_melting": {"loop": false, "next": "idle_liquid"},
+    "idle_liquid": {"loop": true}
+  }
+}

@@ -1,0 +1,2 @@
+{"group": "engine_plan_board", "class": "prop", "palette": "vale", "cell": [48, 64], "pivot": [24, 56], "footprint": [-14, -4, 28, 8],
+ "clips": {"idle": {"loop": true}}}

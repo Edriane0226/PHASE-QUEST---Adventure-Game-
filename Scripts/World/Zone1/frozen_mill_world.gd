@@ -1,10 +1,36 @@
 extends "res://Scripts/World/Learning/subregion_adapter.gd"
 ## Frozen Mill content, composed with shared actor/HUD/native science/save services.
+## PX-08 rework (30 November 2026, docs/plans/pixel-art/px-08/rework/layout-plan.md): water has to reach the wheel.
+## Part 1 rings the bells (vibration breaks the ford ice). Part 2 melts the three lumps of ice in the lower race,
+## nearest the wheel first: a lump melted while the one below it is still ice has nowhere to drain, so its water freezes
+## again. Part 3 thaws the sluice's two hinges (the iron stays solid) and turns the crank: the river runs down the race,
+## the wheel turns, and the mill lowers the bridge and raises the lift. Two camera moves show what each part changed.
 const PROGRESS=preload("res://Scripts/World/Zone1/frozen_mill_progress.gd")
 const ANCHOR=preload("res://Scripts/World/Runtime/grounded_visual.gd")
-const PARTS=PROGRESS.PARTS
+const SHEET_PROP=preload("res://Scripts/World/Art/sheet_prop.gd")
+const TOUR=preload("res://Scripts/World/Runtime/camera_tour.gd")
 const BELLS=["MillDock","HeatRouteStation","HeaterCartridge"]
+## The three lumps of race ice, nearest the wheel first. The station IDs are kept from the old parts.
+const RACE=["runtime_gear","runtime_crank","runtime_brake_shoe"]
+## The sluice's two hinges. The station IDs are kept from the old winches.
+const HINGES=["ReflectorA","ReflectorB"]
+const CRANK:="CrankSocket"
 const RECORD:="mill_thermal_world"
+const ART:="res://assets/pixel_v1/world/mill_"
+## Seconds a refreezing lump shows its pool before it sets again, then the length of its freezing clip.
+const POOL_TIME:=0.8
+const SET_TIME:=1.2
+## How far the device reaches a lump from the yard bank, and a hinge from the walkway.
+const RACE_RANGE:=140.0
+## Where the device aims on a race lump, over the water: its top. PX-17: the explorer redrawn in PX-11 holds the device
+## higher, and with the lump's middle (18) the third lump was out of the device's reach (100) from every place on the bank.
+const RACE_RISE:=28.0
+const HINGE_RANGE:=110.0
+## The terrace (5,870-6,220 by 1,560-2,380): closed until the mill runs and its bridge comes down.
+const TERRACE:=Rect2(5870,1560,350,820)
+## The middle of the lower race, where its ice lies; and the bridge deck's height.
+const RACE_Y:=2520.0
+const BRIDGE_HEIGHT:=60.0
 var pieces: Dictionary={}
 var markers: Dictionary={}
 var points: Dictionary={}
@@ -12,15 +38,32 @@ var _owned_art: Array=[]
 var _conditional: Array=[]
 var _gate_bindings: Dictionary={}
 var _bell_time:=0.0
-var _balance_time:=0.0
 var _retry:=0.0
-var _wrong_tray:=-1
-var _wrong_time:=0.0
+## The mill wheel on the race where it meets the river. Art only: still until the sluice opens, then turning.
+var _wheel: Node2D
+var _race_art: Array=[]
+var _sluice_art: Node2D
+var _crank_art: Node2D
+var _house_art: Node2D
+## The drawbridge over the race (PX-08 review): raised until the mill runs, then lowered. Its gate art is not drawn.
+var _bridge_art: Node2D
+## The door through the race wall (PX-08 review L3): fills the cut while shut, folds up against the wall when open.
+var _door_art: Node2D
+## Line shaft and race water pieces: {"actor", "at"}; water pieces also carry "lump" (index of the lump they lie on, or -1).
+var _shaft: Array=[]
+var _flow_ns: Array=[]
+var _flow_ew: Array=[]
+## Lump index to seconds left in its refreeze. Art and timing only; never saved.
+var _refreeze: Dictionary={}
+## While a camera move plays, what it shows so far: "wheel", "race" (lower race water) and "upper" (race water).
+var _tour: Node
+var _tour_view: Dictionary={}
+var _crank_feedback:=""
 var _question_attempt:=""
-var _jump: Dictionary={}
 var _at_contact:=false
 var _death_seen:=false
 var _fall_recovery:=false
+var _note:=0.0
 
 func bind_mill(host: Node2D) -> bool:
 	var owner=host.chunks.get("Z1L2.shell")
@@ -28,13 +71,11 @@ func bind_mill(host: Node2D) -> bool:
 	for piece in host.props:
 		var station: String=piece.get_meta("station_id","")
 		if station.begins_with("Z1L2."):pieces[station.trim_prefix("Z1L2.")]=piece
-		if str(piece.get_meta("asset_id","")).begins_with("load_gauge_"):pieces.load_gauge=piece
+		if str(piece.get_meta("asset_id","")).begins_with("bell_sequence_"):pieces.bell_sequence=piece
 	for station in host.models[0].data.stations:
 		if station.subregion!="Z1L2":continue
 		var id: String=station.id.trim_prefix("Z1L2.");var at:=Vector2(station.ground_xy[0],station.ground_xy[1]);points[id]=at
 		var marker:=Marker2D.new();marker.position=at-owner.ground_origin-Vector2(0,float(host.raised_surface(at).get("height",0)));marker.set_meta("ground_xy",at);owner.add_child(marker);markers[id]=marker
-	for source in host.models[0].data.sources:
-		if source.subregion=="Z1L2" and not source.jumps.is_empty():_jump=source.jumps[0].duplicate(true)
 	for floor_record in host.models[0].floors:
 		if floor_record.region!="Z1L2" or (not floor_record.conditional and not floor_record.has("mill_kind")):continue
 		for source in host.models[0].data.sources:
@@ -48,23 +89,72 @@ func bind_mill(host: Node2D) -> bool:
 		for b in host.models[0].blockers:
 			if b.region=="Z1L2" and b.source_path==path:records.append(b)
 		for art in host.props:
-			if art.get_meta("asset_id","")!="maintenance_gate":continue
+			if not str(art.get_meta("asset_id","")).begins_with("maintenance_gate"):continue # The scene names it maintenance_gate_closed.
 			for b in records:
 				if art.position.distance_to(b.bounds.get_center())<2:artwork.append(art);break
 		_gate_bindings[path]={"body":host.source_bodies.get("Z1L2:"+path),"records":records,"art":artwork}
 	var okay:=bind(host,owner,{"subregion":"Z1L2","assemblies":[],"actions":{},"targets":{},"items":{},"guide_topics":["melting","resonance","balance"]})
 	if not okay:return false
 	chunk.checkpoint_provider=self
-	_add_sign("WalkbackLever",points.WalkbackLever,.5859375)
-	_add_sign("question",points.C1+Vector2(25,68),.5)
+	# On open yard east of C1, clear of the wheelhouse and the trail.
+	_add_sign("question",points.C1+Vector2(170,40),.5)
 	_add_marker("help",points.professor_area)
 	var authored_exit := owner.get_node_or_null("Layout/Exit") as Marker2D
 	var exit_xy: Array = REGISTRY.definition("Z1L2").get("exit",[5810,1523])
 	points.exit=authored_exit.global_position if authored_exit else Vector2(exit_xy[0],exit_xy[1])
 	_add_marker("exit",points.exit)
-	world.player.landed.connect(_landed)
+	_build_art(owner)
 	world.panels.intent_requested.connect(_question_intent)
 	return true
+
+## Art for the race, the sluice, the crank, the wheel, the wheelhouse, the line shaft and the race water.
+## Places come from the station points and from markers and lines under the district's Layout.
+func _place(at: Vector2,base: String,state: String,height:=NAN) -> Node2D:
+	var anchor=ANCHOR.new();anchor.position=at;anchor.elevation=height if is_finite(height) else float(world.raised_surface(at).get("height",0))
+	world.district_art_parent(chunk).add_child(anchor);_owned_art.append(anchor)
+	return SHEET_PROP.attach(world.prop_art,anchor,base,state)
+func _layout_point(owner: Node,name: String,fallback: Vector2) -> Vector2:
+	var node:=owner.get_node_or_null("Layout/"+name) as Node2D
+	return node.global_position if node else fallback
+func _layout_line(owner: Node,name: String) -> PackedVector2Array:
+	var line:=owner.get_node_or_null("Layout/"+name) as Line2D
+	var result:=PackedVector2Array()
+	if line:
+		for p in line.points:result.append(line.to_global(p))
+	return result
+## Points every step units along a line, starting half a step in.
+static func along(line: PackedVector2Array,step: float) -> Array:
+	var result: Array=[];var carry:=step*.5
+	for i in range(1,line.size()):
+		var a:=line[i-1];var b:=line[i];var length:=a.distance_to(b);var t:=carry
+		while t<=length:result.append({"at":a.lerp(b,t/length),"ns":absf(b.y-a.y)>absf(b.x-a.x)});t+=step
+		carry=t-length
+	return result
+func _build_art(owner: Node) -> void:
+	points.wheel=_layout_point(owner,"Wheel",Vector2(5000,2520))
+	points.sluice=_layout_point(owner,"Sluice",(points.ReflectorA+points.ReflectorB)*.5)
+	points.wheelhouse=_layout_point(owner,"Wheelhouse",Vector2(5060,2385))
+	points.bridge=_layout_point(owner,"Bridge",Vector2(5790,2255))
+	_wheel=_place(points.wheel,ART+"wheel","stopped")
+	# Anchored on the deck's north edge (its pivot is 37 above the middle), so anyone on the deck draws in front of it.
+	# The deck is not ground until lowered, so its height is given.
+	_bridge_art=_place(points.bridge-Vector2(0,37),ART+"drawbridge","raised",BRIDGE_HEIGHT)
+	_door_art=_place(_layout_point(owner,"Door",Vector2(5610,2030)),ART+"door","closed")
+	_house_art=_place(points.wheelhouse,ART+"wheelhouse","cold")
+	# A lump's station stands on the near half of the race, in reach from the yard bank; its ice fills the channel.
+	for id in RACE:_race_art.append(_place(Vector2(points[id].x,RACE_Y),ART+"race_ice","frozen"))
+	_sluice_art=_place(points.sluice,ART+"sluice","frozen")
+	_crank_art=_place(points[CRANK],ART+"crank","locked")
+	for piece in along(_layout_line(owner,"MillShaft"),40.0):
+		_shaft.append({"actor":_place(piece.at,ART+("shaft_ns" if piece.ns else "shaft_ew"),"still"),"at":piece.at})
+	var upper:=_layout_line(owner,"RaceFlowNS");var lower:=_layout_line(owner,"RaceFlowEW")
+	if upper.size()>1:points.race_head=upper[0];points.race_corner=upper[upper.size()-1]
+	for piece in along(upper,48.0):_flow_ns.append({"actor":_place(piece.at,ART+"flow_ns","still"),"at":piece.at,"lump":-1})
+	for piece in along(lower,48.0):
+		var lump:=-1
+		for i in RACE.size():
+			if absf(piece.at.x-points[RACE[i]].x)<=64:lump=i
+		_flow_ew.append({"actor":_place(piece.at,ART+"flow_ew","still"),"at":piece.at,"lump":lump})
 
 func _add_marker(id: String,at: Vector2) -> void:
 	var marker:=Marker2D.new();marker.position=at-chunk.ground_origin-Vector2(0,float(world.raised_surface(at).get("height",0)));marker.set_meta("ground_xy",at);chunk.add_child(marker);markers[id]=marker;points[id]=at
@@ -73,6 +163,11 @@ func _add_sign(id: String,at: Vector2,size: float) -> void:
 	if not markers.has(id):_add_marker(id,at)
 	var anchor=ANCHOR.new();anchor.position=at;anchor.elevation=float(world.raised_surface(at).get("height",0));world.district_art_parent(chunk).add_child(anchor)
 	var sprite:=Sprite2D.new();sprite.texture=load("res://assets/zones/zone_1/flat_v1/props/sign.tres");sprite.offset=Vector2(0,-194);sprite.scale=Vector2.ONE*size;anchor.visuals.add_child(sprite);_owned_art.append(anchor)
+	SHEET_PROP.cover(world.prop_art,sprite,"res://assets/pixel_v1/world/sign","idle")
+
+## The view position of a ground point: where the camera should look.
+func _view(at: Vector2) -> Vector2:
+	return chunk.to_global(at-chunk.ground_origin-Vector2(0,float(world.raised_surface(at).get("height",0))))
 
 func default_state() -> Dictionary:
 	var run: Dictionary=store.data.active_run
@@ -80,6 +175,12 @@ func default_state() -> Dictionary:
 	return PROGRESS.migrate(saved,store.is_level_complete("melting_and_freezing",2))
 func _supported_state(raw: Variant) -> bool:
 	return store.data.active_run.get("state",{}).get(RECORD,1)==1 and PROGRESS.supported(raw)
+## A PX-08 save holds the Mill's state at workshop version 1. Upgrade it before the adapter reads it; the next commit saves it.
+func refresh_binding() -> void:
+	if store!=null:
+		var saved: Variant=store.data.active_run.get("state")
+		if saved is Dictionary and saved.get(STATE_KEY) is Dictionary:saved[STATE_KEY]=PROGRESS.upgrade(saved[STATE_KEY])
+	super.refresh_binding()
 func snapshot(next: Dictionary={}) -> Dictionary:
 	var value: Dictionary=_state if next.is_empty() else next
 	var result: Dictionary=store.data.active_run.get("state",{}).duplicate(true)
@@ -93,40 +194,65 @@ func snapshot(next: Dictionary={}) -> Dictionary:
 	result.position=world.player.safe_save_position()-chunk.ground_origin
 	return result
 
-func campaign_legacy_snapshot() -> Dictionary:
-	return snapshot() if not _state.is_empty() else {}
-
+## Thermal targets: each lump still frozen, and each hinge still iced. A lump in its refreeze has none until it sets.
 func _bind_targets() -> void:
 	for target in targets.values():
 		if is_instance_valid(target):target.queue_free()
-	targets.clear();_bell_time=0;_balance_time=0;_retry=0
+	targets.clear();_bell_time=0;_retry=0
 	for index in range(3):
-		if _state.legacy.workshop_parts[index]!=0:continue
-		var id: String="mill_"+PARTS[index]+"_casing";var at: Vector2=points["runtime_"+PARTS[index]]
-		var target=TARGET.new();chunk.add_child(target);target.global_position=at-Vector2(0,float(world.raised_surface(at).get("height",0))+18);target.set_meta("ground_xy",at);targets[id]=target
-		var spec:={"id":id,"zone":"melting_and_freezing","level":2,"material":"water","process":"melting","allowed_modes":["thermal"],"required_exposure":4.0,"max_range":100.0,"required_flags":["bell_bridge_clear"]}
-		if not target.configure(spec,world,store):targets.erase(id);target.queue_free();continue
-		target.bind_live_context(func():return {"material":"water","state":"solid","amount":1.0,"phase_region":"melting","heat_flow":"in"},func():return {"bell_bridge_clear":not _state.is_empty() and _state.legacy.clear})
-		target.outcome_ready.connect(func(_outcome):commit_target(target))
+		if _state.legacy.race[index]==0 and not _refreeze.has(index):_make_target("mill_race_%d"%index,points[RACE[index]],RACE_RISE,RACE_RANGE,"bell_bridge_clear")
+	for index in range(2):
+		if not _state.legacy.hinges[index]:_make_target("mill_hinge_%d"%index,points[HINGES[index]],30.0,HINGE_RANGE,"race_clear")
+func _make_target(id: String,at: Vector2,rise: float,reach: float,flag: String) -> void:
+	if targets.has(id) and is_instance_valid(targets[id]):targets[id].queue_free()
+	var target=TARGET.new();chunk.add_child(target);target.global_position=at-Vector2(0,float(world.raised_surface(at).get("height",0))+rise);target.set_meta("ground_xy",at);targets[id]=target
+	var spec:={"id":id,"zone":"melting_and_freezing","level":2,"material":"water","process":"melting","allowed_modes":["thermal"],"required_exposure":4.0,"max_range":reach,"required_flags":[flag]}
+	if not target.configure(spec,world,store):targets.erase(id);target.queue_free();return
+	target.bind_live_context(func():return {"material":"water","state":"solid","amount":1.0,"phase_region":"melting","heat_flow":"in"},func():return {"bell_bridge_clear":not _state.is_empty() and _state.legacy.clear,"race_clear":not _state.is_empty() and _state.legacy.latch_thawed})
+	target.outcome_ready.connect(func(_outcome):commit_target(target))
 
 func commit_target(target: Node) -> bool:
 	if not _can_write() or not owns_target(target) or target.verified_outcome(store,world).is_empty():return false
-	var index: int=PARTS.find(target.definition().id.trim_prefix("mill_").trim_suffix("_casing"))
-	if index<0 or _state.legacy.workshop_parts[index]!=0 or not _state.legacy.clear:return false
-	var next:=_state.duplicate(true);next.legacy.workshop_parts[index]=1
-	var events := _events([{"id":"first_thaw","members":[]},{"id":"six_changes","members":["melting"]}],target.definition().id)
-	var okay: bool=store.commit_device_outcome(target,snapshot(next),world,[],events)
-	if not okay:_failure("Could not save thaw. Part stays unavailable; retrying.");_retry=1.0
-	else:world.get_node("/root/GameAudio").play("melt")
+	var id: String=target.definition().id
+	var next:=_state.duplicate(true);var s: Dictionary=next.legacy;var successes: Array=[];var finished_race:=false
+	if id.begins_with("mill_race_"):
+		var index:=int(id.trim_prefix("mill_race_"))
+		if index<0 or index>2 or s.race[index]!=0 or not s.clear or _refreeze.has(index):return false
+		if index>0 and s.race[index-1]==0:
+			# The lump below is still ice: this water has nowhere to go and freezes again. Nothing is saved.
+			_refreeze[index]=POOL_TIME+SET_TIME;targets.erase(id);target.queue_free()
+			_think("The water had nowhere to go, so it froze again. Melt the lump by the wheel first.")
+			world.get_node("/root/GameAudio").play("freeze_complete")
+			present();return false
+		s.race[index]=1
+		if s.race==[1,1,1]:
+			s.latch_thawed=true;s.gear_thawed=true;finished_race=true
+			successes=[{"puzzle":"thaw_sort","type":"melt_direct","topic":"melting","object":"race"}]
+	elif id.begins_with("mill_hinge_"):
+		var index:=int(id.trim_prefix("mill_hinge_"))
+		if index<0 or index>1 or s.hinges[index] or not s.latch_thawed:return false
+		s.hinges[index]=true
+	else:return false
+	var events := _events([{"id":"first_thaw","members":[]},{"id":"four_changes","members":["melting"]}],id)
+	var okay: bool=store.commit_device_outcome(target,snapshot(next),world,successes,events)
+	if not okay:_failure("The game couldn't save the melted ice. It will try again.");_retry=1.0
+	else:
+		world.get_node("/root/GameAudio").play("melt")
+		if finished_race:_tour_race()
 	return okay
 
 func _failure(message: String) -> void:
 	last_error=store.last_error;world.input_adapter.feedback=message+" "+last_error
 func _commit(next: Dictionary,successes: Array=[],events: Array=[]) -> bool:
 	var okay: bool=store.update_run_with_events(snapshot(next),successes,events,world)
-	if not okay:_failure("Save failed. Committed work and carried item retained; retry.")
+	if not okay:_failure("The game couldn't save. What you did is kept. Try again.")
 	else:world.input_adapter.feedback=""
 	return okay
+## A short line from the explorer, shown for a few seconds.
+func _think(line: String) -> void:
+	world.input_adapter.feedback=line;_note=4.0
+	# PX-19: right and wrong tries sound and look different (puzzle_feedback.gd).
+	if world.get("puzzle_feedback"):world.puzzle_feedback.said(line)
 
 func sync_world_permissions() -> void:
 	if world.active_chunk()==chunk:
@@ -134,7 +260,7 @@ func sync_world_permissions() -> void:
 		if active() and not _state.is_empty():return
 	var saved: Dictionary=store.world_record().get("attempts",{}).get("Z1L2",{}).get("attempt",{}).get("state",{})
 	var state: Variant=saved.get(STATE_KEY)
-	if state==null:state=PROGRESS.migrate(saved,store.is_level_complete("melting_and_freezing",2))
+	state=PROGRESS.migrate(saved,store.is_level_complete("melting_and_freezing",2)) if state==null else PROGRESS.upgrade(state)
 	if PROGRESS.supported(state):_geometry(state.legacy)
 func _gate(path: String,opened: bool) -> void:
 	var binding: Dictionary=_gate_bindings[path];var body=binding.body
@@ -142,73 +268,95 @@ func _gate(path: String,opened: bool) -> void:
 	for b in binding.records:b.layer=0 if opened else b.get("original_layer",1)
 	for art in binding.art:art.visible=not opened
 func _geometry(s: Dictionary) -> void:
-	for pair in [["CartridgeReturnGate",true],["SluiceGate",s.clear],["MaintenanceGate",s.latch_thawed],["FarLandingIce",s.latch_thawed],["WalkbackGate",s.walkback_open],["ExitBridgeGate",s.crank=="installed"]]:_gate("SolidBarriers/"+pair[0]+"/Body",pair[1])
+	# The old loft gap (FarLandingIce) stays closed: there is no jump to the terrace any more.
+	for pair in [["CartridgeReturnGate",true],["SluiceGate",s.clear],["MaintenanceGate",s.latch_thawed],["FarLandingIce",false],["WalkbackGate",s.walkback_open],["ExitBridgeGate",s.sluice_open]]:_gate("SolidBarriers/"+pair[0]+"/Body",pair[1])
+	# The drawbridge is the bridge's picture now; its old gate art would stand on top of it.
+	for art in _gate_bindings.get("SolidBarriers/WalkbackGate/Body",{}).get("art",[]):art.visible=false
+	# The ford's ice dam is its picture (L2); its gate art is not drawn either.
+	for art in _gate_bindings.get("SolidBarriers/SluiceGate/Body",{}).get("art",[]):art.visible=false
+	# The door and the lift shaft have their own pictures now (L3): the door sheet, and the gap with its deck.
+	for path in ["SolidBarriers/MaintenanceGate/Body","SolidBarriers/ExitBridgeGate/Body"]:
+		for art in _gate_bindings.get(path,{}).get("art",[]):art.visible=false
 	for floor_record in _conditional:
 		# Conditional source floors retain their original polygons. No new support
 		# crosses a gap: earned stage toggles only its authored deck.
 		var path: String=floor_record.get("mill_kind","")
-		var earned: bool=s.latch_thawed if path=="Ground/MaintenanceLanding" else (s.walkback_open if path=="Ground/WalkbackBridge" else (s.crank=="installed" and path=="Generated counterweight exit deck"))
+		var earned: bool=false if path=="Ground/MaintenanceLanding" else (s.walkback_open if path=="Ground/WalkbackBridge" else (s.sluice_open and path=="Generated counterweight exit deck"))
 		floor_record.conditional=not earned
 
 func _art(id: String,asset: String) -> void:
 	if not pieces.has(id):return
 	var texture=world.kits[0].get_meta("tiles",{}).get(asset)
 	if texture!=null:pieces[id].visuals.get_node("Artwork").texture=texture
+## The look of each lump: by save state, by heat while it is being warmed, and by its refreeze.
+func _race_state(index: int) -> String:
+	var s: Dictionary=_state.legacy
+	if _refreeze.has(index):return "refreezing" if _refreeze[index]>SET_TIME else "frozen"
+	if s.race[index]==1:return "clear"
+	var target=targets.get("mill_race_%d"%index);var heat:=0.0
+	if is_instance_valid(target):heat=target.exposure()/4.0
+	return "melting_late" if heat>=.5 else ("melting_early" if heat>0.05 else "frozen")
 func present() -> void:
 	if _state.is_empty():return
 	var s: Dictionary=_state.legacy;_geometry(s)
-	for i in range(3):
-		_art(BELLS[i],["bell_low","bell_mid","bell_high"][i]+("_solved" if s.clear else ("_played" if i<s.bell_count else "_idle")))
-		var part: String=PARTS[i];var phase: int=s.workshop_parts[i];var heat:=0.0
-		var target=targets.get("mill_"+part+"_casing")
-		if is_instance_valid(target):heat=target.exposure()/4.0
-		_art("runtime_"+part,part+"_thaw_"+str(3 if phase>0 else mini(2,int(heat*4))))
-		pieces["runtime_"+part].visible=phase<2 and s.workshop_held!=i
-		_art("runtime_tray_"+part,part+"_tray_"+("wrong" if _wrong_tray==i else ("occupied" if phase==2 else "empty")))
+	for i in range(3):_art(BELLS[i],["bell_low","bell_mid","bell_high"][i]+("_solved" if s.clear else ("_played" if i<s.bell_count else "_idle")))
+	# The bell card ticks each bell rung in order; a wrong bell clears it as the count resets.
+	_art("bell_sequence","bell_sequence_%d"%(3 if s.clear else clampi(int(s.bell_count),0,3)))
 	_art("ChannelIce","bell_bridge_clear" if s.clear else ("bell_bridge_fractured" if s.furnace_on else "bell_bridge_intact"))
-	_art("ExitBridge","freight_lift_secured" if s.crank=="installed" else ("freight_lift_raised" if s.cache_thawed else "freight_lift_lowered"))
-	_art("CrankSocket","brake_housing_released" if s.crank=="installed" else "brake_housing_locked")
-	_art("load_gauge","load_gauge_%d"%mini(7,weight_total()))
-	if pieces.has("MillCrankRecovery"):pieces.MillCrankRecovery.visible=s.cache_thawed and s.crank=="cache"
-	# Keep the inherited cabinet footprint visible. Its legacy name does not
-	# introduce another ice task: use existing open, unfrozen housing art.
-	if pieces.has("CacheIceShell"):_art("CacheIceShell","storage_latch_open");pieces.CacheIceShell.show()
+	_art("ExitBridge","freight_lift_secured" if s.sluice_open else "freight_lift_lowered")
+	var running: bool=_tour_view.get("running",s.sluice_open)
+	for i in _race_art.size():
+		if is_instance_valid(_race_art[i]):_race_art[i].set_state(_race_state(i))
+	if is_instance_valid(_sluice_art):
+		var hinge_state:="thawed" if s.hinges==[true,true] else ("thawed_a" if s.hinges[0] else ("thawed_b" if s.hinges[1] else "frozen"))
+		_sluice_art.set_state("raised" if _tour_view.get("raised",s.sluice_open) else hinge_state)
+	if is_instance_valid(_crank_art):_crank_art.set_state(_crank_feedback if not _crank_feedback.is_empty() else ("turned" if s.sluice_open else "locked"))
+	if is_instance_valid(_wheel):_wheel.set_state(_tour_view.get("wheel","turn" if s.sluice_open else "stopped"))
+	if is_instance_valid(_house_art):_house_art.set_state("working" if _tour_view.get("running",s.sluice_open) else "cold")
+	if is_instance_valid(_bridge_art):_bridge_art.set_state("lowered" if _tour_view.get("bridge",s.walkback_open) else "raised")
+	if is_instance_valid(_door_art):_door_art.set_state("open" if s.latch_thawed else "closed")
+	for piece in _shaft:piece.actor.set_state("turning" if running else "still")
+	for piece in _flow_ns:piece.actor.set_state("running" if _tour_view.get("upper",running) else "still")
+	for piece in _flow_ew:
+		var shown: bool=piece.lump<0 or (s.race[piece.lump]==1 and not _refreeze.has(piece.lump))
+		piece.actor.get_parent().visible=shown
+		piece.actor.set_state("running" if _tour_view.get("race",running) else "still")
 	if active():_carry()
-	chunk.quests=[{"text":"Ring low, middle, high · vibration fractures ice","state":"done" if s.clear else "active"},{"text":"Thermal: thaw and match three metal parts","state":"done" if s.latch_thawed else "active"},{"text":"Balance load %d/5; return brake pin"%weight_total(),"state":"done" if s.crank=="installed" else "active"}]
-	chunk.tutorial="Ring low, middle, high. Vibration fractures bridge ice; this is not melting." if not s.clear else ("Four valid Thermal seconds per casing. Release stops heat. Metal stays solid." if not s.latch_thawed else ("Carry brake pin across lowered return bridge; install it in housing. Jump stays blocked while carrying." if s.crank=="held" else ("Lift secured. Reach the exit. Observation question remains optional." if s.crank=="installed" else "Cross marked gap empty-handed. Heavy 3 + light 2 balances load 5. Lower return before carrying brake pin.")))
+	chunk.quests=[{"text":"Ring the bells: low, middle, high","state":"done" if s.clear else "active"},{"text":"Clear the frozen race to the wheel","state":"done" if s.latch_thawed else "active"},{"text":"Open the sluice","state":"done" if s.sluice_open else "active"}]
+	# The HUD tracker (U6): the current part, one icon per step, glowing as each is done. A wrong bell lowers the count.
+	if not s.clear:chunk.set_meta("tracker",{"title":"Ringing the Bells","steps":["bell","bell","bell"],"scales":[1.0,.8,.62],"lit":int(s.bell_count)}) # Low, middle, high: big to small.
+	elif not s.latch_thawed:chunk.set_meta("tracker",{"title":"Clearing the Race","steps":["ice","ice","ice"],"lit":int(s.race.count(1))})
+	elif not s.sluice_open:chunk.set_meta("tracker",{"title":"Opening the Sluice","steps":["hinge","hinge","crank"],"lit":int(s.hinges.count(true))})
+	else:chunk.set_meta("tracker",{"title":"The Mill is Running","steps":["bell","ice","crank"],"lit":3})
+	if not s.clear:chunk.tutorial="Three bells: low, middle, high. Their sound might shake the ice off the crossing."
+	elif not s.latch_thawed:chunk.tutorial="Ice fills the race, the channel to the wheel. If I melt some, where will the water go?"
+	elif s.hinges!=[true,true]:chunk.tutorial="The race is clear, but the river can't get in. What's holding the sluice gate shut?"
+	elif not s.sluice_open:chunk.tutorial="The hinges are free of ice. Now turn the crank."
+	else:chunk.tutorial="The mill is running. The bridge is down and the lift is up."
 	if store.is_level_complete("melting_and_freezing",2):chunk.tutorial="Follow the trail to Stillwater Crossing."
 
+## Nothing is carried in the Mill any more. An old held part or pin is dropped when the save is upgraded.
 func _carry() -> void:
-	var s: Dictionary=_state.legacy
-	var id: String="brake_pin" if s.crank=="held" else (PARTS[s.workshop_held] if s.workshop_held>=0 else "")
-	if is_instance_valid(_held) and _held.get_meta("unique_item_id","")==id:return
 	if is_instance_valid(_held):world.player._grip_offsets.erase(_held.get_instance_id());_held.get_parent().remove_child(_held);_held.queue_free();_held=null
-	world.player.carrying=not id.is_empty()
-	if not id.is_empty():
-		_held=Sprite2D.new();_held.texture=world.kits[0].get_meta("tiles",{}).get("brake_pin" if id=="brake_pin" else id+"_part");_held.scale=Vector2.ONE*.5;_held.set_meta("unique_item_id",id);world.player.get_node("CarriedModule").add_child(_held);world.player._fit_carried_objects();world.player._play("carry_idle")
-	world.player._sync_carry_socket()
+	if world.player.carrying:world.player.carrying=false;world.player._sync_carry_socket()
 
 func _reachable(id: String) -> bool:
-	if not _can_write() or not points.has(id) or world.player.jump_elapsed>=0 or (world.player.action_elapsed>=0 and not _at_contact):return false
+	# PERF-01: the distance first. Every test here only reads, and all must pass, so the order does not change the
+	# answer; the HUD asks for every marker several times a second, and most are far away.
+	if not points.has(id) or world.player.position.distance_to(points[id])>42:return false
+	if not _can_write() or world.player.jump_elapsed>=0 or (world.player.action_elapsed>=0 and not _at_contact):return false
 	var at: Vector2=points[id]
-	if world.player.position.distance_to(at)>42 or not world.world_contact_allowed(world.player.position,at):return false
+	if not world.world_contact_allowed(world.player.position,at):return false
 	var query:=PhysicsRayQueryParameters2D.create(world.player.position,at,1|2|8,[world.player.get_rid()]);query.hit_from_inside=true
 	var hit:=world.get_world_2d().direct_space_state.intersect_ray(query)
 	return hit.is_empty() or str(hit.collider.get_meta("source_path","")).begins_with("Scenery/"+id+"Art/")
 func action_allowed(id: String) -> bool:
-	if not _reachable(id):return false
+	if not _reachable(id) or is_instance_valid(_tour):return false
 	var s: Dictionary=_state.legacy
 	if id=="question":return not world.player.carrying
 	if id=="help":return not world.player.carrying
 	if id in BELLS:return not s.clear and not s.furnace_on and not world.player.carrying
-	if id.begins_with("runtime_tray_"):
-		var i:=PARTS.find(id.trim_prefix("runtime_tray_"));return i>=0 and s.workshop_held>=0 and s.workshop_parts[i]!=2
-	if id.begins_with("runtime_"):
-		var i:=PARTS.find(id.trim_prefix("runtime_"));return i>=0 and s.clear and s.workshop_parts[i]==1 and not world.player.carrying
-	if id in ["ReflectorA","ReflectorB"]:return s.latch_thawed and not s.cache_thawed and not world.player.carrying
-	if id=="WalkbackLever":return s.latch_thawed and not s.walkback_open and s.get("jump_records",{}).get("z1_l2_j2",false) and not world.player.carrying
-	if id=="MillCrankRecovery":return s.cache_thawed and s.walkback_open and s.crank=="cache" and not world.player.carrying
-	if id=="CrankSocket":return s.crank=="held"
+	if id==CRANK:return s.latch_thawed and not s.sluice_open and _crank_feedback.is_empty()
 	if id=="exit":return PROGRESS.complete(s) and not world.player.carrying
 	return false
 func world_context() -> Dictionary:
@@ -216,8 +364,7 @@ func world_context() -> Dictionary:
 	for key in markers:
 		if action_allowed(key) and world.player.position.distance_to(points[key])<distance:id=key;distance=world.player.position.distance_to(points[key])
 	if id.is_empty():return {}
-	var caption: String={"MillDock":"Ring low bell","HeatRouteStation":"Ring middle bell","HeaterCartridge":"Ring high bell","ReflectorA":"Toggle heavy · 3 units","ReflectorB":"Cycle light · 0–3 units","WalkbackLever":"Lower return bridge","MillCrankRecovery":"Carry brake pin","CrankSocket":"Install brake pin","exit":"Leave Frozen Mill","question":"Optional observation question","help":"Free Mill help"}.get(id,"Carry "+id.trim_prefix("runtime_"))
-	if id.begins_with("runtime_tray_"):caption="Place part · "+id.trim_prefix("runtime_tray_").replace("_"," ")+" tray"
+	var caption: String={"MillDock":"Ring low bell","HeatRouteStation":"Ring middle bell","HeaterCartridge":"Ring high bell",CRANK:"Turn sluice crank","exit":"Leave Frozen Mill","question":"Optional observation question","help":"Free Mill help"}.get(id,"")
 	return {"key":"Z1L2:"+id,"caption":caption,"target":markers[id],"enabled":true,"allowed":Callable(self,"action_allowed").bind(id),"invoke":Callable(self,"commit_action").bind(id)}
 func commit_action(id: String) -> bool:
 	if not action_allowed(id):return false
@@ -226,46 +373,85 @@ func commit_action(id: String) -> bool:
 	if id=="exit":return finish()
 	world.input_adapter.stop_all("mill_context",true)
 	if not action_allowed(id):return false
-	# Keep existing lift/place/operate poses. Authority and reach are checked
-	# again at hand contact, so pause/restore/movement cannot commit a stale tap.
+	# Authority and reach are checked again at hand contact, so pause/restore/movement cannot commit a stale tap.
 	var attempt: String=_attempt
 	var contact:=func():
 		_at_contact=true
 		if attempt==_attempt and action_allowed(id):_apply_action(id)
 		_at_contact=false
-	var pose:="operate"
-	if id.begins_with("runtime_tray_") or id=="CrankSocket":pose="place"
-	elif id.begins_with("runtime_") or id=="MillCrankRecovery":pose="lift"
 	world.player._facing=world.player._direction_from_vector(points[id]-world.player.position)
-	return world.player.perform_action(pose,contact,.72 if pose=="place" else (.65 if pose=="lift" else .5))
+	return world.player.perform_action("operate",contact,.5)
 
 func _apply_action(id: String) -> bool:
 	var next:=_state.duplicate(true);var s: Dictionary=next.legacy;var successes: Array=[];var events: Array=[]
+	var audio:=world.get_node("/root/GameAudio")
 	if id in BELLS:
 		var step: int=s.bell_count;var index:=BELLS.find(id);s.bell_count=step+1 if index==step else int(index==0);s.furnace_on=s.bell_count==3
-	elif id.begins_with("runtime_tray_"):
-		var i:=PARTS.find(id.trim_prefix("runtime_tray_"))
-		if s.workshop_held!=i:_wrong_tray=i;_wrong_time=1.5;world.input_adapter.feedback="Silhouette does not match. You still hold the "+PARTS[s.workshop_held].replace("_"," ")+".";present();return true
-		s.workshop_parts[i]=2;s.workshop_held=-1
-		if s.workshop_parts==[2,2,2]:s.gear_thawed=true;s.latch_thawed=true;successes=[{"puzzle":"thaw_sort","type":"melt_direct","topic":"melting","object":"workshop"}]
-	elif id.begins_with("runtime_"):s.workshop_held=PARTS.find(id.trim_prefix("runtime_"))
-	elif id=="ReflectorA":s.heavy_engaged=not s.heavy_engaged;_balance_time=0
-	elif id=="ReflectorB":s.light_count=(s.light_count+1)%4;_balance_time=0
-	elif id=="WalkbackLever":s.walkback_open=true
-	elif id=="MillCrankRecovery":s.crank="held"
-	elif id=="CrankSocket":s.crank="installed";events=_events([{"id":"hands_on","event":"delivery:brake_pin","members":[]}],"brake_pin")
+	elif id==CRANK:
+		if s.hinges!=[true,true]:
+			# The ice on the hinges holds the flap. Nothing changes; the crank rattles.
+			_crank_feedback="wrong";_think("It won't budge. Ice on the hinges is holding the gate.")
+			# PX-19: puzzle_feedback.gd plays the wrong-try sound for this line; the old warning only without it.
+			if not world.get("puzzle_feedback"):audio.play("warning")
+			get_tree().create_timer(.5).timeout.connect(func():_crank_feedback="";present())
+			present();return true
+		s.sluice_open=true;s.walkback_open=true
+		successes=[{"puzzle":"counterweight_lift","type":"mill_counterweight","topic":"balance","object":"sluice"}]
 	var okay:=_commit(next,successes,events)
 	if okay:
-		world.get_node("/root/GameAudio").play("bell_"+["low","middle","high"][BELLS.find(id)] if id in BELLS else ("collect" if id.begins_with("runtime_") and not id.begins_with("runtime_tray_") else "interact"))
+		audio.play("bell_"+["low","middle","high"][BELLS.find(id)] if id in BELLS else "valve")
+		if id==CRANK:_crank_feedback="use";_tour_sluice()
 	return okay
 
-func weight_total() -> int:return (3 if _state.legacy.heavy_engaged else 0)+int(_state.legacy.light_count) if not _state.is_empty() else 0
-func _landed(origin: Vector2,destination: Vector2) -> void:
-	if not _can_write() or not _state.legacy.latch_thawed or _jump.is_empty() or not world.valid_landing(destination):return
-	var model=world.models[0]
-	if not Geometry2D.is_point_in_polygon(origin,model.polygon(_jump.takeoff,chunk.ground_origin)) or not Geometry2D.is_point_in_polygon(destination,model.polygon(_jump.landing,chunk.ground_origin)):return
-	var next:=_state.duplicate(true);next.legacy["jump_records"]=next.legacy.get("jump_records",{}).duplicate(true);next.legacy.jump_records.z1_l2_j2=true;_commit(next)
+## Camera move 1, after the last lump melts: the meltwater runs to the wheel, which rocks and stops; then up the race
+## to the sluice, frozen shut against the river. The state is already saved.
+func _tour_race() -> void:
+	if is_instance_valid(_tour):return
+	var head: Vector2=points.get("race_head",points.sluice);var corner: Vector2=points.get("race_corner",Vector2(points.sluice.x,points.wheel.y))
+	_tour_view={}
+	var stops: Array=[
+		{"at":_view(points[RACE[2]]),"hold":.4,"call":func():_tour_view.race=true;present()},
+		{"at":_view(points.wheel),"hold":1.1,"call":func():_tour_view.wheel="turn";present()},
+		{"at":_view(corner),"hold":.1,"call":func():_tour_view.wheel="stopped";_tour_view.race=false;present()},
+		{"at":_view(head.lerp(points.sluice,.5)),"hold":1.4,"call":func():present()},
+	]
+	_tour=TOUR.play(world,stops,"mill_tour")
+	if _tour:_tour.finished.connect(_tour_done.bind("The wheel needs the river. The sluice is frozen shut."))
+	else:_tour_done("The wheel needs the river. The sluice is frozen shut.")
+## Camera move 2, after the crank: the gate lifts, the river runs down the race to the wheel, the wheel turns, and the
+## mill lowers the bridge and raises the lift.
+func _tour_sluice() -> void:
+	if is_instance_valid(_tour):return
+	var corner: Vector2=points.get("race_corner",Vector2(points.sluice.x,points.wheel.y))
+	_tour_view={"raised":false,"running":false,"upper":false,"race":false,"wheel":"stopped","bridge":false}
+	var stops: Array=[
+		{"at":_view(points.sluice),"hold":.9,"call":func():_tour_view.raised=true;_tour_view.upper=true;present()},
+		{"at":_view(corner),"hold":.2,"call":func():_tour_view.race=true;present()},
+		{"at":_view(points.wheel),"hold":1.2,"call":func():_tour_view.wheel="turn";_tour_view.running=true;present()},
+		{"at":_view(points.bridge),"hold":1.4,"call":func():_tour_view.bridge=true;present()},
+		# PX-08B: the hoist stands over the shaft now, east of its station; look at its platform.
+		{"at":_view(pieces.ExitBridge.position+Vector2(0,45) if pieces.has("ExitBridge") else points.ExitBridge),"hold":1.2,"call":func():present()},
+	]
+	_tour=TOUR.play(world,stops,"mill_tour")
+	if _tour:_tour.finished.connect(_tour_done.bind("Hear that? The mill's running. The bridge is down."))
+	else:_tour_done("Hear that? The mill's running. The bridge is down.")
+func _tour_done(line: String) -> void:
+	_tour=null;_tour_view.clear();_crank_feedback=""
+	if not _state.is_empty():present()
+	_think(line)
+
 func _process(delta: float) -> void:
+	if not _refreeze.is_empty():
+		for index in _refreeze.keys():
+			var before: float=_refreeze[index];_refreeze[index]=before-delta
+			if before>SET_TIME and _refreeze[index]<=SET_TIME and not _state.is_empty():present()
+			if _refreeze[index]>0:continue
+			_refreeze.erase(index)
+			if not _state.is_empty() and active() and _state.legacy.race[index]==0:_make_target("mill_race_%d"%index,points[RACE[index]],RACE_RISE,RACE_RANGE,"bell_bridge_clear")
+			if not _state.is_empty():present()
+	if _note>0:
+		_note-=delta
+		if _note<=0 and active():world.input_adapter.feedback=""
 	if active() and not _state.is_empty() and world.dead:
 		_retry=maxf(0,_retry-delta)
 		if _retry==0:_save_death()
@@ -280,23 +466,21 @@ func _process(delta: float) -> void:
 			events = _events([{"id":"safe_return","event":str(next.legacy.deaths),"members":[]}],"respawn")
 		if not _commit(next,[],events):return
 	if store.data.active_run.state.get(RECORD)!=1 and not _commit(_state):return
-	for topic in ["resonance","melting","balance"]:discover(topic,"mill_reference_"+topic)
-	_retry=maxf(0,_retry-delta);_wrong_time=maxf(0,_wrong_time-delta)
-	if _wrong_time==0:_wrong_tray=-1
+	discover_each([["resonance","mill_reference_resonance"],["melting","mill_reference_melting"],["balance","mill_reference_balance"]]) # PERF-01: one check, not three
+	_retry=maxf(0,_retry-delta)
 	var s: Dictionary=_state.legacy
 	if s.furnace_on and not s.clear:
 		_bell_time+=delta
 		if _bell_time>=3:
 			var next:=_state.duplicate(true);next.legacy.clear=true;next.legacy.part="docked"
 			if _commit(next,[{"puzzle":"resonance_bells","type":"ice_resonance","topic":"resonance","object":"bells"}]):_bell_time=0
-	if s.latch_thawed and not s.cache_thawed:
-		_balance_time=_balance_time+delta if weight_total()==5 else 0
-		if _balance_time>=3:
-			var next:=_state.duplicate(true);next.legacy.cache_thawed=true
-			if _commit(next,[{"puzzle":"counterweight_lift","type":"mill_counterweight","topic":"balance","object":"lift"}]):_balance_time=0
 	for target in targets.values():
 		if is_instance_valid(target) and not target.is_committed() and _retry==0 and not target.verified_outcome(store,world).is_empty():commit_target(target)
+	auto_finish(not _state.is_empty() and PROGRESS.complete(_state.legacy) and not world.player.carrying,delta)
 	present()
+	# An old save may stand on the terrace before the mill runs. Its bridge is up, so the player would be shut in.
+	if not s.sluice_open and world.player.jump_elapsed<0 and TERRACE.has_point(world.player.position) and world.recover_world_checkpoint(world.access):
+		_think("The terrace is closed until the mill runs.")
 
 func recover_world_fall() -> bool:
 	if not active() or _state.is_empty():return false
@@ -320,9 +504,9 @@ func world_checkpoints() -> Array:
 	return result
 func _travel_allowed(id: String) -> bool:return active() and not _state.is_empty() and not world.player.carrying and id in snapshot().checkpoint_progress.unlock_sequence
 func world_travel_checkpoint(id: String) -> bool:return _travel_allowed(id) and world.activate("Z1L2",world.checkpoint_anchor("Z1L2",id))
-func completion_authorized() -> bool:return _pending_finish and active() and not _state.is_empty() and PROGRESS.complete(_state.legacy) and world.valid_landing(world.player.position) and world.player.position.distance_to(points.exit)<45
+func completion_authorized() -> bool:return _pending_finish and active() and not _state.is_empty() and PROGRESS.complete(_state.legacy) and world.valid_landing(world.player.position)
 func finish() -> bool:
-	if not _can_write() or not PROGRESS.complete(_state.legacy) or world.player.position.distance_to(points.exit)>=45 or not world.valid_landing(world.player.position):return false
+	if not _can_write() or not PROGRESS.complete(_state.legacy) or not world.valid_landing(world.player.position):return false
 	var original: Dictionary=store.data.active_run.state
 	store.data.active_run.state=snapshot()
 	_pending_finish=true
@@ -341,7 +525,7 @@ func _show_question(feedback: String) -> void:
 	var question: Dictionary=store.LEVEL_REGISTRY.definition("melting_and_freezing",2).practice_question;var actions: Array=[]
 	for i in range(question.choices.size()):actions.append({"id":"mill_answer_"+str(i),"label":question.choices[i],"enabled":true})
 	actions.append({"id":"close","label":"Return to game","enabled":true})
-	world.panels.open_panel("guides.library",{"title":"Optional observation","body":"What changed when Thermal heated the water-ice casings?\n\n"+feedback,"speaker":"professor_z1","search":false,"rows":[],"actions":actions})
+	world.panels.open_panel("guides.library",{"title":"A question you can skip","body":question.text+"\n\n"+feedback,"speaker":"professor_z1","search":false,"rows":[],"actions":actions})
 func _question_intent(_panel: String,id: String,payload: Dictionary) -> void:
 	if world.input_adapter.modal!="mill_question" or payload.get("view_revision")!=world.panels.revision or not active() or _question_attempt!=_attempt or not id.begins_with("mill_answer_") or not world._focused or world._suspended or world.dead:return
 	var question: Dictionary=store.LEVEL_REGISTRY.definition("melting_and_freezing",2).practice_question
@@ -352,10 +536,11 @@ func _question_intent(_panel: String,id: String,payload: Dictionary) -> void:
 func acknowledge_help(topic: String) -> bool:
 	if not _can_write():return false
 	var s: Dictionary=_state.legacy
-	var puzzle: String="resonance_bells" if not s.clear else ("thaw_sort" if not s.latch_thawed else ("counterweight_lift" if s.crank!="installed" else ""))
+	var puzzle: String="resonance_bells" if not s.clear else ("thaw_sort" if not s.latch_thawed else ("counterweight_lift" if not s.sluice_open else ""))
 	if puzzle.is_empty():return super.acknowledge_help(topic)
 	return _commit(_state,[],_events([{"id":"good_question","event":"help:"+puzzle,"members":[],"guide":{"topic":topic,"object":"professor"}}],"help:"+puzzle))
 func _exit_tree() -> void:
+	if is_instance_valid(_tour):_tour.queue_free()
 	for art in _owned_art:
 		if is_instance_valid(art):art.queue_free()
 	for record in _conditional:record.conditional=true

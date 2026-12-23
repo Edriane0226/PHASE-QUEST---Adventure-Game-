@@ -1,0 +1,21 @@
+{
+  "group": "miller_portrait",
+  "class": "portrait",
+  "palette": "cast",
+  "cell": [48, 60],
+  "pivot": [24, 59],
+  "clips": {
+    "variant_neutral": {
+      "loop": false
+    },
+    "variant_explaining": {
+      "loop": false
+    },
+    "variant_happy": {
+      "loop": false
+    },
+    "variant_cold": {
+      "loop": false
+    }
+  }
+}

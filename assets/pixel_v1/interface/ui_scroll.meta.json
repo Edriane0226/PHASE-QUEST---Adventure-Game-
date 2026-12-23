@@ -1,0 +1,14 @@
+{
+  "group": "ui_scroll",
+  "class": "interface",
+  "palette": "master",
+  "cell": [8, 16],
+  "pivot": [4, 8],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_track": {},
+    "idle_grab": {},
+    "idle_focus": {}
+  }
+}

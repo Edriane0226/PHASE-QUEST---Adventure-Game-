@@ -1,0 +1,24 @@
+{
+  "group": "pz_core",
+  "class": "interface",
+  "palette": "master",
+  "cell": [112, 112],
+  "pivot": [56, 56],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_fill0": {},
+    "idle_fill1": {},
+    "idle_fill2": {},
+    "idle_fill3": {},
+    "idle_fill4": {},
+    "idle_fill5": {},
+    "idle_fill6": {},
+    "idle_fill7": {},
+    "idle_fill8": {},
+    "idle_on0": {},
+    "idle_on1": {},
+    "idle_on2": {},
+    "idle_on3": {}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "group": "steam_boiler_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    104,
+    112
+  ],
+  "pivot": [
+    48,
+    84
+  ],
+  "footprint": [
+    -32,
+    -16,
+    64,
+    32
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

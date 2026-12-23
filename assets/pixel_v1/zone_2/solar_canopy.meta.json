@@ -1,0 +1,32 @@
+{
+  "group": "solar_canopy",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -26,
+    -14,
+    52,
+    28
+  ],
+  "clips": {
+    "idle_closed": {
+      "loop": true
+    },
+    "to_open_from_closed": {
+      "loop": false,
+      "next": "idle_open",
+      "reverse": true
+    },
+    "idle_open": {
+      "loop": true
+    }
+  }
+}

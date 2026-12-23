@@ -1,0 +1,15 @@
+{
+  "group": "pz_wipe_small",
+  "class": "backdrop",
+  "palette": "master",
+  "cell": [160, 104],
+  "pivot": [80, 52],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_window": {},
+    "idle_crack": {},
+    "idle_words": {},
+    "idle_lens": {}
+  }
+}

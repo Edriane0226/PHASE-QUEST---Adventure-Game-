@@ -1,350 +1,491 @@
 extends "res://Scripts/World/Learning/subregion_adapter.gd"
-
-const PARTS = preload("res://Scripts/World/Zone3/vanishing_ice_assembly.gd")
-const REGION := PARTS.REGION
-const CHECKPOINTS := ["C0","C1","C2"]
-const REPLACED := ["condition_gauge_normal","heat_exchanger_off","preview_source_solid","sublimation_solid",
-	"sample_slot_frozen","utility_seal_wet","utility_boiler_filled","recovery_condenser_warm","utility_tank_empty"]
-const UTILITY_RETURN := {"version":1,"source":PARTS.BOILER,"material":"water","measures":PARTS.MEASURES,
-	"states":["liquid","gas","liquid"],"pane_c":8}
-const QUESTION := {"choices":["Yes. It became a puddle first.","No. It changed directly into captured gas."],
-	"correct":1,"feedback":"The gas indicator rose while the liquid sensor stayed at zero. The water changed directly from solid to gas."}
-const EXPOSURE_ART := {
-	"observation":["sublimation_shrinking_early","sublimation_shrinking_late"],
-	"plug":["sample_slot_clearing","sample_slot_clearing"],
-	"seal":["utility_seal_drying","utility_seal_drying"],
-	"boiler":["utility_boiler_boil_a","utility_boiler_boil_b"],
+## Z3L1 The Particle Lab (ADV-14, 20 December 2026, adv-14/z3l1/layout-plan.md): melting, seen as particles.
+## Ice fills the lab door, and its water must not reach the instruments below. Pip went ahead to look and is frozen in
+## the block. Aster's lesson on the speaker gives the Lens. At the airlock's open door the player looks into the ice
+## (the Lens, or the action button) and the particle board opens on its own screen (Scripts/UI/Puzzles/
+## particle_board.gd): three boards, finished boards are kept, the player may leave at any time. The block in the door
+## shrinks after each board. After the third the doorway is clear: a card shows the whole change, the story's Solve
+## plays, and the level completes by itself.
+## Wrong tries in the world: Thermal and Cryo on the block do nothing, and Aster says why. The board has its own.
+## Saved: opened (C1), boards (0 to 3), predicted, solved, wrong (a burst was refused), deaths. Record
+## vanishing_version 3. The board being played is never saved: after a load it starts again.
+## The ground and its pictures are airlock_works.gd's. Aster talks from the speaker by the door; the Zone 3 professor
+## figure is hidden in this level until the Solve, then stands in the airlock's doorway.
+const PARTS = preload("res://Scripts/World/Zone3/airlock_assembly.gd")
+const WORKS = preload("res://Scripts/World/Zone3/airlock_works.gd")
+const LAYOUT = preload("res://Scripts/World/Zone3/airlock_layout.gd")
+const BOARD = preload("res://Scripts/UI/Puzzles/particle_board.gd")
+const REGION := "Z3L1"
+const ZONE := "heat_and_particles"
+const MILESTONE := "z3l1_particles"
+const TOPIC := "particles"
+const RECORD := "vanishing_version"
+const VERSION := 3
+const BOARDS := 3
+const CHECKPOINTS := ["C0", "C1"]
+const NOTE_SECONDS := 4.0
+## How far the Lens sees into the ice, and how near its line must pass.
+const LOOK_REACH := 110.0
+const LOOK_WIDTH := 24.0
+## The explorer's thought at each stage: the next question, never the answer.
+const THOUGHTS := {
+	"lesson":"A speaker crackles by the airlock door. Someone is talking.",
+	"start":"Ice fills the lab door, with Pip frozen in it. No water may reach the floor.",
+	"melting":"The ice is smaller, and the floor is dry. There is more to melt.",
+	"through":"The lab door is clear.",
 }
+## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
+const NUDGES := {
+	"lesson":"Speak to Aster at the speaker by the door.",
+	"start":"What is the ice made of? Stand at the open door and look into it with the Lens.",
+	"melting":"Look into the ice again. Where should the heat go?",
+	"through":"Go on through to the Laboratory.",
+}
+const PRINCIPLE := "Heat makes particles move faster. When they move fast enough, they break out of their places: solid becomes liquid. That is melting."
+const TOO_MUCH := "Aster: \"Not like that! It would all melt at once. Look into the ice first.\""
+const ICE_COLD := "It is frozen already. Which way should the heat go?"
+const PIP_SEEN := "Pip is in the ice!"
+const UNDERSTAND := {"title":"What happened?", "change":"melting",
+	"line":"Solid → Melting (heat in) → Liquid\nHeat went in. The particles moved faster and broke out of their places. Solid became liquid."}
 
-var points := {}
-var _markers := {}
-var _labels := {}
-var _hidden_reserves: Array[Node2D] = []
-var _disabled_reserves: Array[Dictionary] = []
-var _visible_exposure := {}
-var _return_line: Line2D
-var _travel: Node
+var points: Dictionary = {}
+var markers: Dictionary = {}
+var works: Node
+var travel: Node
+var _reservation_art: Array = []
+var _reservation_footprints: Array = []
+var _note := 0.0
+var _said := ""
+var _help_stage := ""
+var _help_step := 0
+var _help_opened := 0
+var _retry := 0.0
+var _fall_recovery := false
+var _death_saved := false
+var _device_said := ""
+var _migrated := false
+var _talk := 0.0
+var _said_once: Dictionary = {}
+var _said_attempt := ""
+## The particle board's screen. Made when it is first opened.
+var board: Control
 
 func bind_vanishing_lab(host: Node2D) -> bool:
+	var owner: Node = get_parent()
+	travel = owner.context_provider
 	var model: RefCounted = host.geometry.region_models[REGION]
-	for site in model.data.stations:
-		if site.subregion == REGION:
-			points[site.id.get_slice(".",1)] = model.v(site.ground_xy)
-	points.merge({
-		"observation":points.court1+Vector2(58,-36), "plug":points.court1+Vector2(163,-36),
-		"cover":points.court1+Vector2(30,42), "gauge":points.court1+Vector2(90,42),
-		"heater":points.court1+Vector2(150,42),
-		"seal":points.court2+Vector2(-46,-58), "boiler":points.court2+Vector2(56,-28),
-		"condenser":points.court3+Vector2(-48,-8), "tank":points.court3+Vector2(22,42),
-	})
-	var owner_chunk := get_parent()
-	_travel = owner_chunk.context_provider
-	if not bind(host,owner_chunk,PARTS.definition(points),_completion_ready):
-		return false
-	_replace_reserves(model)
-	var marker := Marker2D.new()
-	marker.position = points.professor-chunk.ground_origin-Vector2(0,world.raised_surface(points.professor).height)
-	chunk.add_child(marker)
-	_markers.professor = marker
-	for id in ["observation","plug","cover","gauge","heater","seal","boiler","condenser","tank","exit"]:
-		var label := Label.new()
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.position = Vector2(-70,8)
-		if id in ["cover","gauge","heater"]: label.position.y = -42
-		label.size.x = 140
-		label.add_theme_font_size_override("font_size",9)
-		label.add_theme_color_override("font_outline_color",Color("26383a"))
-		label.add_theme_constant_override("outline_size",4)
-		component(id+"/control").visuals.add_child(label)
-		_labels[id] = label
-	_return_line = Line2D.new()
-	_return_line.points = PackedVector2Array([Vector2.ZERO,points.tank-points.condenser])
-	_return_line.z_index = -1
-	_return_line.width = 6
-	_return_line.antialiased = true
-	component("condenser/control").visuals.add_child(_return_line)
+	for station in model.data.stations:
+		if station.subregion == REGION: points[station.id.get_slice(".", 1)] = model.v(station.ground_xy)
+	if not bind(host, owner, PARTS.definition(), _completion_ready): return false
+	bind_professor_help(LAYOUT.STANDS.speaker, TOPIC)
+	works = WORKS.new()
+	works.name = "AirlockWorks"
+	add_child(works)
+	works.install(host, owner)
 	chunk.checkpoint_provider = self
+	points.ice = LAYOUT.STANDS.door
+	_marker("ice", points.ice)
+	# The 2026 lab's three courts (the chamber, the boiler, the condenser) are hidden reservations now: their machines
+	# and their footprints go.
+	for record in model.blockers:
+		if str(record.get("station", "")).begins_with(REGION + ".court"):
+			_reservation_footprints.append(record)
+			record.layer = 0
+			if is_instance_valid(record.get("body")): record.body.collision_layer = 0
+	for art in world.props:
+		if str(art.get_meta("station_id", "")).begins_with(REGION + ".court"):
+			_reservation_art.append(art)
+			art.hide()
 	sync_world_permissions()
 	return true
 
-func _replace_reserves(model: RefCounted) -> void:
-	for placement in model.data.equipment:
-		if placement.subregion != REGION or placement.asset not in REPLACED:
-			continue
-		var at: Vector2 = model.v(placement.at)
-		for prop in world.props:
-			if (prop.get_meta("station_id","") == placement.station and prop.get_meta("asset_id","") == placement.asset
-					and prop.position.distance_to(at) < 1):
-				prop.hide()
-				_hidden_reserves.append(prop)
-		for record in model.blockers:
-			if (record.get("station","") == placement.station and record.bounds.get_center().distance_to(at) < 1
-					and is_instance_valid(record.get("body"))):
-				_disabled_reserves.append(record)
-				record.layer = 0
-				record.body.collision_layer = 0
+func _marker(id: String, at: Vector2) -> void:
+	var marker := Marker2D.new()
+	marker.position = at - chunk.ground_origin - Vector2(0, float(world.raised_surface(at).get("height", 0)))
+	chunk.add_child(marker)
+	markers[id] = marker
 
-func phase(state: Dictionary, id: String) -> String:
-	return state.components[id+"/control"].phase
+func _reduced() -> bool:
+	return store != null and store.data.get("extras", {}).get("level1_reduced_effects", false)
+
+# ---------------------------------------------------------------- saved state
+
+func default_state() -> Dictionary:
+	var state := super.default_state()
+	state.merge({"opened":false, "boards":0, "predicted":false, "solved":false, "wrong":false, "deaths":0, "death_pending":false})
+	return state
 
 func _supported_state(raw: Variant) -> bool:
-	if not super._supported_state(raw) or not raw.items.is_empty():
-		return false
-	var observed := phase(raw,"observation") == "gas"
-	var cleared := phase(raw,"plug") == "gas"
-	var sealed := phase(raw,"cover") == "sealed"
-	var low := phase(raw,"gauge") == "low"
-	var heated := phase(raw,"heater") == "regulated"
-	var boiler := phase(raw,"boiler")
-	var condenser := phase(raw,"condenser")
-	var returned := phase(raw,"tank") == "full"
-	return ((not low or sealed) and (not heated or low) and (not observed or heated)
-		and (not cleared or observed) and (phase(raw,"seal") == "covered" or cleared)
-		and (boiler == "open" or phase(raw,"seal") == "gas")
-		and (boiler == "spent") == (condenser != "empty")
-		and returned == (condenser == "drained")
-		and raw.get("utility_return",{}) == (UTILITY_RETURN if returned else {})
-		and (phase(raw,"exit") == "locked" or returned))
+	# The record version is settled by _migrate before a saved state is read: an old record has other fields.
+	if not super._supported_state(raw): return false
+	for key in ["opened", "predicted", "solved", "wrong", "death_pending"]:
+		if not raw.get(key) is bool: return false
+	if not raw.get("deaths") is int or raw.deaths < 0: return false
+	if not raw.get("boards") is int or raw.boards < 0 or raw.boards > BOARDS: return false
+	return raw.solved == (raw.boards == BOARDS) and (raw.opened or raw.boards == 0)
+
+## A save from an earlier build of this level (the 2026 lab, or ADV-06's airlock with its pump and lamp) starts it again
+## at its entry. Modes, lessons, stars and completed levels are kept: they live outside this record.
+func refresh_binding() -> void:
+	if world != null and is_instance_valid(chunk): _migrate()
+	super.refresh_binding()
+
+func _migrate() -> void:
+	var run: Dictionary = store.data.active_run
+	if REGISTRY.definition(subregion_id).completion_key != "%s:%d" % [run.get("zone", ""), int(run.get("level", 0))]: return
+	if str(run.get("attempt_id", "")).is_empty() or not run.get("state") is Dictionary: return
+	if int(run.state.get(RECORD, 1)) == VERSION and run.state.has(STATE_KEY): return
+	run.state[RECORD] = VERSION
+	run.state.erase("utility_return")
+	# A finished level loads solved: the doorway clear.
+	if store.is_level_complete(ZONE, 1):
+		run.state[STATE_KEY] = solved_state()
+		run.state.checkpoint_progress = store.normalize_checkpoint_progress({}, CHECKPOINTS, CHECKPOINTS)
+		for id in CHECKPOINTS: run.state.checkpoint_progress = store.unlock_checkpoint(run.state.checkpoint_progress, id, CHECKPOINTS)
+		run.state.checkpoint = "C1"
+		run.state.erase("position")
+		return
+	run.state[STATE_KEY] = default_state()
+	run.state.checkpoint_progress = store.normalize_checkpoint_progress({}, CHECKPOINTS, ["C0"])
+	run.state.checkpoint = "C0"
+	run.state.erase("position")
+	_migrated = true
+
+func solved_state() -> Dictionary:
+	var state := default_state()
+	state.opened = true
+	state.boards = BOARDS
+	state.predicted = true
+	state.solved = true
+	return state
 
 func snapshot(next: Dictionary = {}) -> Dictionary:
-	var state := _state if next.is_empty() else next
-	var result := super.snapshot(state)
-	if _pending_finish:
-		result[STATE_KEY].components["exit/control"].phase = "released"
-	var earned := ["C0"]
-	if phase(state,"observation") == "gas": earned.append("C1")
-	if phase(state,"plug") == "gas": earned.append("C2")
-	result.checkpoint_progress = store.normalize_checkpoint_progress({},CHECKPOINTS,earned)
-	result.checkpoint = earned.back()
-	result.position = REGISTRY.ground_to_local(REGION,world.player.safe_save_position())
+	var value: Dictionary = _state if next.is_empty() else next
+	var result := super.snapshot(value)
+	result[RECORD] = VERSION
+	var earned: Array = ["C0"]
+	if value.opened: earned.append("C1")
+	result.checkpoint_progress = store.normalize_checkpoint_progress(result.get("checkpoint_progress", {}), CHECKPOINTS, earned)
+	for id in earned: result.checkpoint_progress = store.unlock_checkpoint(result.checkpoint_progress, id, CHECKPOINTS)
+	result.checkpoint = result.checkpoint_progress.latest_unlocked_checkpoint_id
 	return result
 
-func _near(id: String) -> bool:
-	var ground: Vector2 = world.player.position
-	var at: Vector2 = points[id]
-	if ground.distance_to(at) > 43 or not world.world_contact_allowed(ground,at):
+func _lesson_seen() -> bool: return DEVICE.has_lesson(store.data, DEVICE.MILESTONES[MILESTONE])
+
+## Where the player is in the level. Read from the state, never saved.
+func _stage() -> String:
+	if _state.solved: return "through"
+	if not _lesson_seen(): return "lesson"
+	return "melting" if _state.boards > 0 else "start"
+
+# ---------------------------------------------------------------- saving
+
+func _failed() -> void:
+	last_error = store.last_error
+	world.input_adapter.feedback = "The game couldn't save. Your progress is kept. Try again. " + last_error
+
+func _commit(next: Dictionary, successes: Array = [], events: Array = []) -> bool:
+	if not _supported_state(next): return false
+	if not store.update_run_with_events(snapshot(next), successes, events, world):
+		_failed()
 		return false
-	var exclude: Array[RID] = [world.player.get_rid()]
-	if assemblies.has(id) and assemblies[id].bodies.has("control"):
-		exclude.append(assemblies[id].bodies.control.get_rid())
-	var query := PhysicsRayQueryParameters2D.create(ground,at,1|8,exclude)
+	world.input_adapter.feedback = ""
+	return true
+
+# ---------------------------------------------------------------- the particle board
+
+## Opens the board on the first one not finished. The first time lights C1 and earns A Closer Look.
+func open_board() -> bool:
+	if not _can_write() or not _lesson_seen() or _state.solved: return false
+	if not _state.opened:
+		var next := _state.duplicate(true)
+		next.opened = true
+		if not _commit(next, [], _events([{"id":"closer_look", "event":"lens", "members":[]}], "board")): return false
+	if not is_instance_valid(board):
+		board = BOARD.new()
+		board.name = "ParticleBoard"
+		board.board_finished.connect(_board_done)
+		board.predicted.connect(_answered)
+		board.solved.connect(_all_melted)
+	var start: int = _state.boards
+	return world.input_adapter.open_puzzle(board, func(): board.present(start, _reduced(), start == 1 and not _state.predicted), _board_left)
+
+## A finished board is saved at once, while the screen is still open; the block in the door shrinks with it. The third
+## one is the Solve.
+func _board_done(index: int) -> void:
+	var next := _state.duplicate(true)
+	next.boards = maxi(int(next.boards), index + 1)
+	next.solved = next.boards == BOARDS
+	if board.rules.refused > 0: next.wrong = true
+	var entries: Array = []
+	if next.solved:
+		entries.append({"id":"four_changes", "event":"observe-melting", "members":["melting"]})
+		if next.wrong: entries.append({"id":"try_another_way", "members":[]})
+	if _commit(next, [], _events(entries, "ice")): present()
+
+func _answered(_right: bool) -> void:
+	var next := _state.duplicate(true)
+	next.predicted = true
+	_commit(next)
+
+## The last board: the card with the whole change, then the world again, where the story's Solve waits.
+func _all_melted() -> void:
+	world.input_adapter.close_panel()
+	if not _state.solved: return # Not saved: the message says so, and the board can be played again.
+	world.input_adapter.open_lens(UNDERSTAND)
+
+## Left early: a burst that was refused still counts as a first try.
+func _board_left() -> void:
+	if not active() or _state.is_empty() or _state.wrong or board.rules.refused == 0: return
+	var next := _state.duplicate(true)
+	next.wrong = true
+	_commit(next)
+
+func _facing_ice() -> bool:
+	return _off_beam(LAYOUT.PLACES.ice, LOOK_REACH) < LOOK_WIDTH
+
+## The Lens on the ice opens the board (world_input.gd look()).
+func lens_look() -> bool:
+	return not _state.is_empty() and not _state.solved and _facing_ice() and open_board()
+
+# ---------------------------------------------------------------- actions and help
+
+## Near enough to reach: the explorer stands by it and nothing is in between.
+func _near(id: String) -> bool:
+	if _state.is_empty() or not markers.has(id) or world.player.jump_elapsed >= 0 or world.player.action_elapsed >= 0: return false
+	var at: Vector2 = points[id]
+	if world.player.position.distance_to(at) >= 30 or not world.world_contact_allowed(world.player.position, at): return false
+	var query := PhysicsRayQueryParameters2D.create(world.player.position, at, 1 | 2 | 8, [world.player.get_rid()])
 	query.hit_from_inside = true
 	return world.get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
-func _lesson_seen() -> bool:
-	return DEVICE.has_lesson(store.data,DEVICE.MILESTONES[PARTS.MILESTONE])
-
-func introduce(milestone_id: String) -> bool:
-	return action_allowed("professor") and super.introduce(milestone_id)
-
 func action_allowed(id: String) -> bool:
-	if id == "professor":
-		return (_can_write() and world.access.allowed(REGION) and world.player.jump_elapsed < 0
-			and world.player.action_elapsed < 0 and not world.player.carrying and _near("professor"))
-	if not super.action_allowed(id) or not _near(contract.actions[id].component.get_slice("/",0)):
-		return false
-	match id:
-		"seal_chamber": return _lesson_seen()
-		"question": return _receipt_matches(PARTS.OBSERVATION)
-		"route": return _receipt_matches(PARTS.BOILER)
-		"collect": return _verified_route()
-		"exit": return not world.access.completed(REGION) and _completion_ready(_state)
-	return true
+	return id == "ice" and _can_write() and _near(id) and not world.player.carrying and _lesson_seen() and not _state.solved
 
 func world_context() -> Dictionary:
-	if is_instance_valid(_markers.get("professor")) and action_allowed("professor"):
-		return {"key":REGION+":professor","caption":"Ask Professor Aster","target":_markers.professor,"enabled":true,
-			"allowed":action_allowed.bind("professor"),"invoke":commit_action.bind("professor")}
-	var local := super.world_context()
-	if not local.is_empty():
-		return local
-	return _travel.world_context() if is_instance_valid(_travel) else {}
-
-func sample_for(id: String) -> Dictionary:
-	var result := super.sample_for(id)
-	if id in [PARTS.OBSERVATION,PARTS.PLUG]:
-		var regulated := phase(_state,"heater") == "regulated"
-		var low := phase(_state,"gauge") == "low"
-		result.merge({"sealed":phase(_state,"cover") == "sealed","instrumented":true,
-			"temperature_controlled":regulated,"pressure_regime":"low" if low else "normal","liquid_present":false,
-			"phase_region":"solid_gas" if low and regulated else "unqualified",
-			"heat_flow":"in" if regulated else "none"},true)
-	return result
-
-func _receipt_matches(id: String) -> bool:
-	var records: Variant = store.data.active_run.get("state",{}).get("device_outcomes")
-	var record: Variant = records.get(id) if records is Dictionary else null
-	var process: String = PARTS.TARGET_PROCESSES[id]
-	var rule: Dictionary = RULES.PROCESSES[process]
-	return (record is Dictionary and record.get("version") == 1 and record.get("id") == id
-		and record.get("process") == process and record.get("material") == "water"
-		and record.get("from_state") == rule.from and record.get("to_state") == rule.to)
-
-func _verified_route() -> bool:
-	return PARTS.TARGET_PROCESSES.keys().all(_receipt_matches)
-
-func _completion_ready(state: Dictionary) -> bool:
-	return state.get("utility_return") == UTILITY_RETURN and _verified_route()
-
-func completion_authorized() -> bool:
-	return super.completion_authorized() and _near("exit")
+	if not active() or _state.is_empty(): return travel.world_context() if is_instance_valid(travel) else {}
+	var chosen := ""
+	var distance := INF
+	for id in markers:
+		if action_allowed(id) and world.player.position.distance_to(points[id]) < distance:
+			chosen = id
+			distance = world.player.position.distance_to(points[id])
+	if chosen.is_empty():
+		var help := _professor_context()
+		if not help.is_empty(): return help
+		return travel.world_context() if is_instance_valid(travel) else {}
+	return {"key":REGION + ":" + chosen, "caption":"Look into the ice", "target":markers[chosen], "enabled":true,
+		"allowed":Callable(self, "action_allowed").bind(chosen), "invoke":Callable(self, "commit_action").bind(chosen)}
 
 func commit_action(id: String) -> bool:
-	if not action_allowed(id):
-		return false
-	match id:
-		"professor": return world.input_adapter.open_lesson("sublimation",PARTS.MILESTONE)
-		"question": return _show_question()
-		"exit": return finish()
-	world.input_adapter.stop_all("lab_action",true)
-	if not action_allowed(id):
-		return false
-	var next := _state.duplicate(true)
-	var action: Dictionary = contract.actions[id]
-	next.components[action.component].phase = action.value
-	var successes := []
-	match id:
-		"route": next.components["condenser/control"].phase = "gas"
-		"collect":
-			next.components["condenser/control"].phase = "drained"
-			next.utility_return = UTILITY_RETURN.duplicate()
-			successes.append({"puzzle":"lab_utility_return","type":"boil_condense_cycle",
-				"topic":"condensation","object":"lab_utility_tank"})
-	if _supported_state(next) and store.update_run_with_events(snapshot(next),successes,[],world):
-		return true
-	_feedback("Lab setup could not be saved. Try again.")
-	return false
+	return action_allowed(id) and open_board()
 
-func commit_target(target: Node) -> bool:
-	if not _can_write() or not owns_target(target):
-		return false
-	var outcome: Dictionary = target.verified_outcome(store,world)
-	if outcome.is_empty():
-		return false
-	var binding: Dictionary = contract.targets[outcome.id]
-	var next := _state.duplicate(true)
-	next.components[binding.component].phase = outcome.to_state
-	if _supported_state(next) and store.commit_device_outcome(target,snapshot(next),world,[],_events(binding.events,outcome.id)):
-		return true
-	target.reset_after_restore(world,store)
-	_feedback("Observation could not be saved. Apply the device again.")
-	return false
+func _completion_ready(state: Dictionary) -> bool:
+	return not state.is_empty() and state.get("solved", false)
 
-func _feedback(text: String) -> void:
-	world.input_adapter.feedback = text
-	world.input_adapter.refresh()
+func _professor_context() -> Dictionary:
+	var context := super._professor_context()
+	if context.is_empty(): return context
+	context.caption = "Ask Professor Aster"
+	context.invoke = func():
+		if not _professor_reachable(): return false
+		_talk = 3.0
+		if not _lesson_seen(): return world.input_adapter.open_lesson(TOPIC, MILESTONE)
+		_next_help()
+		return world.input_adapter.open_lesson(_professor_topic)
+	return context
 
-func _show_question(feedback := "") -> bool:
-	var actions := []
-	for index in QUESTION.choices.size():
-		actions.append({"id":str(index),"label":QUESTION.choices[index]})
-	return world.input_adapter.open_provider_panel(self,_answer,"guides.library",{
-		"title":"Did the chamber ice melt first?","speaker":"professor_z3","body":feedback,
-		"rows":[],"search":false,"actions":actions})
+func _next_help() -> void:
+	_help_opened += 1
+	var stage := _stage()
+	if stage != _help_stage:
+		_help_stage = stage
+		_help_step = 0
+	_help_step = mini(3, _help_step + 1)
 
-func _answer(id: String, _payload: Dictionary) -> void:
-	if not active() or not _near("observation") or not id.is_valid_int():
-		return
-	var answer := CONTENT.answer(REGION,QUESTION,id.to_int())
-	if not answer.is_empty():
-		_show_question(answer.feedback)
+## The first visit keeps the whole lesson. After it: nudge, principle, full steps.
+func lesson(topic: String) -> Dictionary:
+	var content := super.lesson(topic)
+	if topic != TOPIC or _state.is_empty() or content.get("paragraphs", []).size() < 2 or _help_opened < 1: return content
+	var all: Array = content.paragraphs
+	var said: Array = [NUDGES[_stage()]]
+	if _help_step >= 2: said.append(PRINCIPLE)
+	if _help_step >= 3: said.append_array(all.slice(1))
+	content.paragraphs = said
+	return content
 
-func _art(id: String, sprite_id: String) -> void:
-	var sprite: Sprite2D = component(id+"/control").visuals.get_node("Artwork")
-	var art := PARTS.art(sprite_id)
-	sprite.texture = load(art.path)
-	sprite.scale = Vector2.ONE*float(art.scale)
-	sprite.position = -Vector2(art.pivot_px[0],art.pivot_px[1])*sprite.scale
+# ---------------------------------------------------------------- presenting
 
-func _apparatus(state: Dictionary) -> void:
-	if _labels.is_empty():
-		return
-	_labels.cover.text = "SEALED" if phase(state,"cover") == "sealed" else "OPEN"
-	_labels.gauge.text = "LOW PRESSURE" if phase(state,"gauge") == "low" else "NORMAL PRESSURE"
-	_labels.heater.text = "HEAT IN" if phase(state,"heater") == "regulated" else "HEAT OFF"
-	_labels.observation.text = "GAS 1 · LIQUID 0" if phase(state,"observation") == "gas" else "OBSERVATION ICE"
-	_labels.plug.text = "SLOT CLEAR · GAS 1" if phase(state,"plug") == "gas" else "ICE PLUG"
-	_labels.seal.text = "DRY SEAL" if phase(state,"seal") == "gas" else "DAMP SEAL"
-	_labels.boiler.text = {"open":"GUARD OPEN","liquid":"ADD HEAT","gas":"VAPOR READY","spent":"UTILITY DRIVEN"}[phase(state,"boiler")]
-	_labels.condenser.text = {"empty":"CONDENSER","gas":"COOL EXHAUST","liquid":"+8°C · DROPLETS","drained":"DRAINED"}[phase(state,"condenser")]
-	_labels.tank.text = "2 LIQUID MEASURES" if phase(state,"tank") == "full" else "TANK EMPTY"
-	_return_line.default_color = Color("77b9cf") if phase(state,"tank") == "full" else Color("566a72")
-	_labels.exit.text = "LAB ACCESS SEAL"
-	var task := "Ask Professor Aster about sublimation"
-	if _lesson_seen(): task = "Seal the observation chamber"
-	if phase(state,"cover") == "sealed": task = "Set low pressure"
-	if phase(state,"gauge") == "low": task = "Enable regulated heat input"
-	if phase(state,"heater") == "regulated": task = "Use Vacuum at the observation port"
-	if phase(state,"observation") == "gas": task = "Clear the ice plug with Vacuum"
-	if phase(state,"plug") == "gas": task = "Spread and dry the damp utility seal"
-	if phase(state,"seal") == "gas": task = "Fit the dry seal and close the boiler guard"
-	match phase(state,"boiler"):
-		"liquid": task = "Boil utility water with Thermal"
-		"gas": task = "Drive the utility and route exhaust"
-		"spent": task = "Use Cryo at the utility condenser"
-	if phase(state,"condenser") == "liquid": task = "Drain the liquid droplets to the supply tank"
-	if phase(state,"tank") == "full": task = "Record the lab access seal at the exit"
-	var done := phase(state,"exit") == "released"
-	chunk.quests = [{"text":"Lab access seal recorded" if done else task,"state":"done" if done else "active"}]
-	chunk.tutorial = ""
-
-func present() -> void:
-	super.present()
-	if not _state.is_empty():
-		_visible_exposure.clear()
-		_apparatus(_state)
-
-func _process(_delta: float) -> void:
-	if not _can_write() or _labels.is_empty():
-		return
-	for id in PARTS.TARGET_PROCESSES:
-		var target: Node = targets.get(id)
-		var part: String = contract.targets[id].component.get_slice("/",0)
-		if not EXPOSURE_ART.has(part) or not is_instance_valid(target) or target.is_committed() or target.exposure() <= 0:
-			continue
-		var fraction: float = target.exposure()/target.definition().required_exposure
-		var stage := 1 if fraction >= .55 else 0
-		if _visible_exposure.get(part,-1) != stage:
-			_visible_exposure[part] = stage
-			_art(part,EXPOSURE_ART[part][stage])
-			if id in [PARTS.OBSERVATION,PARTS.PLUG]:
-				_labels[part].text = "GAS RISING · LIQUID 0"
-			elif id == PARTS.SEAL:
-				_labels.seal.text = "SURFACE EVAPORATION"
+func _view(source: Variant = null) -> Dictionary:
+	var state: Dictionary = _state if source == null else source
+	return {"boards":int(state.get("boards", 0)), "speaker":"talking" if source == null and _talk > 0 else "idle"}
 
 func sync_world_permissions() -> void:
 	if world.active_chunk() == chunk:
 		refresh_binding()
-		if active() and not _state.is_empty():
-			return
-	var raw: Variant = store.world_record().get("attempts",{}).get(REGION,{}).get("attempt",{}).get("state",{}).get(STATE_KEY)
-	var state: Dictionary = raw if _supported_state(raw) else default_state()
-	for assembly in assemblies.values():
-		assembly.present(state.components,state.items)
-	_apparatus(state)
+		if active() and not _state.is_empty(): return
+	# Seen from elsewhere: a finished level has its doorway clear; any other shows its saved state or the start.
+	if not is_instance_valid(works): return
+	var view: Dictionary
+	if store.is_level_complete(ZONE, 1): view = _view(solved_state())
+	else:
+		var saved: Variant = store.world_record().get("attempts", {}).get(REGION, {}).get("attempt", {}).get("state", {}).get(STATE_KEY, {})
+		view = _view(saved if saved is Dictionary and _supported_state(saved) else default_state())
+	view.instant = true
+	works.present(view)
+	_place_aster()
 
-func _checkpoint_allowed(id: String) -> bool:
-	return active() and not _state.is_empty() and id in snapshot().checkpoint_progress.unlock_sequence
+## The Zone 3 professor figure: hidden here until the doorway is clear (Aster is only a voice on the speaker), then
+## standing in the airlock's open doorway.
+func _place_aster() -> void:
+	var cast: Variant = world.get("professors")
+	if not cast is Array or cast.size() < 3 or not is_instance_valid(cast[2]): return
+	if world.get("active_subregion_id") != REGION: return
+	var out: bool = store.is_level_complete(ZONE, 1) or (not _state.is_empty() and _state.solved)
+	cast[2].visible = out
+	if out:
+		cast[2].global_position = LAYOUT.PLACES.aster
+		cast[2].elevation = float(world.raised_surface(LAYOUT.PLACES.aster).get("height", 120))
 
-func world_checkpoints() -> Array:
-	var result := []
-	for id in CHECKPOINTS:
-		result.append({"id":id,"name":id,"position":world.checkpoint_anchor(REGION,id),
-			"attuned":_checkpoint_allowed(id),"allowed":_checkpoint_allowed.bind(id)})
-	return result
+func present() -> void:
+	if _state.is_empty(): return
+	super.present()
+	if is_instance_valid(works):
+		works.still = _reduced()
+		works.present(_view())
+	_place_aster()
+	chunk.quests = [
+		{"text":"Ask Professor Aster", "state":"done" if _lesson_seen() else "active"},
+		{"text":"Look into the ice", "state":"done" if _state.opened else "active"},
+		{"text":"Melt all the ice (%d of %d)" % [_state.boards, BOARDS], "state":"done" if _state.solved else "active"},
+	]
+	chunk.tutorial = THOUGHTS[_stage()]
 
-func world_travel_checkpoint(id: String) -> bool:
-	return _checkpoint_allowed(id) and world.activate(REGION,world.checkpoint_anchor(REGION,id))
+func _think(line: String) -> void:
+	world.input_adapter.feedback = line
+	# PX-19: right and wrong tries sound and look different (puzzle_feedback.gd).
+	if world.get("puzzle_feedback"): world.puzzle_feedback.said(line)
+	_said = line
+	_note = NOTE_SECONDS
+
+func _say_once(key: String, line: String) -> void:
+	if _said_once.get(key, false): return
+	_said_once[key] = true
+	_think(line)
+
+func _process(delta: float) -> void:
+	if _note > 0:
+		_note -= delta
+		if is_instance_valid(world) and world.input_adapter.feedback.is_empty() and _note > 0: world.input_adapter.feedback = _said
+		if _note <= 0 and is_instance_valid(world): world.input_adapter.feedback = ""
+	_talk = maxf(0.0, _talk - delta)
+	if _fall_recovery:
+		_retry = maxf(0, _retry - delta)
+		if _retry == 0: _save_death()
+		return
+	if not _can_write(): return
+	if store.data.active_run.state.get(RECORD) != VERSION and not _commit(_state): return
+	if _migrated:
+		_migrated = false
+		if world.player.position.distance_to(world.checkpoint_anchor(REGION, "C0")) > 48: world.activate(REGION, world.checkpoint_anchor(REGION, "C0"))
+	if _state.death_pending:
+		var next := _state.duplicate(true)
+		next.death_pending = false
+		var events := []
+		var checkpoint: String = snapshot().checkpoint_progress.latest_unlocked_checkpoint_id
+		if checkpoint != "C0" and world.safe_ground.is_equal_approx(world.checkpoint_anchor(subregion_id, checkpoint)):
+			events = _events([{"id":"safe_return", "event":str(next.deaths), "members":[]}], "respawn")
+		if not _commit(next, [], events): return
+	_retry = maxf(0, _retry - delta)
+	_watch_device(delta)
+	_tick(delta)
+	auto_finish(_state.solved, delta)
+	present()
+
+## Aster's lesson is offered once, the first time the explorer reaches the speaker or the door.
+func _tick(_delta: float) -> void:
+	if _said_attempt != _attempt:
+		_said_attempt = _attempt
+		_said_once = {}
+	if _state.solved: return
+	var here: Vector2 = world.player.position
+	if not _lesson_seen() and minf(here.distance_to(LAYOUT.STANDS.speaker), here.distance_to(LAYOUT.STANDS.door)) < 60:
+		world.input_adapter.offer_intro(TOPIC, MILESTONE)
+	if here.distance_to(LAYOUT.STANDS.door) < 90: _say_once("pip", PIP_SEEN)
+
+## The beam's ray from where the explorer stands: how far from it the place lies, or INF if it is behind or too far.
+func _off_beam(at: Vector2, reach: float) -> float:
+	var emitter: Node = world.input_adapter.emitter
+	var here: Vector2 = world.player.position
+	if here.distance_to(at) > reach: return INF
+	var end: Vector2 = here + emitter.facing.normalized() * reach
+	var closest := Geometry2D.get_closest_point_to_segment(at, here, end)
+	return closest.distance_to(at)
+
+## Thermal and Cryo on the block from outside: nothing changes, and Aster says why, once for each press.
+func _watch_device(_delta: float) -> void:
+	var emitter: Node = world.input_adapter.emitter
+	if not is_instance_valid(emitter) or not emitter.held or not emitter.available():
+		_device_said = ""
+		return
+	if _state.solved or not _facing_ice(): return
+	var line: String = {"thermal":TOO_MUCH, "cryo":ICE_COLD}.get(store.selected_device_mode(), "")
+	if line.is_empty() or line == _device_said: return
+	_device_said = line
+	_think(line)
+
+# ---------------------------------------------------------------- falls and checkpoints
 
 func recover_world_fall() -> bool:
-	return world.recover_world_checkpoint(world.access)
+	if not active() or _state.is_empty(): return world.recover_world_checkpoint(world.access)
+	world.input_adapter.stop_all("airlock_fall", true)
+	world.dead = true
+	_fall_recovery = true
+	_death_saved = false
+	_retry = 0
+	_save_death()
+	return true
+
+func _save_death() -> void:
+	if not _death_saved:
+		var next := _state.duplicate(true)
+		next.deaths += 1
+		next.death_pending = true
+		_death_saved = _commit(next)
+		if not _death_saved:
+			_retry = 1
+			return
+	_fall_recovery = false
+	if not world.recover_world_checkpoint(world.access):
+		_fall_recovery = true
+		world.dead = true
+		_retry = 1
+
+func world_checkpoints() -> Array:
+	var result: Array = []
+	if _state.is_empty(): return result
+	for id in CHECKPOINTS:
+		result.append({"id":id, "name":id, "position":world.checkpoint_anchor(REGION, id), "attuned":_travel_allowed(id),
+			"allowed":Callable(self, "_travel_allowed").bind(id)})
+	return result
+
+func _travel_allowed(id: String) -> bool:
+	return active() and not _state.is_empty() and not world.player.carrying and id in snapshot().checkpoint_progress.unlock_sequence
+
+func world_travel_checkpoint(id: String) -> bool:
+	return _travel_allowed(id) and world.activate(REGION, world.checkpoint_anchor(REGION, id))
 
 func _exit_tree() -> void:
-	for record in _disabled_reserves:
-		record.layer = record.original_layer
-		if is_instance_valid(record.body): record.body.collision_layer = record.layer
-	for prop in _hidden_reserves:
-		if is_instance_valid(prop): prop.show()
-	for marker in _markers.values():
+	for record in _reservation_footprints:
+		record.layer = record.get("original_layer", 8)
+		if is_instance_valid(record.get("body")): record.body.collision_layer = record.layer
+	for art in _reservation_art:
+		if is_instance_valid(art): art.show()
+	for marker in markers.values():
 		if is_instance_valid(marker): marker.queue_free()
+	var cast: Variant = world.get("professors") if is_instance_valid(world) else null
+	if cast is Array and cast.size() >= 3 and is_instance_valid(cast[2]): cast[2].visible = true
+	if is_instance_valid(board): board.queue_free()
 	super._exit_tree()
+
+func warm_points() -> Array: return []

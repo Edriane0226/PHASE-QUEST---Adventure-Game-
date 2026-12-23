@@ -1,46 +1,62 @@
 extends Control
 ## Disposable visual simulation: no PlayerSave, world, live target or commit API.
+## PX-08 rework: "melting" shows the three lumps of race ice melting nearest the wheel first; "balance" (kept as the
+## topic's name) shows the sluice hinges thawing and the gate rising.
 signal narrated(text: String)
-const EXPOSURE=preload("res://Scripts/World/phase_device_exposure.gd")
+const SHEET=preload("res://Scripts/World/Art/prop_sheet.gd")
 var topic:="melting"
 var playing:=true
 var elapsed:=0.0
-var simulation=EXPOSURE.new()
 var textures: Dictionary={}
+var sheets: Dictionary={}
 var _caption:=""
 func _ready() -> void:
 	custom_minimum_size=Vector2(0,220);mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var catalog: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/zones/zone_1/world_v1/kit_catalog.json"))
 	for entry in catalog.entries:
-		if entry.id.begins_with("gear_") or entry.id.begins_with("bell_") or entry.id.begins_with("load_gauge_"):textures[entry.id]=load(entry.path)
+		if entry.id.begins_with("bell_"):textures[entry.id]=load(entry.path)
+	for id in ["race_ice","sluice"]:sheets[id]=SHEET.read("res://assets/pixel_v1/world/mill_"+id)
+	sheets.wheel=SHEET.read("res://assets/pixel_v1/zone_1/canal_wheel")
 	replay()
 func replay() -> void:
-	elapsed=0;playing=true;simulation.configure({"id":"mill_guide_only","zone":"melting_and_freezing","level":2,"material":"water","process":"melting","allowed_modes":["thermal"],"required_exposure":4.0,"max_range":100.0,"required_flags":[]});queue_redraw()
+	elapsed=0;playing=true;queue_redraw()
 func toggle_playback() -> void:playing=not playing
 func _process(delta: float) -> void:
 	if not playing:return
 	elapsed+=delta
 	if elapsed>=12:replay()
-	if topic=="melting" and elapsed>=2 and simulation.outcome().is_empty():
-		simulation.advance(minf(delta,elapsed-2),"thermal",{"version":1,"unlocked_modes":{"thermal":true},"learned_capabilities":{"melting":true},"selected_mode":"thermal"},{"material":"water","state":"solid","amount":1.0,"phase_region":"melting","heat_flow":"in"},{})
 	var caption:=""
-	if topic=="resonance":caption="Ring LOW → MIDDLE → HIGH. Vibration fractures the bridge ice; no melting evidence."
-	elif topic=="balance":caption="Heavy 3 + light 2 = load 5. Raise lift, lower return bridge, carry brake pin. No phase change."
-	else:caption="Select Thermal; aim; hold Fire for four valid seconds. Ice becomes liquid water; metal stays solid. Match its tray."
+	if topic=="resonance":caption="Ring low, then middle, then high. The shaking cracks the bridge ice. The pieces are still ice: nothing melted."
+	elif topic=="balance":caption="Thermal on each hinge: the ice melts, the iron stays solid. Then turn the crank."
+	else:caption="Thermal melts the race ice. Melt the lump nearest the wheel first, so the water can drain."
 	if caption!=_caption:_caption=caption;narrated.emit(caption)
 	queue_redraw()
 func _texture(id: String,at: Vector2,extent:=Vector2(130,130)) -> void:
 	if not textures.has(id):return
 	draw_texture_rect(textures[id],Rect2(at,extent),false)
+## One still frame of a sheet state, its pivot at foot, drawn at scale.
+func _sheet(id: String,state: String,foot: Vector2,scale:=1.0) -> void:
+	var sheet: RefCounted=sheets.get(id)
+	if sheet==null:return
+	var pose: Dictionary=sheet.pose(state)
+	if pose.is_empty():return
+	var frame: int=pose.frames[int(elapsed*4)%pose.frames.size()]
+	draw_texture_rect_region(sheet.texture,Rect2(foot-sheet.pivot*scale,sheet.cell*scale),sheet.rects[frame])
 func _draw() -> void:
 	draw_style_box(_panel(),Rect2(Vector2.ZERO,size))
 	if topic=="resonance":
 		for i in range(3):_texture(["bell_low","bell_mid","bell_high"][i]+("_played" if elapsed>i+1 else "_idle"),Vector2(size.x*(.1+i*.28),25),Vector2(110,150))
-	elif topic=="balance":_texture("load_gauge_%d"%mini(5,int(elapsed)),Vector2(size.x*.5-80,12),Vector2(160,185))
+	elif topic=="balance":
+		var state:="frozen" if elapsed<3 else ("thawed_a" if elapsed<5 else ("thawed" if elapsed<7 else "raised"))
+		_sheet("sluice",state,Vector2(size.x*.5,size.y*.8),1.5)
 	else:
-		var frame:=3 if not simulation.outcome().is_empty() else mini(2,int(simulation.exposure()))
-		_texture("gear_thaw_%d"%frame,Vector2(size.x*.15,10),Vector2(150,170))
-		_texture("gear_tray_occupied" if elapsed>=8 else "gear_tray_empty",Vector2(size.x*.6,40),Vector2(125,145))
-		draw_line(Vector2(size.x*.48,95),Vector2(size.x*.56,95),Color("b26d32"),4)
+		# The wheel on the left; lump 1 beside it melts first, then 2, then 3.
+		var water:=Rect2(10,size.y*.35,size.x-20,size.y*.5)
+		draw_rect(water,Color("2f8fa6"))
+		_sheet("wheel","turn" if elapsed>=9.5 else "stopped",Vector2(size.x*.1,size.y*.75),.8)
+		for i in 3:
+			var start:=1.0+i*3.0;var t:=elapsed-start
+			var state:="frozen" if t<0 else ("melting_early" if t<1 else ("melting_late" if t<2 else "clear"))
+			_sheet("race_ice",state,Vector2(size.x*(.32+i*.24),water.get_center().y),.5)
 func _panel() -> StyleBoxFlat:
 	var style:=StyleBoxFlat.new();style.bg_color=Color("e5e8dc");style.set_corner_radius_all(8);return style

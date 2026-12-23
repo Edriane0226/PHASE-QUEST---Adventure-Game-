@@ -1,0 +1,22 @@
+{
+  "group": "mill_drawbridge",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [256, 224],
+  "pivot": [128, 120],
+  "footprint": [-120, 2, 240, 70],
+  "clips": {
+    "idle_raised": {
+      "loop": true
+    },
+    "to_lowered_from_raised": {
+      "loop": false,
+      "reverse": true
+    },
+    "idle_lowered": {
+      "loop": true
+    }
+  },
+  "flat": true,
+  "flat_reason": "A swing bridge over the race: anchored on the deck north edge so the explorer on it draws in front."
+}

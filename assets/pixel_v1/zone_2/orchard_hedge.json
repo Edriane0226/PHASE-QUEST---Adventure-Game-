@@ -1,0 +1,33 @@
+{ "frames": [
+   {
+    "filename": "orchard_hedge 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 80, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 56 },
+    "sourceSize": { "w": 80, "h": 56 },
+    "duration": 1000
+   },
+   {
+    "filename": "orchard_hedge 1.aseprite",
+    "frame": { "x": 80, "y": 0, "w": 80, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 56 },
+    "sourceSize": { "w": 80, "h": 56 },
+    "duration": 1000
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "orchard_hedge.png",
+  "format": "I8",
+  "size": { "w": 160, "h": 56 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_a", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_b", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

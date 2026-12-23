@@ -1,0 +1,19 @@
+{
+  "group": "canal",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-35, -17, 70, 34],
+  "chain": true,
+  "order": ["blocked", "liquid", "isolated", "frozen"],
+  "clips": {
+    "idle_blocked": {"loop": true},
+    "to_liquid_from_blocked": {"loop": false, "next": "idle_liquid"},
+    "idle_liquid": {"loop": true},
+    "to_isolated_from_liquid": {"loop": false, "next": "idle_isolated"},
+    "idle_isolated": {"loop": true},
+    "to_frozen_from_isolated": {"loop": false, "next": "idle_frozen"},
+    "idle_frozen": {"loop": true}
+  }
+}

@@ -1,0 +1,238 @@
+{ "frames": [
+   {
+    "filename": "clothes_line 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 1000
+   },
+   {
+    "filename": "clothes_line 1.aseprite",
+    "frame": { "x": 80, "y": 0, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "clothes_line 2.aseprite",
+    "frame": { "x": 160, "y": 0, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "clothes_line 3.aseprite",
+    "frame": { "x": 240, "y": 0, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "clothes_line 4.aseprite",
+    "frame": { "x": 320, "y": 0, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "clothes_line 5.aseprite",
+    "frame": { "x": 400, "y": 0, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 1000
+   },
+   {
+    "filename": "clothes_line 6.aseprite",
+    "frame": { "x": 480, "y": 0, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 1000
+   },
+   {
+    "filename": "clothes_line 7.aseprite",
+    "frame": { "x": 560, "y": 0, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 1000
+   },
+   {
+    "filename": "clothes_line 8.aseprite",
+    "frame": { "x": 0, "y": 72, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 200
+   },
+   {
+    "filename": "clothes_line 9.aseprite",
+    "frame": { "x": 80, "y": 72, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 200
+   },
+   {
+    "filename": "clothes_line 10.aseprite",
+    "frame": { "x": 160, "y": 72, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 200
+   },
+   {
+    "filename": "clothes_line 11.aseprite",
+    "frame": { "x": 240, "y": 72, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 200
+   },
+   {
+    "filename": "clothes_line 12.aseprite",
+    "frame": { "x": 320, "y": 72, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "clothes_line 13.aseprite",
+    "frame": { "x": 400, "y": 72, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "clothes_line 14.aseprite",
+    "frame": { "x": 480, "y": 72, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "clothes_line 15.aseprite",
+    "frame": { "x": 560, "y": 72, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "clothes_line 16.aseprite",
+    "frame": { "x": 0, "y": 144, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "clothes_line 17.aseprite",
+    "frame": { "x": 80, "y": 144, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "clothes_line 18.aseprite",
+    "frame": { "x": 160, "y": 144, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "clothes_line 19.aseprite",
+    "frame": { "x": 240, "y": 144, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 160
+   },
+   {
+    "filename": "clothes_line 20.aseprite",
+    "frame": { "x": 320, "y": 144, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 140
+   },
+   {
+    "filename": "clothes_line 21.aseprite",
+    "frame": { "x": 400, "y": 144, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 140
+   },
+   {
+    "filename": "clothes_line 22.aseprite",
+    "frame": { "x": 480, "y": 144, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 140
+   },
+   {
+    "filename": "clothes_line 23.aseprite",
+    "frame": { "x": 560, "y": 144, "w": 80, "h": 72 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 72 },
+    "sourceSize": { "w": 80, "h": 72 },
+    "duration": 140
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "clothes_line.png",
+  "format": "I8",
+  "size": { "w": 640, "h": 216 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_empty", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_wet", "from": 1, "to": 4, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_damp", "from": 5, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_dry", "from": 6, "to": 6, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_frost", "from": 7, "to": 7, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_empty_wind", "from": 8, "to": 11, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_wet_wind", "from": 12, "to": 15, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_damp_wind", "from": 16, "to": 19, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_dry_wind", "from": 20, "to": 23, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

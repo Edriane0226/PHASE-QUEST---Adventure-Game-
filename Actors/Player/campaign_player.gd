@@ -8,68 +8,18 @@ signal landed(origin: Vector2, destination: Vector2)
 @export var jump_height := 48.0
 @export var carry_speed_multiplier := 0.70
 @export var facing_hysteresis_degrees := 8.0
-@export var walk_cycle_distance := 32.0
-@export var run_cycle_distance := 48.0
-# Palm centers measured in the unchanged 192px carry frames. Each row follows
-# the four authored poses, so the carried object moves with the hands.
-const CARRY_HANDS := {
-	"carry_idle": {
-		"east": [Vector2(113,117),Vector2(112,118),Vector2(111,117),Vector2(110,117)],
-		"south_east": [Vector2(111,116),Vector2(111,116),Vector2(110,117),Vector2(109,116)],
-		"south": [Vector2(97,118),Vector2(97,119),Vector2(97,118),Vector2(97,117)],
-		"south_west": [Vector2(80,116),Vector2(80,116),Vector2(81,117),Vector2(82,116)],
-		"west": [Vector2(78,117),Vector2(79,118),Vector2(80,117),Vector2(81,117)],
-		"north_west": [Vector2(70,114),Vector2(68,113),Vector2(69,113),Vector2(69,113)],
-		"north": [Vector2(110,116),Vector2(109,115),Vector2(108,115),Vector2(109,116)],
-		"north_east": [Vector2(121,114),Vector2(123,113),Vector2(122,113),Vector2(122,113)],
-	},
-	"carry_walk": {
-		"east": [Vector2(114,106),Vector2(116,102),Vector2(112,106),Vector2(117,101)],
-		"south_east": [Vector2(105,111),Vector2(105,108),Vector2(104,112),Vector2(105,108)],
-		"south": [Vector2(96,104),Vector2(94,105),Vector2(95,104),Vector2(95,104)],
-		"south_west": [Vector2(89,106),Vector2(90,105),Vector2(89,109),Vector2(89,105)],
-		"west": [Vector2(77,107),Vector2(76,102),Vector2(77,108),Vector2(77,103)],
-		"north_west": [Vector2(70,114),Vector2(68,113),Vector2(69,114),Vector2(69,113)],
-		"north": [Vector2(96,103),Vector2(96,102),Vector2(96,103),Vector2(96,102)],
-		"north_east": [Vector2(121,114),Vector2(123,113),Vector2(122,114),Vector2(122,113)],
-	},
-}
-const PLACE_HANDS := {
-	"east": [Vector2(104,111),Vector2(103,129),Vector2(109,151),Vector2(104,111)],
-	"south_east": [Vector2(97,112),Vector2(99,128),Vector2(105,150),Vector2(97,112)],
-	"south": [Vector2(95,110),Vector2(98,125),Vector2(101,151),Vector2(95,110)],
-	"south_west": [Vector2(94,112),Vector2(92,128),Vector2(86,150),Vector2(94,112)],
-	"west": [Vector2(87,111),Vector2(88,129),Vector2(82,151),Vector2(87,111)],
-	"north_west": [Vector2(76,105),Vector2(76,126),Vector2(69,148),Vector2(76,105)],
-	"north": [Vector2(96,107),Vector2(115,127),Vector2(120,148),Vector2(96,107)],
-	"north_east": [Vector2(115,105),Vector2(115,126),Vector2(122,148),Vector2(115,105)],
-}
-const PLACE_FOOT_OFFSETS := {
-	"east": [0,12,14,-2], "south_east": [0,9,14,-4],
-	"south": [0,3,9,-1], "south_west": [0,-9,-14,4],
-	"west": [0,-12,-14,2], "north_west": [0,-12,-15,-1],
-	"north": [0,9,10,0], "north_east": [0,12,15,1],
-}
-const OPERATE_HANDS := {
-	"east": [Vector2(114,104),Vector2(117,100),Vector2(117,103),Vector2(117,104)],
-	"south_east": [Vector2(107,105),Vector2(116,100),Vector2(110,103),Vector2(112,103)],
-	"south": [Vector2(97,108),Vector2(99,100),Vector2(98,109),Vector2(101,107)],
-	"south_west": [Vector2(84,105),Vector2(75,100),Vector2(81,103),Vector2(79,103)],
-	"west": [Vector2(77,104),Vector2(74,100),Vector2(74,103),Vector2(74,104)],
-	"north_west": [Vector2(69,104),Vector2(72,98),Vector2(72,100),Vector2(66,99)],
-	"north": [Vector2(96,106),Vector2(113,98),Vector2(119,100),Vector2(96,101)],
-	"north_east": [Vector2(122,104),Vector2(119,98),Vector2(119,100),Vector2(124,99)],
-}
-const INTERACTION_FOOT_OFFSETS := {
-	"touch": {
-		"east":[0,16,18,1], "south_east":[0,15,18,1], "south":[0,8,5,0], "south_west":[0,-15,-18,-1],
-		"west":[0,-16,-18,-1], "north_west":[0,-14,-15,3], "north":[0,10,11,0], "north_east":[0,14,15,-3],
-	},
-	"operate": {
-		"east":[0,4,6,-2], "south_east":[0,2,5,-1], "south":[0,-2,-2,-4], "south_west":[0,-2,-5,1],
-		"west":[0,-4,-6,2], "north_west":[0,-3,-8,-1], "north":[0,2,1,2], "north_east":[0,3,8,1],
-	},
-}
+# PX-11: one walk or run cycle of the pixel explorer, in world units. A planted foot moves back 4 px (walk) or
+# 6 px (run) a frame over 6 frames, so with the gait clock below the feet do not slide.
+@export var walk_cycle_distance := 24.0
+@export var run_cycle_distance := 36.0
+# Hand and muzzle places per frame, measured by the explorer sheet's builder.
+const SOCKETS = preload("res://Actors/Player/explorer_sockets.gd")
+const CARRIED_PIXEL = preload("res://Scripts/World/Art/carried_pixel.gd")
+# Largest size of a carried thing and of the warming tool, in world units (unchanged from the old explorer).
+# PX-21 (play test 2): things without a pixel sheet were shrunk to 14x7, smaller than the head; held overhead in
+# both hands they may now span the raised arms.
+const CARRY_FIT := Vector2(28,18)
+const WARMING_FIT := Vector2(8.8,7)
 var _gait_phase := 0.0
 var _gait_action := ""
 var locomotion := "idle"
@@ -118,6 +68,8 @@ var _warming_grip := Vector2.ZERO
 
 
 func _ready() -> void:
+	# Seen from above there is no floor or ceiling. The default mode nearly stops at a slanted wall.
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	_visual_home = animated_sprite.position
 	_visual_scale = animated_sprite.scale
 	_saved_visual_scale = _visual_scale
@@ -319,7 +271,7 @@ func _physics_process(delta: float) -> void:
 		)
 		if context_progress >= 0:
 			_play_timed("operate",context_progress,1.0)
-		else:
+		elif not device_rig.drive_body(locomotion != "idle",travelled):
 			_play(visual_action)
 			_advance_grounded_gait(visual_action,travelled)
 		animated_sprite.position = _visual_home
@@ -368,7 +320,7 @@ func _sync_ground_support() -> void:
 
 
 func _advance_grounded_gait(action: String, travelled: float) -> void:
-	if action not in ["walk","run","carry_walk"]:
+	if action not in ["walk","run","carry_walk","aim_walk","fire_walk"]:
 		_gait_action = ""
 		return
 	if _gait_action.is_empty(): _gait_phase = 0.0
@@ -393,6 +345,11 @@ func _play(action: String) -> void:
 	_normalize_pose()
 
 
+## The clip for standing or moving now: the device's body clip while it is out (aim, fire, holster), else locomotion.
+func play_locomotion() -> void:
+	if not device_rig.drive_body(locomotion in ["walk","run"],0.0): _play(locomotion)
+
+
 func _play_timed(action: String, elapsed: float, duration: float) -> void:
 	# Fit the complete authored pose sequence to the existing physics/action clock.
 	_play(action)
@@ -413,34 +370,13 @@ func _play_timed(action: String, elapsed: float, duration: float) -> void:
 
 
 func _normalize_pose() -> void:
-	var breathing: AnimationPlayer = $IdleBreathing
-	if str(animated_sprite.animation).begins_with("idle_"):
-		if breathing.current_animation != "breathe": breathing.play("breathe")
-	else:
-		breathing.stop()
-		animated_sprite.material.set_shader_parameter("breath",0.0)
-	# Direct play() calls (pause, defeat, restore) also reset mirrored side art.
+	# PX-11: the pixel sheet stands every frame on the same feet at scale 1, with breathing drawn in idle, so a
+	# pose needs no offset, scale or shader correction. Direct play() calls (pause, defeat, restore) reset mirroring.
 	animated_sprite.flip_h = false
-	# Keep the planted boots registered while the torso leans to set down.
-	animated_sprite.offset = Vector2(PLACE_FOOT_OFFSETS[_facing][clampi(animated_sprite.frame,0,3)],0) if str(animated_sprite.animation)=="place_"+_facing else Vector2.ZERO
-	for action: String in INTERACTION_FOOT_OFFSETS:
-		if str(animated_sprite.animation)==action+"_"+_facing:
-			animated_sprite.offset.x = INTERACTION_FOOT_OFFSETS[action][_facing][clampi(animated_sprite.frame,0,3)]
-			break
+	animated_sprite.offset = Vector2.ZERO
 	var lift := animated_sprite.position-_visual_home
-	var texture := animated_sprite.sprite_frames.get_frame_texture(animated_sprite.animation,animated_sprite.frame)
-	if texture.get_meta("preview_registered",false):
-		animated_sprite.offset = Vector2.ZERO
-	if str(animated_sprite.animation).begins_with("walk_") or str(animated_sprite.animation).begins_with("idle_"):
-		animated_sprite.flip_h = bool(texture.get_meta("mirror_walk",animated_sprite.flip_h))
-	var factor := float(texture.get_meta("pose_scale",1.0))
-	_visual_scale = _saved_visual_scale*factor
-	_visual_home = _saved_visual_home*factor
-	var anchor: Vector2 = texture.get_meta("ground_anchor",Vector2(256,480))
-	_visual_home += (Vector2(256,480)-anchor)*_visual_scale
-	if texture.has_meta("pose_home"):
-		_visual_home = texture.get_meta("pose_home")
-		if animated_sprite.flip_h and _facing not in ["north","south"]: _visual_home.x = -_visual_home.x
+	_visual_scale = _saved_visual_scale
+	_visual_home = _saved_visual_home
 	animated_sprite.scale = _visual_scale
 	animated_sprite.position = _visual_home+lift
 	if is_node_ready() and carrying:
@@ -466,7 +402,10 @@ func _sync_carry_socket() -> void:
 		$CarriedModule.position = to_local(grip)-_held_grip_offset(_place_item)
 	# Diagonal rear poses expose their forward hand at the silhouette edge;
 	# draw the object over that hand instead of hiding it behind the whole body.
-	$CarriedModule.z_index = -1 if _facing == "north" else 1
+	# Things held overhead are above the hat in every view.
+	var overhead := false
+	for visual: Sprite2D in $CarriedModule.get_children(): overhead = overhead or visual.has_meta("carry_grip")
+	$CarriedModule.z_index = -1 if _facing == "north" and not overhead else 1
 	var tool: Sprite2D = $WarmingTool
 	tool.position = _operate_hand_position()-_warming_grip*tool.scale
 	$WarmingTool.z_index = $CarriedModule.z_index
@@ -491,17 +430,13 @@ func sync_operation(progress: float, target := Vector2.ZERO) -> void:
 
 
 func _operate_hand_position() -> Vector2:
-	var poses: Array = OPERATE_HANDS[_facing]
-	var palm: Vector2 = poses[clampi(animated_sprite.frame,0,3)]
-	var texture := animated_sprite.sprite_frames.get_frame_texture(animated_sprite.animation,animated_sprite.frame)
-	palm = texture.get_meta("hand_anchor",palm)
-	return animated_sprite.transform*(palm-Vector2(96,96)+animated_sprite.offset)
+	return _hand_socket("operate_"+_facing)
 
 
 func _fit_warming_tool() -> void:
 	var tool: Sprite2D = $WarmingTool
 	var size := Vector2(tool.texture.get_image().get_used_rect().size)*tool.scale.abs()
-	var maximum := Vector2(30,24)*animated_sprite.scale.abs()
+	var maximum := WARMING_FIT
 	tool.scale *= minf(1.0,minf(maximum.x/maxf(size.x,0.001),maximum.y/maxf(size.y,0.001)))
 	_warming_grip = _sprite_grip(tool)
 
@@ -538,25 +473,21 @@ func perform_place(commit: Callable, destination: Vector2, duration := 0.72) -> 
 
 
 func _carry_hand_position() -> Vector2:
-	# Authored palm positions in the reworked 192px frames, in compass order.
-	var palms := [Vector2(126,110),Vector2(120,114),Vector2(106,115),Vector2(72,114),Vector2(66,110),Vector2(76,108),Vector2(96,108),Vector2(116,108)]
-	var palm: Vector2 = palms[DIRECTIONS.find(_facing)]
-	if str(animated_sprite.animation) == "place_"+_facing:
-		palm = PLACE_HANDS[_facing][clampi(animated_sprite.frame,0,3)]
-	for action: String in CARRY_HANDS:
-		if str(animated_sprite.animation) == action+"_"+_facing:
-			var poses: Array = CARRY_HANDS[action][_facing]
-			palm = poses[clampi(animated_sprite.frame,0,poses.size()-1)]
-			break
-	if action_name == "lift" and action_elapsed >= 0:
-		var rise := smoothstep(0.35,0.85,action_elapsed/action_duration)
-		palm.y = lerpf(154,palm.y,rise)
-	var texture := animated_sprite.sprite_frames.get_frame_texture(animated_sprite.animation,animated_sprite.frame)
-	palm = texture.get_meta("hand_anchor",palm)
-	return animated_sprite.transform*(palm-Vector2(96,96)+animated_sprite.offset)
+	return _hand_socket("carry_idle_"+_facing)
+
+
+## The middle of the explorer's hands in the current frame, from the sheet's sockets. Clips without a hand socket
+## (idle, walking without a load) use the fallback clip's first frame.
+func _hand_socket(fallback: String) -> Vector2:
+	var point: Variant = SOCKETS.find(str(animated_sprite.animation),animated_sprite.frame,"hand")
+	if point == null: point = SOCKETS.find(fallback,0,"hand")
+	if point == null: return $CarrySockets.get_node(_facing).position
+	return SOCKETS.to_parent(animated_sprite,point)
 
 
 func _sprite_grip(visual: Sprite2D) -> Vector2:
+	# A thing drawn from its pixel sheet (carried_pixel.gd) holds its own grip.
+	if visual.has_meta("carry_grip"): return visual.get_meta("carry_grip")
 	var used := visual.texture.get_image().get_used_rect()
 	# AtlasTexture.get_image() omits the transparent margin that is present
 	# when the texture is drawn. Restore it before converting to sprite space.
@@ -569,8 +500,10 @@ func _sprite_grip(visual: Sprite2D) -> Vector2:
 func _fit_carried_objects() -> void:
 	# Ground props retain their authored size. Only the held instance is fitted
 	# to the space above the palms, leaving the explorer's face visible.
-	var maximum := Vector2(48,24)*animated_sprite.scale.abs()
+	var maximum := CARRY_FIT
 	for visual: Sprite2D in $CarriedModule.get_children():
+		# PX-11: a thing with a pixel sheet is held overhead at its world size, drawn from its "carry" clip.
+		if visual.has_meta("carry_grip") or CARRIED_PIXEL.cover(visual) != null: continue
 		var size := Vector2(visual.texture.get_image().get_used_rect().size)*visual.scale.abs()
 		var factor := minf(1.0,minf(maximum.x/maxf(size.x,0.001),maximum.y/maxf(size.y,0.001)))
 		visual.scale *= factor

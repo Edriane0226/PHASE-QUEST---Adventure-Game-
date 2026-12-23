@@ -1,0 +1,2 @@
+{"group": "frost_door", "class": "machine", "palette": "laboratory", "cell": [128, 128], "pivot": [64, 104], "footprint": [-24, -12, 48, 24],
+ "clips": {"idle_wall": {"loop": true}, "idle_frame": {"loop": true}, "idle_frame_lit": {"loop": true}}}

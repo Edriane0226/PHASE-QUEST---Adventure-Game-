@@ -1,0 +1,33 @@
+{
+  "group": "mill_crank",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    54
+  ],
+  "footprint": [
+    -6,
+    -3,
+    12,
+    6
+  ],
+  "clips": {
+    "idle_locked": {
+      "loop": true
+    },
+    "wrong": {
+      "loop": false
+    },
+    "use": {
+      "loop": false
+    },
+    "idle_turned": {
+      "loop": true
+    }
+  }
+}

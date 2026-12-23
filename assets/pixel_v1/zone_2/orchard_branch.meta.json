@@ -1,0 +1,24 @@
+{
+  "group": "orchard_branch",
+  "class": "prop",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -16,
+    -6,
+    32,
+    12
+  ],
+  "clips": {
+    "idle": {
+      "loop": true
+    }
+  }
+}

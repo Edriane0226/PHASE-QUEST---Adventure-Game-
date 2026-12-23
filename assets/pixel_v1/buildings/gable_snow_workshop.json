@@ -1,0 +1,86 @@
+{ "frames": [
+   {
+    "filename": "gable_snow_workshop 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 24, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 56 },
+    "sourceSize": { "w": 24, "h": 56 },
+    "duration": 100
+   },
+   {
+    "filename": "gable_snow_workshop 1.aseprite",
+    "frame": { "x": 24, "y": 0, "w": 24, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 56 },
+    "sourceSize": { "w": 24, "h": 56 },
+    "duration": 100
+   },
+   {
+    "filename": "gable_snow_workshop 2.aseprite",
+    "frame": { "x": 48, "y": 0, "w": 24, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 56 },
+    "sourceSize": { "w": 24, "h": 56 },
+    "duration": 100
+   },
+   {
+    "filename": "gable_snow_workshop 3.aseprite",
+    "frame": { "x": 72, "y": 0, "w": 24, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 56 },
+    "sourceSize": { "w": 24, "h": 56 },
+    "duration": 100
+   },
+   {
+    "filename": "gable_snow_workshop 4.aseprite",
+    "frame": { "x": 96, "y": 0, "w": 24, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 56 },
+    "sourceSize": { "w": 24, "h": 56 },
+    "duration": 100
+   },
+   {
+    "filename": "gable_snow_workshop 5.aseprite",
+    "frame": { "x": 120, "y": 0, "w": 24, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 56 },
+    "sourceSize": { "w": 24, "h": 56 },
+    "duration": 100
+   },
+   {
+    "filename": "gable_snow_workshop 6.aseprite",
+    "frame": { "x": 144, "y": 0, "w": 24, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 56 },
+    "sourceSize": { "w": 24, "h": 56 },
+    "duration": 100
+   },
+   {
+    "filename": "gable_snow_workshop 7.aseprite",
+    "frame": { "x": 168, "y": 0, "w": 24, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 56 },
+    "sourceSize": { "w": 24, "h": 56 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "gable_snow_workshop.png",
+  "format": "I8",
+  "size": { "w": 192, "h": 56 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "variant", "from": 0, "to": 7, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

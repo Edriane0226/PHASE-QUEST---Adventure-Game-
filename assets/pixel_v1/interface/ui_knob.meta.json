@@ -1,0 +1,13 @@
+{
+  "group": "ui_knob",
+  "class": "interface",
+  "palette": "master",
+  "cell": [22, 22],
+  "pivot": [11, 11],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_normal": {},
+    "idle_pressed": {}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "group": "rain_tower_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    140,
+    208
+  ],
+  "pivot": [
+    48,
+    168
+  ],
+  "footprint": [
+    -42,
+    -21,
+    84,
+    42
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

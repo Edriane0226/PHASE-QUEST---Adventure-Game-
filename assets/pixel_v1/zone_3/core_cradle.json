@@ -1,0 +1,80 @@
+{ "frames": [
+   {
+    "filename": "core_cradle 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 256, "h": 224 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 224 },
+    "sourceSize": { "w": 256, "h": 224 },
+    "duration": 1000
+   },
+   {
+    "filename": "core_cradle 1.aseprite",
+    "frame": { "x": 256, "y": 0, "w": 256, "h": 224 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 224 },
+    "sourceSize": { "w": 256, "h": 224 },
+    "duration": 140
+   },
+   {
+    "filename": "core_cradle 2.aseprite",
+    "frame": { "x": 512, "y": 0, "w": 256, "h": 224 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 224 },
+    "sourceSize": { "w": 256, "h": 224 },
+    "duration": 140
+   },
+   {
+    "filename": "core_cradle 3.aseprite",
+    "frame": { "x": 768, "y": 0, "w": 256, "h": 224 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 224 },
+    "sourceSize": { "w": 256, "h": 224 },
+    "duration": 140
+   },
+   {
+    "filename": "core_cradle 4.aseprite",
+    "frame": { "x": 1024, "y": 0, "w": 256, "h": 224 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 224 },
+    "sourceSize": { "w": 256, "h": 224 },
+    "duration": 140
+   },
+   {
+    "filename": "core_cradle 5.aseprite",
+    "frame": { "x": 1280, "y": 0, "w": 256, "h": 224 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 224 },
+    "sourceSize": { "w": 256, "h": 224 },
+    "duration": 1000
+   },
+   {
+    "filename": "core_cradle 6.aseprite",
+    "frame": { "x": 1536, "y": 0, "w": 256, "h": 224 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 224 },
+    "sourceSize": { "w": 256, "h": 224 },
+    "duration": 1000
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "core_cradle.png",
+  "format": "I8",
+  "size": { "w": 1792, "h": 224 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_empty", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_slosh", "from": 1, "to": 4, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_filled", "from": 5, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_locked", "from": 6, "to": 6, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

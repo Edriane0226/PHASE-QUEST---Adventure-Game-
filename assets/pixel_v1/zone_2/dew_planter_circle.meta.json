@@ -1,0 +1,41 @@
+{
+  "group": "dew_planter_circle",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -14,
+    -9,
+    28,
+    18
+  ],
+  "clips": {
+    "idle_dry": {
+      "loop": true
+    },
+    "wrong": {
+      "loop": false
+    },
+    "to_watered_from_dry": {
+      "loop": false,
+      "next": "idle_watered"
+    },
+    "idle_watered": {
+      "loop": true
+    },
+    "to_committed_from_watered": {
+      "loop": false,
+      "next": "idle_committed"
+    },
+    "idle_committed": {
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"group": "low_wall", "class": "machine", "palette": "gardens", "cell": [160, 96], "pivot": [80, 52], "footprint": [-64, -32, 128, 64],
+ "clips": {"idle_spill": {"loop": true}, "idle_dry": {"loop": true}}}

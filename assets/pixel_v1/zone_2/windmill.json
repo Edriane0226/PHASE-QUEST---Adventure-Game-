@@ -1,0 +1,124 @@
+{ "frames": [
+   {
+    "filename": "windmill 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "sourceSize": { "w": 112, "h": 176 },
+    "duration": 160
+   },
+   {
+    "filename": "windmill 1.aseprite",
+    "frame": { "x": 112, "y": 0, "w": 112, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "sourceSize": { "w": 112, "h": 176 },
+    "duration": 160
+   },
+   {
+    "filename": "windmill 2.aseprite",
+    "frame": { "x": 224, "y": 0, "w": 112, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "sourceSize": { "w": 112, "h": 176 },
+    "duration": 160
+   },
+   {
+    "filename": "windmill 3.aseprite",
+    "frame": { "x": 336, "y": 0, "w": 112, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "sourceSize": { "w": 112, "h": 176 },
+    "duration": 160
+   },
+   {
+    "filename": "windmill 4.aseprite",
+    "frame": { "x": 448, "y": 0, "w": 112, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "sourceSize": { "w": 112, "h": 176 },
+    "duration": 110
+   },
+   {
+    "filename": "windmill 5.aseprite",
+    "frame": { "x": 560, "y": 0, "w": 112, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "sourceSize": { "w": 112, "h": 176 },
+    "duration": 110
+   },
+   {
+    "filename": "windmill 6.aseprite",
+    "frame": { "x": 672, "y": 0, "w": 112, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "sourceSize": { "w": 112, "h": 176 },
+    "duration": 110
+   },
+   {
+    "filename": "windmill 7.aseprite",
+    "frame": { "x": 784, "y": 0, "w": 112, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "sourceSize": { "w": 112, "h": 176 },
+    "duration": 110
+   },
+   {
+    "filename": "windmill 8.aseprite",
+    "frame": { "x": 0, "y": 176, "w": 112, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "sourceSize": { "w": 112, "h": 176 },
+    "duration": 160
+   },
+   {
+    "filename": "windmill 9.aseprite",
+    "frame": { "x": 112, "y": 176, "w": 112, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "sourceSize": { "w": 112, "h": 176 },
+    "duration": 160
+   },
+   {
+    "filename": "windmill 10.aseprite",
+    "frame": { "x": 224, "y": 176, "w": 112, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "sourceSize": { "w": 112, "h": 176 },
+    "duration": 160
+   },
+   {
+    "filename": "windmill 11.aseprite",
+    "frame": { "x": 336, "y": 176, "w": 112, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 176 },
+    "sourceSize": { "w": 112, "h": 176 },
+    "duration": 160
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "windmill.png",
+  "format": "I8",
+  "size": { "w": 896, "h": 352 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_turning", "from": 0, "to": 3, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_slipping", "from": 4, "to": 7, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_driving", "from": 8, "to": 11, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

@@ -7,41 +7,93 @@
 			"character_id": "finn",
 			"name": "Finn",
 			"portraits": {
-				"concerned": "res://assets/characters/professors/r3_v1/portraits/finn/concerned.tres",
-				"explaining": "res://assets/characters/professors/r3_v1/portraits/finn/explaining.tres",
-				"happy": "res://assets/characters/professors/r3_v1/portraits/finn/happy.tres",
-				"neutral": "res://assets/characters/professors/r3_v1/portraits/finn/neutral.tres"
-			}
+				"neutral": "res://assets/pixel_v1/cast/portraits/finn_neutral.tres",
+				"explaining": "res://assets/pixel_v1/cast/portraits/finn_explaining.tres",
+				"happy": "res://assets/pixel_v1/cast/portraits/finn_happy.tres",
+				"concerned": "res://assets/pixel_v1/cast/portraits/finn_concerned.tres",
+				"worried": "res://assets/pixel_v1/cast/portraits/finn_concerned.tres"
+			},
+			"pixel": true
 		},
 		"professor_z1": {
 			"character_id": "professor_scaldwell",
 			"name": "Professor Scaldwell",
 			"portraits": {
-				"cold": "res://assets/characters/professors/r3_v1/portraits/professor_z1/cold.tres",
-				"explaining": "res://assets/characters/professors/r3_v1/portraits/professor_z1/explaining.tres",
-				"happy": "res://assets/characters/professors/r3_v1/portraits/professor_z1/happy.tres",
-				"neutral": "res://assets/characters/professors/r3_v1/portraits/professor_z1/neutral.tres"
-			}
+				"neutral": "res://assets/pixel_v1/cast/portraits/scaldwell_neutral.tres",
+				"explaining": "res://assets/pixel_v1/cast/portraits/scaldwell_explaining.tres",
+				"happy": "res://assets/pixel_v1/cast/portraits/scaldwell_happy.tres",
+				"cold": "res://assets/pixel_v1/cast/portraits/scaldwell_cold.tres"
+			},
+			"pixel": true
 		},
 		"professor_z2": {
 			"character_id": "professor_marisol_reed",
 			"name": "Professor Marisol Reed",
 			"portraits": {
-				"concerned": "res://assets/characters/professors/r3_v1/portraits/professor_z2/concerned.tres",
-				"explaining": "res://assets/characters/professors/r3_v1/portraits/professor_z2/explaining.tres",
-				"happy": "res://assets/characters/professors/r3_v1/portraits/professor_z2/happy.tres",
-				"neutral": "res://assets/characters/professors/r3_v1/portraits/professor_z2/neutral.tres"
-			}
+				"neutral": "res://assets/pixel_v1/cast/portraits/reed_neutral.tres",
+				"explaining": "res://assets/pixel_v1/cast/portraits/reed_explaining.tres",
+				"happy": "res://assets/pixel_v1/cast/portraits/reed_happy.tres",
+				"concerned": "res://assets/pixel_v1/cast/portraits/reed_concerned.tres",
+				"worried": "res://assets/pixel_v1/cast/portraits/reed_concerned.tres"
+			},
+			"pixel": true
 		},
 		"professor_z3": {
 			"character_id": "professor_ivo_aster",
 			"name": "Professor Ivo Aster",
 			"portraits": {
-				"concerned": "res://assets/characters/professors/r3_v1/portraits/professor_z3/concerned.tres",
-				"explaining": "res://assets/characters/professors/r3_v1/portraits/professor_z3/explaining.tres",
-				"happy": "res://assets/characters/professors/r3_v1/portraits/professor_z3/happy.tres",
-				"neutral": "res://assets/characters/professors/r3_v1/portraits/professor_z3/neutral.tres"
+				"neutral": "res://assets/pixel_v1/cast/portraits/aster_neutral.tres",
+				"explaining": "res://assets/pixel_v1/cast/portraits/aster_explaining.tres",
+				"happy": "res://assets/pixel_v1/cast/portraits/aster_happy.tres",
+				"concerned": "res://assets/pixel_v1/cast/portraits/aster_concerned.tres",
+				"worried": "res://assets/pixel_v1/cast/portraits/aster_concerned.tres"
+			},
+			"pixel": true
+		},
+		"pip": {
+			"character_id": "pip",
+			"name": "Pip",
+			"pixel": true,
+			"portraits": {
+				"neutral": "res://assets/characters/pip/portrait_neutral.tres",
+				"happy": "res://assets/characters/pip/portrait_happy.tres",
+				"worried": "res://assets/characters/pip/portrait_worried.tres",
+				"concerned": "res://assets/characters/pip/portrait_worried.tres",
+				"explaining": "res://assets/characters/pip/portrait_neutral.tres"
 			}
+		},
+		"miller": {
+			"character_id": "miller",
+			"name": "The miller",
+			"portraits": {
+				"neutral": "res://assets/pixel_v1/cast/portraits/miller_neutral.tres",
+				"explaining": "res://assets/pixel_v1/cast/portraits/miller_explaining.tres",
+				"happy": "res://assets/pixel_v1/cast/portraits/miller_happy.tres",
+				"cold": "res://assets/pixel_v1/cast/portraits/miller_cold.tres"
+			},
+			"pixel": true
+		},
+		"ferryman": {
+			"character_id": "ferryman",
+			"name": "The ferryman",
+			"portraits": {
+				"neutral": "res://assets/pixel_v1/cast/portraits/ferryman_neutral.tres",
+				"explaining": "res://assets/pixel_v1/cast/portraits/ferryman_explaining.tres",
+				"happy": "res://assets/pixel_v1/cast/portraits/ferryman_happy.tres",
+				"cold": "res://assets/pixel_v1/cast/portraits/ferryman_cold.tres"
+			},
+			"pixel": true
+		},
+		"carter": {
+			"character_id": "carter",
+			"name": "The carter",
+			"portraits": {
+				"neutral": "res://assets/pixel_v1/cast/portraits/carter_neutral.tres",
+				"explaining": "res://assets/pixel_v1/cast/portraits/carter_explaining.tres",
+				"happy": "res://assets/pixel_v1/cast/portraits/carter_happy.tres",
+				"cold": "res://assets/pixel_v1/cast/portraits/carter_cold.tres"
+			},
+			"pixel": true
 		}
 	}
 }

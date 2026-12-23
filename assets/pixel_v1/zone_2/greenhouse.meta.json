@@ -1,0 +1,39 @@
+{
+  "group": "greenhouse",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    192,
+    160
+  ],
+  "pivot": [
+    96,
+    132
+  ],
+  "footprint": [
+    -52,
+    -26,
+    104,
+    52
+  ],
+  "chain": true,
+  "clips": {
+    "idle_clear": {
+      "loop": true
+    },
+    "to_humid_from_clear": {
+      "loop": false,
+      "next": "idle_humid"
+    },
+    "idle_humid": {
+      "loop": true
+    },
+    "to_vented_from_humid": {
+      "loop": false,
+      "next": "idle_vented"
+    },
+    "idle_vented": {
+      "loop": true
+    }
+  }
+}

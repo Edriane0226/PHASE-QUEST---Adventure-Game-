@@ -1,0 +1,27 @@
+{
+  "group": "feedback_pop",
+  "class": "machine",
+  "palette": "master",
+  "cell": [
+    24,
+    24
+  ],
+  "pivot": [
+    12,
+    23
+  ],
+  "clips": {
+    "success": {
+      "loop": false
+    },
+    "wrong": {
+      "loop": false
+    },
+    "success_still": {
+      "loop": false
+    },
+    "wrong_still": {
+      "loop": false
+    }
+  }
+}

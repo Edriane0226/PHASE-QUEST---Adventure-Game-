@@ -1,0 +1,27 @@
+{
+  "group": "solar_still_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    176,
+    136
+  ],
+  "pivot": [
+    72,
+    72
+  ],
+  "footprint": [
+    -38,
+    -19,
+    76,
+    38
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

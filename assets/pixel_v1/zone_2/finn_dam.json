@@ -1,0 +1,97 @@
+{ "frames": [
+   {
+    "filename": "finn_dam 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 160, "h": 100 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 100 },
+    "sourceSize": { "w": 160, "h": 100 },
+    "duration": 1000
+   },
+   {
+    "filename": "finn_dam 1.aseprite",
+    "frame": { "x": 160, "y": 0, "w": 160, "h": 100 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 100 },
+    "sourceSize": { "w": 160, "h": 100 },
+    "duration": 200
+   },
+   {
+    "filename": "finn_dam 2.aseprite",
+    "frame": { "x": 320, "y": 0, "w": 160, "h": 100 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 100 },
+    "sourceSize": { "w": 160, "h": 100 },
+    "duration": 200
+   },
+   {
+    "filename": "finn_dam 3.aseprite",
+    "frame": { "x": 480, "y": 0, "w": 160, "h": 100 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 100 },
+    "sourceSize": { "w": 160, "h": 100 },
+    "duration": 200
+   },
+   {
+    "filename": "finn_dam 4.aseprite",
+    "frame": { "x": 640, "y": 0, "w": 160, "h": 100 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 100 },
+    "sourceSize": { "w": 160, "h": 100 },
+    "duration": 200
+   },
+   {
+    "filename": "finn_dam 5.aseprite",
+    "frame": { "x": 800, "y": 0, "w": 160, "h": 100 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 100 },
+    "sourceSize": { "w": 160, "h": 100 },
+    "duration": 140
+   },
+   {
+    "filename": "finn_dam 6.aseprite",
+    "frame": { "x": 960, "y": 0, "w": 160, "h": 100 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 100 },
+    "sourceSize": { "w": 160, "h": 100 },
+    "duration": 140
+   },
+   {
+    "filename": "finn_dam 7.aseprite",
+    "frame": { "x": 1120, "y": 0, "w": 160, "h": 100 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 100 },
+    "sourceSize": { "w": 160, "h": 100 },
+    "duration": 140
+   },
+   {
+    "filename": "finn_dam 8.aseprite",
+    "frame": { "x": 0, "y": 100, "w": 160, "h": 100 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 100 },
+    "sourceSize": { "w": 160, "h": 100 },
+    "duration": 140
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "finn_dam.png",
+  "format": "I8",
+  "size": { "w": 1280, "h": 200 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_shut", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_open_from_shut", "from": 1, "to": 4, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_open", "from": 5, "to": 8, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

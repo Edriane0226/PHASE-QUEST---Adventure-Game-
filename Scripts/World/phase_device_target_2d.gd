@@ -60,6 +60,10 @@ func configure(spec: Dictionary, source: Node, store: Node) -> bool:
 func definition() -> Dictionary:
 	return _simulation.definition()
 
+## PERF-01: a plain spec value without the copy definition() makes (read many times a physics tick).
+func spec_value(key: String, default: Variant = null) -> Variant:
+	return _simulation.spec_value(key, default)
+
 func exposure() -> float:
 	return _simulation.exposure()
 
@@ -91,12 +95,12 @@ func reset_after_restore(source: Node, store: Node) -> void:
 func targeting_reason(source: Node, store: Node) -> String:
 	if not belongs_to(source,store): return "inactive_attempt"
 	if _committed: return "committed"
-	if not _simulation.outcome().is_empty(): return "awaiting_commit"
+	if _simulation.has_outcome(): return "awaiting_commit" # PERF-01: no copy
 	if not _sample_provider.is_valid() or not _flags_provider.is_valid(): return "missing_context"
 	var sample: Variant = _sample_provider.call()
 	var flags: Variant = _flags_provider.call()
 	if not sample is Dictionary or not flags is Dictionary: return "missing_context"
-	return RULES.eligibility(definition(),_store.selected_device_mode(),_store.device_state(),sample,flags,_introduction_authorized())
+	return RULES.eligibility(_simulation.spec_read_only(),_store.selected_device_mode(),_store.device_state(),sample,flags,_introduction_authorized())
 
 func apply_live_exposure(delta: float, muzzle: Node2D, source: Node, store: Node) -> Dictionary:
 	var reason := targeting_reason(source,store)
@@ -111,7 +115,7 @@ func apply_live_exposure(delta: float, muzzle: Node2D, source: Node, store: Node
 func _live_source() -> bool:
 	if not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(_source) or not is_instance_valid(_store): return false
 	if not _source.is_inside_tree() or not _store.is_inside_tree() or not _store.has_method("campaign_source"): return false
-	var spec := definition()
+	var spec: Dictionary = _simulation.spec_read_only() # PERF-01: read, not copied
 	if _source.has_method("world_target_allowed") and not _source.world_target_allowed(self):return false
 	return not spec.is_empty() and _source.is_ancestor_of(self) and _store.campaign_source(_source, spec.zone, spec.level)
 
@@ -119,7 +123,7 @@ func _same_attempt() -> bool:
 	return _live_source() and not _attempt_id.is_empty() and _store.data.active_run.get("attempt_id", "") == _attempt_id
 
 func _introduction_authorized() -> bool:
-	var spec := definition()
+	var spec: Dictionary = _simulation.spec_read_only() # PERF-01: read, not copied
 	var id: String = spec.get("introductory_milestone", "")
 	if id.is_empty() or not DEVICE.MILESTONES.has(id): return false
 	if not DEVICE.has_lesson(_store.data, DEVICE.MILESTONES[id]): return false
@@ -137,7 +141,7 @@ func geometry_reason(muzzle: Node2D) -> String:
 	if _source.has_method("world_target_contact_allowed"):
 		if not _source.world_target_contact_allowed(self):return "locked_border"
 	elif is_instance_valid(player) and _source.has_method("world_contact_allowed") and not _source.world_contact_allowed(player.global_position,global_position): return "locked_border"
-	if muzzle.global_position.distance_to(global_position) > float(definition().get("max_range", 0)): return "out_of_range"
+	if muzzle.global_position.distance_to(global_position) > float(spec_value("max_range", 0)): return "out_of_range"
 	var query := PhysicsRayQueryParameters2D.create(muzzle.global_position, global_position, BLOCKER_MASK)
 	if _source.has_method("world_device_ray"):
 		var grounded: Dictionary=_source.world_device_ray(muzzle.global_position,global_position,self)
@@ -165,6 +169,8 @@ func apply_exposure(delta: float, muzzle: Node2D, sample: Dictionary, flags: Dic
 	return result
 
 func verified_outcome(store: Node, source: Node) -> Dictionary:
+	# PERF-01: with no outcome the answer is {} whatever the checks below say, and they change nothing, so skip them.
+	if not _simulation.has_outcome(): return {}
 	if store != _store or source != _source or not _same_attempt() or get_tree().paused or _source.get("dead") == true: return {}
 	return _simulation.outcome()
 

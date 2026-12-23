@@ -1,0 +1,2 @@
+{"group": "ice_bits", "class": "prop", "palette": "gardens", "cell": [24, 14], "pivot": [12, 9], "footprint": [-10, -4, 20, 8],
+ "clips": {"idle": {"loop": true}}}

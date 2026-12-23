@@ -1,0 +1,12 @@
+{
+  "group": "brake_pin",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [128, 128],
+  "pivot": [64, 104],
+  "footprint": [-15, -6, 30, 12],
+  "clips": {
+    "idle_pickup": {"loop": true},
+    "carry": {"loop": true}
+  }
+}

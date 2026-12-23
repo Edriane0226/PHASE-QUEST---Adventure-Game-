@@ -1,0 +1,75 @@
+{
+  "group": "landmarks",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    192,
+    192
+  ],
+  "pivot": [
+    96,
+    154
+  ],
+  "footprint": [
+    -60,
+    -30,
+    120,
+    60
+  ],
+  "clips": {
+    "variant_z1l1": {
+      "loop": true
+    },
+    "variant_z1l2": {
+      "loop": true
+    },
+    "variant_z1l3": {
+      "loop": true
+    },
+    "variant_z1l4": {
+      "loop": true
+    },
+    "variant_z1l5": {
+      "loop": true
+    },
+    "variant_z1l6": {
+      "loop": true
+    },
+    "variant_z2l1": {
+      "loop": true
+    },
+    "variant_z2l2": {
+      "loop": true
+    },
+    "variant_z2l3": {
+      "loop": true
+    },
+    "variant_z2l4": {
+      "loop": true
+    },
+    "variant_z2l5": {
+      "loop": true
+    },
+    "variant_z2l6": {
+      "loop": true
+    },
+    "variant_z3l1": {
+      "loop": true
+    },
+    "variant_z3l2": {
+      "loop": true
+    },
+    "variant_z3l3": {
+      "loop": true
+    },
+    "variant_z3l4": {
+      "loop": true
+    },
+    "variant_z3l5": {
+      "loop": true
+    },
+    "variant_z3l6": {
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "group": "pz_arrow",
+  "class": "interface",
+  "palette": "master",
+  "cell": [32, 32],
+  "pivot": [16, 16],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_in_r": {},
+    "idle_in_l": {},
+    "idle_in_u": {},
+    "idle_in_d": {},
+    "idle_out_r": {},
+    "idle_out_l": {},
+    "idle_out_u": {},
+    "idle_out_d": {}
+  }
+}

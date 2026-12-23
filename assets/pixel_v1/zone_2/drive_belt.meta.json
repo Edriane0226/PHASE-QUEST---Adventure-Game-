@@ -1,0 +1,39 @@
+{
+  "group": "drive_belt",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -22,
+    -6,
+    44,
+    12
+  ],
+  "chain": true,
+  "clips": {
+    "idle_wet": {
+      "loop": true
+    },
+    "to_dry_from_wet": {
+      "loop": false,
+      "next": "idle_dry"
+    },
+    "idle_dry": {
+      "loop": true
+    },
+    "to_fitted_from_dry": {
+      "loop": false,
+      "next": "idle_fitted"
+    },
+    "idle_fitted": {
+      "loop": true
+    }
+  }
+}

@@ -44,7 +44,7 @@ static func transition(component: String, process: String, gates: Dictionary, se
 		"allowed_modes":rule.modes, "required_exposure":seconds, "max_range":105.0, "required_flags":flags.keys()}
 	var target := {"component":component + "/control", "occlusion_component":component + "/control", "spec":spec, "flags":flags,
 		"sample":{"material":"water", "amount":1, "phase_region":rule.region, "heat_flow":rule.heat},
-		"events":[{"id":"six_changes", "members":[process]}]}
+		"events":[{"id":"four_changes", "members":[process]}]}
 	if rule.capability == "vaporization":
 		target.milestone = MILESTONE
 		spec.introductory_milestone = MILESTONE

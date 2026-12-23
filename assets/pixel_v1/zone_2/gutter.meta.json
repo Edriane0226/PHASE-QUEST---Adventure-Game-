@@ -1,0 +1,45 @@
+{
+  "group": "gutter",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -26,
+    -14,
+    52,
+    28
+  ],
+  "chain": true,
+  "clips": {
+    "idle_straight": {
+      "loop": true
+    },
+    "idle_elbow": {
+      "loop": true
+    },
+    "idle_missing": {
+      "loop": true
+    },
+    "to_connected_from_missing": {
+      "loop": false,
+      "next": "idle_connected"
+    },
+    "idle_connected": {
+      "loop": true
+    },
+    "to_flowing_from_connected": {
+      "loop": false,
+      "next": "idle_flowing"
+    },
+    "idle_flowing": {
+      "loop": true
+    }
+  }
+}

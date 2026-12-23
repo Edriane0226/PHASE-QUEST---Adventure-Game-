@@ -1,0 +1,45 @@
+{
+  "group": "solar_shutter",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    104
+  ],
+  "footprint": [
+    -18,
+    -9,
+    36,
+    18
+  ],
+  "clips": {
+    "idle_closed": {
+      "loop": true
+    },
+    "to_open_from_closed": {
+      "loop": false,
+      "next": "idle_open",
+      "reverse": true
+    },
+    "idle_open": {
+      "loop": true
+    },
+    "to_partial_from_closed": {
+      "loop": false,
+      "next": "idle_partial",
+      "reverse": true
+    },
+    "idle_partial": {
+      "loop": true
+    },
+    "to_partial_from_open": {
+      "loop": false,
+      "next": "idle_partial",
+      "reverse": true
+    }
+  }
+}

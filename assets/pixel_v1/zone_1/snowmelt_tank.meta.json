@@ -1,0 +1,2 @@
+{"group": "snowmelt_tank", "class": "machine", "palette": "gardens", "cell": [80, 96], "pivot": [40, 82], "footprint": [-18, -9, 36, 18],
+ "clips": {"idle": {"loop": true}}}

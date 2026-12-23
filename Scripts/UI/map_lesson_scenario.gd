@@ -4,7 +4,7 @@ signal finished
 signal narrated(text: String)
 
 const REGISTRY = preload("res://Scripts/Content/world_subregions.gd")
-const FRAMES = preload("res://assets/characters/cast/explorer/frames.tres")
+const FRAMES = preload("res://assets/pixel_v1/cast/explorer_frames.tres")
 const HEATER_OFF = preload("res://assets/zones/zone_1/flat_v1/props/heater_off.tres")
 const HEATER_ON = preload("res://assets/zones/zone_1/flat_v1/props/heater_on.tres")
 const LESSON := [
@@ -59,7 +59,8 @@ func _ready() -> void:
 	illustration.draw.connect(_draw_example)
 	explorer = AnimatedSprite2D.new()
 	explorer.sprite_frames = FRAMES
-	explorer.scale = Vector2.ONE * 0.4
+	# PX-11: the pixel explorer at its own size; a fractional scale would break its pixels.
+	explorer.scale = Vector2.ONE
 	illustration.add_child(explorer)
 	heater = Sprite2D.new()
 	illustration.add_child(heater)

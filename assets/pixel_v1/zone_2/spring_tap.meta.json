@@ -1,0 +1,2 @@
+{"group": "spring_tap", "class": "machine", "palette": "vale", "cell": [96, 80], "pivot": [40, 56], "footprint": [-12, -6, 24, 12],
+ "clips": {"idle_off": {"loop": true}, "idle_on": {"loop": true}}}
