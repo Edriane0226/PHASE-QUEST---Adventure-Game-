@@ -51,7 +51,8 @@ func bind(owner_emitter: Node) -> void:
 	loop_stream = audio_clip("loop").duplicate()
 	loop_stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	loop_stream.loop_begin = 0
-	loop_stream.loop_end = loop_stream.data.size()/2
+	# The last sample, not one past it: the mixer reads the sample at loop_end, and past the end some devices crash.
+	loop_stream.loop_end = loop_stream.data.size()/2-1
 	emitter.shot_started.connect(_begin)
 	emitter.shot_stopped.connect(_stop)
 	visible = false

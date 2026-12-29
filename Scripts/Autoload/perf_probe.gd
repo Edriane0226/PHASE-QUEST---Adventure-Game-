@@ -15,7 +15,14 @@ extends Node
 ##   reduced on|off         Reduced Effects in memory only (not saved); the game reads it live
 ##   puzzle on|off / unpuzzle  open the Zone 3 light maze (light_maze.gd) the way frostprint_world.gd does, with Reduced
 ##                          Effects on or off, and close it again. Only the screen opens; nothing is saved.
+##   trace on|off           (PERF-02) run every script's _process and _physics_process from here, timed, and print each
+##                          call over TRACE_SLOW and each frame over 33 ms with the script time in it
 const INTERVAL := 2.0
+const TRACE_SLOW := 6000 # microseconds
+var traced := {"_process":[],"_physics_process":[]}
+var tracing := false
+var trace_sum := 0
+var trace_from := 0
 var on := false
 var acc := 0.0
 var frames := 0
@@ -26,12 +33,49 @@ var stopped_by_script: Dictionary = {}
 func _ready() -> void:
 	on = OS.is_debug_build() and FileAccess.file_exists("user://perf_probe_on")
 	set_process(on)
+	set_physics_process(false)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if on:
 		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(),true)
 		print("PQPERF probe on")
 
+func _trace(value: bool) -> void:
+	if value == tracing: return
+	tracing = value
+	if value:
+		var nodes: Array[Node] = []
+		_all(get_tree().root,nodes)
+		for node in nodes:
+			if node == self or node.get_script() == null: continue
+			if node.is_processing() and node.has_method("_process"): traced._process.append(node); node.set_process(false)
+			if node.is_physics_processing() and node.has_method("_physics_process"): traced._physics_process.append(node); node.set_physics_process(false)
+		traced._process.sort_custom(func(a,b): return a.process_priority < b.process_priority)
+		traced._physics_process.sort_custom(func(a,b): return a.process_physics_priority < b.process_physics_priority)
+	else:
+		for node in traced._process: if is_instance_valid(node): node.set_process(true)
+		for node in traced._physics_process: if is_instance_valid(node): node.set_physics_process(true)
+		traced._process.clear(); traced._physics_process.clear()
+	set_physics_process(value)
+	print("PQPERF trace ",value)
+
+func _run_traced(kind: String, delta: float) -> void:
+	for node in traced[kind]:
+		if not is_instance_valid(node) or not node.is_inside_tree() or not node.can_process(): continue
+		var begin := Time.get_ticks_usec()
+		node.call(kind,delta)
+		var took := Time.get_ticks_usec()-begin
+		trace_sum += took
+		if took > TRACE_SLOW: print("PQPERF slow %.1f ms %s %s" % [took/1000.0,node.get_script().resource_path.get_file(),kind])
+
+func _physics_process(delta: float) -> void:
+	if tracing: _run_traced("_physics_process",delta)
+
 func _process(delta: float) -> void:
+	if tracing:
+		var now := Time.get_ticks_usec()
+		if now-trace_from > 33000 and trace_from > 0: print("PQPERF long frame %.0f ms, scripts %.1f ms" % [(now-trace_from)/1000.0,trace_sum/1000.0])
+		trace_from = now; trace_sum = 0
+		_run_traced("_process",delta)
 	acc += delta
 	frames += 1
 	worst = maxf(worst,delta)
@@ -92,6 +136,7 @@ func _read_commands() -> void:
 			"reduced":
 				get_node("/root/PlayerSave").data.extras["level1_reduced_effects"] = arg == "on"
 				print("PQPERF reduced ",arg == "on")
+			"trace": _trace(arg == "on")
 			"puzzle":
 				var world := get_tree().current_scene
 				var board: Control = (load("res://Scripts/UI/Puzzles/light_maze.gd") as GDScript).new()

@@ -15,6 +15,7 @@ const SHEET = preload("res://Scripts/World/Art/prop_sheet.gd")
 const SURFACE = preload("res://Scripts/World/cube_surface.gd")
 const WORKSHOP = preload("res://Scripts/World/Zone1/workshop_layout.gd")
 const CORE = preload("res://Scripts/World/Zone3/core_layout.gd")
+const PIXEL_FILE = preload("res://Scripts/World/Art/picture_pixels.gd")
 const FOLDER := "res://assets/pixel_v1/wildlife/"
 const CONTACT := Color(1,1,1,0.34) # as prop shadows (prop_actor.gd)
 const MAX_NEAR := 6
@@ -277,7 +278,8 @@ func _look_at_props() -> Array:
 func _top(sheet: RefCounted) -> float:
 	if _tops.has(sheet): return _tops[sheet]
 	var top: float = sheet.pivot.y*0.8
-	var image: Image = sheet.texture.get_image() if sheet.texture != null else null
+	# PERF-02: from the file, not back from the graphics card (picture_pixels.gd).
+	var image: Image = PIXEL_FILE.new().of(sheet.texture) if sheet.texture != null else null
 	if image != null:
 		var used := image.get_region(Rect2i(sheet.rects[0])).get_used_rect()
 		if used.has_area(): top = sheet.pivot.y-used.position.y-4.0

@@ -165,13 +165,8 @@ func _solid(item: Array) -> Rect2:
 		var region: Rect2 = item[1]
 		var used := Rect2(Vector2.ZERO,region.size)
 		var cover: Node = world.get_node_or_null("CoverFade")
-		var kept: Dictionary = cover._images if cover != null else {}
-		var image: Image = kept.get(item[0])
-		if image == null:
-			image = item[0].get_image()
-			if image != null:
-				if image.is_compressed(): image.decompress()
-				kept[item[0]] = image
+		# PERF-02: read from the file, not back from the graphics card, which froze a phone (picture_pixels.gd).
+		var image: Image = cover.pixels.of(item[0]) if cover != null else null
 		# A run without a screen has no picture data: the whole cell counts then.
 		if image != null and not image.is_empty() and not image.is_invisible(): used = Rect2(image.get_region(Rect2i(region)).get_used_rect())
 		_tops[key] = used

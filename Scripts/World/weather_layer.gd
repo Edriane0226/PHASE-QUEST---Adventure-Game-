@@ -36,7 +36,13 @@ const HOT_STATES := {"steam_boiler":["boiling"],"steam_pipes":["venting"],"steam
 const BOILING := {"core_drum":Vector2(0,-88),"steam_boiler":Vector2(0,-92)}
 const VENT_EVERY := 1.0 # seconds between looks for vents and boiling props
 const MARGIN := 8
-const WET_BUDGET := 600 # ground cells looked up a frame at most, so entering a level does not stall
+## PERF-02: microseconds a frame for looking up ground cells. 600 cells a frame (the rule before) took over 100 ms on a
+## phone each time a walk brought new ground into view. Now the ground ahead is learned in small slices before it is
+## needed; more time is taken only while the weather waits for it.
+const LEARN_AHEAD := 1200
+const LEARN_NOW := 2000
+const LEARN_LOADING := 10000 # behind the loading screen, so the weather is there when it opens
+const KEPT_CELLS := 30000 # with more than this the map starts again
 const SPARE := 32 # painted beyond the view, so a moving camera needs no new picture until the next weather frame
 const NEEDS_WATER := ["rain","frost","snow","dust"] # also learns the ground's biome (GROUND_OF)
 ## PX-16 step 4: weather that covers the ground falls only over its own zone's ground, so the snow of Zone 1 stops at
@@ -62,14 +68,23 @@ var _sources: Array = [] # the vent and boiling props, found again only when pro
 var _seen_actors := -1
 var _vent_clock := 0.0
 ## Which ground cells are water, filled on this thread (the ground is read only here) and read by the worker. It is
-## changed only while no picture is being painted. Kept until the ground refreshes (it can freeze or thaw) or the
-## level changes.
+## changed only while no picture is being painted. When the ground refreshes (it can freeze or thaw) the answers are
+## learned again beside the old ones, which stay in use until the new ones are complete.
 var _wet := {}
 var _wet_generation := -2 # the ground's refresh count the answers belong to (-1 with no ground)
-var _wet_level := ""
 var _wet_area := Rect2() # the area whose cells are all in _wet
 var _biome := {} # the ground's biome of each cell in _wet, or "" when unknown
 var _high := {} # how high the ground of each cell in _wet is drawn, so snow lands on top of raised ground
+## What is being learned: answers not yet in the maps above, the area they will complete (_goal), the block of cells
+## round it and the next cell to look at. The block is empty when there is nothing to learn.
+var _new := {"wet":{},"biome":{},"high":{}}
+var _low := Vector2i.ZERO
+var _top := Vector2i(-1,-1)
+var _next := Vector2i.ZERO
+var _goal := Rect2()
+var _fresh := false # the maps above are out of date, and what is being learned will replace them
+var _last_need := Rect2()
+var _heading := Vector2.ZERO
 ## The picture is painted on a worker thread (WorkerThreadPool) from a job holding everything it needs.
 var _task := -1
 var _job := {}
@@ -113,35 +128,77 @@ func _find_sources() -> void:
 		if sheet in VENTS: _vents.append(anchor.global_position-Vector2(0,roundf(actor.sheet.pivot.y*0.85)))
 		if BOILING.has(sheet): _pots.append(anchor.global_position+BOILING[sheet])
 
-## Looks up the water cells the weather can use around this view: every life tile it touches (weather_pixels.gd
-## _lives; snow reaches further, to where its flakes land). At most WET_BUDGET new cells; true when all are known.
-func _learn_water(view: Rect2i) -> bool:
+## The ground the weather can use around this view: every life tile it touches (weather_pixels.gd _lives; snow reaches
+## further, to where its flakes land).
+func _needed_ground(view: Rect2i) -> Rect2:
 	var tile := PIXELS.LIFE_TILE
 	var reach: Vector2i = PIXELS.SNOW_REACH if "snow" in kinds else Vector2i(16,16)
 	var x0 := floori((view.position.x-reach.x)/float(tile.x))*tile.x
 	var y0 := floori((view.position.y-16)/float(tile.y))*tile.y
-	var area := Rect2(x0,y0,(floori((view.end.x+reach.x)/float(tile.x))+1)*tile.x-x0,(floori((view.end.y+reach.y)/float(tile.y))+1)*tile.y-y0).grow(40)
-	if _wet_area.encloses(area): return true
-	var cells: Array[Vector2i] = [SURFACE.GRID.cell_at(area.position),SURFACE.GRID.cell_at(area.end),
-		SURFACE.GRID.cell_at(Vector2(area.end.x,area.position.y)),SURFACE.GRID.cell_at(Vector2(area.position.x,area.end.y))]
-	var low := cells[0]
-	var high := cells[0]
-	for c in cells: low = low.min(c); high = high.max(c)
+	return Rect2(x0,y0,(floori((view.end.x+reach.x)/float(tile.x))+1)*tile.x-x0,(floori((view.end.y+reach.y)/float(tile.y))+1)*tile.y-y0).grow(40)
+
+## PERF-02: looks up some of the cells around this view, then some of those the explorer is walking towards. Runs every
+## frame; the worker may be painting, so what is learned waits in _new until _take_learned.
+func _learn_ground(view: Rect2i) -> void:
+	var need := _needed_ground(view)
+	if need.position != _last_need.position:
+		if _last_need.has_area(): _heading = (need.position-_last_need.position).sign()
+		_last_need = need
+	var waiting := _fresh or not _wet_area.encloses(need)
+	if waiting:
+		if _goal != need: _plan(need)
+	elif _next.y > _top.y and _heading != Vector2.ZERO:
+		# One more life tile on the side the view moves to.
+		var step := _heading*Vector2(PIXELS.LIFE_TILE)
+		var ahead := need.merge(Rect2(need.position+step,need.size))
+		if not _wet_area.encloses(ahead) and _goal != ahead: _plan(ahead)
+	if _next.y > _top.y: return
+	var until := Time.get_ticks_usec()+(LEARN_AHEAD if not waiting else (LEARN_LOADING if _loading() else LEARN_NOW))
 	var surface: Variant = ground.get("surface") if is_instance_valid(ground) else null
-	var budget := WET_BUDGET
-	for cy in range(low.y,high.y+1):
-		for cx in range(low.x,high.x+1):
-			var cell := Vector2i(cx,cy)
-			if _wet.has(cell): continue
-			if not area.has_point(SURFACE.GRID.center(cell)): continue
-			if budget == 0: return false
-			budget -= 1
-			var data: Dictionary = surface.info(cell) if surface != null else {}
-			_wet[cell] = surface != null and data.k == SURFACE.EMPTY
-			_high[cell] = int(data.get("h",0))
-			_biome[cell] = _ground_biome(surface,cell)
-	_wet_area = area
-	return true
+	while _next.y <= _top.y:
+		if Time.get_ticks_usec() >= until: return
+		var cell := _next
+		_next = Vector2i(_low.x,cell.y+1) if cell.x >= _top.x else cell+Vector2i(1,0)
+		if _new.wet.has(cell) or (not _fresh and _wet.has(cell)) or not _goal.has_point(SURFACE.GRID.center(cell)): continue
+		var data: Dictionary = surface.info(cell) if surface != null else {}
+		_new.wet[cell] = surface != null and data.k == SURFACE.EMPTY
+		_new.high[cell] = int(data.get("h",0))
+		_new.biome[cell] = _ground_biome(surface,cell)
+
+func _loading() -> bool:
+	var transition := get_node_or_null("/root/SceneTransition")
+	return transition != null and transition.busy
+
+## Starts on the cells of an area. Those already known are passed over.
+func _plan(area: Rect2) -> void:
+	_goal = area
+	var corners: Array[Vector2i] = [SURFACE.GRID.cell_at(area.position),SURFACE.GRID.cell_at(area.end),
+		SURFACE.GRID.cell_at(Vector2(area.end.x,area.position.y)),SURFACE.GRID.cell_at(Vector2(area.position.x,area.end.y))]
+	_low = corners[0]
+	_top = corners[0]
+	for c in corners: _low = _low.min(c); _top = _top.max(c)
+	_next = _low
+
+## Between two pictures: puts what was learned into the maps the worker reads. True when they hold all this view needs.
+func _take_learned(view: Rect2i) -> bool:
+	var done := _next.y > _top.y and _goal.has_area()
+	if _fresh:
+		if not done: return _wet_area.encloses(_needed_ground(view)) # the old answers serve until then
+		_wet = _new.wet; _biome = _new.biome; _high = _new.high
+		_new = {"wet":{},"biome":{},"high":{}}
+		_fresh = false
+	elif not _new.wet.is_empty():
+		_wet.merge(_new.wet); _biome.merge(_new.biome); _high.merge(_new.high)
+		_new = {"wet":{},"biome":{},"high":{}}
+	if done: _wet_area = _goal
+	return _wet_area.encloses(_needed_ground(view))
+
+func _relearn() -> void:
+	_new = {"wet":{},"biome":{},"high":{}}
+	_top = Vector2i(-1,-1)
+	_next = Vector2i.ZERO
+	_goal = Rect2()
+	_fresh = true
 
 ## The biome painted on a cell. A cell with no ground (water, a gap) takes the biome of a side that has ground.
 func _ground_biome(surface: Variant, cell: Vector2i) -> String:
@@ -170,6 +227,14 @@ func _tick(delta: float) -> void:
 	if "vapour" in kinds or "bubbles" in kinds:
 		_vent_clock -= delta
 		if _vent_clock <= 0: _vent_clock = VENT_EVERY; _find_sources()
+	# PERF-01: the answers change only when the ground refreshes (cube_surface.gd generation), not every 10 seconds as
+	# before. Learning them again stalled a phone for about four frames every 10 seconds.
+	var watered: bool = kinds.any(func(kind: String) -> bool: return kind in NEEDS_WATER)
+	if watered:
+		var surface: Variant = ground.get("surface") if is_instance_valid(ground) else null
+		var generation: int = surface.generation if surface != null else -1
+		if generation != _wet_generation or (_wet.size() > KEPT_CELLS and not _fresh): _wet_generation = generation; _relearn()
+		_learn_ground(_padded(_view_rect()))
 	if _task != -1:
 		if not WorkerThreadPool.is_task_completed(_task): return # still painting: the last picture stays
 		WorkerThreadPool.wait_for_task_completion(_task)
@@ -179,23 +244,19 @@ func _tick(delta: float) -> void:
 		if visible: hide(); _frame = -1
 		return
 	show()
-	var level: String = str(world.get("active_subregion_id"))
-	# PERF-01: the answers change only when the ground refreshes (cube_surface.gd generation), not every 10 seconds as
-	# before. Learning them again stalled a phone for about four frames every 10 seconds.
-	var surface: Variant = ground.get("surface") if is_instance_valid(ground) else null
-	var generation: int = surface.generation if surface != null else -1
-	if generation != _wet_generation or level != _wet_level: _wet.clear(); _biome.clear(); _high.clear(); _wet_area = Rect2(); _wet_generation = generation; _wet_level = level
 	var next_reduced: bool = profile.data.get("extras",{}).get("level1_reduced_effects",false)
 	var t := floori(clock*1000.0/PIXELS.MS)%PIXELS.T
 	var needed := _view_rect()
 	if t == _frame and _view.encloses(needed) and next_reduced == reduced: return
-	var corner := Vector2i(floori(needed.position.x/float(SPARE)),floori(needed.position.y/float(SPARE)))*SPARE-Vector2i.ONE*SPARE
-	var view := Rect2i(corner,(needed.size/SPARE+Vector2i(3,3))*SPARE)
-	for kind: String in kinds:
-		if kind in NEEDS_WATER and not _learn_water(view): return # the rest of the ground next frame
+	var view := _padded(needed)
+	if watered and not _take_learned(view): return # the rest of the ground in the next frames
 	_frame = t; reduced = next_reduced; _view = view
 	_job = {"kinds":kinds.duplicate(),"frame":t,"view":view,"reduced":reduced,"vents":_vents.duplicate(),"pots":_pots.duplicate(),"wet":_wet,"biome":_biome,"high":_high}
 	_task = WorkerThreadPool.add_task(_paint.bind(_job),false,"Weather")
+
+static func _padded(needed: Rect2i) -> Rect2i:
+	var corner := Vector2i(floori(needed.position.x/float(SPARE)),floori(needed.position.y/float(SPARE)))*SPARE-Vector2i.ONE*SPARE
+	return Rect2i(corner,(needed.size/SPARE+Vector2i(3,3))*SPARE)
 
 func _view_rect() -> Rect2i:
 	var seen: Rect2 = get_viewport().get_canvas_transform().affine_inverse()*get_viewport_rect()

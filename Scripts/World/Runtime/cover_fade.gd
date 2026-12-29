@@ -6,6 +6,7 @@ extends Node2D
 ## Presentation only: it never changes support, collision or sorting.
 const GRID = preload("res://Scripts/World/terrain_relief.gd")
 const SURFACE = preload("res://Scripts/World/cube_surface.gd")
+const PIXELS = preload("res://Scripts/World/Art/picture_pixels.gd")
 ## Opacity of whatever covers the player.
 const COVER := 0.35
 ## Opacity change per second while fading in or out.
@@ -169,11 +170,26 @@ func _refresh_near(at: Vector2, delta: float) -> void:
 	_near_clock = 0.0
 	_near_at = at
 	_near.clear()
+	pixels.collect()
+	var before := _prepared
+	_prepared = {}
 	var reach := PROP_REACH+NEAR_MARGIN
 	for item in _props:
 		if not is_instance_valid(item): continue
 		var prop: Node2D = item
-		if absf(prop.global_position.x-at.x) <= reach and absf(prop.global_position.y-at.y) <= reach: _near.append(prop)
+		if absf(prop.global_position.x-at.x) <= reach and absf(prop.global_position.y-at.y) <= reach:
+			_near.append(prop)
+			_prepared[prop.get_instance_id()] = true
+			if not before.has(prop.get_instance_id()): _prepare(prop)
+
+## PERF-02: the pictures of a prop that has just come near are read before the explorer reaches it (picture_pixels.gd).
+var _prepared: Dictionary = {} # instance ids of the props near now
+func _prepare(prop: Node2D) -> void:
+	for item: Array in _drawables(prop.visuals): pixels.prepare(item[0])
+	for body: AnimatedSprite2D in prop.visuals.find_children("*","AnimatedSprite2D",true,false):
+		if body.sprite_frames == null: continue
+		var texture := body.sprite_frames.get_frame_texture(body.animation,body.frame)
+		pixels.prepare(texture.atlas if texture is AtlasTexture and texture.margin == Rect2() else texture)
 
 func _update_props(body: Rect2, delta: float) -> void:
 	var player: Node2D = world.player
@@ -256,19 +272,15 @@ static func _drawables(visuals: Node2D) -> Array:
 			result.append([sheet.texture,sheet.rects[int(node.get("frame"))],Rect2(-sheet.pivot,sheet.cell),node.global_transform])
 	return result
 
-var _images: Dictionary = {}
+var pixels := PIXELS.new()
 
 func _solid(item: Array, p: Vector2) -> bool:
 	var local: Vector2 = Transform2D(item[3]).affine_inverse()*p
 	var rect: Rect2 = item[2]
 	if not rect.has_point(local): return false
 	var texture: Texture2D = item[0]
-	var image: Image = _images.get(texture)
-	if image == null:
-		image = texture.get_image()
-		if image == null: return true
-		if image.is_compressed(): image.decompress()
-		_images[texture] = image
+	var image: Image = pixels.of(texture)
+	if image == null: return true
 	var region: Rect2 = item[1]
 	var at := region.position+(local-rect.position)*region.size/rect.size
 	var x := clampi(int(at.x),0,image.get_width()-1)
@@ -276,6 +288,7 @@ func _solid(item: Array, p: Vector2) -> bool:
 	return image.get_pixel(x,y).a > 0.5
 
 func _exit_tree() -> void:
+	pixels.close()
 	for prop in _faded:
 		if is_instance_valid(prop): prop.visuals.modulate.a = 1.0
 	_faded.clear()
