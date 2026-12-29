@@ -1,6 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded;
-// ADV-07: the PX-03 light pass in the game (tools/art/pixel_v1/review/px03_light.gdshader, approved in PX-03).
+// The light pass of the game world (light_pass.gd).
 // One pass over the finished world picture: an ambient colour and up to six lights in three hard bands with a
 // wandering edge, on whole world pixels. The rectangle is drawn in world coordinates, so VERTEX is the world position.
 // The same maths runs on Forward+ and on Compatibility (phones).
@@ -8,7 +8,7 @@ uniform sampler2D screen : hint_screen_texture, filter_nearest, repeat_disable;
 uniform vec3 ambient = vec3(1.0);
 uniform vec4 place[6]; // x, y, radius, strength (0 = off)
 uniform vec3 tint[6];
-// ADV-07 step 3: cloud shadows drifting over open ground. 0 is none (indoors, Zone 3, Reduced Effects).
+// Cloud shadows drifting over open ground. 0 is none (indoors, Zone 3, Reduced Effects).
 uniform float cloud_strength = 0.0;
 uniform vec2 cloud_shift = vec2(0.0);
 // No cloud shadow falls on the fog (navigation_fog.gdshader): only the open sea and revealed levels take one.
@@ -22,7 +22,7 @@ varying vec2 world;
 
 void vertex() { world = VERTEX; }
 
-// Three bands (PX-03 approval). The edge wanders, so a pool of light does not look like a target.
+// Three bands. The edge wanders, so a pool of light does not look like a target.
 float band(float r) {
 	if (r < 0.36) return 1.0;
 	if (r < 0.68) return 0.58;
@@ -58,7 +58,7 @@ void fragment() {
 		// The ground is seen at 2:1, so a round pool of light is twice as wide as high.
 		// A light replaces the ambient colour band by band, so warm light stays warm on cold snow.
 		vec2 d = ((floor(p / vec2(2.0, 1.0)) + 0.5) * vec2(2.0, 1.0) - place[i].xy) * vec2(1.0, 2.0);
-		// PERF-01: the wander below is never more than 0.035 + 0.025 + 0.012 = 0.072, so from 1.08 radii out band()
+		// The wander below is never more than 0.035 + 0.025 + 0.012 = 0.072, so from 1.08 radii out band()
 		// is 0 and the mix leaves sum as it is. Skip the costly part there (most of the screen, on a phone).
 		float reach = length(d) / max(place[i].z, 1.0);
 		if (reach >= 1.08) continue;

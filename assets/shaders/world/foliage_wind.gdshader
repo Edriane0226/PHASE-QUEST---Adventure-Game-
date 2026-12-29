@@ -1,5 +1,5 @@
 shader_type canvas_item;
-// ADV-07 step 3: wind bends the foliage together. A gust travels across the world from left to right; where it
+// Wind bends the foliage together. A gust travels across the world from left to right; where it
 // passes, the upper part of a tree, reed or flower is drawn one whole pixel to the right. No rotation, no scaling,
 // no blending: the art keeps its own pixels (plan section 6A, D8). The foot and the shadow (near the ground) stay.
 uniform float wind_clock = 0.0; // seconds, stopped while the game is paused

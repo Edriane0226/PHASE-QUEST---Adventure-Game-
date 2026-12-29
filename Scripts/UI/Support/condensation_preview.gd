@@ -1,5 +1,7 @@
+class_name CondensationPreview
 extends "res://Scripts/UI/Support/science_card.gd"
-## Read-only model using the shared before/heat-transfer/after diagram.
+## A before-and-after picture of condensation, drawn as a science card. It only shows.
+
 signal narrated(text: String)
 
 const CAPTIONS := [
@@ -25,7 +27,7 @@ func _ready() -> void:
 func replay() -> void:
 	_elapsed = 0.0
 	_playing = true
-	present(diagram_id(),0)
+	present(diagram_id(), 0)
 	_emit_caption()
 
 func toggle_playback() -> void:
@@ -34,10 +36,10 @@ func toggle_playback() -> void:
 func _process(delta: float) -> void:
 	if not _playing:
 		return
-	_elapsed = fmod(_elapsed+delta,12.0)
-	var step := int(_elapsed/4.0)
+	_elapsed = fmod(_elapsed + delta, 12.0)
+	var step := int(_elapsed / 4.0)
 	if step != stage:
-		present(diagram_id(),step)
+		present(diagram_id(), step)
 		_emit_caption()
 
 func _emit_caption() -> void:

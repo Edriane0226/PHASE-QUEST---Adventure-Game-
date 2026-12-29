@@ -1,5 +1,7 @@
+class_name GardenPuzzleVisuals
 extends Node
-## Binds the saved Level 1 art to existing puzzle/save state; creates no geometry.
+## Shows the Garden's puzzle pictures in the state the save says.
+
 var level
 var fan_blades: Sprite2D
 var fan_rotor: Sprite2D

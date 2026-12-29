@@ -3,12 +3,12 @@
 	"outputs": [
 		{
 			"file": "campaign.res",
-			"sha256": "89b3f4df4f9a1f9741dc459232329198fb88ec5662c6dc72b99357be13ba2ecf",
+			"sha256": "b4bb55e26af8879c0339f55ed60475e2bfd8d5e9ad3dd55e6aee711d001576a3",
 			"signature": "006465c874c090d60acba2b37d9f36ad6c1d6016904d4c002fd4dab43275633a",
 			"stats": {
-				"build_ms": 123841,
-				"image_bytes": 3277968,
-				"pages": 481
+				"build_ms": 123841.0,
+				"image_bytes": 3374478,
+				"pages": 493
 			}
 		},
 		{
@@ -17,5 +17,5 @@
 		}
 	],
 	"source": "World/CampaignWorld.tscn",
-	"version": 13
+	"version": 13.0
 }

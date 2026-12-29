@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b1vsc23etmhjf"]
 
-[ext_resource type="Script" uid="uid://bpor7i4sotxcw" path="res://Scripts/UI/achievement_icon.gd" id="icon"]
-[ext_resource type="Script" uid="uid://c88rnkaa7tllq" path="res://Scripts/UI/achievement_toast.gd" id="script"]
+[ext_resource type="Script" uid="uid://bpor7i4sotxcw" path="res://Scripts/UI/Achievements/achievement_icon.gd" id="icon"]
+[ext_resource type="Script" uid="uid://c88rnkaa7tllq" path="res://Scripts/UI/Achievements/achievement_toast.gd" id="script"]
 
 [node name="AchievementToast" type="CanvasLayer" unique_id=1215100063]
 layer = 90

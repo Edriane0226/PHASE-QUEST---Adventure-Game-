@@ -1,31 +1,28 @@
 @tool
+class_name GardenLayout
 extends Node2D
-## Scene-owned level settings. Positions live in child markers and Actors nodes.
+## The settings of the Garden's scene. Positions come from its marker nodes.
+
 @export var level_title := ""
 @export var waypoint_names: Array[String] = []
 @export var circuit_specialties: Array[String] = []
-
 
 func propKind(prop: Node) -> String:
 	if prop.has_meta("propKind"):
 		return str(prop.get_meta("propKind"))
 	return str(prop.get("kind"))
 
-
 func cellAt(at: Vector2) -> Vector2i:
 	return Vector2i(roundi(at.x / 80.0 + at.y / 40.0), roundi(at.y / 40.0 - at.x / 80.0))
 
-
 func markerPosition(path: String) -> Vector2:
 	return get_parent().to_local(get_node(path).global_position)
-
 
 func propCells(level: Node, prefix: String) -> Array:
 	var result: Array = []
 	while level.props.has(prefix + str(result.size())):
 		result.append(cellAt(level.props[prefix + str(result.size())].position))
 	return result
-
 
 func readLevel(level: Node) -> void:
 	level.props.clear()
@@ -94,7 +91,6 @@ func readLevel(level: Node) -> void:
 		level.title = level_title
 		level.specialties.assign(circuit_specialties)
 
-
 func readTerrain(level: Node) -> void:
 	level.cells.clear()
 	level.paths.clear()
@@ -123,34 +119,33 @@ func readTerrain(level: Node) -> void:
 	if level.SAVE_LEVEL >= 3:
 		level.crossings = channels
 
-
 func _readSnowGround(level: Node) -> void:
 	# Authored snow rows replace ground tiles visually, but still define walkable cells.
 	var snow := level.get_node_or_null("Terrain/SnowSurface")
-	if snow == null: return
+	if snow == null:
+		return
 	for row in snow.get_children():
-		if not row is Polygon2D or not str(row.name).begins_with("SnowRow_"): continue
+		if not row is Polygon2D or not str(row.name).begins_with("SnowRow_"):
+			continue
 		var polygon := PackedVector2Array()
-		var low := Vector2i(2147483647,2147483647)
-		var high := Vector2i(-2147483648,-2147483648)
+		var low := Vector2i(2147483647, 2147483647)
+		var high := Vector2i(-2147483648, -2147483648)
 		for vertex in row.polygon:
-			var point: Vector2 = level.to_local(row.to_global(vertex+row.offset))
+			var point: Vector2 = level.to_local(row.to_global(vertex + row.offset))
 			polygon.append(point)
 			var cell := cellAt(point)
 			low = low.min(cell)
 			high = high.max(cell)
-		for x in range(low.x-1,high.x+2):
-			for y in range(low.y-1,high.y+2):
-				var cell := Vector2i(x,y)
-				if Geometry2D.is_point_in_polygon(level.iso(cell),polygon):
+		for x in range(low.x - 1, high.x + 2):
+			for y in range(low.y - 1, high.y + 2):
+				var cell := Vector2i(x, y)
+				if Geometry2D.is_point_in_polygon(level.iso(cell), polygon):
 					level.cells[cell] = 0
-
 
 func onTerrainChanged(level: Node) -> void:
 	if Engine.is_editor_hint() and is_instance_valid(level) and level.is_inside_tree():
 		readTerrain(level)
 		level.queue_redraw()
-
 
 func bindActors(level: Node) -> void:
 	level.ice_bodies.clear()
@@ -161,7 +156,6 @@ func bindActors(level: Node) -> void:
 	if level.demonstration_mode:
 		for body in level.get_node("Actors").find_children("*", "StaticBody2D", true, false):
 			body.collision_layer = 0
-
 
 func nearestRegion(level: Node, cell: Vector2i) -> int:
 	var best := 0

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ba5weid8h54x7"]
 
-[ext_resource type="Script" uid="uid://b74x77060iso7" path="res://Scripts/UI/professor_guide.gd" id="1_1nq7o"]
+[ext_resource type="Script" uid="uid://b74x77060iso7" path="res://Scripts/UI/Guides/professor_guide.gd" id="1_1nq7o"]
 [ext_resource type="Shader" uid="uid://c1v1romqvjam1" path="res://assets/shaders/ui/blur.gdshader" id="2_sks3c"]
 [ext_resource type="FontFile" path="res://assets/fonts/InterfaceSans.tres" id="3_cke80"]
 

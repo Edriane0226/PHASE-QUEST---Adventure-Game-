@@ -1,6 +1,6 @@
 [gd_scene format=3]
 [ext_resource type="FontFile" path="res://assets/fonts/InterfaceSans.tres" id="font"]
-[ext_resource type="Script" path="res://Scripts/UI/portrait_dialogue.gd" id="script"]
+[ext_resource type="Script" path="res://Scripts/UI/Dialogue/portrait_dialogue.gd" id="script"]
 [ext_resource type="Texture2D" path="res://assets/characters/cast/professor/portraits/professor_explaining.tres" id="portrait"]
 [sub_resource type="StyleBoxFlat" id="panel"]
 content_margin_left = 24.0

@@ -1,17 +1,16 @@
+class_name CharacterThought
 extends Control
-## A drawn cloud with small trailing thought dots; follows the explorer in screen space.
+## A thought cloud that follows the explorer on the screen.
+
 const CLOUD_SCALE := 0.70
 var words: Label
 var tail_tip := Vector2(125, 136)
 
-
 func _ready() -> void:
 	words = $ThoughtText
 
-
 func set_text(value: String) -> void:
 	words.text = value
-
 
 func place_above(head: Vector2, viewport_size: Vector2) -> void:
 	# Keep the small dot above the head even when the cloud is clamped at an edge.
@@ -22,7 +21,6 @@ func place_above(head: Vector2, viewport_size: Vector2) -> void:
 	)
 	tail_tip = (tip - position) / CLOUD_SCALE
 	queue_redraw()
-
 
 func _draw() -> void:
 	var cloud := Color("fffaf0")

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://Scripts/World/catalog_art_2d.gd" id="art"]
+[ext_resource type="Script" path="res://Scripts/World/Art/catalog_art_2d.gd" id="art"]
 
 [node name="Zone2Asset" type="Node2D"]
 script = ExtResource("art")

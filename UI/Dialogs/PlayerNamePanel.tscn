@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://Scripts/UI/player_name_panel.gd" id="1"]
+[ext_resource type="Script" path="res://Scripts/UI/Dialogue/player_name_panel.gd" id="1"]
 [ext_resource type="Theme" path="res://UI/Themes/QuestTheme.tres" id="2"]
 
 [node name="PlayerNamePanel" type="CanvasLayer"]

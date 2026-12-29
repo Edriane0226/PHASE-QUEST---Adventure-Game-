@@ -1,9 +1,14 @@
+class_name AuthoredGroundedVisual
 extends Node2D
-## The editable Visuals child is offset independently from the sort anchor.
+## A thing standing on the ground, placed in the editor. Its picture can be moved without changing the point used for
+## drawing order.
+
 const SNAP = preload("res://Scripts/World/Runtime/pixel_snap.gd")
+
 @export var elevation := 0.0:
 	set(value):
-		if not is_finite(value):return
+		if not is_finite(value):
+			return
 		elevation = value
 		if is_instance_valid(visuals):
 			visuals.position.y = -elevation
