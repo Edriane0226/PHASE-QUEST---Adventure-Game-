@@ -1,0 +1,161 @@
+{ "frames": [
+   {
+    "filename": "plumb_pipe 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 110
+   },
+   {
+    "filename": "plumb_pipe 1.aseprite",
+    "frame": { "x": 128, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 110
+   },
+   {
+    "filename": "plumb_pipe 2.aseprite",
+    "frame": { "x": 256, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 110
+   },
+   {
+    "filename": "plumb_pipe 3.aseprite",
+    "frame": { "x": 384, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 110
+   },
+   {
+    "filename": "plumb_pipe 4.aseprite",
+    "frame": { "x": 512, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 110
+   },
+   {
+    "filename": "plumb_pipe 5.aseprite",
+    "frame": { "x": 640, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 110
+   },
+   {
+    "filename": "plumb_pipe 6.aseprite",
+    "frame": { "x": 768, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 110
+   },
+   {
+    "filename": "plumb_pipe 7.aseprite",
+    "frame": { "x": 896, "y": 0, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 180
+   },
+   {
+    "filename": "plumb_pipe 8.aseprite",
+    "frame": { "x": 0, "y": 96, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 180
+   },
+   {
+    "filename": "plumb_pipe 9.aseprite",
+    "frame": { "x": 128, "y": 96, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 180
+   },
+   {
+    "filename": "plumb_pipe 10.aseprite",
+    "frame": { "x": 256, "y": 96, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 180
+   },
+   {
+    "filename": "plumb_pipe 11.aseprite",
+    "frame": { "x": 384, "y": 96, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 1000
+   },
+   {
+    "filename": "plumb_pipe 12.aseprite",
+    "frame": { "x": 512, "y": 96, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 220
+   },
+   {
+    "filename": "plumb_pipe 13.aseprite",
+    "frame": { "x": 640, "y": 96, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 220
+   },
+   {
+    "filename": "plumb_pipe 14.aseprite",
+    "frame": { "x": 768, "y": 96, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 220
+   },
+   {
+    "filename": "plumb_pipe 15.aseprite",
+    "frame": { "x": 896, "y": 96, "w": 128, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 },
+    "sourceSize": { "w": 128, "h": 96 },
+    "duration": 220
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "plumb_pipe.png",
+  "format": "I8",
+  "size": { "w": 1024, "h": 192 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_flowing", "from": 0, "to": 6, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_frozen_from_flowing", "from": 7, "to": 10, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_frozen", "from": 11, "to": 11, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_flowing_from_frozen", "from": 12, "to": 15, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

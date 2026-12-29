@@ -1,0 +1,13 @@
+{
+  "group": "kit_star",
+  "class": "interface",
+  "palette": "master",
+  "cell": [15, 15],
+  "pivot": [7, 7],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_on": {},
+    "idle_off": {}
+  }
+}

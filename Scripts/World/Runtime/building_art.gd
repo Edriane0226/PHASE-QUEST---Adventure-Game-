@@ -19,6 +19,8 @@ const STEAM_MS:=100
 const FAN_MS:=90
 const DOOR_MS:=80
 
+## Rooms whose stove a level controls: the chimney smokes only while it is lit (workshop_pipeworks.gd sets it).
+static var stoves:={"snow-workshop":false}
 static var _sheets:={}
 var room: Node2D
 var world: Node
@@ -135,7 +137,7 @@ func _process(delta: float) -> void:
 	for l in loops:
 		var s: Sprite2D=l.sprite
 		if not is_instance_valid(s):continue
-		s.visible=not (calm and l.vapour)
+		s.visible=not (calm and l.vapour) and (s.name!=&"Smoke" or stoves.get(room.room_id,true))
 		s.frame=0 if calm else int(t/l.ms)%l.frames
 	if is_instance_valid(door):
 		var target:=3.0 if near_door() else 0.0

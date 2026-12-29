@@ -1,0 +1,2 @@
+{"group": "landing_pump_shadow", "class": "shadow", "palette": "master", "cell": [112, 124], "pivot": [48, 100], "footprint": [-16, -8, 32, 16],
+ "clips": {"idle_contact": {"loop": true}, "idle_cast": {"loop": true}}}

@@ -14,8 +14,10 @@ const BUTTON=preload("res://Scripts/UI/WorldHUD/hud_action.gd")
 const MINIMAP=preload("res://Scripts/UI/WorldHUD/hud_minimap.gd")
 const FONT=preload("res://assets/fonts/InterfaceSans.tres")
 const PIXEL=preload("res://Scripts/UI/pixel_ui.gd")
-## PX-15: each button's icon in the pixel kit.
-const ICONS={"journal":"book","guides":"guide","pause":"pause","run":"run","jump":"jump","context":"use","fire":"thermal"}
+const PROMPT=preload("res://Scripts/UI/WorldHUD/hud_prompt.gd")
+const LAYOUT=preload("res://Scripts/UI/WorldHUD/control_layout.gd")
+## PX-22: each dial's icon in the field kit. The Journal, the Guides and Pause are things of their own (hud_action.gd).
+const ICONS={"run":"run","jump":"jump","fire":"thermal"}
 const NAMES={"thermal":"Thermal","cryo":"Cryo","lens":"Lens"}
 const COLORS={"thermal":Color("b77c35"),"cryo":Color("388da9"),"lens":Color("497d72")}
 const LOCKS={"thermal":"Z1L1 · Melting","cryo":"Z1L3 · Freezing","lens":"Z3L1 · Particles"}
@@ -50,11 +52,11 @@ var supported:=true
 var unit:=1.0
 var interaction_key:=""
 var _context_token:=""
-# The context button stays where it first appeared for one object, so camera drift cannot make it jump between free spots.
-var _context_anchor_key:=""
-var _context_anchor_target:=Vector2(INF,INF)
-var _context_anchor_at:=Vector2(INF,INF)
-const CONTEXT_DRIFT:=96.0
+## What a tap on the object will do, written above it (hud_prompt.gd), and that object's box on the screen. There is no
+## button for it: the object and its words are what the player taps. The control "context" lies on the words and draws
+## nothing.
+var prompt: Control
+var pointed:=Rect2()
 var _has_focus:=true
 var _suspended:=false
 var visible_quest_count:=0
@@ -65,6 +67,13 @@ const FEEDBACK_TINT={"right":Color("d6e489"),"wrong":Color("ffb8c6")}
 var feedback_mark: TextureRect
 var feedback_marks: Dictionary={}
 var _layout_signature:=0
+## The player's own places and sizes for the controls (control_layout.gd).
+var custom: Dictionary={}
+## Room kept free along the edges, where a phone's own swipes start (home from the bottom, back from the sides), in units
+## of a 1280x720 screen. EDGE_MIDDLE is for the device buttons in the middle: they are tapped, never pushed about.
+const EDGE_SIDE:=56.0
+const EDGE_BOTTOM:=48.0
+const EDGE_MIDDLE:=28.0
 ## A thought shows for THOUGHT_TIME seconds when it changes, and again after IDLE_TIME seconds of standing still.
 const THOUGHT_TIME:=7.0
 const IDLE_TIME:=10.0
@@ -87,20 +96,23 @@ func _ready() -> void:
 	for id in ["journal","guides","pause","run","jump","fire","thermal","cryo","lens","selected","context"]:
 		var view:=BUTTON.new();view.name=id.capitalize();view.mouse_filter=Control.MOUSE_FILTER_IGNORE;view.focus_mode=Control.FOCUS_NONE
 		view.caption=NAMES.get(id,{"journal":"Journal","guides":"Guides","pause":"Pause","run":"Run","jump":"Jump","fire":"Fire","context":"Use"}.get(id,""))
-		view.shape="hex" if id=="selected" else ("square" if id in ["journal","guides","pause","context"] else ("stick" if id=="fire" else "circle"))
-		if id in NAMES:view.glyph=PIXEL.icon(id);view.tint=COLORS[id];view.mode=id
-		elif id!="selected":view.glyph=PIXEL.icon(ICONS[id])
+		view.shape="object" if id in ["journal","guides","pause"] else ("stick" if id=="fire" else ("none" if id=="context" else "circle"))
+		view.object=id if view.shape=="object" else ""
+		view.wears_mode=id=="selected"
+		if id in NAMES:view.glyph=PIXEL.kit_icon(id);view.tint=COLORS[id];view.mode=id
+		elif ICONS.has(id):view.glyph=PIXEL.kit_icon(ICONS[id])
 		add_child(view);controls[id]=view
-	for id in ["name","hp","warmth","quest_title","goal","quest_0","quest_1","quest_2","tutorial","rotate","feedback"]:
+	for id in ["quest_title","goal","quest_0","quest_1","quest_2","tutorial","rotate","feedback"]:
 		var label:=Label.new();label.name=id.capitalize();label.mouse_filter=Control.MOUSE_FILTER_IGNORE;label.add_theme_font_override("font",FONT);label.add_theme_color_override("font_color",PIXEL.TEXT);label.add_theme_color_override("font_outline_color",PIXEL.INK);label.add_theme_constant_override("outline_size",3);label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		add_child(label);labels[id]=label
-	for id in ["hp","warmth","rotate","feedback"]:labels[id].horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	for id in ["rotate","feedback"]:labels[id].horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	for id in ["quest_0","quest_1","quest_2","tutorial"]:labels[id].autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;labels[id].max_lines_visible=2
-	labels.tutorial.add_theme_color_override("font_color",PIXEL.INK);labels.tutorial.add_theme_constant_override("outline_size",0);labels.tutorial.max_lines_visible=4
+	labels.tutorial.add_theme_color_override("font_color",PIXEL.SEPIA);labels.tutorial.add_theme_constant_override("outline_size",0);labels.tutorial.max_lines_visible=4
 	# The objective sits on the scene: centred, one line, a heavier outline so it reads over snow and earth.
 	labels.quest_0.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;labels.quest_0.autowrap_mode=TextServer.AUTOWRAP_OFF;labels.quest_0.add_theme_constant_override("outline_size",5)
 	# The story goal (ADV-08) sits just above the task, smaller and in the story's amber.
 	labels.goal.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;labels.goal.autowrap_mode=TextServer.AUTOWRAP_OFF;labels.goal.add_theme_constant_override("outline_size",4);labels.goal.add_theme_color_override("font_color",Color("f3dca0"))
+	prompt=PROMPT.new();prompt.name="Prompt";prompt.mouse_filter=Control.MOUSE_FILTER_IGNORE;prompt.visible=false;add_child(prompt);move_child(prompt,0)
 	minimap=MINIMAP.new();minimap.name="Minimap";add_child(minimap)
 	feedback_mark=TextureRect.new();feedback_mark.name="FeedbackMark";feedback_mark.mouse_filter=Control.MOUSE_FILTER_IGNORE;feedback_mark.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST;feedback_mark.stretch_mode=TextureRect.STRETCH_SCALE;feedback_mark.visible=false;add_child(feedback_mark)
 	var marks: RefCounted=FEEDBACK_SHEET.read("res://assets/pixel_v1/world/feedback_pop")
@@ -110,6 +122,7 @@ func _ready() -> void:
 			if still.is_empty():continue
 			var icon:=AtlasTexture.new();icon.atlas=marks.texture;icon.region=marks.rects[int(still.frames[0])];feedback_marks[kind]=icon
 	resized.connect(reflow)
+	custom=LAYOUT.read()
 	present({})
 
 func computed_safe() -> Rect2:
@@ -126,37 +139,60 @@ func place(id: String,at: Vector2,extent: Vector2) -> void:
 	if controls.has(id):controls[id].position=at if at.is_finite() else Vector2.ZERO;controls[id].size=extent
 	if labels.has(id):labels[id].position=at if at.is_finite() else Vector2.ZERO;labels[id].size=extent
 
+## Takes a new set of places and sizes, at once.
+func set_custom(value: Dictionary) -> void:
+	custom=LAYOUT.normalize(value);_layout_signature=0;reflow()
+
+## Moves and sizes the controls the player has changed. A control never leaves the screen and never gets too small to press.
+func _apply_custom() -> void:
+	if not supported:return
+	for id: String in custom:
+		var box: Rect2=rects[id];var factor:=LAYOUT.scale_of(custom[id].step)
+		factor=maxf(factor,44.0/minf(box.size.x,box.size.y));factor=minf(factor,safe.size.y*.7/box.size.y)
+		var extent:=box.size*factor
+		place(id,(safe.position+safe.size*custom[id].at-extent/2).clamp(safe.position,safe.end-extent).round(),extent)
+
+## The lowest place for a block of words in the middle of the screen that is clear of every control: at "foot" or above it.
+func _above_controls(foot: float,extent: Vector2) -> float:
+	var clear:=foot
+	for turn in LAYOUT.IDS.size():
+		var box:=Rect2(safe.get_center().x-extent.x/2,clear-extent.y,extent.x,extent.y);var hit:=false
+		for id: String in custom:
+			if rects[id].intersects(box):clear=minf(clear,rects[id].position.y-4);hit=true
+		if not hit:return clear if clear-extent.y>=safe.position.y else foot
+	return foot
+
 func reflow() -> void:
 	if not is_node_ready():return
 	safe=computed_safe()
-	var signature:=hash([safe,size,mini(2 if safe.size.y<440 else 3,model.get("quests",[]).size())])
+	# Only a new screen moves the controls. A new list of tasks (the next level) must not take the thumb off the joystick.
+	var signature:=hash([safe,size])
 	if signature!=_layout_signature:reset_preview();_layout_signature=signature
 	rects.clear()
 	supported=safe.size.x>=540 and safe.size.y>=300 and safe.size.x>safe.size.y
 	unit=clampf(minf(safe.size.x/1280,safe.size.y/720),.45,1.5)
 	var left:=safe.position.x;var top:=safe.position.y;var right:=safe.end.x;var bottom:=safe.end.y
-	place("identity",Vector2(left,top),Vector2(maxf(226,330*unit),maxf(82,110*unit)))
-	var identity: Rect2=rects.identity;var diamond:=identity.size.y
-	place("name",identity.position+Vector2(diamond*.85,1),Vector2(identity.size.x-diamond*.85-12,22*maxf(.65,unit)))
-	place("hp",identity.position+Vector2(diamond*.85,identity.size.y*.35),Vector2(identity.size.x-diamond*.85-8,identity.size.y*.25))
-	place("warmth",identity.position+Vector2(diamond*.85,identity.size.y*.66),Vector2(identity.size.x-diamond*.85-20,identity.size.y*.25))
+	# The top left is empty: the explorer's strip, with its hearts and warmth, was removed on 28 December 2026.
 	var map_d:=maxf(94,180*unit);var square:=maxf(44,64*unit)
 	place("minimap",Vector2(right-map_d,top),Vector2.ONE*map_d);minimap.position=rects.minimap.position;minimap.size=rects.minimap.size
-	place("pause",Vector2(right-map_d-10-square,top),Vector2.ONE*square)
-	place("guides",Vector2(rects.pause.position.x-10-square,top),Vector2.ONE*square)
-	place("journal",Vector2(rects.guides.position.x-10-square,top),Vector2.ONE*square)
-	var stick_d:=maxf(96,164*unit);place("joystick",Vector2(left+4,bottom-stick_d-4),Vector2.ONE*stick_d)
-	var slot:=maxf(52,68*unit);var gap:=maxf(8,10*unit);var width:=3*slot+2*gap;var cluster:=Vector2(safe.get_center().x-width/2,bottom-(2*slot+gap+6))
+	# A thing with its name under it.
+	var thing:=Vector2(square,square+maxf(12,18*unit))
+	place("pause",Vector2(right-map_d-10-square,top),thing)
+	place("guides",Vector2(rects.pause.position.x-10-square,top),thing)
+	place("journal",Vector2(rects.guides.position.x-10-square,top),thing)
+	var side:=EDGE_SIDE*unit;var low:=bottom-EDGE_BOTTOM*unit
+	var stick_d:=maxf(100,210*unit);place("joystick",Vector2(left+side,low-stick_d),Vector2.ONE*stick_d)
+	var slot:=maxf(52,68*unit);var gap:=maxf(8,10*unit);var width:=3*slot+2*gap;var cluster:=Vector2(safe.get_center().x-width/2,bottom-EDGE_MIDDLE*unit-(2*slot+gap+3))
 	# ADV-14 (18 December 2026): Lens takes the middle of the top row; Vacuum and Pressure are gone.
 	place("lens",cluster+Vector2(width*.5-slot/2,0),Vector2.ONE*slot)
 	place("thermal",cluster+Vector2(0,slot+gap),Vector2.ONE*slot)
 	place("selected",cluster+Vector2(width/2-slot/2-3,slot+gap-3),Vector2.ONE*(slot+6))
 	place("cryo",cluster+Vector2(width-slot,slot+gap),Vector2.ONE*slot)
-	var fire:=maxf(66,100*unit);var jump:=maxf(44,74*unit);var run:=maxf(44,68*unit)
-	place("fire",Vector2(right-fire,bottom-fire),Vector2.ONE*fire)
-	place("jump",Vector2(right-fire-12-jump,bottom-jump),Vector2.ONE*jump)
-	place("run",Vector2(right-fire/2-run/2,bottom-fire-12-run),Vector2.ONE*run)
-	place("feedback",Vector2(cluster.x-20,cluster.y-24),Vector2(width+40,22))
+	var fire:=maxf(66,136*unit);var jump:=maxf(46,92*unit);var run:=maxf(46,84*unit)
+	place("fire",Vector2(right-side-fire,low-fire),Vector2.ONE*fire)
+	place("jump",Vector2(right-side-fire-12-jump,low-jump),Vector2.ONE*jump)
+	place("run",Vector2(right-side-fire/2-run/2,low-fire-12-run),Vector2.ONE*run)
+	_apply_custom();minimap.position=rects.minimap.position;minimap.size=rects.minimap.size
 	# The objective (U6, second review): one task at a time, straight on the scene above the device buttons, no panel.
 	# A level with a tracker shows its step icons under the task.
 	var tracker: Dictionary=model.get("tracker",{})
@@ -165,10 +201,12 @@ func reflow() -> void:
 	var steps: int=tracker.get("steps",[]).size()
 	var objective_w:=maxf(width+120,460*unit);var objective_h:=maxf(26,34*unit)
 	var icons_w:=maxf(0.0,steps*(icon_h+8)-8.0)
-	# Tight above the device buttons, under the device's own aim cue (which the world draws below the explorer).
-	place("tracker_icons",Vector2(safe.get_center().x-icons_w/2,cluster.y-icon_h-4),Vector2(icons_w,icon_h))
-	place("quest_0",Vector2(safe.get_center().x-objective_w/2,(rects.tracker_icons.position.y if icon_h>0 else cluster.y-4)-objective_h-2),Vector2(objective_w,objective_h))
 	var goal_h:=maxf(18,22*unit) if visible_quest_count>0 and not str(labels.goal.text).is_empty() else 0.0
+	var foot:=cluster.y-4
+	if supported and not custom.is_empty():foot=_above_controls(foot,Vector2(objective_w,(icon_h if icon_h>0 else 0.0)+objective_h+goal_h+28))
+	# Tight above the device buttons, under the device's own aim cue (which the world draws below the explorer).
+	place("tracker_icons",Vector2(safe.get_center().x-icons_w/2,foot-icon_h),Vector2(icons_w,icon_h))
+	place("quest_0",Vector2(safe.get_center().x-objective_w/2,(rects.tracker_icons.position.y if icon_h>0 else foot)-objective_h-2),Vector2(objective_w,objective_h))
 	place("goal",Vector2(rects.quest_0.position.x,rects.quest_0.position.y-goal_h),Vector2(rects.quest_0.size.x,goal_h))
 	# Messages sit above the story goal, never on it, and are as wide as the task line, so a spoken line is not cut.
 	var feedback_w:=maxf(maxf(width+40,objective_w),safe.size.x*0.62)
@@ -177,43 +215,111 @@ func reflow() -> void:
 	for id in ["quest_title","quest_1","quest_2"]:place(id,Vector2.ZERO,Vector2.ZERO)
 	# PERF-01: set a size only when it changes. Each override re-themes and reshapes its label, 12 times a second.
 	for id in labels:
-		var font_size:=maxi(12,roundi((18 if id in ["name","hp","warmth","quest_title"] else (26 if id=="quest_0" else (17 if id=="goal" else 15)))*unit))
+		var font_size:=maxi(12,roundi((18 if id=="quest_title" else (26 if id=="quest_0" else (17 if id=="goal" else 15)))*unit))
 		if not labels[id].has_theme_font_size_override("font_size") or labels[id].get_theme_font_size("font_size")!=font_size:labels[id].add_theme_font_size_override("font_size",font_size)
-	for id in controls:controls[id].label_size=maxi(11,roundi(16*unit))
+	for id in controls:controls[id].label_size=maxi(11,roundi(16*unit*(clampf(LAYOUT.scale_of(custom[id].step),.8,1.4) if custom.has(id) else 1.0)))
 	controls.fire.fire_at=FIRE_AT;controls.fire.reach=AIM_REACH
-	# Context/tutorial seek free screen space, never overwrite fixed HUD controls.
-	var target: Vector2=model.get("context_at",safe.get_center())
-	var context_size:=Vector2(maxf(108,150*unit),maxf(44,52*unit))
-	var context_key:=interaction_key if not str(model.get("context","")).is_empty() else ""
-	var keep:=not context_key.is_empty() and context_key==_context_anchor_key and _context_anchor_at.is_finite() and target.distance_to(_context_anchor_target)<=CONTEXT_DRIFT
-	if keep:
-		var held:=Rect2(_context_anchor_at,context_size)
-		keep=safe.encloses(held) and not occupied().any(func(obstacle):return held.grow(3).intersects(obstacle))
-	if not keep:
-		_context_anchor_key=context_key;_context_anchor_target=target
-		_context_anchor_at=free_position(context_size,target+Vector2(18,12)) if not context_key.is_empty() else Vector2(INF,INF)
-	place("context",_context_anchor_at if not context_key.is_empty() else free_position(context_size,target+Vector2(18,12)),context_size)
+	_place_prompt()
 	# The hint is the explorer's thought: a bubble over their head, clear of the HUD (B3, U4).
 	# Sized to its words: up to four lines.
 	var bubble_w:=maxf(166,280*unit);var font_px:=maxi(12,roundi(15*unit))
-	var text_h:=FONT.get_multiline_string_size(labels.tutorial.text,HORIZONTAL_ALIGNMENT_LEFT,bubble_w-24,font_px,4).y
+	# Measured a little narrower than it is: the label breaks a full line sooner, and its last word fell out of the bubble.
+	var text_h:=FONT.get_multiline_string_size(labels.tutorial.text,HORIZONTAL_ALIGNMENT_LEFT,bubble_w-32,font_px,4).y
 	var bubble_size:=Vector2(bubble_w,maxf(44,text_h+18))
 	var head: Vector2=model.get("player_head",safe.get_center())
-	place("bubble",free_position(bubble_size,head-Vector2(bubble_size.x/2,bubble_size.y+26),true),bubble_size)
+	var crown: Vector2=model.get("player_crown",head)
+	var over_head:=crown-Vector2(bubble_size.x/2,bubble_size.y+26)
+	place("bubble",_thought_position(bubble_size,over_head,crown),bubble_size)
 	place("tutorial",rects.bubble.position+Vector2(12,8),rects.bubble.size-Vector2(24,16))
 	place("rotate",safe.position,Vector2(maxf(0,safe.size.x),maxf(0,safe.size.y)))
 	_refresh_visibility();queue_redraw()
 
 func occupied() -> Array[Rect2]:
 	var result: Array[Rect2]=[]
-	for id in ["identity","quest","journal","guides","pause","minimap","joystick","thermal","cryo","lens","selected","run","jump","fire"]:
+	for id in ["quest","journal","guides","pause","minimap","joystick","thermal","cryo","lens","selected","run","jump","fire"]:
 		if id=="quest" and model.get("quests",[]).is_empty() and model.get("tracker",{}).is_empty():continue
 		result.append(rects[id])
 	return result
 
-func free_position(extent: Vector2,preferred: Vector2,avoid_context:=false) -> Vector2:
+## Where the object the explorer can use is on the screen now. The world says so on every frame (interaction_glow.gd).
+func point_at(box: Rect2) -> void:
+	pointed=box;_place_prompt()
+
+## The words stand just above the object. Where a control is in the way they go under it, or beside it.
+func _place_prompt() -> void:
+	if prompt==null or rects.is_empty():return
+	var words:=str(model.get("context",""))
+	rects.context=Rect2()
+	prompt.visible=supported and not bool(model.get("modal",false)) and not words.is_empty()
+	if not prompt.visible:rects.prompt=Rect2();return
+	prompt.write(words,not controls.context.disabled,maxi(13,roundi(18*unit)))
+	var extent: Vector2=prompt.extent(safe.size.x*.4)
+	var box:=pointed if pointed.has_area() else Rect2(model.get("context_at",safe.get_center()),Vector2.ZERO)
+	var middle:=box.get_center();var blocked:=occupied()
+	var above:=Vector2(middle.x-extent.x/2,box.position.y-extent.y-10)
+	var at:=Vector2(INF,INF)
+	# The explorer's head and body, which long words should not cover: there they slide along, still above the object.
+	var head: Vector2=model.get("player_head",Vector2(INF,INF));var body:=Rect2(head-Vector2(24,18)*unit,Vector2(48,110)*unit)
+	# What the explorer holds overhead counts as body.
+	if head.is_finite():body=body.merge(Rect2(model.get("player_crown",head)-Vector2(24,0)*unit,Vector2(48,8)*unit))
+	var spots:=[above]
+	if head.is_finite():
+		if body.position.x-4>=box.position.x+4:spots.append(Vector2(body.position.x-4-extent.x,above.y))
+		if body.end.x+4<=box.end.x-4:spots.append(Vector2(body.end.x+4,above.y))
+	spots.append_array([Vector2(above.x,box.end.y+10),Vector2(box.position.x-extent.x-10,middle.y-extent.y/2),Vector2(box.end.x+10,middle.y-extent.y/2)])
+	for turn in 2:
+		if at.is_finite():break
+		for spot: Vector2 in spots:
+			var kept:=spot.clamp(safe.position,safe.end-extent);var area:=Rect2(kept,extent)
+			if _free_at(kept,extent,blocked) and not area.intersects(box) and (turn==1 or not head.is_finite() or not area.intersects(body)):at=kept;break
+	# Hemmed in by controls: the nearest free place.
+	if not at.is_finite():at=free_position(extent,above.round())
+	if not at.is_finite():prompt.visible=false;rects.prompt=Rect2();return
+	at=at.round();prompt.position=at
+	if prompt.size!=extent:prompt.size=extent;prompt.queue_redraw()
+	prompt.aim(middle-at)
+	rects.prompt=Rect2(at,extent);place("context",at,extent)
+
+## A finger on a control. For the object in reach that is the object itself, never smaller than a fingertip, or its words.
+func _over(id: String,point: Vector2,slack:=0.0) -> bool:
+	if id!="context":return controls[id]._has_point(point-controls[id].position)
+	if rects.context.has_area() and rects.context.grow(8+slack).has_point(point):return true
+	if not pointed.has_area():return false
+	var least:=maxf(56,72*unit);var room:=(Vector2(least,least)-pointed.size).max(Vector2.ZERO)/2
+	return pointed.grow_individual(room.x+slack,room.y+slack,room.x+slack,room.y+slack).has_point(point)
+
+## Over the explorer's head. Where that would cover a puzzle piece (model.keep_clear), the thought slides sideways past it,
+## as little as it can and still near the head. With no such room it stays over the head: words over a piece are better
+## than words over the explorer or none.
+func _thought_position(extent: Vector2,over_head: Vector2,head: Vector2) -> Vector2:
+	var pieces: Array=model.get("keep_clear",[])
+	var usual:=free_position(extent,over_head,true)
+	if pieces.is_empty() or not usual.is_finite():return usual
+	var taken: Array[Rect2]=[]
+	taken.assign(pieces)
+	if _free_at(usual,extent,taken):return usual
 	var blocked:=occupied()
-	if avoid_context and not model.get("context","").is_empty():blocked.append(rects.context)
+	blocked.append_array(taken)
+	if rects.get("prompt",Rect2()).has_area():blocked.append(rects.prompt)
+	var body:=Rect2(head-Vector2(24,0)*unit,Vector2(48,92)*unit)
+	blocked.append(body)
+	var best:=usual
+	var least:=extent.x
+	for box: Rect2 in taken:
+		for x: float in [box.position.x-extent.x-8,box.end.x+8]:
+			var at:=Vector2(x,over_head.y).round()
+			var away:=absf(x-over_head.x)
+			if away<least and at==at.clamp(safe.position,safe.end-extent) and _free_at(at,extent,blocked):best=at;least=away
+	# The usual place can itself lie over the explorer, when a control or the object's words push it down: any free place then.
+	if best==usual and Rect2(usual,extent).intersects(body):
+		var elsewhere:=_free_search(extent,over_head,blocked)
+		if elsewhere.is_finite():return elsewhere
+	return best
+
+func free_position(extent: Vector2,preferred: Vector2,avoid_prompt:=false) -> Vector2:
+	var blocked:=occupied()
+	# On an 8-unit grid, so a camera that glides does not ask for a new search each time.
+	if avoid_prompt and rects.get("prompt",Rect2()).has_area():blocked.append(Rect2((rects.prompt.position/8).floor()*8,(rects.prompt.size/8).ceil()*8+Vector2(8,8)))
 	# PERF-01: the answer depends only on these inputs, and the HUD asks again every refresh (12 times a second) with
 	# the same ones while the explorer stands still. The search below tries the same candidates in the same order as
 	# before, one at a time with plain loops; it used to build up to 15,000 candidates and test each with a lambda.
@@ -248,15 +354,13 @@ func _free_search(extent: Vector2,preferred: Vector2,blocked: Array[Rect2]) -> V
 			if _free_at(Vector2(x,y),extent,blocked):return Vector2(x,y).clamp(safe.position,safe.end-extent)
 	return Vector2(INF,INF) # Visibility hides unplaceable optional content; caller can defer tutorial.
 
+static func _same_words(a: String,b: String) -> bool:
+	return a.strip_edges().trim_suffix(".").to_lower()==b.strip_edges().trim_suffix(".").to_lower()
+
 func present(value: Dictionary) -> void:
 	var old_selected: String=device.selected_mode
 	model=value.duplicate(true);device=PROGRESS.normalize(value.get("device",{}))
 	interaction_key=str(value.get("context_key",""))
-	labels.name.text=str(value.get("name","Explorer"))
-	if labels.name.text.strip_edges().is_empty():labels.name.text="Explorer"
-	labels.name.tooltip_text=labels.name.text
-	var hp:=clampf(float(value.get("hp",10)),0,10);var warmth:=clampf(float(value.get("warmth",100)),0,100)
-	labels.hp.text="%d/10"%ceili(hp);labels.warmth.text="Warmth %d%%"%ceili(warmth)
 	labels.quest_title.text=str(value.get("quest_title","Current objective"));labels.quest_title.tooltip_text=labels.quest_title.text
 	labels.goal.text=str(value.get("goal",""))
 	var quests: Array=value.get("quests",[])
@@ -266,6 +370,8 @@ func present(value: Dictionary) -> void:
 	if current.is_empty():
 		for quest: Dictionary in quests:
 			if quest.get("state","")!="done":current=str(quest.get("text",""));break
+	# When the task is the story goal itself ("Find Pip"), it is written once.
+	if _same_words(current,labels.goal.text):labels.goal.text=""
 	for i in 3:labels["quest_"+str(i)].text=current if i==0 else "";labels["quest_"+str(i)].tooltip_text=labels["quest_"+str(i)].text
 	_track(tracker)
 	var thought:=str(value.get("tutorial",""))
@@ -281,7 +387,8 @@ func present(value: Dictionary) -> void:
 	if not device.selected_mode.is_empty():controls.fire.glyph=controls[device.selected_mode].glyph;controls.fire.tint=COLORS[device.selected_mode]
 	controls.selected.mode=device.selected_mode;controls.fire.mode=device.selected_mode
 	controls.selected.tint=COLORS.get(device.selected_mode,Color("4b5e45"));controls.selected.tooltip_text="Selected: "+NAMES.get(device.selected_mode,"None")+" · Cancel selection preview"
-	controls.context.caption=str(value.get("context",""));controls.context.disabled=not bool(value.get("context_enabled",true))
+	controls.context.disabled=str(value.get("context","")).is_empty() or not bool(value.get("context_enabled",true))
+	if str(value.get("context","")).is_empty():pointed=Rect2()
 	for id in ["run","jump","fire"]:controls[id].disabled=not bool(value.get(id+"_enabled",true))
 	controls.fire.disabled=controls.fire.disabled or device.selected_mode.is_empty()
 	minimap.present(value.get("minimap",{}));reflow()
@@ -303,7 +410,7 @@ func _refresh_visibility() -> void:
 	for i in 3:labels["quest_"+str(i)].visible=active and i<visible_quest_count
 	labels.quest_title.visible=false
 	labels.goal.visible=active and visible_quest_count>0 and not labels.goal.text.is_empty()
-	controls.context.visible=active and not model.get("context","").is_empty() and rects.context.position.is_finite()
+	controls.context.visible=active and not str(model.get("context","")).is_empty()
 	labels.tutorial.visible=active and not labels.tutorial.text.is_empty() and rects.bubble.position.is_finite() and _thought_age<THOUGHT_TIME
 
 func reset_preview() -> void:
@@ -311,6 +418,7 @@ func reset_preview() -> void:
 	if pointers.values().has("fire") or not aim_value.is_zero_approx():aim_value=Vector2.ZERO;aim_preview.emit(aim_value)
 	pointers.clear();free_fingers.clear();_pinch_from=0.0;joystick_value=Vector2.ZERO;preview_mode="";_context_token=""
 	if controls.has("fire"):controls.fire.stick=Vector2.ZERO
+	if prompt!=null:prompt.press(false)
 	for view in controls.values():view.set_pressed_no_signal(false);view.visual_override="";view.queue_redraw()
 	movement_preview.emit(Vector2.ZERO);queue_redraw()
 
@@ -333,9 +441,10 @@ func route_touch(index: int,point: Vector2,pressed: bool,canceled:=false) -> boo
 			return true
 		if id=="joystick":joystick_value=Vector2.ZERO;movement_preview.emit(joystick_value);queue_redraw();return true
 		controls[id].set_pressed_no_signal(false);controls[id].queue_redraw()
+		if id=="context":prompt.press(false)
 		if id=="fire":aim_value=Vector2.ZERO;controls.fire.stick=aim_value;aim_preview.emit(aim_value)
 		elif id=="run":hold_preview.emit(id,false)
-		elif not canceled and controls[id]._has_point(point-controls[id].position) and (id!="context" or _context_token==interaction_key):_request(id)
+		elif not canceled and _over(id,point,24.0 if id=="context" else 0.0) and (id!="context" or _context_token==interaction_key):_request(id)
 		return true
 	if not pressed or canceled:
 		if free_fingers.erase(index):_pinch_from=_finger_gap()
@@ -346,13 +455,13 @@ func route_touch(index: int,point: Vector2,pressed: bool,canceled:=false) -> boo
 		pointers[index]="minimap";return true
 	for id: String in controls:
 		var button: Button=controls[id]
-		if not button.visible or button.disabled or pointers.values().has(id) or not button._has_point(point-button.position):continue
+		if not button.visible or button.disabled or pointers.values().has(id) or not _over(id,point):continue
 		pointers[index]=id;button.set_pressed_no_signal(true);button.queue_redraw()
 		# The Fire stick starts where the thumb lands: at the centre it neither aims nor fires, so a tap does nothing.
 		if id=="fire":route_drag(index,point)
 		elif id=="run":hold_preview.emit(id,true)
 		if id in NAMES:preview_mode=id
-		if id=="context":_context_token=interaction_key
+		if id=="context":_context_token=interaction_key;prompt.press(true)
 		return true
 	if index>=0:
 		free_fingers[index]=point;_pinch_from=_finger_gap()
@@ -492,49 +601,28 @@ func panel(area: Rect2,cream:=false) -> void:
 
 func _draw() -> void:
 	if rects.is_empty() or not supported or bool(model.get("modal",false)):return
-	var identity: Rect2=rects.identity;var at:=identity.position;var d:=identity.size.y
-	# PX-15: the name on a panel, health and warmth in pixel bars, the portrait in its diamond.
-	for id in ["name","hp","warmth"]:
-		var area:=Rect2((rects[id].position/2).round()*2,(rects[id].size/2).round()*2)
-		area=Rect2(area.position-Vector2(8,0),area.size+Vector2(8,0))
-		PIXEL.nine(self,"ui_panel" if id=="name" else "ui_bar","idle",area)
-		if id!="name":
-			var fraction:=clampf(float(model.get(id,10 if id=="hp" else 100))/(10 if id=="hp" else 100),0,1)
-			PIXEL.fill(self,id,area,fraction)
-	PIXEL.frame(self,"ui_portrait","idle",Rect2(at,Vector2.ONE*d))
 	var tracker: Dictionary=model.get("tracker",{})
 	# The objective has no panel and no backing: the icons carry their own dark outline.
 	if visible_quest_count>0 and not tracker.is_empty():
 		_draw_tracker(rects.tracker_icons,tracker)
 	var stick: Rect2=rects.joystick;var center:=stick.get_center();var radius:=stick.size.x/2
-	# PX-15: the pixel ring over a dark, see-through middle; four arrows; the knob.
-	var k:=PIXEL.fit(Vector2(82,82),stick.size)
-	draw_circle(center,41*k-2*k,Color(PIXEL.R[0],.55))
-	PIXEL.frame(self,"ui_joystick","idle",stick)
-	var arrow:=PIXEL.icon("arrow")
-	for i in 4:
-		draw_set_transform(center,i*PI/2,Vector2.ONE)
-		if arrow:draw_texture_rect(arrow,Rect2(Vector2(-8,-41+5)*k,Vector2(16,16)*k),false)
-	draw_set_transform(Vector2.ZERO)
+	# PX-22: a brass ring with its four marks over a dark, see-through middle; a leather grip.
+	var cells:=PIXEL.sized("kit_pad",stick.size.x);var k:=PIXEL.fit(Vector2.ONE*cells,stick.size)
+	draw_circle(center,cells*.5*k-4*k,Color(PIXEL.SEPIA,.5))
+	PIXEL.frame(self,"kit_pad_%d"%cells,"idle",stick)
 	var knob:=((center+joystick_value*radius*.32)/k).round()*k
-	PIXEL.frame(self,"ui_knob","pressed" if not joystick_value.is_zero_approx() else "normal",Rect2(knob-Vector2.ONE*11*k,Vector2.ONE*22*k))
+	var grip:=PIXEL.sized("kit_grip",cells*.37*PIXEL.SCALE)
+	PIXEL.frame(self,"kit_grip_%d"%grip,"pressed" if not joystick_value.is_zero_approx() else "normal",Rect2(knob-Vector2.ONE*grip*.5*k,Vector2.ONE*grip*k))
 	if labels.tutorial.visible:
 		# A thought bubble: rounded cloud, then three small puffs down to the explorer's head.
 		var bubble:=Rect2((rects.bubble.position/2).round()*2,(rects.bubble.size/2).round()*2)
-		PIXEL.nine(self,"ui_bubble","idle",bubble)
-		var head: Vector2=model.get("player_head",Vector2(bubble.get_center().x,bubble.end.y+30))
+		PIXEL.nine(self,"kit_bubble","idle",bubble)
+		var head: Vector2=model.get("player_crown",Vector2(bubble.get_center().x,bubble.end.y+30))
 		var from:=Vector2(clampf(head.x,bubble.position.x+16,bubble.end.x-16),bubble.end.y)
 		# Three square puffs, big to small, down to the explorer's head.
 		for n in 3:
 			var t:=(n+1)/4.0;var puff:=(from.lerp(head,t)/2).round()*2;var r:=6.0-n*2.0
-			draw_rect(Rect2(puff-Vector2.ONE*(r+2),Vector2.ONE*(r+2)*2),PIXEL.INK);draw_rect(Rect2(puff-Vector2.ONE*r,Vector2.ONE*r*2),PIXEL.R[6])
-
-## Updates only the warmth meter. The cold changes it every few seconds; a full present would rebuild the controls.
-func show_warmth(value: float) -> void:
-	var warmth:=clampf(value,0,100)
-	model["warmth"]=warmth
-	if labels.has("warmth"):labels.warmth.text="Warmth %d%%"%ceili(warmth)
-	queue_redraw()
+			draw_rect(Rect2(puff-Vector2.ONE*(r+2),Vector2.ONE*(r+2)*2),PIXEL.SEPIA);draw_rect(Rect2(puff-Vector2.ONE*r,Vector2.ONE*r*2),PIXEL.CREAM)
 
 ## PX-19: tint the feedback line by its kind and set the mark just left of its centred text, at a whole-pixel scale.
 func _mark_feedback(kind: String) -> void:

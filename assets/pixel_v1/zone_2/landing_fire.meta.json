@@ -1,0 +1,2 @@
+{"group": "landing_fire", "class": "machine", "palette": "vale", "cell": [80, 92], "pivot": [40, 72], "footprint": [-28, -13, 56, 26],
+ "clips": {"idle_cold": {"loop": true}, "to_burning_from_cold": {"loop": false}, "idle_burning": {"loop": true}}}

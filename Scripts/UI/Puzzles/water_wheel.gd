@@ -12,7 +12,7 @@ const RULES := preload("res://Scripts/Content/water_wheel_rules.gd")
 const CONTENT := preload("res://Scripts/Content/heat_particles.gd")
 signal round_finished(index: int)
 signal answered(id: String, right: bool)
-const IN_COLOUR := Color("b8452f")
+const IN_COLOUR := Color("8a4a2a")
 const OUT_COLOUR := Color("2e6fb0")
 const STATE_COLOUR := {"solid":Color("dcefff"), "liquid":Color("6cc6cf"), "gas":Color("fff0a3")}
 ## The rim of pz_wheel, in art pixels from its middle.
@@ -409,7 +409,7 @@ func _paint_button(choice: String) -> void:
 		return
 	text(CONTENT.CHANGE_NAMES[choice], box.get_center() - Vector2(0, tall * 0.08), 25)
 	# The last round leaves the heat out of it: the name is enough.
-	if RULES.ROUNDS[rules.index].named: text(CONTENT.HEAT_NAMES[heat], box.get_center() + Vector2(0, tall * 0.2), 16, Color("ffb8c6") if heat == "in" else Color("dcefff"))
+	if RULES.ROUNDS[rules.index].named: text(CONTENT.HEAT_NAMES[heat], box.get_center() + Vector2(0, tall * 0.2), 16, Color("ffdf9a") if heat == "in" else Color("dcefff"))
 	if not shown.is_empty() and not shown.right: text("X", box.position + Vector2(box.size.x * 0.5, tall * 0.18), 26, Color("f08a7c"))
 
 func _paint_pip(at: Vector2, state: String) -> void:

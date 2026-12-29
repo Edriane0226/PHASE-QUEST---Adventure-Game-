@@ -66,8 +66,8 @@ const FIRE_CATCHES := "The fire catches under the boiler."
 const FIRE_OUT := "The fire goes out."
 const FINN_LINES := {
 	"before":"Finn: \"I've been at this all night. It won't make steam.\"",
-	"vented":"Finn: \"Where does it all go?\"",
-	"after":"Finn: \"Help me build the engine. Then I'll tell you everything.\"",
+	"vented":"Finn: \"Where does all the steam go?\"",
+	"after":"Finn: \"Help me finish the rain tower on the hill. Then I'll tell you everything.\"",
 }
 const PREDICTION := "The valve sends the used steam into a coil in cold water. What will come out of the coil?"
 const PREDICTIONS := {
@@ -146,6 +146,7 @@ func bind_steamworks(host: Node2D) -> bool:
 	for id in LAYOUT.STANDS:
 		points[id] = LAYOUT.STANDS[id]
 		_marker(id, points[id])
+		if works.anchors.has(id): markers[id].set_meta("glow_on", works.anchors[id])
 	# The 2026 steamworks' three courts are hidden reservations now: their machines and their footprints go.
 	for record in model.blockers:
 		if str(record.get("station", "")).begins_with(REGION + ".court"):
@@ -491,10 +492,10 @@ func present() -> void:
 		works.still = _reduced()
 		works.present(_view())
 	chunk.quests = [
-		{"text":"Fill the boiler", "state":"done" if _water() != "empty" or _state.solved else "active"},
-		{"text":"Make steam", "state":"done" if boiling() else "active"},
-		{"text":"Ride the lift to the gantry", "state":"done" if _state.solved or lift >= LAYOUT.RISE else "active"},
-		{"text":"Take the engine plan", "state":"done" if _state.solved else "active"},
+		{"at":points.tap, "text":"Fill the boiler", "state":"done" if _water() != "empty" or _state.solved else "active"},
+		{"at":LAYOUT.STANDS.firebox, "text":"Make steam", "state":"done" if boiling() else "active"},
+		{"at":LAYOUT.PLACES.lift, "text":"Ride the lift to the gantry", "state":"done" if _state.solved or lift >= LAYOUT.RISE else "active"},
+		{"at":points.desk, "text":"Take the engine plan", "state":"done" if _state.solved else "active"},
 	]
 	chunk.tutorial = THOUGHTS[_stage()]
 
@@ -667,6 +668,8 @@ func _off_beam(at: Vector2, reach: float) -> float:
 	var emitter: Node = world.input_adapter.emitter
 	var here: Vector2 = world.player.position
 	if here.distance_to(at) > reach: return INF
+	# Behind the explorer, or beside them, is not aimed at, however near.
+	if emitter.facing.normalized().dot(at - here) <= 0: return INF
 	var end: Vector2 = here + emitter.facing.normalized() * reach
 	var closest := Geometry2D.get_closest_point_to_segment(at, here, end)
 	return closest.distance_to(at)
@@ -806,4 +809,3 @@ func _exit_tree() -> void:
 		if is_instance_valid(marker): marker.queue_free()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

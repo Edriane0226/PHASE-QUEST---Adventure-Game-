@@ -21549,6 +21549,51 @@ metadata/height = 80.0
 metadata/conditional = true
 metadata/art_deck = true
 
+[node name="BorderPatch0" type="Polygon2D" parent="GroundSort/Zone1/FrozenMill/Layout/Floors"]
+color = Color(0.45, 0.62, 0.4, 0.55)
+polygon = PackedVector2Array(922.86, 2060.28, 862.46, 2039.42, 868.34, 2022.4, 928.73, 2043.27)
+metadata/kind = "mainland"
+
+[node name="BorderPatch1" type="Polygon2D" parent="GroundSort/Zone1/FrozenMill/Layout/Floors"]
+color = Color(0.45, 0.62, 0.4, 0.55)
+polygon = PackedVector2Array(794.55, 2015.95, 745.47, 1999, 751.35, 1981.99, 800.42, 1998.94)
+metadata/kind = "mainland"
+
+[node name="BorderPatch2" type="Polygon2D" parent="GroundSort/Zone1/FrozenMill/Layout/Floors"]
+color = Color(0.45, 0.62, 0.4, 0.55)
+polygon = PackedVector2Array(662.46, 1970.33, 602.07, 1949.46, 607.94, 1932.45, 668.34, 1953.31)
+metadata/kind = "mainland"
+
+[node name="BorderPatch3" type="Polygon2D" parent="GroundSort/Zone1/FrozenMill/Layout/Floors"]
+color = Color(0.45, 0.62, 0.4, 0.55)
+polygon = PackedVector2Array(534.15, 1926, 485.08, 1909.05, 490.95, 1892.03, 540.03, 1908.99)
+metadata/kind = "mainland"
+
+[node name="BorderPatch4" type="Polygon2D" parent="GroundSort/Zone1/FrozenMill/Layout/Floors"]
+color = Color(0.45, 0.62, 0.4, 0.55)
+polygon = PackedVector2Array(405.84, 1881.68, 341.67, 1859.51, 347.55, 1842.49, 411.72, 1864.66)
+metadata/kind = "mainland"
+
+[node name="BorderPatch5" type="Polygon2D" parent="GroundSort/Zone1/FrozenMill/Layout/Floors"]
+color = Color(0.45, 0.62, 0.4, 0.55)
+polygon = PackedVector2Array(273.75, 1836.05, 224.68, 1819.09, 230.56, 1802.08, 279.63, 1819.03)
+metadata/kind = "mainland"
+
+[node name="BorderPatch6" type="Polygon2D" parent="GroundSort/Zone1/FrozenMill/Layout/Floors"]
+color = Color(0.45, 0.62, 0.4, 0.55)
+polygon = PackedVector2Array(145.44, 1791.72, 81.28, 1769.56, 87.15, 1752.54, 151.32, 1774.71)
+metadata/kind = "mainland"
+
+[node name="BorderPatch7" type="Polygon2D" parent="GroundSort/Zone1/FrozenMill/Layout/Floors"]
+color = Color(0.45, 0.62, 0.4, 0.55)
+polygon = PackedVector2Array(17.13, 1747.4, -35.71, 1729.14, -29.84, 1712.13, 23.01, 1730.38)
+metadata/kind = "mainland"
+
+[node name="BorderPatch8" type="Polygon2D" parent="GroundSort/Zone1/FrozenMill/Layout/Floors"]
+color = Color(0.45, 0.62, 0.4, 0.55)
+polygon = PackedVector2Array(-111.18, 1703.07, -179.12, 1679.6, -173.24, 1662.59, -105.3, 1686.06)
+metadata/kind = "mainland"
+
 [node name="Stations" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Layout" unique_id=1045981603]
 
 [node name="Z1L2_MillDock" type="Marker2D" parent="GroundSort/Zone1/FrozenMill/Layout/Stations" unique_id=494347295]
@@ -41377,12 +41422,12 @@ metadata/kind = "mainland"
 
 [node name="Mainland44" type="Polygon2D" parent="GroundSort/Zone2/SunlitLanding/Layout/Floors" unique_id=344457205]
 color = Color(0.44, 0.61, 0.28, 0.55)
-polygon = PackedVector2Array(-279.58, 1127.15, -279.58, 1151.61, -290.95, 1148.6, -318.73, 1143.31, -346.82, 1139.99, -350.03, 1139.84, -350.03, 1109.78)
+polygon = PackedVector2Array(-279.58, 1127.15, -279.58, 1151.61, -290.95, 1148.6, -318.73, 1143.31, -346.82, 1139.99, -358.55, 1139.84, -358.55, 1109.78)
 metadata/kind = "mainland"
 
 [node name="Mainland45" type="Polygon2D" parent="GroundSort/Zone2/SunlitLanding/Layout/Floors" unique_id=1797012965]
 color = Color(0.44, 0.61, 0.28, 0.55)
-polygon = PackedVector2Array(-280.68652, 573.08496, -280.68457, 573.12695, -350.0254, 590.2241, -350.0254, 563.1802)
+polygon = PackedVector2Array(-280.68652, 573.08496, -280.68457, 573.12695, -358.55, 590.2241, -358.55, 563.1802)
 metadata/kind = "mainland"
 
 [node name="Mainland46" type="Polygon2D" parent="GroundSort/Zone2/SunlitLanding/Layout/Floors" unique_id=1932073246]
@@ -54306,6 +54351,11 @@ color = Color(0.44, 0.61, 0.28, 0.55)
 polygon = PackedVector2Array(-1014.916, -402.05566, -1202.8945, -362.96582, -1299.9541, -829.71436, -1111.9756, -868.8042)
 metadata/kind = "bridge"
 
+[node name="BorderPatch0" type="Polygon2D" parent="GroundSort/Zone2/SkybridgeEngine/Layout/Floors"]
+color = Color(0.45, 0.62, 0.4, 0.55)
+polygon = PackedVector2Array(1070.01, 1045.66, 1063.3, 1068.68, 1054.66, 1066.16, 1061.37, 1043.14)
+metadata/kind = "mainland"
+
 [node name="Stations" type="Node2D" parent="GroundSort/Zone2/SkybridgeEngine/Layout" unique_id=1524680726]
 
 [node name="Z2L6_professor" type="Marker2D" parent="GroundSort/Zone2/SkybridgeEngine/Layout/Stations" unique_id=1473363787]
@@ -65941,6 +65991,11 @@ metadata/kind = "mainland"
 [node name="Mainland20" type="Polygon2D" parent="GroundSort/Zone3/Observatory/Layout/Floors" unique_id=1243743949]
 color = Color(0.44, 0.47, 0.55, 0.55)
 polygon = PackedVector2Array(1187.23, -440.13, 1827.31, 733.35, 1098.7, 938.28, 1071.76, 946.89, 1045.5, 957.39, 1020.05, 969.71, 995.53, 983.81, 972.07, 999.59, 949.78, 1017, 928.78, 1035.94, 909.17, 1056.32, 891.05, 1078.03, 883.69, 1087.8, 879.95, 1092.95, 798.29, 1199.37, 793.8, 1204.81, 792.26, 1206.21, 790.04, 1208, 683.61, 1289.67, 677.87, 1293.76, 676.02, 1294.72, 673.41, 1295.87, 549.47, 1347.21, 542.87, 1349.68, 540.84, 1350.12, 538.02, 1350.57, 471.78, 1359.29, 461.72, 1360.97, 461.69, 1360.76, 447.03, 1363.06, 314.01, 1380.58, 306.99, 1381.25, 304.91, 1381.15, 302.07, 1380.85, 169.08, 1363.34, 166.82, 1362.96, 138.78, 1359.27, 110.55, 1357.57, 82.27, 1357.86, 54.09, 1360.16, 26.13, 1364.44, -1.45, 1370.68, -28.52, 1378.86, -52.47, 1387.89, -64.76, 1392.98, -71.37, 1395.45, -73.4, 1395.89, -76.22, 1396.34, -172.99, 1409.08, -180.01, 1409.75, -182.08, 1409.65, -184.92, 1409.35, -281.69, 1396.61, -288.64, 1395.45, -290.63, 1394.82, -293.29, 1393.79, -383.47, 1356.44, -389.88, 1353.51, -391.63, 1352.39, -393.94, 1350.71, -471.37, 1291.29, -476.81, 1286.8, -478.21, 1285.27, -480.01, 1283.05, -533.46, 1213.38, -551.46, 1191.57, -570.96, 1171.08, -591.85, 1152.02, -614.04, 1134.49, -637.41, 1118.57, -661.84, 1104.33, -687.23, 1091.86, -697.73, 1087.34, -793.46, 1047.68, -799.88, 1044.75, -801.63, 1043.63, -803.94, 1041.95, -910.37, 960.29, -915.81, 955.8, -917.21, 954.26, -919, 952.04, -1000.67, 845.61, -1004.76, 839.87, -1005.72, 838.02, -1006.87, 835.41, -1058.21, 711.47, -1060.68, 704.87, -1061.16, 702.68, -1068.19, 675.29, -1077.14, 648.46, -1087.96, 622.34, -1100.6, 597.04, -1115, 572.7, -1131.08, 549.44, -1148.77, 527.37, -1167.97, 506.6, -1188.59, 487.25, -1210.52, 469.4, -1233.66, 453.15, -1238.97, 449.95, -1238.97, 33.52, -941.89, -985.05, -624.1, -1164.67)
+metadata/kind = "mainland"
+
+[node name="BorderPatch0" type="Polygon2D" parent="GroundSort/Zone3/Observatory/Layout/Floors"]
+color = Color(0.45, 0.62, 0.4, 0.55)
+polygon = PackedVector2Array(-1321.35, 348.18, -1328.06, 371.2, -1336.7, 368.68, -1329.99, 345.66)
 metadata/kind = "mainland"
 
 [node name="Stations" type="Node2D" parent="GroundSort/Zone3/Observatory/Layout" unique_id=1129722984]

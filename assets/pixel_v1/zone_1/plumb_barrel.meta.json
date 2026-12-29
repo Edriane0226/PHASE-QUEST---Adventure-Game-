@@ -1,0 +1,2 @@
+{"group": "plumb_barrel", "class": "machine", "palette": "gardens", "cell": [64, 64], "pivot": [32, 48], "footprint": [-18, -9, 36, 18],
+ "clips": {"idle_empty": {"loop": true}, "to_full_from_empty": {"loop": false, "next": "idle_full"}, "idle_full": {"loop": true}}}

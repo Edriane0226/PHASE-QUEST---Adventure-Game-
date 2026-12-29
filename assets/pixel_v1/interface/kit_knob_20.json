@@ -1,0 +1,33 @@
+{ "frames": [
+   {
+    "filename": "kit_knob_20 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_knob_20 1.aseprite",
+    "frame": { "x": 20, "y": 0, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "kit_knob_20.png",
+  "format": "I8",
+  "size": { "w": 40, "h": 20 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_normal", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_pressed", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

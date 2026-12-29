@@ -1,2 +1,30 @@
-{"group": "cold_cap", "class": "machine", "palette": "vale", "cell": [96, 64], "pivot": [48, 40], "footprint": [-26, -11, 52, 22],
- "clips": {"idle_warm": {"loop": true}, "idle_cold": {"loop": true}, "idle_basket": {"loop": true}}}
+{
+ "group": "cold_cap",
+ "class": "machine",
+ "palette": "vale",
+ "cell": [
+  96,
+  88
+ ],
+ "pivot": [
+  48,
+  60
+ ],
+ "footprint": [
+  -39,
+  -19,
+  78,
+  38
+ ],
+ "clips": {
+  "idle_warm": {
+   "loop": true
+  },
+  "idle_cold": {
+   "loop": true
+  },
+  "idle_basket": {
+   "loop": true
+  }
+ }
+}

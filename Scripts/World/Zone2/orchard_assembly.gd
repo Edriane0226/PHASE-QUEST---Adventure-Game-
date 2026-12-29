@@ -30,7 +30,7 @@ static func definition(points: Dictionary) -> Dictionary:
 		placed(held("line_crest", 0.4, {"phase":"idle"}, ["idle"]), at.line_crest, origin),
 		placed(held("line_still", 0.4, {"phase":"idle"}, ["idle"]), at.line_still, origin),
 		placed(held("line_shade", 0.4, {"phase":"idle"}, ["idle"]), at.line_shade, origin),
-		placed(held("windmill", 0.4, {"phase":"turning"}, ["turning", "driving"]), at.drum, origin),
+		placed(held("windmill", 0.4, {"phase":"turning"}, ["turning", "driving"]), at.wheels, origin),
 		placed(held("gate", 0.4, {"phase":"closed"}, ["closed", "open"]), at.gate, origin)])
 	return {"subregion":"Z2L2", "assemblies":[orchard],
 		"items":{ITEM:{"source":"orchard/belt", "initial_owner":IN_TROUGH}},

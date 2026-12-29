@@ -8,10 +8,13 @@ extends Node2D
 ##   zone 3  mice on the floor, moths at the waypoint and the lab lamps
 ## Homes are dealt over world tiles from a hash of the tile, so an animal is found in the same place each visit.
 ## At most MAX_NEAR animals live at a time, the nearest homes first; animals far from the explorer are taken away.
+## An animal's node stands at its ground point, which sorts it with the people and props; its picture is drawn raised by
+## the height of that ground, as theirs are (28 December 2026). It keeps to ground of one height.
 ## Reduced Effects: flyers rest instead of fluttering and walkers wait twice as long between walks.
 const SHEET = preload("res://Scripts/World/Art/prop_sheet.gd")
 const SURFACE = preload("res://Scripts/World/cube_surface.gd")
 const WORKSHOP = preload("res://Scripts/World/Zone1/workshop_layout.gd")
+const CORE = preload("res://Scripts/World/Zone3/core_layout.gd")
 const FOLDER := "res://assets/pixel_v1/wildlife/"
 const CONTACT := Color(1,1,1,0.34) # as prop shadows (prop_actor.gd)
 const MAX_NEAR := 6
@@ -41,7 +44,7 @@ const ZONES := {
 	3:{"ground":["mouse"],"light":["moth"],"chance":0.25},
 }
 const PROPS_EVERY := 2.0 # seconds between looks at the props
-const LIGHTS := ["waypoint","lab_heat_lamp","core_sun_lamp"]
+const LIGHTS := ["waypoint","lab_heat_lamp","core_lamp"]
 const PONDS := ["warm_pond"]
 var world: Node
 var profile: Node
@@ -67,11 +70,13 @@ class Animal extends Node2D:
 	var kind: Dictionary
 	var sheet: RefCounted
 	var home := Vector2.ZERO
+	var height := 0.0 # of the ground it lives on
 	var perch := Vector2.ZERO # a flyer's resting place, from its node's ground point
 	var target := Vector2.ZERO
 	var moving := false
 	var flying := false
 	var wait := 0.0
+	var cornered := 0.0 # seconds before it looks for a way out again
 	var time := 0.0
 	var angle := 0.0
 	var flip := false
@@ -97,7 +102,9 @@ class Animal extends Node2D:
 		time += delta
 		if kind.get("fly",false): _fly(delta); queue_redraw(); return
 		var away := position-explorer
-		if kind.flee > 0 and away.length() < kind.flee and (not moving or target.distance_to(explorer) < kind.flee):
+		cornered -= delta
+		if kind.flee > 0 and cornered <= 0 and away.length() < kind.flee and (not moving or target.distance_to(explorer) < kind.flee):
+			cornered = 0.25
 			# Run away from the explorer, but not far from home: straight away if the ground allows, else to one side.
 			for turn: float in [0.0,0.8,-0.8,1.6,-1.6]:
 				for reach: float in [1.0,0.5]:
@@ -144,6 +151,7 @@ class Animal extends Node2D:
 		var clip: Dictionary = sheet.clips.get(clip_name,{})
 		if clip.is_empty(): return
 		var frame := int(SHEET.frame_at(clip,time,true).x)
+		var floor_at := Vector2(0,-height).round()
 		var at := Vector2.ZERO
 		if kind.get("fly",false):
 			if flying:
@@ -154,8 +162,8 @@ class Animal extends Node2D:
 		var dark: RefCounted = sheet.shadow
 		if dark != null and perch == Vector2.ZERO and dark.clips.has("idle_contact"):
 			var shade := Vector2(at.x,0) if kind.get("fly",false) else Vector2.ZERO
-			draw_texture_rect_region(dark.texture,Rect2(shade-dark.pivot,dark.cell),dark.rects[dark.clips.idle_contact.frames[0]],CONTACT)
-		at = at.round()
+			draw_texture_rect_region(dark.texture,Rect2(floor_at+shade-dark.pivot,dark.cell),dark.rects[dark.clips.idle_contact.frames[0]],CONTACT)
+		at = floor_at+at.round()
 		if flip:
 			draw_set_transform(at,0.0,Vector2(-1,1))
 			draw_texture_rect_region(sheet.texture,Rect2(-sheet.pivot,sheet.cell),sheet.rects[frame])
@@ -186,20 +194,29 @@ func _zone() -> int:
 	return int(id.substr(1,1)) if id.length() >= 4 and id.begins_with("Z") else 0
 
 ## Open ground an animal may stand on: the explorer could stand there and nothing solid is in the way.
-func walkable(at: Vector2) -> bool:
-	if world.raised_surface(at).is_empty(): return false
+## With a level, the ground must also have that height.
+func walkable(at: Vector2, level := INF) -> bool:
+	var floor_here: Dictionary = world.raised_surface(at)
+	if floor_here.is_empty(): return false
+	if level != INF and absf(float(floor_here.get("height",0.0))-level) > 0.5: return false
 	if _level_id() == "Z1L5" and WORKSHOP.inside_room(at): return false
+	if _level_id() == "Z3L6" and CORE.inside_hall(at): return false
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = at
 	query.collision_mask = world.player.collision_mask
 	query.exclude = [world.player.get_rid()]
 	return world.player.get_world_2d().direct_space_state.intersect_point(query,1).is_empty()
 
-## The whole straight way from one point to another is open ground (checked every 8 units).
+## The height of the ground at a point.
+func height_at(at: Vector2) -> float: return float(world.raised_surface(at).get("height",0.0))
+
+## The whole straight way from one point to another is open ground of one height (checked every 8 units).
 func path_clear(from: Vector2, to: Vector2) -> bool:
 	var steps := maxi(1,ceili(from.distance_to(to)/8.0))
+	var level := height_at(from)
+	if not walkable(to,level): return false # most ways that fail, fail here
 	for i in range(1,steps+1):
-		if not walkable(from.lerp(to,float(i)/steps)): return false
+		if not walkable(from.lerp(to,float(i)/steps),level): return false
 	return true
 
 ## Real water: no floor painted and nothing to stand on.
@@ -243,11 +260,13 @@ func _look_at_props() -> Array:
 		var anchor: Node2D = row[1]
 		if not anchor.is_visible_in_tree(): continue
 		var sheet: String = row[2]
-		if row[3]: _clear_points.append(anchor.global_position)
-		var at := anchor.global_position
+		# A prop's picture hangs above its ground point by its height (grounded_visual.gd).
+		var base: Node = anchor.get_parent()
+		var at: Vector2 = base.global_position if base is Node2D and base.get("visuals") == anchor else anchor.global_position
+		if row[3]: _clear_points.append(at)
 		if sheet in LIGHTS and ZONES[zone].has("light"):
 			# The moth flutters round the light, a little under the top of the sprite.
-			found.append({"key":"light:%d,%d" % [at.x,at.y],"species":ZONES[zone].light[0],"at":at+Vector2(0,2),
+			found.append({"key":"light:%d,%d" % [at.x,at.y],"species":ZONES[zone].light[0],"at":at+Vector2(0,2),"height":at.y-anchor.global_position.y,
 				"perch":Vector2(0,-_top(actor.sheet)-2)})
 		elif sheet in PONDS and ZONES[zone].has("water"):
 			var side := at+Vector2(-actor.sheet.pivot.x*0.5,4)
@@ -351,6 +370,7 @@ func _settle(explorer: Vector2) -> void:
 		animal.kind = SPECIES[h.species]
 		animal.sheet = _sheets[h.species]
 		animal.home = h.at
+		animal.height = h.height if h.has("height") else height_at(h.at)
 		animal.perch = h.get("perch",Vector2.ZERO)
 		animal.seed = float(hash(key)%10007)
 		animal.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

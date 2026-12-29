@@ -1,0 +1,2 @@
+{"group": "big_mirror", "class": "machine", "palette": "laboratory", "cell": [80,112], "pivot": [60,88], "footprint": [-46,0,36,18],
+ "clips": {"idle_fogged": {"loop": true}, "idle_clear": {"loop": true}}}

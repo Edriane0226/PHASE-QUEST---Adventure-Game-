@@ -68,8 +68,8 @@ func _ready() -> void:
 		var tile := Button.new(); tile.name = "Tile_" + token; tile.text = CONTENT.token_name(token); tile.toggle_mode = true
 		tile.custom_minimum_size = Vector2(96,TARGET); tile.add_theme_font_size_override("font_size",16); tile.pressed.connect(_tile_pressed.bind(token)); tray.add_child(tile); tile_buttons[token] = tile
 	var row := HBoxContainer.new(); row.alignment = BoxContainer.ALIGNMENT_END; row.add_theme_constant_override("separation",10); column.add_child(row)
-	check_button = Button.new(); check_button.name = "Check"; check_button.text = "Check"; check_button.custom_minimum_size = Vector2(150,TARGET); row.add_child(check_button)
-	close_button = Button.new(); close_button.name = "Close"; close_button.text = "Close"; close_button.custom_minimum_size = Vector2(150,TARGET); row.add_child(close_button)
+	check_button = Button.new(); check_button.name = "Check"; check_button.text = "Check"; check_button.theme_type_variation = &"MainTag"; check_button.custom_minimum_size = Vector2(150,TARGET); row.add_child(check_button)
+	close_button = Button.new(); close_button.name = "Close"; close_button.text = "Close"; close_button.theme_type_variation = &"Tag"; close_button.custom_minimum_size = Vector2(150,TARGET); row.add_child(close_button)
 	check_button.pressed.connect(check)
 	close_button.pressed.connect(func(): if visible: closed.emit())
 	resized.connect(reflow)
@@ -81,6 +81,7 @@ func present(start: Dictionary = {}, journal := false, heading := "Change-of-sta
 	title.text = heading
 	tray.visible = not read_only; check_button.visible = not read_only
 	status.text = "Your diagram. Tap an arrow to see its particles." if read_only else "Tap a tile, then tap a slot on an arrow. Tap Check when all four arrows are full."
+	close_button.text = "Back" if read_only else "Close"
 	if read_only: result = CONTENT.check_diagram(placed)
 	_model_change = ""; model_box.visible = false
 	_refresh()

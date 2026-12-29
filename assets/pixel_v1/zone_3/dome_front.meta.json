@@ -1,0 +1,2 @@
+{"group": "dome_front", "class": "machine", "palette": "laboratory", "cell": [224,112], "pivot": [116,56], "footprint": [-85,-10,170,52],
+ "clips": {"idle_snowed": {"loop": true}, "idle_clear": {"loop": true}}}

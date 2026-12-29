@@ -11,6 +11,13 @@ uniform vec3 tint[6];
 // ADV-07 step 3: cloud shadows drifting over open ground. 0 is none (indoors, Zone 3, Reduced Effects).
 uniform float cloud_strength = 0.0;
 uniform vec2 cloud_shift = vec2(0.0);
+// No cloud shadow falls on the fog (navigation_fog.gdshader): only the open sea and revealed levels take one.
+uniform bool fog_known = false;
+uniform sampler2D fog_owners : filter_nearest, repeat_disable;
+uniform int fog_levels[19];
+uniform vec2 fog_extent = vec2(21120.0, 10340.0);
+uniform float fog_top = -260.0;
+uniform float fog_owner_step = 13.0;
 varying vec2 world;
 
 void vertex() { world = VERTEX; }
@@ -34,10 +41,18 @@ float cloud(vec2 p) {
 	return 0.0;
 }
 
+bool foggy(vec2 p) {
+	if (!fog_known) return false;
+	int state = fog_levels[int(texture(fog_owners, (p - vec2(0.0, fog_top)) / fog_extent).r * 255.0 / fog_owner_step + 0.5)];
+	return state != 0 && state != 4;
+}
+
 void fragment() {
 	vec2 p = floor(world) + 0.5;
 	// The cloud dims the ambient only, so lights still shine in its shadow.
-	vec3 sum = ambient * (1.0 - 0.14 * cloud_strength * (cloud_strength > 0.0 ? cloud(p) : 0.0));
+	float shadow = cloud_strength > 0.0 ? cloud(p) : 0.0;
+	if (shadow > 0.0 && foggy(p)) shadow = 0.0;
+	vec3 sum = ambient * (1.0 - 0.14 * cloud_strength * shadow);
 	for (int i = 0; i < 6; i++) {
 		if (place[i].w <= 0.0) continue;
 		// The ground is seen at 2:1, so a round pool of light is twice as wide as high.

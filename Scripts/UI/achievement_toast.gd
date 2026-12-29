@@ -18,9 +18,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	# Check modal state after level/UI controllers have updated this frame.
 	process_priority = 100
-	# The same palette as the HUD and the panels (PX-08 review).
+	# A slip of paper from the field kit, like the windows (PX-22).
 	$Banner.theme = PANEL_STYLE.theme_for()
-	$Banner.add_theme_stylebox_override("panel", PANEL_STYLE.paper())
+	$Banner.add_theme_stylebox_override("panel", PANEL_STYLE.card())
+	$Banner/Content/Words/Title.add_theme_color_override("font_color", PANEL_STYLE.AMBER)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	$Banner.hide()

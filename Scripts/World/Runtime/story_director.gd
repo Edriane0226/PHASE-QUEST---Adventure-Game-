@@ -6,27 +6,28 @@ extends Node
 const STORY := preload("res://Scripts/Content/story.gd")
 const SHEET := preload("res://Scripts/World/Art/prop_sheet.gd")
 const ANCHOR := preload("res://Scripts/World/Runtime/grounded_visual.gd")
+const TRAIL := preload("res://Scripts/World/Runtime/track_trail.gd")
 ## Each sleeper's own pixel sheet (PX-12): cold_<facing> asleep, warm_<facing> awake at their job.
 const RESIDENT := "res://assets/pixel_v1/cast/%s_frames.tres"
 const PIP_SHEET := "res://assets/pixel_v1/cast/pip"
 const ART := "res://assets/pixel_v1/story/"
 ## Where each level's clue lies and how near the explorer must come. "art" is the sheet drawn there.
 const CLUES := {
-	"Z1L1":{"at":Vector2(3300,2018),"reach":72.0,"art":"bootprints","after":"Z1L1.solve"},
+	"Z1L1":{"at":Vector2(3300,2018),"reach":72.0,"art":"tracks","after":"Z1L1.solve"},
 	"Z1L2":{"at":Vector2(5030,2398),"reach":110.0,"art":"note","after":"Z1L2.start"},
-	"Z1L3":{"at":Vector2(7612,3032),"reach":60.0,"art":"bootprints","after":"Z1L3.start"},
-	"Z1L4":{"at":Vector2(6930,4180),"reach":64.0,"art":"sled_tracks","after":"Z1L4.start"},
+	"Z1L3":{"at":Vector2(7612,3032),"reach":60.0,"art":"tracks","after":"Z1L3.start"},
+	"Z1L4":{"at":Vector2(6930,4180),"reach":64.0,"art":"tracks","after":"Z1L4.start"},
 	# Finn's notes lie on his bench, inside the workshop (ADV-04 Z1L5).
 	"Z1L5":{"at":Vector2(4190,5035),"reach":40.0,"art":"note","after":"Z1L5.start"},
-	# Grey bootprints on the walk from the beacon to the harbour (ADV-04 Z1L6).
-	"Z1L6":{"at":Vector2(7480,6080),"reach":64.0,"art":"bootprints","after":"Z1L6.start"},
+	# Grey bootprints on the walk from the beacon to the harbor (ADV-04 Z1L6).
+	"Z1L6":{"at":Vector2(7480,6080),"reach":64.0,"art":"tracks","after":"Z1L6.start"},
 	# Finn's boat, pulled up on the Sunlit Landing's shore; his bootprints lead off past it (ADV-05 Z2L1).
-	"Z2L1":{"at":Vector2(8352,6136),"reach":64.0,"art":"bootprints","after":"Z2L1.start"},
+	"Z2L1":{"at":Vector2(8352,6136),"reach":64.0,"art":"tracks","after":"Z2L1.start"},
 	# Finn's scorched belt on a burnt-out fire by the Drying Orchard's trough; his bootprints by it (ADV-05 Z2L2).
-	"Z2L2":{"at":Vector2(9972,4872),"reach":64.0,"art":"bootprints","after":"Z2L2.start"},
+	"Z2L2":{"at":Vector2(9972,4872),"reach":64.0,"art":"tracks","after":"Z2L2.start"},
 	# Finn's handprint shows in the mist on the Dewglass Greenhouse's cooled window (ADV-05 Z2L3). The window draws it,
 	# so there is no art here; it plays once the level's "misted" is saved, wherever the explorer stands.
-	"Z2L3":{"at":Vector2(11460,6180),"reach":INF,"art":"","after":"Z2L3.start","flag":"misted"},
+	"Z2L3":{"at":Vector2(11450,6175),"reach":INF,"art":"","after":"Z2L3.start","flag":"misted"},
 	# Finn's note, nailed to the planks of his dam on the Returning Stream (ADV-05 Z2L4). The dam's sheet draws it, so
 	# there is no art here; it plays when the explorer comes near it on either bank (the west bank's edge is about 110 from it).
 	"Z2L4":{"at":Vector2(10474,7704),"reach":140.0,"art":"","after":"Z2L4.start"},
@@ -39,19 +40,36 @@ const CLUES := {
 	# Aster's log, open on a lectern by the worktop below the lab's slope (ADV-06 Z3L1, airlock_layout.gd PLACES.log).
 	# The aster_log sheet draws it, so there is no art here; it plays when the explorer comes near it.
 	"Z3L1":{"at":Vector2(14532,3905),"reach":60.0,"art":"","after":"Z3L1.start"},
-	# The old label on the lid of the sample box at the bench's left end (Z3L2, sorting_layout.gd PLACES.box_a). The
-	# sample_box sheet draws it, so there is no art here; it plays when the explorer comes near it.
+	# The old label on the lid of the sample box at the bench's left end (Z3L2, sorting_layout.gd PLACES.box). The
+	# sort_bench sheet draws it, so there is no art here; it plays when the explorer comes near it.
 	"Z3L2":{"at":Vector2(15766,2293),"reach":60.0,"art":"","after":"Z3L2.start"},
 	# Finn's crossed-out diagrams, pinned on the wall left of the light door (Z3L3, diagram_layout.gd PLACES.diagrams).
-	# The finn_diagram sheet draws them, so there is no art here; it plays when the explorer comes near them.
-	"Z3L3":{"at":Vector2(18020,3740),"reach":60.0,"art":"","after":"Z3L3.start"},
+	# The finn_papers sheet draws them, so there is no art here; it plays when the explorer comes near them.
+	"Z3L3":{"at":Vector2(18003,3733),"reach":60.0,"art":"","after":"Z3L3.start"},
 	# Finn himself, trapped in the glass gallery at door B (Z3L4, circuit_layout.gd PLACES.finn). The gallery's
 	# works draw him, so there is no art here; it plays when the explorer comes near the gallery.
-	"Z3L4":{"at":Vector2(18300,5761),"reach":220.0,"art":"","after":"Z3L4.start"},
+	"Z3L4":{"at":Vector2(18234,5764),"reach":220.0,"art":"","after":"Z3L4.start"},
 	# Finn's log, its last page in Scaldwell's hand, found on the fogged mirror (Z3L5, dome_layout.gd PLACES.mirror).
 	# There is no art here; it plays once the level's "log_read" is saved (the mirror cleared on the wipe and reveal screen).
 	"Z3L5":{"at":Vector2(16540,7010),"reach":INF,"art":"","after":"Z3L5.start","flag":"log_read"},
 }
+## Finn's tracks (29 December 2026, track_trail.gd): each path runs the way he walked. They light up while one of the
+## "scenes" is open, the ones that speak of them. "sled": the two deep lines of his sled run beside the prints.
+const TRAILS := [
+	# From the Professor's camp, past the first barrier and out toward the mill.
+	{"level":"Z1L1","path":[Vector2(3226,2018),Vector2(3372,2018),Vector2(3412,2036),Vector2(3420,2110),Vector2(3500,2134),Vector2(3620,2134)],"scenes":["Z1L1.clue","Z1L1.hook"]},
+	# Straight down to the water, where they stop.
+	{"level":"Z1L3","path":[Vector2(7566,2846),Vector2(7596,2930),Vector2(7612,3040)],"sled":true,"scenes":["Z1L3.clue"]},
+	# Past the back of the carter's hut to the walkway over the plug, then on across the island toward the workshop.
+	{"level":"Z1L4","path":[Vector2(6700,4052),Vector2(6850,4080),Vector2(6930,4130),Vector2(6990,4146),Vector2(7056,4170)],"sled":true,"scenes":["Z1L4.clue"]},
+	{"level":"Z1L4","path":[Vector2(7130,4366),Vector2(7050,4392),Vector2(6970,4414),Vector2(6884,4418)],"sled":true,"scenes":["Z1L4.solve","Z1L4.hook"]},
+	# Along the path to the harbor.
+	{"level":"Z1L6","path":[Vector2(7300,6030),Vector2(7480,6086),Vector2(7600,6126),Vector2(7720,6180)],"scenes":["Z1L6.clue"]},
+	# From the boat, up toward the orchard.
+	{"level":"Z2L1","path":[Vector2(8344,6148),Vector2(8396,6094),Vector2(8420,6020),Vector2(8480,5960),Vector2(8580,5930)],"ground":"earth","scenes":["Z2L1.clue"]},
+	# Away from the burnt-out fire.
+	{"level":"Z2L2","path":[Vector2(9972,4872),Vector2(10060,4896),Vector2(10190,4940)],"ground":"earth","scenes":["Z2L2.clue"]},
+]
 ## Sleepers in the Hush. They wake when the level's Solve scene plays (or the level is already done).
 const SLEEPERS := {
 	"Z1L2":[{"id":"miller","at":Vector2(4990,2338),"facing":"south_east"}],
@@ -82,6 +100,10 @@ var talking := false
 var _pip_clip := ""
 var _sleepers: Dictionary = {}
 var _clues: Dictionary = {}
+## The laid trails, by their place in TRAILS.
+var _trails: Dictionary = {}
+## The scene on screen now, or "".
+var _scene := ""
 var _started := false
 ## True while Z2L1's vanish scene is open: Pip is still there for it, shimmering away.
 var _vanishing := false
@@ -241,7 +263,7 @@ func _clue_found(level: String) -> bool:
 	if spec.has("flag"): return bool(_provider_state(level).get(spec.flag, false))
 	var near: bool = world.player.global_position.distance_to(spec.at) <= float(spec.reach)
 	# A clue drawn by its level's own art (no node here) is found by coming near it.
-	if str(spec.art).is_empty(): return near
+	if spec.art in ["", "tracks"]: return near
 	return is_instance_valid(_clues.get(level)) and near
 
 func _provider_state(level: String) -> Dictionary:
@@ -270,9 +292,22 @@ func _build_world() -> void:
 
 ## Clues and sleepers live in their level's art, which is rebuilt when a level loads again: put back any that went.
 func _place() -> void:
+	for i in TRAILS.size():
+		var chunk: Node = world.chunks.get(TRAILS[i].level + ".shell")
+		if not is_instance_valid(chunk) or is_instance_valid(_trails.get(i)): continue
+		var trail: Node2D = TRAIL.new()
+		trail.name = "Tracks_%s_%d" % [TRAILS[i].level, i]
+		if not trail.lay(TRAILS[i], _ground_height):
+			trail.free()
+			continue
+		trail.watcher = world.player
+		# The story holds the world still while it speaks of them.
+		trail.process_mode = Node.PROCESS_MODE_ALWAYS
+		world.district_art_parent(chunk).add_child(trail)
+		_trails[i] = trail
 	for level: String in CLUES:
 		var chunk: Node = world.chunks.get(level + ".shell")
-		if not is_instance_valid(chunk) or is_instance_valid(_clues.get(level)) or str(CLUES[level].art).is_empty(): continue
+		if not is_instance_valid(chunk) or is_instance_valid(_clues.get(level)) or CLUES[level].art in ["", "tracks"]: continue
 		var sheet: RefCounted = SHEET.read(ART + CLUES[level].art)
 		if sheet == null: continue
 		var anchor: Node2D = _anchor(chunk, CLUES[level].at, "Clue_" + level)
@@ -294,6 +329,18 @@ func _place() -> void:
 			var bang := Clip.new(); bang.name = "Wake"; bang.sheet = SHEET.read(ART + "wake"); bang.position = Vector2(0, -46); anchor.visuals.add_child(bang)
 			_sleepers[level + ":" + spec.id] = {"anchor":anchor,"body":body,"marks":marks,"bang":bang,"level":level,"facing":spec.facing,"awake":null}
 
+func _ground_height(at: Vector2) -> float:
+	return float(world.raised_surface(at).get("height", 0.0)) if world.has_method("raised_surface") else 0.0
+
+## Tracks the story speaks of light up; the others give a faint glint now and then until their scene has been seen.
+func _point_at_tracks() -> void:
+	var calm: bool = profile.data.extras.get("level1_reduced_effects", false)
+	for i: int in _trails:
+		if not is_instance_valid(_trails[i]): continue
+		_trails[i].pointed = _scene in TRAILS[i].scenes
+		_trails[i].still = calm
+		_trails[i].found = seen(TRAILS[i].scenes[0]) or done(TRAILS[i].level)
+
 func _anchor(chunk: Node, at: Vector2, name: String) -> Node2D:
 	var anchor: Node2D = ANCHOR.new()
 	anchor.name = name
@@ -309,12 +356,13 @@ func pip_present() -> bool:
 	if _leaving: return awake
 	# The ending (ADV-06 Z3L6): Pip has gone with the water, and does not follow any more.
 	if seen("Z3L6.solve") or done("Z3L6"): return false
+	# Before the next line: by the lab Pip has long been back.
+	if _frozen_in_lab(): return false
 	if _back(): return awake
 	if level == "Z2L1" and not _vanishing and (seen("Z2L1.vanish") or done("Z2L1")): return false
-	if _frozen_in_lab(): return false
 	return awake and not PIP_AWAY.has(level)
 
-## In Z3L1 Pip goes ahead at the Start and is frozen in the ice of the lab door (the ice_block sheet draws Pip there)
+## In Z3L1 Pip goes ahead at the Start and is frozen in the ice of the lab door (the lab_ice sheet draws Pip there)
 ## until the Solve, when Pip has melted out of it.
 func _frozen_in_lab() -> bool:
 	return str(world.get("active_subregion_id")) == "Z3L1" and not _thawed and seen("Z3L1.start") and not seen("Z3L1.solve") and not done("Z3L1")
@@ -356,6 +404,7 @@ func _process(delta: float) -> void:
 	_listen()
 	if Engine.get_process_frames() % 15 == 0: _place()
 	_refresh_people()
+	_point_at_tracks()
 	_follow(delta)
 	if not enabled() or get_tree().paused: return
 	if not _started: _begin()
@@ -393,6 +442,7 @@ func line_shown(line: Array) -> void:
 	if line.size() > 3: set_pip_form(str(line[3]))
 
 func scene_opened(id: String) -> void:
+	_scene = id
 	if id == "Z2L1.vanish": _vanishing = true
 	# The last of the ice has melted: Pip is at the open door, a drop again (vanishing_ice_lab_world.gd).
 	if id == "Z3L1.solve" and is_instance_valid(pip):
@@ -412,6 +462,7 @@ func scene_opened(id: String) -> void:
 	if id.ends_with(".solve"): _refresh_people()
 
 func scene_closed() -> void:
+	_scene = ""
 	talking = false
 	_vanishing = false
 	_leaving = false

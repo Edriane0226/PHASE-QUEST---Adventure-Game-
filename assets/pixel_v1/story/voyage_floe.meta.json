@@ -1,0 +1,15 @@
+{
+  "group": "voyage_floe",
+  "class": "backdrop",
+  "palette": "master",
+  "cell": [56, 22],
+  "pivot": [28, 11],
+  "flat": true,
+  "flat_reason": "a layer of a short film; it is placed by its rectangle, not by a point on the ground",
+  "clips": {
+    "idle_4": {},
+    "idle_3": {},
+    "idle_2": {},
+    "idle_1": {}
+  }
+}

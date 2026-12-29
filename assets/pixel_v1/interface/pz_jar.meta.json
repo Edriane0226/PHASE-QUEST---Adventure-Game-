@@ -7,6 +7,7 @@
   "flat": true,
   "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
   "clips": {
-    "idle_idle": {}
+    "idle_idle": {},
+    "idle_heated": {}
   }
 }

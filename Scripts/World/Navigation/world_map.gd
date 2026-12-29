@@ -13,7 +13,7 @@ const BAKE := "res://assets/world/fog_v1/"
 const MARKS := "res://assets/pixel_v1/world/landmarks"
 const SHEET := preload("res://Scripts/World/Art/prop_sheet.gd")
 const FOG_SHADER := preload("res://assets/shaders/world/navigation_fog.gdshader")
-const MARK_TONES := {1:Color("434a58"),2:Color("5f6973"),3:Color("7e8886")}
+const MARK_TONES := {1:Color("8593ab"),2:Color("a3b1c4"),3:Color("afbccd")}
 enum {NONE, ZONE_LOCKED, LOCKED, OPEN, REVEALED}
 var world: Node
 var ids: Array = []
@@ -174,8 +174,6 @@ func _process(delta: float) -> void:
 	if not clearing.is_empty() and not get_tree().paused:
 		clear_time += delta
 		if clear_time >= CLEAR_SECONDS: settle()
-	material.set_shader_parameter("clock",0.0 if reduced else clock)
-	material.set_shader_parameter("pulse",0.0 if reduced else float(absi(int(clock*5.0)%8-4))/4.0)
 	material.set_shader_parameter("player",_drawn_player())
 	material.set_shader_parameter("clearing",ids.find(clearing)+1 if not clearing.is_empty() else 0)
 	material.set_shader_parameter("clear_radius",clear_radius())
@@ -195,7 +193,7 @@ func marks() -> Array:
 	var result: Array = []
 	for model in world.geometry.models:
 		for station: Dictionary in model.data.stations:
-			if station.kind not in ["professor","checkpoint","entry","exit"] or state_of(station.subregion) != REVEALED: continue
+			if station.kind not in ["professor","checkpoint","exit"] or state_of(station.subregion) != REVEALED: continue
 			result.append({"id":station.id,"kind":station.kind,"ground":model.v(station.ground_xy),"level":station.subregion})
 	var service := _service()
 	if service != null:
@@ -207,16 +205,27 @@ func marks() -> Array:
 
 func minimap_state() -> Dictionary:
 	var heading: Vector2 = world.input_adapter.emitter.FACINGS.get(world.player._facing,Vector2.DOWN)
-	return {"map":map_texture,"levels":levels,"center":world.player.position,"marks":marks(),
-		"heading":Vector2.UP.angle_to(heading),"pulse":0.0 if reduced else clock}
+	var value := {"map":map_texture,"levels":levels,"center":world.player.position,"marks":marks(),
+		"heading":heading.angle(),"pulse":0.0 if reduced else clock}
+	# PX-27: the place of the current task, and the way to it.
+	var guide: Node = world.get("guide")
+	if guide != null and not guide.target.is_empty():
+		value.target = guide.target
+		value.way = guide.way()
+	return value
 
 ## Everything the full map draws, as plain data.
 func map_state() -> Dictionary:
 	var value := minimap_state()
 	value.player = world.player.position
+	var lands: Dictionary = map_texture.get_meta("lands",{}) if map_texture != null else {}
 	value.places = world.access.rows.map(func(row: Dictionary) -> Dictionary:
 		var polygon: PackedVector2Array = world.access.polygons[row.id]
 		var middle := Vector2.ZERO
 		for point in polygon: middle += point/polygon.size()
-		return {"id":row.id,"name":row.name,"at":middle,"polygon":polygon,"state":state_of(row.id),"done":world.access.completed(row.id)})
+		# The middle of the land itself, and its box: a level's border runs far out over the sea.
+		var land: Array = lands.get(row.id,[])
+		var box := Rect2()
+		if land.size() == 6: middle = Vector2(land[0],land[1]); box = Rect2(land[2],land[3],land[4],land[5])
+		return {"id":row.id,"name":row.name,"at":middle,"box":box,"polygon":polygon,"state":state_of(row.id),"done":world.access.completed(row.id)})
 	return value

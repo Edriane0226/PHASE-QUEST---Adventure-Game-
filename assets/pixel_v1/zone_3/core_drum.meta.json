@@ -1,0 +1,2 @@
+{"group": "core_drum", "class": "machine", "palette": "laboratory", "cell": [144,160], "pivot": [72,120], "footprint": [-62,-31,124,62],
+ "clips": {"idle_dark": {"loop": true}, "idle_running": {"loop": true}}}

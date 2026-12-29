@@ -5,7 +5,7 @@ extends Node
 ## along its edges keep people out of it otherwise, and the gate edge always.
 ## Drawn here: the basin (dock_pit: its stone walls, the dry floor, the water, the ice; under everyone), Finn's boat,
 ## the gate and its hand wheel, the harbour ice in front of the gate (cell by cell, melting away from the gate), the
-## broken pieces that float once it has melted, the rest of the harbour's ice, the warm light on the horizon, and the
+## broken pieces that float once it has melted, the rest of the harbour's ice, and the
 ## words on them. It shows the states frozen_dock_world.gd gives it and decides nothing.
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
@@ -22,8 +22,8 @@ const RAIL := 4.0
 ## The harbour ice melts away from the gate over this time; water pours through the open gate for this long.
 const MELT_SECONDS := 1.5
 const POUR_SECONDS := 2.5
-const HARBOUR_WORDS := {"solid":"Harbour ice", "liquid":"Open water"}
-const GATE_WORDS := {"closed":"Gate shut", "open":"Gate open"}
+const HARBOUR_WORDS := {"solid":"Harbour: frozen", "liquid":"Harbour: open water"}
+const GATE_WORDS := {"closed":"Gate: shut", "open":"Gate: open"}
 const BASIN_WORDS := {"dry":"Dock: dry", "full":"Dock: full", "frozen":"Dock: frozen"}
 var world: Node2D
 var chunk: Node2D
@@ -47,7 +47,6 @@ var _patch_melt := 0.0
 var _patch_goal := 0.0
 var _bits: Array = []
 var _rest_ice: Node2D
-var _horizon: Node2D
 var _boat_anchor: Node2D
 var _pour := 0.0
 
@@ -178,7 +177,8 @@ static func _poly(parent: Node2D, points: PackedVector2Array, color: Color) -> P
 	return shape
 
 func _label(point: Vector2, height: float) -> Label:
-	var label := Label.new()
+	var label := preload("res://Scripts/World/Runtime/state_label.gd").new()
+	label.world = world
 	label.position = Vector2(-60, -4)
 	label.size = Vector2(120, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -229,9 +229,6 @@ func _build_ice() -> void:
 	var open_water := func(at: Vector2) -> bool:
 		return _water(at, model) and not LAYOUT.inside(LAYOUT.PATCH, at) and not LAYOUT.inside(LAYOUT.MOUTH, at)
 	GRID_ICE.lay(_rest_ice.visuals, LAYOUT.HARBOUR_ICE.position, LAYOUT.rect_poly(LAYOUT.HARBOUR_ICE), open_water)
-	_horizon = _anchor(LAYOUT.HORIZON, 0.0, -1)
-	for band in [[Rect2(-90, -6, 180, 4), Color("f5b23c")], [Rect2(-60, -10, 120, 4), Color("ffd77e")], [Rect2(-30, -13, 60, 3), Color("fff1c4")]]:
-		_poly(_horizon.visuals, LAYOUT.rect_poly(band[0]), band[1])
 
 func _draw_patch() -> void:
 	for piece in _patch: piece.node.visible = piece.d >= _patch_melt * _patch_reach
@@ -257,7 +254,6 @@ func present(view: Dictionary) -> void:
 	_draw_patch()
 	var away: bool = view.get("away", false)
 	_rest_ice.visible = not away
-	_horizon.visible = away
 	if view.get("pour", false) and not instant: _pour = POUR_SECONDS
 	elif instant: _pour = 0.0
 	_show_state(art.pit, basin, instant)

@@ -8,10 +8,10 @@ signal landed(origin: Vector2, destination: Vector2)
 @export var jump_height := 48.0
 @export var carry_speed_multiplier := 0.70
 @export var facing_hysteresis_degrees := 8.0
-# PX-11: one walk or run cycle of the pixel explorer, in world units. A planted foot moves back 4 px (walk) or
-# 6 px (run) a frame over 6 frames, so with the gait clock below the feet do not slide.
-@export var walk_cycle_distance := 24.0
-@export var run_cycle_distance := 36.0
+# PX-32: one walk or run cycle of the pixel explorer, in world units. A planted foot moves back 4.5 px (walk) or
+# 8 px (run) a frame over 8 frames, so with the gait clock below the feet do not slide.
+@export var walk_cycle_distance := 36.0
+@export var run_cycle_distance := 64.0
 # Hand and muzzle places per frame, measured by the explorer sheet's builder.
 const SOCKETS = preload("res://Actors/Player/explorer_sockets.gd")
 const CARRIED_PIXEL = preload("res://Scripts/World/Art/carried_pixel.gd")

@@ -19,8 +19,11 @@ const FONT := preload("res://assets/fonts/InterfaceSans.tres")
 const WATER_MODEL := preload("res://Scripts/UI/water_molecules.gd")
 const PIXEL := preload("res://Scripts/UI/pixel_ui.gd")
 const BACK := Color("0a1c38")
-const BAR := Color("0d2f57")
+const BAR := Color("1b5c7a")
 const INK := Color("dcefff")
+## PX-22: text on paper, kraft and gold (the bubble, the buttons, the answers), and the title on the leather bar.
+const DARK := Color("08183f")
+const CREAM := Color("e9e7db")
 const GOLD := Color("f0d27a")
 const TARGET := 48.0
 const RATE := 22050
@@ -176,14 +179,15 @@ func _paint_motes() -> void:
 func paint_header() -> void:
 	var k := art_scale()
 	draw_rect(Rect2(Vector2.ZERO, Vector2(size.x, header.end.y)), BAR)
-	nine("ui_panel", "idle", Rect2(Vector2(-3 * k, -3 * k), Vector2(size.x + 6 * k, header.end.y + 3 * k)), k)
+	# The leather flap of the kit bag: only its stitched lower edge shows.
+	nine("kit_canvas", "idle", Rect2(Vector2(-6 * k, -6 * k), Vector2(size.x + 12 * k, header.end.y + 10 * k)), k)
 	var middle := header.get_center().y
-	text(heading, Vector2(header.position.x + 8, middle), 26, INK, HORIZONTAL_ALIGNMENT_LEFT)
+	text(heading, Vector2(header.position.x + 8, middle), 26, CREAM, HORIZONTAL_ALIGNMENT_LEFT)
 	text(progress_text, Vector2(size.x / 2, middle), 21, GOLD)
 	for pair in [[help_at, "?"], [close_at, "X"]]:
 		var box: Rect2 = pair[0].grow(-3)
-		nine("ui_square", "normal", box, k)
-		text(pair[1], box.get_center(), 24)
+		nine("kit_plate", "normal", box, k)
+		text(pair[1], box.get_center(), 24, DARK)
 
 ## The scale the art is drawn at: whole pixels, 2 at 720 high, like the rest of the interface.
 func art_scale() -> float: return maxf(1.0, roundf(2.0 * unit))
@@ -265,9 +269,6 @@ func _gui_input(event: InputEvent) -> void:
 				accept_event(); move_focus(pair[1])
 				return
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and visible: closed.emit()
-
 # ---------------------------------------------------------------- drawing helpers
 
 func font_size(points: float) -> int: return maxi(14, roundi(points * unit))
@@ -289,10 +290,10 @@ func bubble(area: Rect2) -> void:
 	if line.is_empty(): return
 	var pad := 10.0
 	var box := Rect2(area.position, Vector2(area.size.x, minf(area.size.y, bubble_height(line, area.size.x))))
-	nine("ui_bubble", "idle", box, art_scale())
-	text(speaker, box.position + Vector2(pad, pad + font_size(15) / 2.0), 15, Color("2c5aa0"), HORIZONTAL_ALIGNMENT_LEFT)
+	nine("kit_bubble", "idle", box, art_scale())
+	text(speaker, box.position + Vector2(pad, pad + font_size(15) / 2.0), 15, Color("9c3f16"), HORIZONTAL_ALIGNMENT_LEFT)
 	var px := font_size(18)
-	draw_multiline_string(FONT, box.position + Vector2(pad, pad + font_size(15) + 6 + FONT.get_ascent(px)), line, HORIZONTAL_ALIGNMENT_LEFT, area.size.x - pad * 2, px, -1, BACK)
+	draw_multiline_string(FONT, box.position + Vector2(pad, pad + font_size(15) + 6 + FONT.get_ascent(px)), line, HORIZONTAL_ALIGNMENT_LEFT, area.size.x - pad * 2, px, -1, DARK)
 
 func splash(at: Vector2, count: int, colour: Color, strength := 1.0) -> void:
 	if reduced: return
@@ -398,8 +399,8 @@ func paint_question(question: String, answers: Array, aimed: int, answered: bool
 	for i in answer_boxes.size():
 		var box := answer_boxes[i]
 		var on := keys_used and aimed == i
-		nine("ui_square", "focus" if on else "normal", box, art_scale())
-		text(answers[i], box.get_center(), 21)
+		nine("kit_plate", "focus" if on else "normal", box, art_scale())
+		text(answers[i], box.get_center(), 21, DARK)
 
 # ---------------------------------------------------------------- sound
 

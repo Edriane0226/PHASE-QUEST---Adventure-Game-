@@ -1,0 +1,2 @@
+{"group": "circuit_eye", "class": "machine", "palette": "laboratory", "cell": [96,128], "pivot": [48,88], "footprint": [-22,-11,44,22],
+ "clips": {"idle_a_clear": {"loop": true}, "idle_a_ice": {"loop": true}, "idle_a_on": {"loop": true}, "idle_a_on_flow": {"loop": true}, "idle_b_clear": {"loop": true}, "idle_b_ice": {"loop": true}, "idle_b_ice_flow": {"loop": true}}}

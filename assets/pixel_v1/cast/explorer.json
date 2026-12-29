@@ -294,7 +294,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 33.aseprite",
@@ -303,7 +303,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 34.aseprite",
@@ -312,7 +312,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 35.aseprite",
@@ -321,7 +321,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 36.aseprite",
@@ -330,7 +330,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 37.aseprite",
@@ -339,7 +339,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 38.aseprite",
@@ -348,7 +348,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 39.aseprite",
@@ -357,7 +357,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 40.aseprite",
@@ -366,7 +366,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 41.aseprite",
@@ -375,7 +375,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 42.aseprite",
@@ -384,7 +384,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 43.aseprite",
@@ -393,7 +393,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 44.aseprite",
@@ -402,7 +402,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 45.aseprite",
@@ -411,7 +411,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 46.aseprite",
@@ -420,7 +420,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 47.aseprite",
@@ -429,7 +429,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 48.aseprite",
@@ -438,7 +438,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 49.aseprite",
@@ -447,7 +447,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 50.aseprite",
@@ -456,7 +456,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 51.aseprite",
@@ -465,7 +465,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 52.aseprite",
@@ -474,7 +474,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 53.aseprite",
@@ -483,7 +483,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 54.aseprite",
@@ -492,7 +492,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 55.aseprite",
@@ -501,7 +501,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 56.aseprite",
@@ -510,7 +510,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 57.aseprite",
@@ -519,7 +519,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 58.aseprite",
@@ -528,7 +528,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 59.aseprite",
@@ -537,7 +537,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 60.aseprite",
@@ -546,7 +546,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 61.aseprite",
@@ -555,7 +555,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 62.aseprite",
@@ -564,7 +564,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 63.aseprite",
@@ -573,7 +573,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 64.aseprite",
@@ -582,7 +582,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 65.aseprite",
@@ -591,7 +591,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 66.aseprite",
@@ -600,7 +600,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 67.aseprite",
@@ -609,7 +609,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 68.aseprite",
@@ -618,7 +618,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 69.aseprite",
@@ -627,7 +627,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 70.aseprite",
@@ -636,7 +636,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 71.aseprite",
@@ -645,7 +645,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 72.aseprite",
@@ -654,7 +654,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 73.aseprite",
@@ -663,7 +663,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 74.aseprite",
@@ -672,7 +672,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 75.aseprite",
@@ -681,7 +681,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 76.aseprite",
@@ -690,7 +690,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 77.aseprite",
@@ -699,7 +699,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 78.aseprite",
@@ -708,7 +708,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 79.aseprite",
@@ -717,7 +717,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 80.aseprite",
@@ -726,7 +726,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 81.aseprite",
@@ -735,7 +735,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 82.aseprite",
@@ -744,7 +744,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 83.aseprite",
@@ -753,7 +753,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 84.aseprite",
@@ -762,7 +762,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 85.aseprite",
@@ -771,7 +771,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 86.aseprite",
@@ -780,7 +780,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 87.aseprite",
@@ -789,7 +789,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 88.aseprite",
@@ -798,7 +798,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 89.aseprite",
@@ -807,7 +807,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 90.aseprite",
@@ -816,7 +816,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 91.aseprite",
@@ -825,7 +825,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 92.aseprite",
@@ -834,7 +834,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 93.aseprite",
@@ -843,7 +843,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 94.aseprite",
@@ -852,7 +852,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 95.aseprite",
@@ -861,7 +861,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 96.aseprite",
@@ -870,7 +870,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 97.aseprite",
@@ -879,7 +879,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 98.aseprite",
@@ -888,7 +888,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 99.aseprite",
@@ -897,7 +897,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 100.aseprite",
@@ -906,7 +906,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 101.aseprite",
@@ -915,7 +915,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 102.aseprite",
@@ -924,7 +924,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 103.aseprite",
@@ -933,7 +933,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 104.aseprite",
@@ -942,7 +942,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 105.aseprite",
@@ -951,7 +951,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 106.aseprite",
@@ -960,7 +960,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 107.aseprite",
@@ -969,7 +969,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 108.aseprite",
@@ -978,7 +978,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 109.aseprite",
@@ -987,7 +987,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 110.aseprite",
@@ -996,7 +996,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 111.aseprite",
@@ -1005,7 +1005,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 112.aseprite",
@@ -1014,7 +1014,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 113.aseprite",
@@ -1023,7 +1023,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 114.aseprite",
@@ -1032,7 +1032,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 115.aseprite",
@@ -1041,7 +1041,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 116.aseprite",
@@ -1050,7 +1050,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 117.aseprite",
@@ -1059,7 +1059,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 118.aseprite",
@@ -1068,7 +1068,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 119.aseprite",
@@ -1077,7 +1077,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 120.aseprite",
@@ -1086,7 +1086,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 121.aseprite",
@@ -1095,7 +1095,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 122.aseprite",
@@ -1104,7 +1104,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 123.aseprite",
@@ -1113,7 +1113,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 124.aseprite",
@@ -1122,7 +1122,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 125.aseprite",
@@ -1131,7 +1131,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 126.aseprite",
@@ -1140,7 +1140,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 127.aseprite",
@@ -1149,7 +1149,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 128.aseprite",
@@ -1158,7 +1158,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 70
+    "duration": 80
    },
    {
     "filename": "explorer 129.aseprite",
@@ -1167,7 +1167,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 110
+    "duration": 80
    },
    {
     "filename": "explorer 130.aseprite",
@@ -1176,7 +1176,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 160
+    "duration": 80
    },
    {
     "filename": "explorer 131.aseprite",
@@ -1185,7 +1185,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 80
    },
    {
     "filename": "explorer 132.aseprite",
@@ -1194,7 +1194,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 100
+    "duration": 80
    },
    {
     "filename": "explorer 133.aseprite",
@@ -1203,7 +1203,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 70
+    "duration": 80
    },
    {
     "filename": "explorer 134.aseprite",
@@ -1212,7 +1212,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 110
+    "duration": 80
    },
    {
     "filename": "explorer 135.aseprite",
@@ -1221,7 +1221,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 160
+    "duration": 80
    },
    {
     "filename": "explorer 136.aseprite",
@@ -1230,7 +1230,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 80
    },
    {
     "filename": "explorer 137.aseprite",
@@ -1239,7 +1239,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 100
+    "duration": 80
    },
    {
     "filename": "explorer 138.aseprite",
@@ -1248,7 +1248,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 70
+    "duration": 80
    },
    {
     "filename": "explorer 139.aseprite",
@@ -1257,7 +1257,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 110
+    "duration": 80
    },
    {
     "filename": "explorer 140.aseprite",
@@ -1266,7 +1266,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 160
+    "duration": 80
    },
    {
     "filename": "explorer 141.aseprite",
@@ -1275,7 +1275,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 80
    },
    {
     "filename": "explorer 142.aseprite",
@@ -1284,7 +1284,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 100
+    "duration": 80
    },
    {
     "filename": "explorer 143.aseprite",
@@ -1293,7 +1293,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 70
+    "duration": 80
    },
    {
     "filename": "explorer 144.aseprite",
@@ -1302,7 +1302,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 110
+    "duration": 80
    },
    {
     "filename": "explorer 145.aseprite",
@@ -1311,7 +1311,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 160
+    "duration": 80
    },
    {
     "filename": "explorer 146.aseprite",
@@ -1320,7 +1320,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 80
    },
    {
     "filename": "explorer 147.aseprite",
@@ -1329,7 +1329,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 100
+    "duration": 80
    },
    {
     "filename": "explorer 148.aseprite",
@@ -1338,7 +1338,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 70
+    "duration": 80
    },
    {
     "filename": "explorer 149.aseprite",
@@ -1347,7 +1347,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 110
+    "duration": 80
    },
    {
     "filename": "explorer 150.aseprite",
@@ -1356,7 +1356,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 160
+    "duration": 80
    },
    {
     "filename": "explorer 151.aseprite",
@@ -1365,7 +1365,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 80
    },
    {
     "filename": "explorer 152.aseprite",
@@ -1374,7 +1374,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 100
+    "duration": 80
    },
    {
     "filename": "explorer 153.aseprite",
@@ -1383,7 +1383,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 70
+    "duration": 80
    },
    {
     "filename": "explorer 154.aseprite",
@@ -1392,7 +1392,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 110
+    "duration": 80
    },
    {
     "filename": "explorer 155.aseprite",
@@ -1401,7 +1401,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 160
+    "duration": 80
    },
    {
     "filename": "explorer 156.aseprite",
@@ -1410,7 +1410,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 80
    },
    {
     "filename": "explorer 157.aseprite",
@@ -1419,7 +1419,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 100
+    "duration": 80
    },
    {
     "filename": "explorer 158.aseprite",
@@ -1428,7 +1428,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 70
+    "duration": 80
    },
    {
     "filename": "explorer 159.aseprite",
@@ -1437,7 +1437,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 110
+    "duration": 80
    },
    {
     "filename": "explorer 160.aseprite",
@@ -1446,7 +1446,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 160
+    "duration": 70
    },
    {
     "filename": "explorer 161.aseprite",
@@ -1455,7 +1455,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 110
    },
    {
     "filename": "explorer 162.aseprite",
@@ -1464,7 +1464,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 100
+    "duration": 160
    },
    {
     "filename": "explorer 163.aseprite",
@@ -1473,7 +1473,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 70
+    "duration": 120
    },
    {
     "filename": "explorer 164.aseprite",
@@ -1482,7 +1482,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 110
+    "duration": 100
    },
    {
     "filename": "explorer 165.aseprite",
@@ -1491,7 +1491,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 160
+    "duration": 70
    },
    {
     "filename": "explorer 166.aseprite",
@@ -1500,7 +1500,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 110
    },
    {
     "filename": "explorer 167.aseprite",
@@ -1509,7 +1509,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 100
+    "duration": 160
    },
    {
     "filename": "explorer 168.aseprite",
@@ -1518,7 +1518,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 120
    },
    {
     "filename": "explorer 169.aseprite",
@@ -1527,7 +1527,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 100
    },
    {
     "filename": "explorer 170.aseprite",
@@ -1536,7 +1536,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 70
    },
    {
     "filename": "explorer 171.aseprite",
@@ -1545,7 +1545,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 110
    },
    {
     "filename": "explorer 172.aseprite",
@@ -1554,7 +1554,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 160
    },
    {
     "filename": "explorer 173.aseprite",
@@ -1563,7 +1563,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 120
    },
    {
     "filename": "explorer 174.aseprite",
@@ -1572,7 +1572,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 100
    },
    {
     "filename": "explorer 175.aseprite",
@@ -1581,7 +1581,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 70
    },
    {
     "filename": "explorer 176.aseprite",
@@ -1590,7 +1590,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 110
    },
    {
     "filename": "explorer 177.aseprite",
@@ -1599,7 +1599,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 160
    },
    {
     "filename": "explorer 178.aseprite",
@@ -1608,7 +1608,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 120
    },
    {
     "filename": "explorer 179.aseprite",
@@ -1617,7 +1617,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 100
    },
    {
     "filename": "explorer 180.aseprite",
@@ -1626,7 +1626,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 70
    },
    {
     "filename": "explorer 181.aseprite",
@@ -1635,7 +1635,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 110
    },
    {
     "filename": "explorer 182.aseprite",
@@ -1644,7 +1644,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 160
    },
    {
     "filename": "explorer 183.aseprite",
@@ -1653,7 +1653,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 120
    },
    {
     "filename": "explorer 184.aseprite",
@@ -1662,7 +1662,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 100
    },
    {
     "filename": "explorer 185.aseprite",
@@ -1671,7 +1671,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 70
    },
    {
     "filename": "explorer 186.aseprite",
@@ -1680,7 +1680,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 110
    },
    {
     "filename": "explorer 187.aseprite",
@@ -1689,7 +1689,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 160
    },
    {
     "filename": "explorer 188.aseprite",
@@ -1698,7 +1698,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 120
    },
    {
     "filename": "explorer 189.aseprite",
@@ -1707,7 +1707,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 100
    },
    {
     "filename": "explorer 190.aseprite",
@@ -1716,7 +1716,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 70
    },
    {
     "filename": "explorer 191.aseprite",
@@ -1725,7 +1725,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 110
    },
    {
     "filename": "explorer 192.aseprite",
@@ -1734,7 +1734,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 160
    },
    {
     "filename": "explorer 193.aseprite",
@@ -1743,7 +1743,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 120
    },
    {
     "filename": "explorer 194.aseprite",
@@ -1752,7 +1752,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 100
    },
    {
     "filename": "explorer 195.aseprite",
@@ -1761,7 +1761,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 70
    },
    {
     "filename": "explorer 196.aseprite",
@@ -1770,7 +1770,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 110
    },
    {
     "filename": "explorer 197.aseprite",
@@ -1779,7 +1779,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 160
    },
    {
     "filename": "explorer 198.aseprite",
@@ -1788,7 +1788,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 120
    },
    {
     "filename": "explorer 199.aseprite",
@@ -1797,7 +1797,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 125
+    "duration": 100
    },
    {
     "filename": "explorer 200.aseprite",
@@ -2670,7 +2670,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 297.aseprite",
@@ -2679,7 +2679,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 298.aseprite",
@@ -2688,7 +2688,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 299.aseprite",
@@ -2697,7 +2697,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 300.aseprite",
@@ -2706,7 +2706,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 301.aseprite",
@@ -2715,7 +2715,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 302.aseprite",
@@ -2724,7 +2724,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 303.aseprite",
@@ -2733,7 +2733,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 304.aseprite",
@@ -2742,7 +2742,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 305.aseprite",
@@ -2751,7 +2751,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 306.aseprite",
@@ -2760,7 +2760,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 307.aseprite",
@@ -2769,7 +2769,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 308.aseprite",
@@ -2778,7 +2778,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 309.aseprite",
@@ -2787,7 +2787,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 310.aseprite",
@@ -2796,7 +2796,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 311.aseprite",
@@ -2805,7 +2805,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 312.aseprite",
@@ -2814,7 +2814,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 313.aseprite",
@@ -2823,7 +2823,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 314.aseprite",
@@ -2832,7 +2832,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 315.aseprite",
@@ -2841,7 +2841,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 316.aseprite",
@@ -2850,7 +2850,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 317.aseprite",
@@ -2859,7 +2859,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 318.aseprite",
@@ -2868,7 +2868,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 319.aseprite",
@@ -2877,7 +2877,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 320.aseprite",
@@ -2886,7 +2886,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 321.aseprite",
@@ -2895,7 +2895,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 322.aseprite",
@@ -2904,7 +2904,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 323.aseprite",
@@ -2913,7 +2913,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 324.aseprite",
@@ -2922,7 +2922,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 325.aseprite",
@@ -2931,7 +2931,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 326.aseprite",
@@ -2940,7 +2940,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 327.aseprite",
@@ -2949,7 +2949,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 300
+    "duration": 125
    },
    {
     "filename": "explorer 328.aseprite",
@@ -2958,7 +2958,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 329.aseprite",
@@ -2967,7 +2967,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 330.aseprite",
@@ -2976,7 +2976,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 331.aseprite",
@@ -2985,7 +2985,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 332.aseprite",
@@ -2994,7 +2994,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 333.aseprite",
@@ -3003,7 +3003,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 334.aseprite",
@@ -3012,7 +3012,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 335.aseprite",
@@ -3021,7 +3021,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 336.aseprite",
@@ -3030,7 +3030,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 337.aseprite",
@@ -3039,7 +3039,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 338.aseprite",
@@ -3048,7 +3048,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 339.aseprite",
@@ -3057,7 +3057,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 340.aseprite",
@@ -3066,7 +3066,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 341.aseprite",
@@ -3075,7 +3075,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 342.aseprite",
@@ -3084,7 +3084,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 343.aseprite",
@@ -3093,7 +3093,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 344.aseprite",
@@ -3102,7 +3102,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 345.aseprite",
@@ -3111,7 +3111,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 346.aseprite",
@@ -3120,7 +3120,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 347.aseprite",
@@ -3129,7 +3129,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 348.aseprite",
@@ -3138,7 +3138,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 349.aseprite",
@@ -3147,7 +3147,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 350.aseprite",
@@ -3156,7 +3156,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 351.aseprite",
@@ -3165,7 +3165,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 352.aseprite",
@@ -3174,7 +3174,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 353.aseprite",
@@ -3183,7 +3183,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 354.aseprite",
@@ -3192,7 +3192,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 355.aseprite",
@@ -3201,7 +3201,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 356.aseprite",
@@ -3210,7 +3210,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 357.aseprite",
@@ -3219,7 +3219,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 358.aseprite",
@@ -3228,7 +3228,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 359.aseprite",
@@ -3237,7 +3237,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 300
    },
    {
     "filename": "explorer 360.aseprite",
@@ -3246,7 +3246,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 361.aseprite",
@@ -3255,7 +3255,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 362.aseprite",
@@ -3264,7 +3264,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 363.aseprite",
@@ -3273,7 +3273,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 364.aseprite",
@@ -3282,7 +3282,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 365.aseprite",
@@ -3291,7 +3291,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 366.aseprite",
@@ -3300,7 +3300,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 367.aseprite",
@@ -3309,7 +3309,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 368.aseprite",
@@ -3318,7 +3318,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 369.aseprite",
@@ -3327,7 +3327,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 370.aseprite",
@@ -3336,7 +3336,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 371.aseprite",
@@ -3345,7 +3345,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 372.aseprite",
@@ -3354,7 +3354,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 373.aseprite",
@@ -3363,7 +3363,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 374.aseprite",
@@ -3372,7 +3372,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 375.aseprite",
@@ -3381,7 +3381,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 376.aseprite",
@@ -3390,7 +3390,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 377.aseprite",
@@ -3399,7 +3399,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 378.aseprite",
@@ -3408,7 +3408,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 379.aseprite",
@@ -3417,7 +3417,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 68
    },
    {
     "filename": "explorer 380.aseprite",
@@ -3426,7 +3426,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 381.aseprite",
@@ -3435,7 +3435,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 382.aseprite",
@@ -3444,7 +3444,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 383.aseprite",
@@ -3453,7 +3453,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 68
    },
    {
     "filename": "explorer 384.aseprite",
@@ -3462,7 +3462,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 385.aseprite",
@@ -3471,7 +3471,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 386.aseprite",
@@ -3480,7 +3480,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 387.aseprite",
@@ -3489,7 +3489,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 68
    },
    {
     "filename": "explorer 388.aseprite",
@@ -3498,7 +3498,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 389.aseprite",
@@ -3507,7 +3507,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 390.aseprite",
@@ -3516,7 +3516,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 391.aseprite",
@@ -3525,7 +3525,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 68
    },
    {
     "filename": "explorer 392.aseprite",
@@ -3534,7 +3534,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 393.aseprite",
@@ -3543,7 +3543,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 394.aseprite",
@@ -3552,7 +3552,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 395.aseprite",
@@ -3561,7 +3561,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 68
    },
    {
     "filename": "explorer 396.aseprite",
@@ -3570,7 +3570,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 397.aseprite",
@@ -3579,7 +3579,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 398.aseprite",
@@ -3588,7 +3588,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 399.aseprite",
@@ -3597,7 +3597,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 68
    },
    {
     "filename": "explorer 400.aseprite",
@@ -3606,7 +3606,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 401.aseprite",
@@ -3615,7 +3615,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 402.aseprite",
@@ -3624,7 +3624,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 403.aseprite",
@@ -3633,7 +3633,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 68
    },
    {
     "filename": "explorer 404.aseprite",
@@ -3642,7 +3642,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 405.aseprite",
@@ -3651,7 +3651,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 406.aseprite",
@@ -3660,7 +3660,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 68
    },
    {
     "filename": "explorer 407.aseprite",
@@ -3669,7 +3669,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 68
    },
    {
     "filename": "explorer 408.aseprite",
@@ -3678,7 +3678,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 409.aseprite",
@@ -3687,7 +3687,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 410.aseprite",
@@ -3696,7 +3696,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 411.aseprite",
@@ -3705,7 +3705,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 412.aseprite",
@@ -3714,7 +3714,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 413.aseprite",
@@ -3723,7 +3723,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 414.aseprite",
@@ -3732,7 +3732,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 415.aseprite",
@@ -3741,7 +3741,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 416.aseprite",
@@ -3750,7 +3750,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 417.aseprite",
@@ -3759,7 +3759,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 418.aseprite",
@@ -3768,7 +3768,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 419.aseprite",
@@ -3777,7 +3777,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 420.aseprite",
@@ -3786,7 +3786,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 421.aseprite",
@@ -3795,7 +3795,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 422.aseprite",
@@ -3804,7 +3804,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 423.aseprite",
@@ -3813,7 +3813,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 68
    },
    {
     "filename": "explorer 424.aseprite",
@@ -3822,7 +3822,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 90
    },
    {
     "filename": "explorer 425.aseprite",
@@ -3831,7 +3831,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 90
    },
    {
     "filename": "explorer 426.aseprite",
@@ -3840,7 +3840,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 90
    },
    {
     "filename": "explorer 427.aseprite",
@@ -3849,7 +3849,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 120
    },
    {
     "filename": "explorer 428.aseprite",
@@ -3858,7 +3858,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 90
    },
    {
     "filename": "explorer 429.aseprite",
@@ -3867,7 +3867,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 90
    },
    {
     "filename": "explorer 430.aseprite",
@@ -3876,7 +3876,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 90
    },
    {
     "filename": "explorer 431.aseprite",
@@ -3885,7 +3885,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 80
+    "duration": 120
    },
    {
     "filename": "explorer 432.aseprite",
@@ -4110,7 +4110,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 80
    },
    {
     "filename": "explorer 457.aseprite",
@@ -4119,7 +4119,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 80
    },
    {
     "filename": "explorer 458.aseprite",
@@ -4128,7 +4128,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 80
    },
    {
     "filename": "explorer 459.aseprite",
@@ -4137,7 +4137,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 80
    },
    {
     "filename": "explorer 460.aseprite",
@@ -4146,7 +4146,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 80
    },
    {
     "filename": "explorer 461.aseprite",
@@ -4155,7 +4155,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 80
    },
    {
     "filename": "explorer 462.aseprite",
@@ -4164,7 +4164,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 90
+    "duration": 80
    },
    {
     "filename": "explorer 463.aseprite",
@@ -4173,7 +4173,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 120
+    "duration": 80
    },
    {
     "filename": "explorer 464.aseprite",
@@ -4182,7 +4182,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 465.aseprite",
@@ -4191,7 +4191,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 466.aseprite",
@@ -4200,7 +4200,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 467.aseprite",
@@ -4209,7 +4209,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 468.aseprite",
@@ -4218,7 +4218,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 469.aseprite",
@@ -4227,7 +4227,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 470.aseprite",
@@ -4236,7 +4236,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 471.aseprite",
@@ -4245,7 +4245,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 472.aseprite",
@@ -4254,7 +4254,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 473.aseprite",
@@ -4263,7 +4263,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 474.aseprite",
@@ -4272,7 +4272,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 475.aseprite",
@@ -4281,7 +4281,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 476.aseprite",
@@ -4290,7 +4290,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 477.aseprite",
@@ -4299,7 +4299,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 478.aseprite",
@@ -4308,7 +4308,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 479.aseprite",
@@ -4317,7 +4317,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 80
    },
    {
     "filename": "explorer 480.aseprite",
@@ -4326,7 +4326,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 481.aseprite",
@@ -4335,7 +4335,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 482.aseprite",
@@ -4344,7 +4344,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 483.aseprite",
@@ -4353,7 +4353,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 120
    },
    {
     "filename": "explorer 484.aseprite",
@@ -4362,7 +4362,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 485.aseprite",
@@ -4371,7 +4371,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 486.aseprite",
@@ -4380,7 +4380,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 487.aseprite",
@@ -4389,7 +4389,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 120
    },
    {
     "filename": "explorer 488.aseprite",
@@ -4398,7 +4398,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 489.aseprite",
@@ -4407,7 +4407,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 490.aseprite",
@@ -4416,7 +4416,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 491.aseprite",
@@ -4425,7 +4425,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 120
    },
    {
     "filename": "explorer 492.aseprite",
@@ -4434,7 +4434,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 493.aseprite",
@@ -4443,7 +4443,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 494.aseprite",
@@ -4452,7 +4452,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 495.aseprite",
@@ -4461,7 +4461,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 120
    },
    {
     "filename": "explorer 496.aseprite",
@@ -4470,7 +4470,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 497.aseprite",
@@ -4479,7 +4479,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 498.aseprite",
@@ -4488,7 +4488,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 499.aseprite",
@@ -4497,7 +4497,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 120
    },
    {
     "filename": "explorer 500.aseprite",
@@ -4506,7 +4506,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 501.aseprite",
@@ -4515,7 +4515,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 502.aseprite",
@@ -4524,7 +4524,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 503.aseprite",
@@ -4533,7 +4533,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 120
    },
    {
     "filename": "explorer 504.aseprite",
@@ -4542,7 +4542,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 505.aseprite",
@@ -4551,7 +4551,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 506.aseprite",
@@ -4560,7 +4560,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 507.aseprite",
@@ -4569,7 +4569,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 120
    },
    {
     "filename": "explorer 508.aseprite",
@@ -4578,7 +4578,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 509.aseprite",
@@ -4587,7 +4587,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 510.aseprite",
@@ -4596,7 +4596,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 90
    },
    {
     "filename": "explorer 511.aseprite",
@@ -4605,7 +4605,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 120
    },
    {
     "filename": "explorer 512.aseprite",
@@ -4614,7 +4614,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 513.aseprite",
@@ -4623,7 +4623,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 514.aseprite",
@@ -4632,7 +4632,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 515.aseprite",
@@ -4641,7 +4641,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 516.aseprite",
@@ -4650,7 +4650,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 517.aseprite",
@@ -4659,7 +4659,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 518.aseprite",
@@ -4668,7 +4668,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 519.aseprite",
@@ -4677,7 +4677,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 520.aseprite",
@@ -4686,7 +4686,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 521.aseprite",
@@ -4695,7 +4695,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 522.aseprite",
@@ -4704,7 +4704,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 523.aseprite",
@@ -4713,7 +4713,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 524.aseprite",
@@ -4722,7 +4722,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 525.aseprite",
@@ -4731,7 +4731,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 526.aseprite",
@@ -4740,7 +4740,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 527.aseprite",
@@ -4749,7 +4749,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 528.aseprite",
@@ -4758,7 +4758,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 529.aseprite",
@@ -4767,7 +4767,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 530.aseprite",
@@ -4776,7 +4776,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 531.aseprite",
@@ -4785,7 +4785,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 532.aseprite",
@@ -4794,7 +4794,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 533.aseprite",
@@ -4803,7 +4803,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 534.aseprite",
@@ -4812,7 +4812,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 535.aseprite",
@@ -4821,7 +4821,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 536.aseprite",
@@ -4830,7 +4830,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 537.aseprite",
@@ -4839,7 +4839,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 538.aseprite",
@@ -4848,7 +4848,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 539.aseprite",
@@ -4857,7 +4857,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 540.aseprite",
@@ -4866,7 +4866,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 541.aseprite",
@@ -4875,7 +4875,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 542.aseprite",
@@ -4884,7 +4884,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 543.aseprite",
@@ -4893,7 +4893,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 544.aseprite",
@@ -4902,7 +4902,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 545.aseprite",
@@ -4911,7 +4911,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 546.aseprite",
@@ -4920,7 +4920,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 547.aseprite",
@@ -4929,7 +4929,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 548.aseprite",
@@ -4938,7 +4938,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 549.aseprite",
@@ -4947,7 +4947,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 550.aseprite",
@@ -4956,7 +4956,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 551.aseprite",
@@ -4965,7 +4965,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 552.aseprite",
@@ -4974,7 +4974,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 553.aseprite",
@@ -4983,7 +4983,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 554.aseprite",
@@ -4992,7 +4992,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 555.aseprite",
@@ -5001,7 +5001,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 556.aseprite",
@@ -5010,7 +5010,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 557.aseprite",
@@ -5019,7 +5019,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 558.aseprite",
@@ -5028,7 +5028,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
    },
    {
     "filename": "explorer 559.aseprite",
@@ -5037,7 +5037,727 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
     "sourceSize": { "w": 64, "h": 64 },
-    "duration": 60
+    "duration": 68
+   },
+   {
+    "filename": "explorer 560.aseprite",
+    "frame": { "x": 0, "y": 4480, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 561.aseprite",
+    "frame": { "x": 64, "y": 4480, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 562.aseprite",
+    "frame": { "x": 128, "y": 4480, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 563.aseprite",
+    "frame": { "x": 192, "y": 4480, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 564.aseprite",
+    "frame": { "x": 256, "y": 4480, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 565.aseprite",
+    "frame": { "x": 320, "y": 4480, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 566.aseprite",
+    "frame": { "x": 384, "y": 4480, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 567.aseprite",
+    "frame": { "x": 448, "y": 4480, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 568.aseprite",
+    "frame": { "x": 0, "y": 4544, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 569.aseprite",
+    "frame": { "x": 64, "y": 4544, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 570.aseprite",
+    "frame": { "x": 128, "y": 4544, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 571.aseprite",
+    "frame": { "x": 192, "y": 4544, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 572.aseprite",
+    "frame": { "x": 256, "y": 4544, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 573.aseprite",
+    "frame": { "x": 320, "y": 4544, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 574.aseprite",
+    "frame": { "x": 384, "y": 4544, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 575.aseprite",
+    "frame": { "x": 448, "y": 4544, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 576.aseprite",
+    "frame": { "x": 0, "y": 4608, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 577.aseprite",
+    "frame": { "x": 64, "y": 4608, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 578.aseprite",
+    "frame": { "x": 128, "y": 4608, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 579.aseprite",
+    "frame": { "x": 192, "y": 4608, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 580.aseprite",
+    "frame": { "x": 256, "y": 4608, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 581.aseprite",
+    "frame": { "x": 320, "y": 4608, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 582.aseprite",
+    "frame": { "x": 384, "y": 4608, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 583.aseprite",
+    "frame": { "x": 448, "y": 4608, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 584.aseprite",
+    "frame": { "x": 0, "y": 4672, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 585.aseprite",
+    "frame": { "x": 64, "y": 4672, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 586.aseprite",
+    "frame": { "x": 128, "y": 4672, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 587.aseprite",
+    "frame": { "x": 192, "y": 4672, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 588.aseprite",
+    "frame": { "x": 256, "y": 4672, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 589.aseprite",
+    "frame": { "x": 320, "y": 4672, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 590.aseprite",
+    "frame": { "x": 384, "y": 4672, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 591.aseprite",
+    "frame": { "x": 448, "y": 4672, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 592.aseprite",
+    "frame": { "x": 0, "y": 4736, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 593.aseprite",
+    "frame": { "x": 64, "y": 4736, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 594.aseprite",
+    "frame": { "x": 128, "y": 4736, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 595.aseprite",
+    "frame": { "x": 192, "y": 4736, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 596.aseprite",
+    "frame": { "x": 256, "y": 4736, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 597.aseprite",
+    "frame": { "x": 320, "y": 4736, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 598.aseprite",
+    "frame": { "x": 384, "y": 4736, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 599.aseprite",
+    "frame": { "x": 448, "y": 4736, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 600.aseprite",
+    "frame": { "x": 0, "y": 4800, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 601.aseprite",
+    "frame": { "x": 64, "y": 4800, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 602.aseprite",
+    "frame": { "x": 128, "y": 4800, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 603.aseprite",
+    "frame": { "x": 192, "y": 4800, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 604.aseprite",
+    "frame": { "x": 256, "y": 4800, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 605.aseprite",
+    "frame": { "x": 320, "y": 4800, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 606.aseprite",
+    "frame": { "x": 384, "y": 4800, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 607.aseprite",
+    "frame": { "x": 448, "y": 4800, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 608.aseprite",
+    "frame": { "x": 0, "y": 4864, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 609.aseprite",
+    "frame": { "x": 64, "y": 4864, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 610.aseprite",
+    "frame": { "x": 128, "y": 4864, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 611.aseprite",
+    "frame": { "x": 192, "y": 4864, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 612.aseprite",
+    "frame": { "x": 256, "y": 4864, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 613.aseprite",
+    "frame": { "x": 320, "y": 4864, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 614.aseprite",
+    "frame": { "x": 384, "y": 4864, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 615.aseprite",
+    "frame": { "x": 448, "y": 4864, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 616.aseprite",
+    "frame": { "x": 0, "y": 4928, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 617.aseprite",
+    "frame": { "x": 64, "y": 4928, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 618.aseprite",
+    "frame": { "x": 128, "y": 4928, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 619.aseprite",
+    "frame": { "x": 192, "y": 4928, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 620.aseprite",
+    "frame": { "x": 256, "y": 4928, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 621.aseprite",
+    "frame": { "x": 320, "y": 4928, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 622.aseprite",
+    "frame": { "x": 384, "y": 4928, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 623.aseprite",
+    "frame": { "x": 448, "y": 4928, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 624.aseprite",
+    "frame": { "x": 0, "y": 4992, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 625.aseprite",
+    "frame": { "x": 64, "y": 4992, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 626.aseprite",
+    "frame": { "x": 128, "y": 4992, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 627.aseprite",
+    "frame": { "x": 192, "y": 4992, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 628.aseprite",
+    "frame": { "x": 256, "y": 4992, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 629.aseprite",
+    "frame": { "x": 320, "y": 4992, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 630.aseprite",
+    "frame": { "x": 384, "y": 4992, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 631.aseprite",
+    "frame": { "x": 448, "y": 4992, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 632.aseprite",
+    "frame": { "x": 0, "y": 5056, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 633.aseprite",
+    "frame": { "x": 64, "y": 5056, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 634.aseprite",
+    "frame": { "x": 128, "y": 5056, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 635.aseprite",
+    "frame": { "x": 192, "y": 5056, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 636.aseprite",
+    "frame": { "x": 256, "y": 5056, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 637.aseprite",
+    "frame": { "x": 320, "y": 5056, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 638.aseprite",
+    "frame": { "x": 384, "y": 5056, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
+   },
+   {
+    "filename": "explorer 639.aseprite",
+    "frame": { "x": 448, "y": 5056, "w": 64, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 64, "h": 64 },
+    "sourceSize": { "w": 64, "h": 64 },
+    "duration": 68
    }
  ],
  "meta": {
@@ -5045,7 +5765,7 @@
   "version": "1.3.18.6-dev",
   "image": "explorer.png",
   "format": "I8",
-  "size": { "w": 512, "h": 4480 },
+  "size": { "w": 512, "h": 5120 },
   "scale": "1",
   "frameTags": [
    { "name": "idle_south", "from": 0, "to": 3, "direction": "forward", "color": "#000000ff" },
@@ -5056,118 +5776,118 @@
    { "name": "idle_north_west", "from": 20, "to": 23, "direction": "forward", "color": "#000000ff" },
    { "name": "idle_west", "from": 24, "to": 27, "direction": "forward", "color": "#000000ff" },
    { "name": "idle_south_west", "from": 28, "to": 31, "direction": "forward", "color": "#000000ff" },
-   { "name": "walk_south", "from": 32, "to": 37, "direction": "forward", "color": "#000000ff" },
-   { "name": "walk_south_east", "from": 38, "to": 43, "direction": "forward", "color": "#000000ff" },
-   { "name": "walk_east", "from": 44, "to": 49, "direction": "forward", "color": "#000000ff" },
-   { "name": "walk_north_east", "from": 50, "to": 55, "direction": "forward", "color": "#000000ff" },
-   { "name": "walk_north", "from": 56, "to": 61, "direction": "forward", "color": "#000000ff" },
-   { "name": "walk_north_west", "from": 62, "to": 67, "direction": "forward", "color": "#000000ff" },
-   { "name": "walk_west", "from": 68, "to": 73, "direction": "forward", "color": "#000000ff" },
-   { "name": "walk_south_west", "from": 74, "to": 79, "direction": "forward", "color": "#000000ff" },
-   { "name": "run_south", "from": 80, "to": 85, "direction": "forward", "color": "#000000ff" },
-   { "name": "run_south_east", "from": 86, "to": 91, "direction": "forward", "color": "#000000ff" },
-   { "name": "run_east", "from": 92, "to": 97, "direction": "forward", "color": "#000000ff" },
-   { "name": "run_north_east", "from": 98, "to": 103, "direction": "forward", "color": "#000000ff" },
-   { "name": "run_north", "from": 104, "to": 109, "direction": "forward", "color": "#000000ff" },
-   { "name": "run_north_west", "from": 110, "to": 115, "direction": "forward", "color": "#000000ff" },
-   { "name": "run_west", "from": 116, "to": 121, "direction": "forward", "color": "#000000ff" },
-   { "name": "run_south_west", "from": 122, "to": 127, "direction": "forward", "color": "#000000ff" },
-   { "name": "jump_south", "from": 128, "to": 132, "direction": "forward", "color": "#000000ff" },
-   { "name": "jump_south_east", "from": 133, "to": 137, "direction": "forward", "color": "#000000ff" },
-   { "name": "jump_east", "from": 138, "to": 142, "direction": "forward", "color": "#000000ff" },
-   { "name": "jump_north_east", "from": 143, "to": 147, "direction": "forward", "color": "#000000ff" },
-   { "name": "jump_north", "from": 148, "to": 152, "direction": "forward", "color": "#000000ff" },
-   { "name": "jump_north_west", "from": 153, "to": 157, "direction": "forward", "color": "#000000ff" },
-   { "name": "jump_west", "from": 158, "to": 162, "direction": "forward", "color": "#000000ff" },
-   { "name": "jump_south_west", "from": 163, "to": 167, "direction": "forward", "color": "#000000ff" },
-   { "name": "lift_south", "from": 168, "to": 171, "direction": "forward", "color": "#000000ff" },
-   { "name": "lift_south_east", "from": 172, "to": 175, "direction": "forward", "color": "#000000ff" },
-   { "name": "lift_east", "from": 176, "to": 179, "direction": "forward", "color": "#000000ff" },
-   { "name": "lift_north_east", "from": 180, "to": 183, "direction": "forward", "color": "#000000ff" },
-   { "name": "lift_north", "from": 184, "to": 187, "direction": "forward", "color": "#000000ff" },
-   { "name": "lift_north_west", "from": 188, "to": 191, "direction": "forward", "color": "#000000ff" },
-   { "name": "lift_west", "from": 192, "to": 195, "direction": "forward", "color": "#000000ff" },
-   { "name": "lift_south_west", "from": 196, "to": 199, "direction": "forward", "color": "#000000ff" },
-   { "name": "place_south", "from": 200, "to": 203, "direction": "forward", "color": "#000000ff" },
-   { "name": "place_south_east", "from": 204, "to": 207, "direction": "forward", "color": "#000000ff" },
-   { "name": "place_east", "from": 208, "to": 211, "direction": "forward", "color": "#000000ff" },
-   { "name": "place_north_east", "from": 212, "to": 215, "direction": "forward", "color": "#000000ff" },
-   { "name": "place_north", "from": 216, "to": 219, "direction": "forward", "color": "#000000ff" },
-   { "name": "place_north_west", "from": 220, "to": 223, "direction": "forward", "color": "#000000ff" },
-   { "name": "place_west", "from": 224, "to": 227, "direction": "forward", "color": "#000000ff" },
-   { "name": "place_south_west", "from": 228, "to": 231, "direction": "forward", "color": "#000000ff" },
-   { "name": "operate_south", "from": 232, "to": 235, "direction": "forward", "color": "#000000ff" },
-   { "name": "operate_south_east", "from": 236, "to": 239, "direction": "forward", "color": "#000000ff" },
-   { "name": "operate_east", "from": 240, "to": 243, "direction": "forward", "color": "#000000ff" },
-   { "name": "operate_north_east", "from": 244, "to": 247, "direction": "forward", "color": "#000000ff" },
-   { "name": "operate_north", "from": 248, "to": 251, "direction": "forward", "color": "#000000ff" },
-   { "name": "operate_north_west", "from": 252, "to": 255, "direction": "forward", "color": "#000000ff" },
-   { "name": "operate_west", "from": 256, "to": 259, "direction": "forward", "color": "#000000ff" },
-   { "name": "operate_south_west", "from": 260, "to": 263, "direction": "forward", "color": "#000000ff" },
-   { "name": "touch_south", "from": 264, "to": 267, "direction": "forward", "color": "#000000ff" },
-   { "name": "touch_south_east", "from": 268, "to": 271, "direction": "forward", "color": "#000000ff" },
-   { "name": "touch_east", "from": 272, "to": 275, "direction": "forward", "color": "#000000ff" },
-   { "name": "touch_north_east", "from": 276, "to": 279, "direction": "forward", "color": "#000000ff" },
-   { "name": "touch_north", "from": 280, "to": 283, "direction": "forward", "color": "#000000ff" },
-   { "name": "touch_north_west", "from": 284, "to": 287, "direction": "forward", "color": "#000000ff" },
-   { "name": "touch_west", "from": 288, "to": 291, "direction": "forward", "color": "#000000ff" },
-   { "name": "touch_south_west", "from": 292, "to": 295, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_idle_south", "from": 296, "to": 299, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_idle_south_east", "from": 300, "to": 303, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_idle_east", "from": 304, "to": 307, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_idle_north_east", "from": 308, "to": 311, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_idle_north", "from": 312, "to": 315, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_idle_north_west", "from": 316, "to": 319, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_idle_west", "from": 320, "to": 323, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_idle_south_west", "from": 324, "to": 327, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_walk_south", "from": 328, "to": 333, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_walk_south_east", "from": 334, "to": 339, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_walk_east", "from": 340, "to": 345, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_walk_north_east", "from": 346, "to": 351, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_walk_north", "from": 352, "to": 357, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_walk_north_west", "from": 358, "to": 363, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_walk_west", "from": 364, "to": 369, "direction": "forward", "color": "#000000ff" },
-   { "name": "carry_walk_south_west", "from": 370, "to": 375, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_south", "from": 376, "to": 379, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_south_east", "from": 380, "to": 383, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_east", "from": 384, "to": 387, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_north_east", "from": 388, "to": 391, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_north", "from": 392, "to": 395, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_north_west", "from": 396, "to": 399, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_west", "from": 400, "to": 403, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_south_west", "from": 404, "to": 407, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_south", "from": 408, "to": 410, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_south_east", "from": 411, "to": 413, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_east", "from": 414, "to": 416, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_north_east", "from": 417, "to": 419, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_north", "from": 420, "to": 422, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_north_west", "from": 423, "to": 425, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_west", "from": 426, "to": 428, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_south_west", "from": 429, "to": 431, "direction": "forward", "color": "#000000ff" },
-   { "name": "holster_south", "from": 432, "to": 435, "direction": "forward", "color": "#000000ff" },
-   { "name": "holster_south_east", "from": 436, "to": 439, "direction": "forward", "color": "#000000ff" },
-   { "name": "holster_east", "from": 440, "to": 443, "direction": "forward", "color": "#000000ff" },
-   { "name": "holster_north_east", "from": 444, "to": 447, "direction": "forward", "color": "#000000ff" },
-   { "name": "holster_north", "from": 448, "to": 451, "direction": "forward", "color": "#000000ff" },
-   { "name": "holster_north_west", "from": 452, "to": 455, "direction": "forward", "color": "#000000ff" },
-   { "name": "holster_west", "from": 456, "to": 459, "direction": "forward", "color": "#000000ff" },
-   { "name": "holster_south_west", "from": 460, "to": 463, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_walk_south", "from": 464, "to": 469, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_walk_south_east", "from": 470, "to": 475, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_walk_east", "from": 476, "to": 481, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_walk_north_east", "from": 482, "to": 487, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_walk_north", "from": 488, "to": 493, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_walk_north_west", "from": 494, "to": 499, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_walk_west", "from": 500, "to": 505, "direction": "forward", "color": "#000000ff" },
-   { "name": "aim_walk_south_west", "from": 506, "to": 511, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_walk_south", "from": 512, "to": 517, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_walk_south_east", "from": 518, "to": 523, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_walk_east", "from": 524, "to": 529, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_walk_north_east", "from": 530, "to": 535, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_walk_north", "from": 536, "to": 541, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_walk_north_west", "from": 542, "to": 547, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_walk_west", "from": 548, "to": 553, "direction": "forward", "color": "#000000ff" },
-   { "name": "fire_walk_south_west", "from": 554, "to": 559, "direction": "forward", "color": "#000000ff" }
+   { "name": "walk_south", "from": 32, "to": 39, "direction": "forward", "color": "#000000ff" },
+   { "name": "walk_south_east", "from": 40, "to": 47, "direction": "forward", "color": "#000000ff" },
+   { "name": "walk_east", "from": 48, "to": 55, "direction": "forward", "color": "#000000ff" },
+   { "name": "walk_north_east", "from": 56, "to": 63, "direction": "forward", "color": "#000000ff" },
+   { "name": "walk_north", "from": 64, "to": 71, "direction": "forward", "color": "#000000ff" },
+   { "name": "walk_north_west", "from": 72, "to": 79, "direction": "forward", "color": "#000000ff" },
+   { "name": "walk_west", "from": 80, "to": 87, "direction": "forward", "color": "#000000ff" },
+   { "name": "walk_south_west", "from": 88, "to": 95, "direction": "forward", "color": "#000000ff" },
+   { "name": "run_south", "from": 96, "to": 103, "direction": "forward", "color": "#000000ff" },
+   { "name": "run_south_east", "from": 104, "to": 111, "direction": "forward", "color": "#000000ff" },
+   { "name": "run_east", "from": 112, "to": 119, "direction": "forward", "color": "#000000ff" },
+   { "name": "run_north_east", "from": 120, "to": 127, "direction": "forward", "color": "#000000ff" },
+   { "name": "run_north", "from": 128, "to": 135, "direction": "forward", "color": "#000000ff" },
+   { "name": "run_north_west", "from": 136, "to": 143, "direction": "forward", "color": "#000000ff" },
+   { "name": "run_west", "from": 144, "to": 151, "direction": "forward", "color": "#000000ff" },
+   { "name": "run_south_west", "from": 152, "to": 159, "direction": "forward", "color": "#000000ff" },
+   { "name": "jump_south", "from": 160, "to": 164, "direction": "forward", "color": "#000000ff" },
+   { "name": "jump_south_east", "from": 165, "to": 169, "direction": "forward", "color": "#000000ff" },
+   { "name": "jump_east", "from": 170, "to": 174, "direction": "forward", "color": "#000000ff" },
+   { "name": "jump_north_east", "from": 175, "to": 179, "direction": "forward", "color": "#000000ff" },
+   { "name": "jump_north", "from": 180, "to": 184, "direction": "forward", "color": "#000000ff" },
+   { "name": "jump_north_west", "from": 185, "to": 189, "direction": "forward", "color": "#000000ff" },
+   { "name": "jump_west", "from": 190, "to": 194, "direction": "forward", "color": "#000000ff" },
+   { "name": "jump_south_west", "from": 195, "to": 199, "direction": "forward", "color": "#000000ff" },
+   { "name": "lift_south", "from": 200, "to": 203, "direction": "forward", "color": "#000000ff" },
+   { "name": "lift_south_east", "from": 204, "to": 207, "direction": "forward", "color": "#000000ff" },
+   { "name": "lift_east", "from": 208, "to": 211, "direction": "forward", "color": "#000000ff" },
+   { "name": "lift_north_east", "from": 212, "to": 215, "direction": "forward", "color": "#000000ff" },
+   { "name": "lift_north", "from": 216, "to": 219, "direction": "forward", "color": "#000000ff" },
+   { "name": "lift_north_west", "from": 220, "to": 223, "direction": "forward", "color": "#000000ff" },
+   { "name": "lift_west", "from": 224, "to": 227, "direction": "forward", "color": "#000000ff" },
+   { "name": "lift_south_west", "from": 228, "to": 231, "direction": "forward", "color": "#000000ff" },
+   { "name": "place_south", "from": 232, "to": 235, "direction": "forward", "color": "#000000ff" },
+   { "name": "place_south_east", "from": 236, "to": 239, "direction": "forward", "color": "#000000ff" },
+   { "name": "place_east", "from": 240, "to": 243, "direction": "forward", "color": "#000000ff" },
+   { "name": "place_north_east", "from": 244, "to": 247, "direction": "forward", "color": "#000000ff" },
+   { "name": "place_north", "from": 248, "to": 251, "direction": "forward", "color": "#000000ff" },
+   { "name": "place_north_west", "from": 252, "to": 255, "direction": "forward", "color": "#000000ff" },
+   { "name": "place_west", "from": 256, "to": 259, "direction": "forward", "color": "#000000ff" },
+   { "name": "place_south_west", "from": 260, "to": 263, "direction": "forward", "color": "#000000ff" },
+   { "name": "operate_south", "from": 264, "to": 267, "direction": "forward", "color": "#000000ff" },
+   { "name": "operate_south_east", "from": 268, "to": 271, "direction": "forward", "color": "#000000ff" },
+   { "name": "operate_east", "from": 272, "to": 275, "direction": "forward", "color": "#000000ff" },
+   { "name": "operate_north_east", "from": 276, "to": 279, "direction": "forward", "color": "#000000ff" },
+   { "name": "operate_north", "from": 280, "to": 283, "direction": "forward", "color": "#000000ff" },
+   { "name": "operate_north_west", "from": 284, "to": 287, "direction": "forward", "color": "#000000ff" },
+   { "name": "operate_west", "from": 288, "to": 291, "direction": "forward", "color": "#000000ff" },
+   { "name": "operate_south_west", "from": 292, "to": 295, "direction": "forward", "color": "#000000ff" },
+   { "name": "touch_south", "from": 296, "to": 299, "direction": "forward", "color": "#000000ff" },
+   { "name": "touch_south_east", "from": 300, "to": 303, "direction": "forward", "color": "#000000ff" },
+   { "name": "touch_east", "from": 304, "to": 307, "direction": "forward", "color": "#000000ff" },
+   { "name": "touch_north_east", "from": 308, "to": 311, "direction": "forward", "color": "#000000ff" },
+   { "name": "touch_north", "from": 312, "to": 315, "direction": "forward", "color": "#000000ff" },
+   { "name": "touch_north_west", "from": 316, "to": 319, "direction": "forward", "color": "#000000ff" },
+   { "name": "touch_west", "from": 320, "to": 323, "direction": "forward", "color": "#000000ff" },
+   { "name": "touch_south_west", "from": 324, "to": 327, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_idle_south", "from": 328, "to": 331, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_idle_south_east", "from": 332, "to": 335, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_idle_east", "from": 336, "to": 339, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_idle_north_east", "from": 340, "to": 343, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_idle_north", "from": 344, "to": 347, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_idle_north_west", "from": 348, "to": 351, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_idle_west", "from": 352, "to": 355, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_idle_south_west", "from": 356, "to": 359, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_walk_south", "from": 360, "to": 367, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_walk_south_east", "from": 368, "to": 375, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_walk_east", "from": 376, "to": 383, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_walk_north_east", "from": 384, "to": 391, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_walk_north", "from": 392, "to": 399, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_walk_north_west", "from": 400, "to": 407, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_walk_west", "from": 408, "to": 415, "direction": "forward", "color": "#000000ff" },
+   { "name": "carry_walk_south_west", "from": 416, "to": 423, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_south", "from": 424, "to": 427, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_south_east", "from": 428, "to": 431, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_east", "from": 432, "to": 435, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_north_east", "from": 436, "to": 439, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_north", "from": 440, "to": 443, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_north_west", "from": 444, "to": 447, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_west", "from": 448, "to": 451, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_south_west", "from": 452, "to": 455, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_south", "from": 456, "to": 458, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_south_east", "from": 459, "to": 461, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_east", "from": 462, "to": 464, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_north_east", "from": 465, "to": 467, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_north", "from": 468, "to": 470, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_north_west", "from": 471, "to": 473, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_west", "from": 474, "to": 476, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_south_west", "from": 477, "to": 479, "direction": "forward", "color": "#000000ff" },
+   { "name": "holster_south", "from": 480, "to": 483, "direction": "forward", "color": "#000000ff" },
+   { "name": "holster_south_east", "from": 484, "to": 487, "direction": "forward", "color": "#000000ff" },
+   { "name": "holster_east", "from": 488, "to": 491, "direction": "forward", "color": "#000000ff" },
+   { "name": "holster_north_east", "from": 492, "to": 495, "direction": "forward", "color": "#000000ff" },
+   { "name": "holster_north", "from": 496, "to": 499, "direction": "forward", "color": "#000000ff" },
+   { "name": "holster_north_west", "from": 500, "to": 503, "direction": "forward", "color": "#000000ff" },
+   { "name": "holster_west", "from": 504, "to": 507, "direction": "forward", "color": "#000000ff" },
+   { "name": "holster_south_west", "from": 508, "to": 511, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_walk_south", "from": 512, "to": 519, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_walk_south_east", "from": 520, "to": 527, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_walk_east", "from": 528, "to": 535, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_walk_north_east", "from": 536, "to": 543, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_walk_north", "from": 544, "to": 551, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_walk_north_west", "from": 552, "to": 559, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_walk_west", "from": 560, "to": 567, "direction": "forward", "color": "#000000ff" },
+   { "name": "aim_walk_south_west", "from": 568, "to": 575, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_walk_south", "from": 576, "to": 583, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_walk_south_east", "from": 584, "to": 591, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_walk_east", "from": 592, "to": 599, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_walk_north_east", "from": 600, "to": 607, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_walk_north", "from": 608, "to": 615, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_walk_north_west", "from": 616, "to": 623, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_walk_west", "from": 624, "to": 631, "direction": "forward", "color": "#000000ff" },
+   { "name": "fire_walk_south_west", "from": 632, "to": 639, "direction": "forward", "color": "#000000ff" }
   ]
  }
 }

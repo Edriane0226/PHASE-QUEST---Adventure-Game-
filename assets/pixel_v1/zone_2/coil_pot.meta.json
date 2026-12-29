@@ -1,2 +1,27 @@
-{"group": "coil_pot", "class": "machine", "palette": "vale", "cell": [64, 48], "pivot": [32, 40], "footprint": [-24, -8, 48, 16],
- "clips": {"idle_cold": {"loop": true}, "idle_steaming": {"loop": true}}}
+{
+  "group": "coil_pot",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    112,
+    80
+  ],
+  "pivot": [
+    56,
+    60
+  ],
+  "footprint": [
+    -44,
+    -12,
+    88,
+    24
+  ],
+  "clips": {
+    "idle_cold": {
+      "loop": true
+    },
+    "idle_steaming": {
+      "loop": true
+    }
+  }
+}

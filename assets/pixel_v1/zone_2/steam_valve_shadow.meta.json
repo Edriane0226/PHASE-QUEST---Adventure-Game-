@@ -1,0 +1,27 @@
+{
+  "group": "steam_valve_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    83,
+    124
+  ],
+  "pivot": [
+    40,
+    104
+  ],
+  "footprint": [
+    -14,
+    -7,
+    28,
+    14
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

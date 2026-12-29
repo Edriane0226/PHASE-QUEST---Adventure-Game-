@@ -3,21 +3,27 @@ extends Node
 ## its things. Blockers (layer 8): the round wall in pieces of 5 degrees with the doorway open, the telescope's pier, the
 ## crank, Finn's desk, the wall chart and Finn. Nothing is raised.
 ## Drawn here: the dome in two parts (its back half over the floor, and the low front wall with the doorway, sorted in
-## front of the room), the telescope and its mirror, the gutter's drain (circuit_drain), the crank, Finn's desk, the
-## wall chart (four changes), Finn's three log pages, Finn himself and the words. The mirror's pump and glass cover of
-## ADV-06 are gone (adv-14/z3l5/before-build/). It shows what observatory_world.gd gives it and decides nothing.
+## front of the room), the telescope and its mirror, the wheel of the slit's shutters, Finn's desk, the wall chart (four
+## changes), Finn's three log pages, Finn himself and the words. It shows what observatory_world.gd gives it and decides
+## nothing. PX-31 (28 December 2026) drew the set larger.
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
 const CAST = preload("res://Actors/Characters/CastActor.tscn")
 const LAYOUT = preload("res://Scripts/World/Zone3/dome_layout.gd")
+const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
 const ART := "res://assets/pixel_v1/zone_3/"
 const PATH := "Observatory:"
 ## "back" sorts a picture against the explorer without moving it. The dome's back half sorts behind everything in the
-## room (its farthest wall is 32 up the screen from the middle); the low front wall in front of everything in it; the
+## room (its farthest wall is 42 up the screen from the middle); the low front wall in front of everything in it; the
 ## mirror just in front of the telescope it belongs to.
-const DOME_BACK := 34.0
-const FRONT_BACK := -30.0
+const DOME_BACK := 45.0
+const FRONT_BACK := -40.0
 const MIRROR_BACK := -0.5
+## What the explorer works on and what it changes: labels and prompts keep off these (interaction_glow.gd). From the
+## pivots: the mirror, the slit in the crown and the telescope.
+const MIRROR_BOX := Rect2(-48, -57, 44, 60)
+const SLIT_BOX := Rect2(-6, -114, 40, 46)
+const SCOPE_BOX := Rect2(-24, -76, 66, 84)
 const SNOW_WORDS := {"snowed":"Dome: snow", "clear":"Dome: clear"}
 const GLASS_WORDS := {"fogged":"Mirror: fog", "clear":"Mirror: clear"}
 var world: Node2D
@@ -54,30 +60,29 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	_wall_shape(things, LAYOUT.chart_poly(), "chart")
 	_wall_shape(things, LAYOUT.box(at.finn, -4, 4, -4, 4), "finn")
 	things.collision_layer = 8
-	art.dome = PROP.attach(world.prop_art, _anchor("dome", at.dome, ground, 0, DOME_BACK), ART + "observatory_dome", "snowed")
-	art.front = PROP.attach(world.prop_art, _anchor("front", at.dome, ground, 0, FRONT_BACK), ART + "observatory_dome", "front")
-	art.telescope = PROP.attach(world.prop_art, _anchor("telescope", at.pier, ground), ART + "telescope", "parked")
-	art.mirror = PROP.attach(world.prop_art, _anchor("mirror", at.pier, ground, 0, MIRROR_BACK), ART + "telescope_mirror", "fogged")
-	art.drain = PROP.attach(world.prop_art, _anchor("drain", at.drain, _height(at.drain)), ART + "circuit_drain", "dry")
-	art.crank = PROP.attach(world.prop_art, _anchor("crank", at.crank, ground), ART + "dome_crank", "closed")
-	art.desk = PROP.attach(world.prop_art, _anchor("desk", at.desk, _height(at.desk)), ART + "finn_desk", "quiet")
-	art.chart = PROP.attach(world.prop_art, _anchor("chart", at.chart, _height(at.chart)), ART + "four_change_chart", "idle")
+	art.dome = PROP.attach(world.prop_art, _anchor("dome", at.dome, ground, 0, DOME_BACK), ART + "dome_room", "snowed")
+	art.front = PROP.attach(world.prop_art, _anchor("front", at.dome, ground, 0, FRONT_BACK), ART + "dome_front", "snowed")
+	art.telescope = PROP.attach(world.prop_art, _anchor("telescope", at.pier, ground), ART + "big_scope", "parked")
+	art.mirror = PROP.attach(world.prop_art, _anchor("mirror", at.pier, ground, 0, MIRROR_BACK), ART + "big_mirror", "fogged")
+	for piece in [["mirror", MIRROR_BOX], ["dome", SLIT_BOX], ["telescope", SCOPE_BOX]]:
+		anchors[piece[0]].set_meta(GLOW.BOX, piece[1])
+		anchors[piece[0]].add_to_group(GLOW.KEEP_CLEAR)
+	art.crank = PROP.attach(world.prop_art, _anchor("crank", at.crank, ground), ART + "dome_wheel", "closed")
+	art.desk = PROP.attach(world.prop_art, _anchor("desk", at.desk, _height(at.desk)), ART + "finn_table", "quiet")
+	art.chart = PROP.attach(world.prop_art, _anchor("chart", at.chart, _height(at.chart)), ART + "change_chart", "idle")
 	for n in 3:
 		var id := "page%d" % (n + 1)
-		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], _height(at[id])), ART + "log_page", id)
+		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], _height(at[id])), ART + "torn_pages", id)
 	var place := _anchor("finn", at.finn, _height(at.finn))
 	finn = CAST.instantiate()
 	finn.cast_id = "finn"
 	finn.facing = "south_west"
 	place.visuals.add_child(finn)
-	# Words: over the dome's crown, over the gutter's downpipe and drain, by the mirror and the crank.
-	var crown := _anchor("dome_words", at.dome, ground + 80, 3)
+	# Words: over the dome's crown, and on the floor under the mirror.
+	var crown := _anchor("dome_words", at.dome, ground + 102, 3)
 	labels.dome = _label(crown.visuals, Vector2(0, -16))
-	labels.drain = _label(anchors.drain.visuals, Vector2(-40, 8))
-	labels.gutter = _label(anchors.drain.visuals, Vector2(-14, -30))
-	var mirror_words := _anchor("mirror_words", at.mirror, ground + LAYOUT.MIRROR_H, 3)
-	labels.mirror = _label(mirror_words.visuals, Vector2(-34, -20))
-	labels.crank = _label(anchors.crank.visuals, Vector2(0, -30))
+	var mirror_words := _anchor("mirror_words", at.mirror, ground, 3)
+	labels.mirror = _label(mirror_words.visuals, Vector2(-9, -8))
 	return true
 
 func _height(at: Vector2) -> float:
@@ -123,7 +128,8 @@ func _anchor(id: String, at: Vector2, height: float, layer := 0, back := 0.0) ->
 	return anchor
 
 func _label(parent: Node2D, offset: Vector2) -> Label:
-	var label := Label.new()
+	var label := preload("res://Scripts/World/Runtime/state_label.gd").new()
+	label.world = world
 	label.position = Vector2(-80, -4) + offset
 	label.size = Vector2(160, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -137,28 +143,24 @@ func _label(parent: Node2D, offset: Vector2) -> Label:
 
 # ---------------------------------------------------------------- states
 
-## view: dome ("snowed", "clear", "opening", "open"); dome_words ("snowed", "clear"); drain ("dry", "wet"); telescope
-## ("parked", "rising", "raised"); mirror ("fogged", "clear", or "" when the raised telescope hides it); crank
+## view: dome ("snowed", "clear", "opening", "open"); dome_words ("snowed", "clear"); telescope ("parked",
+## "ready" once the four jobs are done, "rising", "raised"); mirror ("fogged", "clear", or "" when the raised telescope hides it); crank
 ## ("closed", "turning", "open"); desk ("quiet", "lit"); finn ("waiting", "gone"); instant (no motion).
 func present(view: Dictionary) -> void:
 	shown = view.duplicate()
 	var instant: bool = view.get("instant", false) or still
 	_show(art.dome, str(view.get("dome", "snowed")), instant)
-	_show(art.front, "front", instant)
+	_show(art.front, "snowed" if view.get("dome", "snowed") == "snowed" else "clear", instant)
 	_show(art.telescope, str(view.get("telescope", "parked")), instant)
 	var mirror: String = str(view.get("mirror", "fogged"))
 	art.mirror.visible = not mirror.is_empty()
 	if not mirror.is_empty(): _show(art.mirror, mirror, instant)
-	_show(art.drain, str(view.get("drain", "dry")), instant)
 	_show(art.crank, str(view.get("crank", "closed")), instant)
 	_show(art.desk, str(view.get("desk", "quiet")), instant)
 	_show(art.chart, "idle", instant)
 	for n in 3: _show(art["page%d" % (n + 1)], "page%d" % (n + 1), instant)
 	labels.dome.text = SNOW_WORDS.get(str(view.get("dome_words", "snowed")), "")
-	labels.gutter.text = ""
-	labels.drain.text = "Drain"
 	labels.mirror.text = "" if mirror.is_empty() else GLASS_WORDS.get(mirror, "")
-	labels.crank.text = "Crank"
 	if is_instance_valid(finn): finn.visible = view.get("finn", "waiting") != "gone"
 
 func _show(prop: Node2D, state: String, instant: bool) -> void:

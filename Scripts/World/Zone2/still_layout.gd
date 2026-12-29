@@ -3,11 +3,12 @@ extends RefCounted
 ## still puzzle stands, on the stream's west bank just below Finn's dam. World ground units. The ground near the stream
 ## is flat grass at height 20; the stream is a gap in the ground (water) that runs south from about (10420, 7470) to
 ## about y 8700. A lattice step along a is (20, 10), along b is (-20, 10).
-##   still   the solar still, centre STILL: a stone-kerbed salty pond (a -1.2 to 1.2, b -0.7 to 0.7) under a lean-to
+##   still   the solar still, centre STILL: a stone-kerbed salty pond (a -1.5 to 1.5, b -1 to 1) under a lean-to
 ##           glass roof, with a gutter along its low (south-east) edge and a trough out along a to the stream bed.
-##   shade   the wooden sun shade over the still, hinged at its back; its lever in front (b 1.0).
-##   spring  a mossy rock north-west of the still, with the cold spring; a copper pipe from it along the roof's top edge,
-##           and the tap on the pipe.
+##   shade   the canvas sun shade on its oak frame over the still, rolled up at the back when open; its winch in front
+##           (a -0.6, b 1.6). PX-31 (28 December 2026) drew the set larger: the frame's posts are the footprint now.
+##   spring  a mossy rock north-west of the still, with the cold spring; an iron pipe from it to the spray pipe along the
+##           roof's top edge, and the brass tap wheel on the pipe.
 ##   dam     Finn's plank dam across the stream along a, centre DAM, a -3.1 to 3.1. Above it the stream's head stays
 ##           water; below it the bed is dry until the stream comes back.
 ## Read by still_assembly.gd, still_works.gd, returning_stream_world.gd and the tools.
@@ -16,7 +17,7 @@ const STILL := Vector2(10290, 7795)
 const DAM := Vector2(10450, 7692)
 const DAM_HALF := 3.1
 ## The still's footprint in lattice units about STILL.
-const FOOT := [-1.2, 1.2, -0.7, 0.7]
+const FOOT := [-1.75, 1.75, -1.25, 1.25]
 ## The dry bed: the stream's water below the dam line, inside this box (the stream ends near y 8700, above the
 ## southern bridge). Cut into slices from the dam down, so the stream can come back one slice at a time.
 const BED_BOTTOM := 8705.0
@@ -31,14 +32,15 @@ static func lat(a: float, b: float) -> Vector2:
 static func dam_y(x: float) -> float:
 	return DAM.y + 0.5 * (x - DAM.x)
 
-static var ROCK := STILL + lat(-2.1, -0.2)
+static var ROCK := STILL + lat(-3.7, 0.0)
+static var WINCH := STILL + lat(-0.6, 1.6)
 
 ## Places of the things, the checkpoints, the exit and the story, in world units.
 static var PLACES := {
 	"still": STILL,
 	"pond": STILL,
 	"roof": STILL + Vector2(-4, -12),
-	"shade": STILL + lat(0, 1.0),
+	"shade": WINCH,
 	"rock": ROCK,
 	"tap": ROCK + lat(0.3, 0),
 	"trough_end": STILL + lat(3.9, -0.58),
@@ -55,8 +57,8 @@ static var PLACES := {
 
 ## Where the explorer stands to use each thing: beside it, in front, never inside it.
 static var STANDS := {
-	"shade": STILL + lat(0, 2.0),
-	"tap": ROCK + lat(-0.6, 1.0),
+	"shade": STILL + lat(-0.9, 2.6),
+	"tap": ROCK + lat(-0.6, 2.2),
 	"exit": Vector2(10539.7, 7517.99),
 }
 
@@ -79,10 +81,10 @@ static func still_poly() -> PackedVector2Array:
 
 ## The trough, a thin strip along a from the still's east corner to its end over the bed.
 static func trough_poly() -> PackedVector2Array:
-	var a := STILL + lat(1.25, -0.66)
-	var b := STILL + lat(3.4, -0.66)
-	var c := STILL + lat(3.4, -0.5)
-	var d := STILL + lat(1.25, -0.5)
+	var a := STILL + lat(1.85, -0.85)
+	var b := STILL + lat(3.4, -0.85)
+	var c := STILL + lat(3.4, -0.3)
+	var d := STILL + lat(1.85, -0.3)
 	return PackedVector2Array([a, b, c, d])
 
 ## The dam, a thin wall along a, running a little into both banks.

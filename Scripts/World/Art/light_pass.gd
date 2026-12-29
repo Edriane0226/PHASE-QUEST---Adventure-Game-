@@ -55,21 +55,26 @@ const SHEETS := {
 	"zone_1/shelter":{"states":{"warm":1.0},"radius":44.0,"colour":WINDOW,"offset":Vector2.ZERO},
 	"zone_1/stove":{"states":{"lit":1.0},"radius":60.0,"colour":FIRE,"offset":Vector2.ZERO},
 	"zone_2/fire_pit":{"states":{"burning":1.0},"radius":70.0,"colour":FIRE,"offset":Vector2.ZERO},
+	"zone_2/landing_fire":{"states":{"burning":1.0},"radius":84.0,"colour":FIRE,"offset":Vector2.ZERO},
 	"zone_2/keeper_hut":{"states":{"awake":1.0},"radius":56.0,"colour":WINDOW,"offset":Vector2.ZERO},
 	"zone_2/shed_stove":{"states":{"idle":0.8},"radius":50.0,"colour":FIRE,"offset":Vector2.ZERO},
 	"zone_2/shed_pane":{"states":{"warm":0.7},"radius":36.0,"colour":WINDOW,"offset":Vector2.ZERO},
 	"zone_2/steam_boiler":{"states":{"empty_glow":0.4,"full_burning":1.0,"low_burning":1.0,"boiling":1.0},"radius":70.0,"colour":FIRE,"offset":Vector2.ZERO},
-	"zone_2/rain_tower":{"states":{"burning":1.0,"steaming":0.8},"radius":72.0,"colour":FIRE,"offset":Vector2.ZERO},
+	"zone_2/rain_tower":{"states":{"burning":1.0,"steaming":0.8},"radius":72.0,"colour":FIRE,"offset":Vector2(-32,14)},
 	"zone_2/boiler":{"states":{"warm":0.5,"boil":1.0},"radius":60.0,"colour":FIRE,"offset":Vector2.ZERO},
 	"zone_2/engine_assembly":{"states":{"heated":0.7,"turning":0.7,"condensing":0.7,"returning":0.7,"tested":0.7},"radius":64.0,"colour":FIRE,"offset":Vector2.ZERO},
 	# Zone 3, the Heat and Particles Laboratory (ADV-14), from the audit in docs/plans/pixel-art/adv-07/zone-3/.
 	"world/lamp_lab":{"states":{"on":1.0},"radius":72.0,"colour":LAB_LAMP,"offset":Vector2(8,1)},
 	"zone_3/lab_heat_lamp":{"states":{"on":1.0},"radius":56.0,"colour":FIRE,"offset":Vector2.ZERO},
-	"zone_3/core_sun_lamp":{"states":{"flicker":0.5,"lit":1.0},"radius":80.0,"colour":FIRE,"offset":Vector2.ZERO},
-	"zone_3/phaseworks_core":{"states":{"sputter":0.4,"running":0.9},"radius":76.0,"colour":WINDOW,"offset":Vector2.ZERO},
-	"zone_3/sample_shelf":{"states":{"in_lit":0.6,"out_lit":0.6},"radius":40.0,"colour":FIRE,"offset":Vector2.ZERO,"colours":{"out_lit":COLD}},
+	"zone_3/core_lamp":{"states":{"lit":1.0},"radius":80.0,"colour":FIRE,"offset":Vector2.ZERO},
+	"zone_3/core_wheel":{"states":{"round1":0.2,"round2":0.3,"round3":0.4,"locked":0.5},"radius":60.0,"colour":COLD,"offset":Vector2.ZERO},
+	"zone_3/sort_shelf":{"states":{"in_lit":0.6,"out_lit":0.6},"radius":48.0,"colour":FIRE,"offset":Vector2.ZERO,"colours":{"out_lit":COLD}},
 	"zone_3/frost_door":{"states":{"frame_lit":0.7},"radius":36.0,"colour":WINDOW,"offset":Vector2.ZERO},
-	"zone_3/finn_desk":{"states":{"lit":0.6},"radius":36.0,"colour":LAB_LAMP,"offset":Vector2.ZERO},
+	"zone_3/light_gate":{"states":{"open":0.6},"radius":48.0,"colour":WINDOW,"offset":Vector2.ZERO},
+	"zone_3/circuit_gate":{"states":{"a_open":0.6,"b_open":0.6},"radius":48.0,"colour":WINDOW,"offset":Vector2.ZERO},
+	"zone_3/lab_doorway":{"states":{"clear":0.6},"radius":48.0,"colour":WINDOW,"offset":Vector2.ZERO},
+	"zone_3/light_lamp":{"states":{"on":0.7},"radius":48.0,"colour":COLD,"offset":Vector2(-14,-10)},
+	"zone_3/finn_table":{"states":{"lit":0.6},"radius":36.0,"colour":LAB_LAMP,"offset":Vector2.ZERO},
 	"zone_3/ice_lamp":{"states":{"on":0.7},"radius":40.0,"colour":COLD,"offset":Vector2.ZERO},
 }
 ## ADV-07 step 3: inside a room (room_cutaway.gd) or the Workshop the ambient is darker, the light comes through the
@@ -77,6 +82,7 @@ const SHEETS := {
 const INDOOR := Color(0.70,0.72,0.80)
 const INDOOR_BLEND := 0.5
 const WORKSHOP := preload("res://Scripts/World/Zone1/workshop_layout.gd")
+const CORE = preload("res://Scripts/World/Zone3/core_layout.gd")
 ## Daylight through a window: white, so the pool shows the room's own colours.
 const DAYLIGHT := Color(1.00,1.00,1.00)
 ## Cloud shadows: how strong (0 to 1) and how fast they drift, in world units a second, with the wind (left to right).
@@ -107,6 +113,7 @@ var _lit: Dictionary = {} # props that already have their light
 var indoors := false
 var _indoor_clock := 0.0
 var _cloud_clock := 0.0
+var _fog_levels := PackedInt32Array()
 
 func bind(host: Node) -> void:
 	world = host
@@ -122,6 +129,7 @@ func bind(host: Node) -> void:
 	material = _material
 	_add_device()
 	_add_windows()
+	_add_hall_windows()
 	_watch_props()
 	ambient = _target()
 
@@ -201,12 +209,21 @@ func _add_windows() -> void:
 		add_child(marker)
 		add_source(marker,Vector2(0,24),40.0,DAYLIGHT,func() -> float: return 1.0 if indoors else 0.0)
 
-## Inside a room or the Workshop.
+## The Core's hall has windows along both back walls: one wide pool for each wall, as few lights are drawn at once.
+func _add_hall_windows() -> void:
+	for at: Vector2 in CORE.HALL_LIGHTS:
+		var marker := Node2D.new()
+		marker.position = at-Vector2(0,CORE.HALL_FLOOR)
+		add_child(marker)
+		add_source(marker,Vector2.ZERO,120.0,DAYLIGHT,func() -> float: return 0.9 if indoors and level == "Z3L6" else 0.0)
+
+## Inside a room, the Workshop or the Core's hall.
 func _indoors() -> bool:
 	var cutaway: Node = world.get("room_cutaway")
 	if cutaway != null and str(cutaway.get("occupied_id")) != "": return true
 	var player: Node2D = world.get("player")
-	return level == "Z1L5" and player != null and WORKSHOP.inside_room(player.position)
+	if player == null: return false
+	return level == "Z1L5" and WORKSHOP.inside_room(player.position) or level == "Z3L6" and CORE.inside_hall(player.position)
 
 func _add_device() -> void:
 	var player: Node = world.get("player")
@@ -236,6 +253,18 @@ func _target() -> Color:
 	var colour: Color = pair[1 if solved else 0]
 	return colour*INDOOR if indoors else colour
 
+## Tells the shader which levels lie under fog, so that no cloud shadow moves over it.
+func _show_fog() -> void:
+	var fog: Node = world.get("map_provider")
+	if not is_instance_valid(fog) or fog.field == null or fog.levels == _fog_levels: return
+	_fog_levels = fog.levels
+	_material.set_shader_parameter("fog_owners",fog.field)
+	_material.set_shader_parameter("fog_extent",fog.EXTENT)
+	_material.set_shader_parameter("fog_top",fog.TOP)
+	_material.set_shader_parameter("fog_owner_step",float(fog.OWNER_STEP))
+	_material.set_shader_parameter("fog_levels",_fog_levels)
+	_material.set_shader_parameter("fog_known",true)
+
 func _process(delta: float) -> void:
 	if not is_instance_valid(world): return
 	var start := Time.get_ticks_usec()
@@ -253,6 +282,7 @@ func _process(delta: float) -> void:
 	var outdoors_lit := not indoors and not reduced and level.substr(0,2) in CLOUD_ZONES
 	if outdoors_lit and not get_tree().paused: _cloud_clock += delta
 	_material.set_shader_parameter("cloud_strength",CLOUD if outdoors_lit else 0.0)
+	_show_fog()
 	_material.set_shader_parameter("cloud_shift",CLOUD_DRIFT*_cloud_clock)
 	if reduced: ambient = target
 	else:

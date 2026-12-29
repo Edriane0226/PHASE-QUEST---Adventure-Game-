@@ -97,6 +97,7 @@ func bind_canal(host: Node2D) -> bool:
 	points.exit = LAYOUT.PLACES.exit
 	points.handle = LAYOUT.PLACES.handle
 	for id in ["exit", "handle"]: _marker(id, points[id])
+	markers.handle.set_meta("glow_on", crossings.handle_anchor)
 	for art in world.props:
 		if str(art.get_meta("station_id", "")).begins_with(REGION + ".court"):
 			_reservation_art.append(art)
@@ -218,8 +219,9 @@ func _done(state: Dictionary) -> bool:
 func _stage() -> String:
 	var c: Dictionary = _state.components
 	if c["intake/plug"].phase == "solid": return "plug"
-	if _state.solved: return "done" if _state.crossed else "cross"
-	if c["road/water"].phase == "frozen": return "wheel"
+	if _state.solved and _state.crossed: return "done"
+	# The road may be melted again after the solve: then it is not there to cross.
+	if c["road/water"].phase == "frozen": return "cross" if _state.solved else "wheel"
 	if c["road/water"].phase == "still": return "freeze"
 	return "board"
 
@@ -493,9 +495,9 @@ func present() -> void:
 		crossings.present(view)
 	var c: Dictionary = _state.components
 	chunk.quests = [
-		{"text":"Melt the ice plug", "state":"done" if c["intake/plug"].phase == "liquid" else "active"},
-		{"text":"Keep the wheel turning", "state":"done" if _state.solved or c["village/wheel"].phase == "turning" else "active"},
-		{"text":"Freeze a road to the island", "state":"done" if _state.solved or c["road/water"].phase == "frozen" else "active"},
+		{"at":LAYOUT.PLACES.plug, "text":"Melt the ice plug", "state":"done" if c["intake/plug"].phase == "liquid" else "active"},
+		{"at":LAYOUT.PLACES.handle, "area":true, "text":"Keep the wheel turning", "state":"done" if _state.solved or c["village/wheel"].phase == "turning" else "active"},
+		{"at":LAYOUT.PLACES.road, "text":"Freeze a road to the island", "state":"done" if _state.crossed or c["road/water"].phase == "frozen" else "active"},
 	]
 	chunk.tutorial = THOUGHTS[_stage()]
 var _sweep_pending := false
@@ -715,4 +717,3 @@ func _exit_tree() -> void:
 		if is_instance_valid(art): art.show()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

@@ -1,0 +1,2 @@
+{"group": "lab_drain", "class": "machine", "palette": "laboratory", "cell": [112,64], "pivot": [64,24], "footprint": [-50,-9,68,36],
+ "clips": {"idle_dry": {"loop": true}, "idle_wet": {"loop": true}}}

@@ -13,6 +13,7 @@ config_version=5
 config/name="Phase Quest"
 config/version="1.0.0"
 run/main_scene="res://UI/Menus/MainMenuPanel.tscn"
+config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

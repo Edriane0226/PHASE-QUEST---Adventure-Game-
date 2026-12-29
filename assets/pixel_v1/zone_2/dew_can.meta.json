@@ -1,0 +1,2 @@
+{"group": "dew_can", "class": "machine", "palette": "vale", "cell": [88, 80], "pivot": [36, 66], "footprint": [-13, -5, 26, 10],
+ "clips": {"idle_empty": {"loop": true}, "idle_half": {"loop": true}, "idle_full": {"loop": true}, "idle_pouring": {"loop": true}, "idle_rest": {"loop": true}}}

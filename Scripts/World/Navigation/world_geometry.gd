@@ -31,7 +31,24 @@ func supported_box(box: Rect2,body_path:="") -> bool:
 				if f.conditional and not m.science_open:continue
 				if not body_path.is_empty() and f.body_path!=body_path:continue
 				if f.bounds.intersects(box):candidates.append(f.polygon)
-	return SUPPORT.rectangle_supported(box,candidates)
+	return SUPPORT.rectangle_supported(box,candidates) or _hairline(box,candidates)
+## The floors of two levels meet along a line, and rounding can leave a gap there far thinner than a pixel. Nobody falls
+## through it: ground that misses less than this much of the box (in square units) still holds it.
+const HAIRLINE:=0.5
+func _hairline(box: Rect2,floors: Array) -> bool:
+	if floors.size()<2:return false
+	var open: Array=[PackedVector2Array([box.position,Vector2(box.end.x,box.position.y),box.end,Vector2(box.position.x,box.end.y)])]
+	for floor in floors:
+		var next: Array=[]
+		for part in open:next.append_array(Geometry2D.clip_polygons(part,floor))
+		open=next
+	var missing:=0.0
+	for part: PackedVector2Array in open:
+		if Geometry2D.is_polygon_clockwise(part):return false
+		var sum:=0.0
+		for i in part.size():sum+=(part[i]-box.position).cross(part[(i+1)%part.size()]-box.position)
+		missing+=absf(sum*.5)
+	return missing<HAIRLINE
 func standable(point: Vector2,cargo:=false,landing:=false,permission:=true) -> bool:
 	if not point.is_finite():return false
 	var box:=SUPPORT.cargo_clearance_rect(point) if cargo else SUPPORT.foot_rect(point)

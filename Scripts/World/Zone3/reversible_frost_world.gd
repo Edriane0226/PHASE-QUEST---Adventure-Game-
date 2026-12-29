@@ -31,21 +31,21 @@ const LOOK_REACH := 110.0
 const LOOK_WIDTH := 24.0
 ## The explorer's thought at each stage: the next question, never the answer.
 const THOUGHTS := {
-	"start":"Two doors, and one jar of ice. Finn is stuck behind them.",
-	"rooms":"Door A is open. The pipe does not reach window B yet.",
+	"start":"Two doors, and one jar of ice. Finn is stuck behind them. I can look into the jar with the Lens.",
+	"rooms":"Door A is open. The pipe does not reach window B yet, so I need the Lens again.",
 	"question":"Window B holds ice. Is it the same water that left the jar?",
 	"solved":"Both doors are open.",
 }
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
-	"start":"Stand at the jar of ice and lay the pipe.",
-	"rooms":"Go back to the jar. Where must heat go in, and where must it go out?",
-	"question":"Go back to the jar. Aster has one more question.",
+	"start":"Choose the Lens, stand near the jar of ice and push the Fire stick toward it.",
+	"rooms":"Aim the Lens at the jar again. Where must heat go in, and where must it go out?",
+	"question":"Aim the Lens at the jar again. Aster has one more question.",
 	"solved":"Go on through door B.",
 }
 const PRINCIPLE := "Heat in melts ice and evaporates water. Heat out condenses vapor and freezes water. The same water can change, and change back: these changes are reversible."
 const JAR_HOT := "Aster: \"Not the jar! The heaters on the pipe will do that.\""
-const JAR_COLD := "The ice is frozen already."
+const JAR_COLD := "The ice is frozen already. Look into it with the Lens."
 const NOTES := {
 	"note1":"A page of Finn's notes, crossed out: \"Door A: needs ice in its window.\" F.",
 	"note2":"Another page, crossed out: \"Only one jar.\" F.",
@@ -272,7 +272,7 @@ func _near(id: String) -> bool:
 func action_allowed(id: String) -> bool:
 	# PERF-01: _near first (it tests the distance early); both only read and both must pass, so the answer is the same.
 	if not _near(id) or not _can_write() or world.player.carrying: return false
-	if id == "jar": return not _state.solved
+	# The jar is opened with the Lens alone (lens_look), so it is never offered and never glows.
 	return NOTES.has(id)
 
 func world_context() -> Dictionary:
@@ -287,12 +287,11 @@ func world_context() -> Dictionary:
 		var help := _professor_context()
 		if not help.is_empty(): return help
 		return travel.world_context() if is_instance_valid(travel) else {}
-	return {"key":REGION + ":" + chosen, "caption":"Lay the pipe" if chosen == "jar" else "Read Finn's note", "target":markers[chosen],
+	return {"key":REGION + ":" + chosen, "caption":"Read Finn's note", "target":markers[chosen],
 		"enabled":true, "allowed":Callable(self, "action_allowed").bind(chosen), "invoke":Callable(self, "commit_action").bind(chosen)}
 
 func commit_action(id: String) -> bool:
 	if not action_allowed(id): return false
-	if id == "jar": return open_pipes()
 	_think(NOTES[id])
 	return true
 
@@ -341,8 +340,7 @@ func _view(source: Variant = null) -> Dictionary:
 	var solved: bool = state.get("solved", false)
 	return {"door_a":_door(rooms >= 1, _slide.a, live), "door_b":_door(solved, _slide.b, live),
 		"window_a":"ice" if rooms >= 1 else "clear", "window_b":"ice" if rooms >= ROOMS else "clear",
-		"thermo_a":"cold" if rooms >= 1 else "warm", "thermo_b":"cold" if rooms >= ROOMS else "warm",
-		"jar":"empty" if rooms >= ROOMS else "ice", "flow_out":rooms >= 1 and not solved, "flow_in":rooms >= 2 and not solved,
+		"jar":"empty" if rooms >= ROOMS else "ice", "rooms":rooms, "flow_out":rooms >= 1 and not solved, "flow_in":rooms >= 2 and not solved,
 		"finn":"gone" if solved and not (live and _slide.b > 0) else "waiting"}
 
 func sync_world_permissions() -> void:
@@ -386,10 +384,10 @@ func present() -> void:
 		works.still = _reduced()
 		works.present(_view())
 	_place_aster()
-	var task := "Lay the pipe (room %d of %d)" % [_state.rooms + 1, ROOMS]
-	if _state.rooms == ROOMS: task = "Answer Aster's question at the jar"
+	var task := "Aim the Lens at the jar (room %d of %d)" % [_state.rooms + 1, ROOMS]
+	if _state.rooms == ROOMS: task = "Aim the Lens at the jar and answer Aster"
 	if _state.solved: task = "Door B is open"
-	chunk.quests = [{"text":task, "state":"done" if _state.solved else "active"}]
+	chunk.quests = [{"at":points.jar, "text":task, "state":"done" if _state.solved else "active"}]
 	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
@@ -517,4 +515,3 @@ func _exit_tree() -> void:
 	if is_instance_valid(board): board.queue_free()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

@@ -1,0 +1,13 @@
+{
+  "group": "hall_roof_e",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [224, 216],
+  "pivot": [0, 200],
+  "flat": true,
+  "flat_reason": "a part of the hall is anchored at the dais's middle, where all its parts join; core_hall.gd places and sorts it",
+  "clips": {
+    "idle_dark": {},
+    "idle_lit": {}
+  }
+}

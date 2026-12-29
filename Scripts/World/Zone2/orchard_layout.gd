@@ -26,7 +26,7 @@ static var PLACES := {
 	"line_shade": Vector2(9690, 4640),
 	"line_crest": at(475, -5),
 	"windmill": Vector2(9505, 4730),
-	"drum": Vector2(9533, 4726),
+	"wheels": Vector2(9528, 4756),
 	"gate": Vector2(9455, 4800),
 	"exit": Vector2(9415, 4797),
 	"tree1": Vector2(9668, 4598),
@@ -38,13 +38,15 @@ static var PLACES := {
 	"explore3": Vector2(10200, 3580),
 }
 
-## Where the explorer stands to use each thing: beside it, in front, never inside it.
+## From a line's middle to the explorer who uses it: past its right-hand post, so that the belt stays in sight.
+const LINE_STAND := Vector2(42, 14)
+## Where the explorer stands to use each thing: at its right-hand end, never in front of the part that changes.
 static var STANDS := {
-	"trough": Vector2(9862, 4810),
-	"line_still": at(478, -13) + Vector2(8, 6),
-	"line_shade": Vector2(9676, 4654),
-	"line_crest": at(475, -5) + Vector2(-14, 10),
-	"pulley": Vector2(9536, 4750),
+	"trough": Vector2(9928, 4808),
+	"line_still": at(478, -13) + LINE_STAND,
+	"line_shade": Vector2(9690, 4640) + LINE_STAND,
+	"line_crest": at(475, -5) + Vector2(42, 6),
+	"pulley": Vector2(9572, 4769),
 	"exit": Vector2(9415, 4797),
 }
 

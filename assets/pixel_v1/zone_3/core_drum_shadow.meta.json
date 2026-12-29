@@ -1,0 +1,27 @@
+{
+  "group": "core_drum_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    178,
+    168
+  ],
+  "pivot": [
+    72,
+    120
+  ],
+  "footprint": [
+    -62,
+    -31,
+    124,
+    62
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

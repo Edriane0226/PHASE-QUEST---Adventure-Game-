@@ -1,0 +1,13 @@
+{
+  "group": "kit_knob_50",
+  "class": "interface",
+  "palette": "master",
+  "cell": [50, 50],
+  "pivot": [25, 25],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_normal": {},
+    "idle_pressed": {}
+  }
+}

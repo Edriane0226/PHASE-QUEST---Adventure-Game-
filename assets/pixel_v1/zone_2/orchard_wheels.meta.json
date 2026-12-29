@@ -1,0 +1,2 @@
+{"group": "orchard_wheels", "class": "machine", "palette": "vale", "cell": [104, 88], "pivot": [60, 48], "footprint": [-24, -12, 50, 26],
+ "clips": {"idle_turning": {"loop": true}, "idle_slipping": {"loop": true}, "idle_driving": {"loop": true}}}

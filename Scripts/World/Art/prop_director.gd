@@ -66,7 +66,9 @@ func sleep(actor: Node2D) -> void:
 ## A load, restore or journey begins. Running changes end where they lead.
 func hush() -> void:
 	quiet = QUIET_FRAMES
-	for actor: Node2D in actors: actor.settle()
+	# A prop with no change running already stands as it should.
+	for actor: Node2D in actors:
+		if not actor.steps.is_empty(): actor.settle()
 
 func _region_changed(_id: String) -> void:
 	hush()

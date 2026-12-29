@@ -9,7 +9,6 @@ var surfaces: Array=[]
 var runtime_provider: Node
 var context_provider: Node
 var checkpoint_provider: Node
-var optional_activity: Node
 var quests: Array=[]
 var tutorial:=""
 func _ready() -> void:
@@ -35,9 +34,6 @@ func ground_polygons() -> Array:
 		result.append(world)
 	return result
 func context_record() -> Dictionary:
-	if is_instance_valid(optional_activity):
-		var practice: Dictionary=optional_activity.world_context()
-		if not practice.is_empty() or optional_activity.holding_item():return practice
 	return context_provider.world_context() if is_instance_valid(context_provider) and context_provider.has_method("world_context") else {}
 func checkpoint_records() -> Array:
 	return checkpoint_provider.world_checkpoints() if is_instance_valid(checkpoint_provider) and checkpoint_provider.has_method("world_checkpoints") else []

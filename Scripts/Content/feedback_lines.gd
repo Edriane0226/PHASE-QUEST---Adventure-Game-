@@ -20,15 +20,20 @@ const LINES := {
 	},
 	"Z1L5": {
 		"Pip: \"That's a lot of me! With no tap, the water just pours out.\"": "wrong",
-		"Scaldwell: \"The water keeps moving. Put a tap on first.\"": "wrong",
+		"Scaldwell: \"The water keeps moving. Put the old tap back on first.\"": "wrong",
+		"The rushing water pushes the new tap off. Put it back on the bench, put the old tap back on, and freeze the pipe first.": "wrong",
 	},
 	"Z1L6": {
 		"Pip: \"Ice doesn't pour. It has to be water first.\"": "wrong",
 		"It's wood. Heat won't change it.": "wrong",
+		"The boat is stuck in the ice, so it can't sail. Melt the ice in the dock before you board.": "wrong",
+		"The gate is shut, so the boat can't get out. Turn the wheel to open it before you board.": "wrong",
 	},
 	"Z2L1": {
 		"Reed: \"The sun evaporates water slowly. The whistle needs steam fast.\"": "wrong",
-		"There's nothing in it to boil.": "wrong",
+		"The kettle is empty, so there is nothing in it to boil. Fill it at the pump first.": "wrong",
+		"The kettle is empty, so there is no water for the sun to warm. Fill it at the pump first.": "wrong",
+		"The wood isn't burning, so the water stays cold. It needs a fire under it.": "wrong",
 		"Reed: \"Your beam stops when you let go. A fire keeps the heat going in.\"": "wrong",
 		"Reed: \"It's wide and shallow. The heat spreads out.\"": "wrong",
 		"Reed: \"Freezing it won't make steam.\"": "wrong",
@@ -70,28 +75,28 @@ const LINES := {
 	},
 	"Z3L1": {
 		"Pip is in the ice!": "right",
-		"Aster: \"Not like that! It would all melt at once. Look into the ice first.\"": "wrong",
+		"Aster: \"Not like that! It would all melt at once. Look into the ice with the Lens first.\"": "wrong",
 		"It is frozen already. Which way should the heat go?": "wrong",
 	},
 	"Z3L2": {
 		"Aster: \"Not on the cards! They're paper!\"": "wrong",
-		"Cold won't sort the cards. What does each one show?": "wrong",
+		"Cold won't sort the cards. Look at them with the Lens.": "wrong",
 	},
 	"Z3L3": {
 		"Aster: \"Please don't heat my door! It only reads light.\"": "wrong",
-		"The door stays shut. It reads light, not cold.": "wrong",
+		"The door stays shut. It reads light, not cold. Look into it with the Lens.": "wrong",
 	},
 	"Z3L4": {
 		"Aster: \"Not the jar! The heaters on the pipe will do that.\"": "wrong",
-		"The ice is frozen already.": "wrong",
+		"The ice is frozen already. Look into it with the Lens.": "wrong",
 	},
 	"Z3L5": {
-		"Aster: \"Not the beam! It is too strong for the mirror. Use the warm hand on the glass.\"": "wrong",
+		"Aster: \"Not the beam! It is too strong for the mirror. Look with the Lens, then use the warm hand on the glass.\"": "wrong",
 		"The mirror is cold already. Cold will not clear fog.": "wrong",
 	},
 	"Z3L6": {
 		"The sun lamp lights. The Core hums.": "right",
-		"Aster: \"Not the beam! The wheel freezes it, at its last gate. Turn the wheel at the cradle.\"": "wrong",
+		"Aster: \"Not the beam! The wheel freezes it, at its last gate. Look at the Core with the Lens and turn the wheel.\"": "wrong",
 		"It is water already. Heat in will not make ice.": "wrong",
 		"Finn: \"Heat with no cold. That's what I did.\"": "wrong",
 		"The lamp needs heat, not cold.": "wrong",
@@ -100,4 +105,7 @@ const LINES := {
 
 ## The kind of a line said in a level: "right", "wrong" or "" (information).
 static func kind(level: String, line: String) -> String:
-	return str(LINES.get(level, {}).get(line, ""))
+	var lines: Dictionary = LINES.get(level, {})
+	if lines.has(line): return lines[line]
+	# The same words with a speaker before them: Pip: ...
+	return str(lines.get(line.trim_suffix('"').get_slice(': "', 1), ""))

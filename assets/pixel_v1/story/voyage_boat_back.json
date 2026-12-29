@@ -1,0 +1,233 @@
+{ "frames": [
+   {
+    "filename": "voyage_boat_back 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 1.aseprite",
+    "frame": { "x": 208, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 2.aseprite",
+    "frame": { "x": 416, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 3.aseprite",
+    "frame": { "x": 624, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 4.aseprite",
+    "frame": { "x": 832, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 5.aseprite",
+    "frame": { "x": 1040, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 6.aseprite",
+    "frame": { "x": 1248, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 7.aseprite",
+    "frame": { "x": 1456, "y": 0, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 8.aseprite",
+    "frame": { "x": 0, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 9.aseprite",
+    "frame": { "x": 208, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 10.aseprite",
+    "frame": { "x": 416, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 11.aseprite",
+    "frame": { "x": 624, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 12.aseprite",
+    "frame": { "x": 832, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 13.aseprite",
+    "frame": { "x": 1040, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 14.aseprite",
+    "frame": { "x": 1248, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 15.aseprite",
+    "frame": { "x": 1456, "y": 112, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 260
+   },
+   {
+    "filename": "voyage_boat_back 16.aseprite",
+    "frame": { "x": 0, "y": 224, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 220
+   },
+   {
+    "filename": "voyage_boat_back 17.aseprite",
+    "frame": { "x": 208, "y": 224, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 220
+   },
+   {
+    "filename": "voyage_boat_back 18.aseprite",
+    "frame": { "x": 416, "y": 224, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 220
+   },
+   {
+    "filename": "voyage_boat_back 19.aseprite",
+    "frame": { "x": 624, "y": 224, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 220
+   },
+   {
+    "filename": "voyage_boat_back 20.aseprite",
+    "frame": { "x": 832, "y": 224, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 180
+   },
+   {
+    "filename": "voyage_boat_back 21.aseprite",
+    "frame": { "x": 1040, "y": 224, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 180
+   },
+   {
+    "filename": "voyage_boat_back 22.aseprite",
+    "frame": { "x": 1248, "y": 224, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 180
+   },
+   {
+    "filename": "voyage_boat_back 23.aseprite",
+    "frame": { "x": 1456, "y": 224, "w": 208, "h": 112 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 112 },
+    "sourceSize": { "w": 208, "h": 112 },
+    "duration": 180
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "voyage_boat_back.png",
+  "format": "I8",
+  "size": { "w": 1664, "h": 336 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_sail", "from": 0, "to": 7, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_furled", "from": 8, "to": 15, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_sail_from_furled", "from": 16, "to": 19, "direction": "forward", "color": "#000000ff" },
+   { "name": "to_furled_from_sail", "from": 20, "to": 23, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

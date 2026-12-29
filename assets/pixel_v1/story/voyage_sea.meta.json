@@ -1,0 +1,26 @@
+{
+  "group": "voyage_sea",
+  "class": "backdrop",
+  "palette": "master",
+  "cell": [240, 30],
+  "pivot": [120, 15],
+  "flat": true,
+  "flat_reason": "a layer of a short film; it is placed by its rectangle, not by a point on the ground",
+  "clips": {
+    "idle_far0": {"loop": true},
+    "idle_far1": {"loop": true},
+    "idle_far2": {"loop": true},
+    "idle_far3": {"loop": true},
+    "idle_far4": {"loop": true},
+    "idle_mid0": {"loop": true},
+    "idle_mid1": {"loop": true},
+    "idle_mid2": {"loop": true},
+    "idle_mid3": {"loop": true},
+    "idle_mid4": {"loop": true},
+    "idle_near0": {"loop": true},
+    "idle_near1": {"loop": true},
+    "idle_near2": {"loop": true},
+    "idle_near3": {"loop": true},
+    "idle_near4": {"loop": true}
+  }
+}

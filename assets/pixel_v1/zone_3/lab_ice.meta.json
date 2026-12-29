@@ -1,0 +1,2 @@
+{"group": "lab_ice", "class": "machine", "palette": "laboratory", "cell": [96,112], "pivot": [48,88], "footprint": [-33,-16,66,33],
+ "clips": {"idle_solid": {"loop": true}, "idle_smaller": {"loop": true}, "idle_smallest": {"loop": true}}}

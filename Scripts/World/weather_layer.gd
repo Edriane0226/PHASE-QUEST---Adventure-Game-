@@ -9,22 +9,31 @@ extends Node2D
 const PIXELS = preload("res://Scripts/World/weather_pixels.gd")
 const SURFACE = preload("res://Scripts/World/cube_surface.gd")
 const WORKSHOP = preload("res://Scripts/World/Zone1/workshop_layout.gd")
+const CORE = preload("res://Scripts/World/Zone3/core_layout.gd")
 const DENSITY := 3.0
 const REDUCED_DENSITY := 1.0
 ## Which weather each level has (placement agreed 15 December 2026).
 const PLACES := {
 	"Z1L1":["snow"],"Z1L2":["snow"],"Z1L3":["snow"],"Z1L4":["snow"],"Z1L5":["snow"],"Z1L6":["snow"],
-	"Z2L1":["dust"],"Z2L2":["dust"],"Z2L3":["vapour"],"Z2L4":["rain"],"Z2L5":["vapour","bubbles"],"Z2L6":["vapour"],
-	"Z3L1":["frost"],"Z3L2":["frost"],"Z3L3":["frost"],"Z3L4":["frost"],"Z3L5":["frost"],"Z3L6":["bubbles"],
+	"Z2L1":["dust"],"Z2L2":["dust"],"Z2L3":["vapour"],"Z2L4":["dust"],"Z2L5":["vapour","bubbles"],"Z2L6":["vapour"],
+	"Z3L1":["frost"],"Z3L2":["frost"],"Z3L3":["frost"],"Z3L4":["frost"],"Z3L5":["frost"],"Z3L6":["frost"],
 }
+## The story: no rain falls in the Vale until the Skybridge Engine (Z2L6) makes the first of it. From then on it rains over
+## the whole Vale, and the things that steam still steam (28 December 2026).
+const RAIN_MAKER := ["vaporization_and_condensation",6]
+const RAINY := {"Z2L1":["rain"],"Z2L2":["rain"],"Z2L3":["rain","vapour"],"Z2L4":["rain"],"Z2L5":["rain","vapour","bubbles"],"Z2L6":["rain","vapour"]}
+## The Core stands in its hall (core_hall.gd): inside there are no crystals, only the bubbles in the Core's well.
+const CORE_HALL := ["bubbles"]
 ## Live props that steam: vapour rises from their tops. Z2L3 Dewglass: the warm pond and the shed stove; Z2L5 Steamworks
 ## Garden: the boiler, its pipes and valve; Z2L6 Skybridge Engine: the heat tower. (The scenery boilers and tanks are
 ## hidden in the game, so they do not count.)
 const VENTS := ["warm_pond","shed_stove","steam_boiler","steam_pipes","steam_valve","rain_tower"]
+## Vents and boiling props that are only hot in some states: an empty boiler and a closed valve give off nothing.
+const HOT_STATES := {"steam_boiler":["boiling"],"steam_pipes":["venting"],"steam_valve":["venting"],"rain_tower":["steaming"]}
 ## Props that hold boiling water: bubbles rise from their openings (chosen 15 December 2026; the levels with bubbles
 ## have no open water). Offsets from the prop's pivot, from their builders: the Phaseworks Core's well
-## (build_zone3_core.lua, CAP 88) and the top of the steam boiler's drum (build_zone2_steamyard.lua, FIRE_Z + 30).
-const BOILING := {"phaseworks_core":Vector2(0,-88),"steam_boiler":Vector2(0,-45)}
+## (build_zone3_bigcore.lua, 88 up) and the top of the steam boiler's drum (build_zone2_bigsteam.lua).
+const BOILING := {"core_drum":Vector2(0,-88),"steam_boiler":Vector2(0,-92)}
 const VENT_EVERY := 1.0 # seconds between looks for vents and boiling props
 const MARGIN := 8
 const WET_BUDGET := 600 # ground cells looked up a frame at most, so entering a level does not stall
@@ -32,6 +41,7 @@ const SPARE := 32 # painted beyond the view, so a moving camera needs no new pic
 const NEEDS_WATER := ["rain","frost","snow","dust"] # also learns the ground's biome (GROUND_OF)
 ## PX-16 step 4: weather that covers the ground falls only over its own zone's ground, so the snow of Zone 1 stops at
 ## the thaw band and does not fall over the grass. Cells with no ground take the biome of a neighbour.
+## Snow lands, so a flake is kept or left out by the ground it lands on, not by the ground behind it as it falls.
 const GROUND_OF := {"snow":"snow","dust":"grass","rain":"grass","frost":"lab"}
 var world: Node
 var profile: Node
@@ -59,6 +69,7 @@ var _wet_generation := -2 # the ground's refresh count the answers belong to (-1
 var _wet_level := ""
 var _wet_area := Rect2() # the area whose cells are all in _wet
 var _biome := {} # the ground's biome of each cell in _wet, or "" when unknown
+var _high := {} # how high the ground of each cell in _wet is drawn, so snow lands on top of raised ground
 ## The picture is painted on a worker thread (WorkerThreadPool) from a job holding everything it needs.
 var _task := -1
 var _job := {}
@@ -72,12 +83,13 @@ func bind(host: Node) -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 
-## The weather where the explorer stands, or none (indoors in the Workshop).
+## The weather where the explorer stands, or none (indoors in the Workshop). The Core's hall has its own.
 func wanted() -> Array:
 	if not is_instance_valid(world) or not is_instance_valid(world.get("player")): return []
 	var id: String = str(world.get("active_subregion_id"))
 	if id == "Z1L5" and WORKSHOP.inside_room(world.player.position): return []
-	return PLACES.get(id,[])
+	if id == "Z3L6" and CORE.inside_hall(world.player.position): return CORE_HALL
+	return RAINY.get(id,PLACES[id]) if id.begins_with("Z2") and profile.is_level_complete(RAIN_MAKER[0],RAIN_MAKER[1]) else PLACES.get(id,[])
 
 func _find_sources() -> void:
 	_vents.clear()
@@ -97,16 +109,18 @@ func _find_sources() -> void:
 		var sheet := str(actor.base).get_file()
 		var anchor: Node2D = actor.sprite.get_parent()
 		if not anchor.is_visible_in_tree(): continue
+		if HOT_STATES.has(sheet) and not actor.shown_state().trim_prefix("idle_") in HOT_STATES[sheet]: continue
 		if sheet in VENTS: _vents.append(anchor.global_position-Vector2(0,roundf(actor.sheet.pivot.y*0.85)))
 		if BOILING.has(sheet): _pots.append(anchor.global_position+BOILING[sheet])
 
 ## Looks up the water cells the weather can use around this view: every life tile it touches (weather_pixels.gd
-## _lives). At most WET_BUDGET new cells; true when all are known.
+## _lives; snow reaches further, to where its flakes land). At most WET_BUDGET new cells; true when all are known.
 func _learn_water(view: Rect2i) -> bool:
 	var tile := PIXELS.LIFE_TILE
-	var x0 := floori((view.position.x-16)/float(tile.x))*tile.x
+	var reach: Vector2i = PIXELS.SNOW_REACH if "snow" in kinds else Vector2i(16,16)
+	var x0 := floori((view.position.x-reach.x)/float(tile.x))*tile.x
 	var y0 := floori((view.position.y-16)/float(tile.y))*tile.y
-	var area := Rect2(x0,y0,(floori((view.end.x+16)/float(tile.x))+1)*tile.x-x0,(floori((view.end.y+16)/float(tile.y))+1)*tile.y-y0).grow(40)
+	var area := Rect2(x0,y0,(floori((view.end.x+reach.x)/float(tile.x))+1)*tile.x-x0,(floori((view.end.y+reach.y)/float(tile.y))+1)*tile.y-y0).grow(40)
 	if _wet_area.encloses(area): return true
 	var cells: Array[Vector2i] = [SURFACE.GRID.cell_at(area.position),SURFACE.GRID.cell_at(area.end),
 		SURFACE.GRID.cell_at(Vector2(area.end.x,area.position.y)),SURFACE.GRID.cell_at(Vector2(area.position.x,area.end.y))]
@@ -122,7 +136,9 @@ func _learn_water(view: Rect2i) -> bool:
 			if not area.has_point(SURFACE.GRID.center(cell)): continue
 			if budget == 0: return false
 			budget -= 1
-			_wet[cell] = surface != null and surface.info(cell).k == SURFACE.EMPTY
+			var data: Dictionary = surface.info(cell) if surface != null else {}
+			_wet[cell] = surface != null and data.k == SURFACE.EMPTY
+			_high[cell] = int(data.get("h",0))
 			_biome[cell] = _ground_biome(surface,cell)
 	_wet_area = area
 	return true
@@ -168,7 +184,7 @@ func _tick(delta: float) -> void:
 	# before. Learning them again stalled a phone for about four frames every 10 seconds.
 	var surface: Variant = ground.get("surface") if is_instance_valid(ground) else null
 	var generation: int = surface.generation if surface != null else -1
-	if generation != _wet_generation or level != _wet_level: _wet.clear(); _biome.clear(); _wet_area = Rect2(); _wet_generation = generation; _wet_level = level
+	if generation != _wet_generation or level != _wet_level: _wet.clear(); _biome.clear(); _high.clear(); _wet_area = Rect2(); _wet_generation = generation; _wet_level = level
 	var next_reduced: bool = profile.data.get("extras",{}).get("level1_reduced_effects",false)
 	var t := floori(clock*1000.0/PIXELS.MS)%PIXELS.T
 	var needed := _view_rect()
@@ -178,7 +194,7 @@ func _tick(delta: float) -> void:
 	for kind: String in kinds:
 		if kind in NEEDS_WATER and not _learn_water(view): return # the rest of the ground next frame
 	_frame = t; reduced = next_reduced; _view = view
-	_job = {"kinds":kinds.duplicate(),"frame":t,"view":view,"reduced":reduced,"vents":_vents.duplicate(),"pots":_pots.duplicate(),"wet":_wet,"biome":_biome}
+	_job = {"kinds":kinds.duplicate(),"frame":t,"view":view,"reduced":reduced,"vents":_vents.duplicate(),"pots":_pots.duplicate(),"wet":_wet,"biome":_biome,"high":_high}
 	_task = WorkerThreadPool.add_task(_paint.bind(_job),false,"Weather")
 
 func _view_rect() -> Rect2i:
@@ -192,6 +208,13 @@ static func _paint(job: Dictionary) -> void:
 	var wet: Dictionary = job.wet
 	var water := func(at: Vector2i) -> bool: return wet.get(SURFACE.GRID.cell_at(Vector2(at)),false)
 	var dry := func(at: Vector2i) -> bool: return not wet.get(SURFACE.GRID.cell_at(Vector2(at)),false)
+	var biomes: Dictionary = job.biome
+	var high: Dictionary = job.high
+	var lands := func(at: Vector2i) -> Vector2i:
+		var cell := SURFACE.GRID.cell_at(Vector2(at))
+		var here: String = biomes.get(cell,"")
+		if here != "" and here != GROUND_OF.snow: return Vector2i.ZERO
+		return Vector2i(2 if wet.get(cell,false) else 1,high.get(cell,0))
 	var out := {}
 	var count := 0
 	var density := REDUCED_DENSITY if job.reduced else DENSITY
@@ -202,7 +225,8 @@ static func _paint(job: Dictionary) -> void:
 			"bubbles": extra = job.pots
 			"rain": extra = water
 			"frost": extra = dry
-		if not GROUND_OF.has(kind):
+			"snow": extra = lands
+		if not GROUND_OF.has(kind) or kind == "snow":
 			count += PIXELS.draw(kind,out,job.frame,view,job.reduced,density,extra)
 			continue
 		# Drawn apart, then kept only over the kind's own ground.

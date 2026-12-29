@@ -43,7 +43,7 @@ const THOUGHTS := {
 }
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
-	"fill":"The kettle is empty. The pump is right beside it.",
+	"fill":"The kettle is empty. Set it under the pump's spout and pump it full.",
 	"carry":"The whistle needs a lot of steam, fast. Where is the most heat here?",
 	"sun":"The sun evaporates water slowly. The whistle needs steam fast.",
 	"light":"Fire puts heat into what sits on it. Light the fire.",
@@ -52,7 +52,10 @@ const NUDGES := {
 }
 const PRINCIPLE := "In the sun, water evaporates slowly, from the top. Boiling is fast: bubbles of vapor form all through the water."
 const SUN := "Reed: \"The sun evaporates water slowly. The whistle needs steam fast.\""
-const EMPTY := "There's nothing in it to boil."
+const EMPTY := "The kettle is empty, so there is nothing in it to boil. Fill it at the pump first."
+const EMPTY_ROCK := "The kettle is empty, so there is no water for the sun to warm. Fill it at the pump first."
+const COLD_WOOD := "The wood isn't burning, so the water stays cold. It needs a fire under it."
+const FULL_ALREADY := "The kettle is full already. The extra water runs over."
 const BEAM := "Reed: \"Your beam stops when you let go. A fire keeps the heat going in.\""
 const WIDE := "Reed: \"It's wide and shallow. The heat spreads out.\""
 const NO_STEAM := "Reed: \"Freezing it won't make steam.\""
@@ -122,10 +125,11 @@ func bind_sunlit(host: Node2D) -> bool:
 		var artwork = component(key).visuals.get_node_or_null("Artwork")
 		if artwork: artwork.visible = false
 	# Where the explorer stands to use each thing: beside it, never inside its stones.
-	points.pump = LAYOUT.PLACES.pump + Vector2(-20, 8)
-	points.spout = LAYOUT.PLACES.spout + Vector2(8, 12)
-	points.fire = LAYOUT.PLACES.fire + Vector2(0, 22)
-	points.rock = LAYOUT.PLACES.rock + Vector2(4, 6)
+	# To the side of the big pictures too, so the explorer does not hide them (PX-31).
+	points.pump = LAYOUT.PLACES.pump + Vector2(-34, 8)
+	points.spout = LAYOUT.PLACES.spout + Vector2(38, 4)
+	points.fire = LAYOUT.PLACES.fire + Vector2(-44, 4)
+	points.rock = LAYOUT.PLACES.rock + Vector2(38, 2)
 	points.exit = LAYOUT.PLACES.exit
 	for id in ["pump", "spout", "fire", "rock", "exit"]: _marker(id, points[id])
 	# The old puzzle's three courts are hidden reservations now: their art and their footprints go.
@@ -341,12 +345,19 @@ func world_context() -> Dictionary:
 		if action_allowed(id) and world.player.position.distance_to(points[id]) < distance:
 			chosen = id
 			distance = world.player.position.distance_to(points[id])
+	if markers.has(chosen): markers[chosen].set_meta("glow_on", _object_of(chosen))
 	if chosen.is_empty():
 		var help := _professor_context()
 		if not help.is_empty(): return help
 		return travel.world_context() if is_instance_valid(travel) else {}
 	return {"key":REGION + ":" + chosen, "caption":_caption(chosen), "target":markers[chosen], "enabled":true,
 		"allowed":Callable(self, "action_allowed").bind(chosen), "invoke":Callable(self, "commit_action").bind(chosen)}
+
+## What glows: the kettle where it stands, or the place that waits for it while it is in the explorer's hands.
+func _object_of(id: String) -> Node2D:
+	if not is_instance_valid(works): return null
+	if id in ["spout", "fire", "rock"] and not _carrying(): return works.anchors.get("kettle")
+	return works.anchors.get("pump" if id == "spout" else id)
 
 func commit_action(id: String) -> bool:
 	if not action_allowed(id): return false
@@ -372,7 +383,7 @@ func _use(id: String) -> bool:
 	if not lifting: _heat = 0.0
 	if not _commit(next): return false
 	if lifting and not _state.predicted and _phase(_state, "kettle") == "full": _open_prediction_later()
-	if not lifting and id == "fire": _first_on_fire()
+	if not lifting: _set_down(id)
 	return true
 
 ## The pump's strokes are over: the kettle under the spout fills; with no kettle there the water soaks away.
@@ -383,7 +394,7 @@ func _pumped() -> void:
 		_commit(next)
 		return
 	_splash = SPLASH_SECONDS
-	if _spot(_state) != "pump": _think(SPLASHED)
+	_think(SPLASHED if _spot(_state) != "pump" else FULL_ALREADY)
 
 func _complete() -> bool:
 	return not _state.is_empty() and _state.solved
@@ -437,8 +448,18 @@ func _pip_gone() -> bool:
 func _voice_of(words: String) -> String:
 	return ("Reed: \"%s\"" if _pip_gone() else "Pip: \"%s\"") % words
 
-## Pip shimmers and is gone when the basin is low, or when the kettle first goes on the fire, whichever comes first.
-func _first_on_fire() -> void:
+## The kettle is set down where it can't do anything yet: say what is missing.
+func _set_down(id: String) -> void:
+	var empty := _phase(_state, "kettle") == "empty"
+	if id == "rock" and empty: _think(_voice_of(EMPTY_ROCK))
+	elif id == "fire" and empty:
+		_empty_said = true
+		_think(_voice_of(EMPTY))
+	elif id == "fire" and _phase(_state, "fire") != "burning": _think(_voice_of(COLD_WOOD))
+
+## Water in the kettle is really heating on a burning fire: now Pip, out in the sun, turns to vapor too. An empty
+## kettle, a cold fire or time alone never starts this scene.
+func _steam_starts() -> void:
 	var story := _story()
 	if story != null: story.request("Z2L1.vanish")
 
@@ -453,12 +474,12 @@ func _view(source: Variant = null) -> Dictionary:
 	var shown := kettle
 	if state.get("solved", false): shown = "whistling" if _scream > 0 else "steaming"
 	elif spot == "fire" and fire == "burning":
-		if kettle == "empty": shown = "warm"
+		if kettle == "empty": shown = "dry"
 		elif _heat >= BOIL_SECONDS: shown = "whistling"
 		elif _heat >= WARM_SECONDS: shown = "boiling"
 		else: shown = "warm"
 	elif spot == "rock" and kettle == "full": shown = "sun"
-	elif _beam_on_kettle: shown = "warm"
+	elif _beam_on_kettle: shown = "warm" if kettle == "full" else "dry"
 	var pump := "pumping" if _pump > 0 else ("splash" if _splash > 0 else "idle")
 	return {"kettle":shown, "kettle_at":spot, "fire":fire, "basin":_phase(state, "basin"), "ramp":_phase(state, "ramp"),
 		"keeper":"awake" if state.get("solved", false) else "asleep", "pump":pump}
@@ -488,9 +509,9 @@ func present() -> void:
 		works.present(_view())
 	var kettle := _phase(_state, "kettle")
 	chunk.quests = [
-		{"text":"Fill the whistle kettle", "state":"done" if kettle != "empty" or _state.solved else "active"},
-		{"text":"Blow the keeper's whistle", "state":"done" if _state.solved else "active"},
-		{"text":"Go up to the keeper's door", "state":"active" if _state.solved else "blocked"},
+		{"at":points.pump, "text":"Fill the whistle kettle", "state":"done" if kettle != "empty" or _state.solved else "active"},
+		{"at":(points.fire + points.rock) / 2.0, "area":true, "text":"Blow the keeper's whistle", "state":"done" if _state.solved else "active"},
+		{"at":points.exit, "text":"Go up to the keeper's door", "state":"active" if _state.solved else "blocked"},
 	]
 	if _story() != null and _story().seen("Z2L1.vanish"): chunk.quests.append({"text":"Find Pip", "state":"active"})
 	chunk.tutorial = THOUGHTS[_stage()]
@@ -498,11 +519,13 @@ func present() -> void:
 ## The kettle in the explorer's hands is its own pixel picture, not the kit sprite that holds its place.
 func _pixel_hands() -> void:
 	if not is_instance_valid(_held) or _held.has_meta("pixel"): return
-	var texture: Texture2D = WORKS.carried_texture()
+	var texture: Texture2D = WORKS.carried_texture(_phase(_state, "kettle") != "empty")
 	if texture == null: return
 	_held.texture = texture
 	_held.scale = Vector2.ONE
 	_held.set_meta("pixel", true)
+	# Held overhead at its world size, by its foot.
+	_held.set_meta("carry_grip", WORKS.CARRIER_PIVOT - WORKS.HELD.get_center())
 	world.player._fit_carried_objects()
 
 func _think(line: String) -> void:
@@ -566,7 +589,7 @@ func _tick(delta: float) -> void:
 	_basin_clock = maxf(_basin_clock + delta, BASIN_TIMES[basin])
 	if basin == "full" and _basin_clock >= BASIN_TIMES.lower: _basin_to("lower")
 	elif basin == "lower" and _basin_clock >= BASIN_TIMES.low:
-		if _basin_to("low"): _first_on_fire()
+		_basin_to("low")
 	if _spot(_state) == "rock" and _phase(_state, "kettle") == "full" and not _state.solved:
 		_sun += delta
 		if _sun >= SUN_SECONDS and not _sun_said:
@@ -577,6 +600,7 @@ func _tick(delta: float) -> void:
 		_sun_said = false
 	if _boiling_ready(_state):
 		_heat += delta
+		if _heat >= WARM_SECONDS: _steam_starts()
 		if _heat >= WHISTLE_SECONDS: _solve()
 	else:
 		_heat = 0.0
@@ -590,7 +614,7 @@ func _tick(delta: float) -> void:
 func _aimed_at(at: Vector2, reach: float, width: float) -> bool:
 	var emitter: Node = world.input_adapter.emitter
 	var here: Vector2 = world.player.position
-	if here.distance_to(at) > reach + width: return false
+	if here.distance_to(at) > reach + width or emitter.facing.dot(at - here) <= 0: return false
 	var end: Vector2 = here + emitter.facing.normalized() * reach
 	return Geometry2D.get_closest_point_to_segment(at, here, end).distance_to(at) <= width
 
@@ -735,4 +759,3 @@ func _exit_tree() -> void:
 		if is_instance_valid(marker): marker.queue_free()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

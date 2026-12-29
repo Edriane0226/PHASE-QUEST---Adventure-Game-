@@ -1,0 +1,2 @@
+{"group": "dew_window", "class": "machine", "palette": "vale", "cell": [88, 144], "pivot": [44, 122], "footprint": [-30, -16, 60, 32], "chain": true,
+ "clips": {"idle_warm": {"loop": true}, "to_cool_from_warm": {"loop": false, "next": "idle_cool"}, "idle_cool": {"loop": true}, "idle_drops": {"loop": true}, "idle_running": {"loop": true}, "idle_pip": {"loop": true}}}

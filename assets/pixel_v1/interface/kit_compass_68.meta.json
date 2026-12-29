@@ -1,0 +1,12 @@
+{
+  "group": "kit_compass_68",
+  "class": "interface",
+  "palette": "master",
+  "cell": [68, 68],
+  "pivot": [34, 34],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_idle": {}
+  }
+}

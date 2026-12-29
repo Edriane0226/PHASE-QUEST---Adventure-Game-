@@ -1,0 +1,2 @@
+{"group": "lab_log", "class": "prop", "palette": "laboratory", "cell": [64,80], "pivot": [32,68], "footprint": [-16,-8,32,16],
+ "clips": {"idle_idle": {"loop": true}}}

@@ -50,15 +50,16 @@ const PRINCIPLE := "Heat goes into the water and it evaporates into vapor. Warm,
 const MORE_FIRE := "Finn: \"More fire?\" Reed: \"That just sends it further. It has to cool up there.\""
 const COLD_NOTHING := "Reed: \"Cold up top. But nothing's rising to meet it.\""
 const STAY_COLD := "Pip: \"It needs to stay cold.\""
+const BURNING := "The fire is burning well already."
 const NOT_HOT := "The top has to be cold, not hot."
 const FIRE_CATCHES := "The wood catches under the pan."
 const FIRE_OUT := "The fire goes out."
 const SNOW_LIFTED := "The snow basket. It is cold to hold."
 const FINN_LINES := {
-	"before":"Finn: \"I built it from the plan. It won't rain.\"",
+	"before":"Finn: \"I built it just as the plan shows, but it won't rain.\"",
 	"wisp":"Finn: \"More fire?\"",
-	"cloud":"Finn: \"Look. Look up.\"",
-	"after":"Finn: \"The cartridge is in the Laboratory. I hid it in the cold store.\"",
+	"cloud":"Finn: \"Look up! That's a cloud!\"",
+	"after":"Finn: \"The cartridge is in the Laboratory, and it's melting. We have to hurry.\"",
 }
 const PREDICTION := "The vapor is rising. What has to happen at the top to make rain?"
 const PREDICTION_EARLY := "The fire will send vapor up. What has to happen at the top to make rain?"
@@ -151,6 +152,8 @@ func bind_skybridge(host: Node2D) -> bool:
 	for id in LAYOUT.STANDS:
 		points[id] = LAYOUT.STANDS[id]
 		_marker(id, points[id])
+	markers.snow.set_meta("glow_on", works.anchors.basket)
+	markers.hoist.set_meta("glow_on", works.anchors.hoist)
 	# The 2026 engine's five courts (the parts, the supplies, the engine, Finn's post) are hidden reservations now:
 	# their machines and their footprints go.
 	for record in model.blockers:
@@ -593,10 +596,10 @@ func present() -> void:
 		works.still = _reduced()
 		works.present(_view())
 	chunk.quests = [
-		{"text":"Heat the water in the pan", "state":"done" if _fire_lit() or _state.solved else "active"},
-		{"text":"Cool the top of the tower", "state":"done" if _in_cap() or _state.solved else "active"},
-		{"text":"Make it rain", "state":"done" if _state.solved else "active"},
-		{"text":"Answer Finn's questions", "state":"done" if finn.passed(_state.finn) else "active"},
+		{"at":LAYOUT.STANDS.fire, "text":"Heat the water in the pan", "state":"done" if _fire_lit() or _state.solved else "active"},
+		{"at":points.snow if _basket(_state) == PARTS.ON_SNOW else points.hoist, "text":"Cool the top of the tower", "state":"done" if _in_cap() or _state.solved else "active"},
+		{"at":LAYOUT.PLACES.tower, "area":true, "text":"Make it rain", "state":"done" if _state.solved else "active"},
+		{"at":points.finn, "text":"Answer Finn's questions", "state":"done" if finn.passed(_state.finn) else "active"},
 	]
 	chunk.tutorial = THOUGHTS[_stage()]
 
@@ -608,6 +611,8 @@ func _pixel_hands() -> void:
 	_held.texture = texture
 	_held.scale = Vector2.ONE
 	_held.set_meta("pixel", true)
+	# Held at its world size, by its foot, as the kettle of the Sunlit Landing is.
+	_held.set_meta("carry_grip", WORKS.CARRIER_PIVOT - WORKS.HELD.get_center())
 	world.player._fit_carried_objects()
 
 func _think(line: String) -> void:
@@ -705,6 +710,8 @@ func _off_beam(at: Vector2, reach: float) -> float:
 	var emitter: Node = world.input_adapter.emitter
 	var here: Vector2 = world.player.position
 	if here.distance_to(at) > reach: return INF
+	# Behind the explorer, or beside them, is not aimed at, however near.
+	if emitter.facing.normalized().dot(at - here) <= 0: return INF
 	var end: Vector2 = here + emitter.facing.normalized() * reach
 	var closest := Geometry2D.get_closest_point_to_segment(at, here, end)
 	return closest.distance_to(at)
@@ -728,7 +735,7 @@ func _watch_device(_delta: float) -> void:
 				_fire_live = "burning"
 				line = FIRE_CATCHES
 			else:
-				line = MORE_FIRE
+				line = MORE_FIRE if rising() and not cap_cold() else BURNING
 		elif mode == "cryo" and _fire_lit():
 			_fire_live = "cold"
 			line = FIRE_OUT
@@ -844,4 +851,3 @@ func _exit_tree() -> void:
 		if is_instance_valid(marker): marker.queue_free()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

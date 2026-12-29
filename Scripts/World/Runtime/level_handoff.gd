@@ -2,7 +2,7 @@ extends Node
 ## Leave on completion (ADV-12, plan D22). After a level's final outcome is saved (PlayerSave.level_finished) and
 ## everything it set off has played (its scene, "What changed?", the achievement toast, the boat or the lift), the
 ## completion card shows. "Go on" (or its countdown) moves the explorer to the next level's entry: a short walk along
-## the trail when the trail is short and the explorer stands at its start, otherwise a fade and a cut. "Stay here"
+## the trail when the trail is short and the explorer stands at its start, the film of the lift, or a fade and a cut. "Stay here"
 ## keeps them in the level; the trail and fast travel still work later.
 ##
 ## Never moves while carrying, during a scene, or into a level world_access.gd does not allow. The completion is
@@ -26,7 +26,7 @@ var world: Node
 var profile: Node
 var card: Control
 var cover: ColorRect
-## "" (nothing), "waiting" (for the level's scene to end), "card", "walk" or "fade".
+## "" (nothing), "waiting" (for the level's scene to end), "card", "walk", "fade" or "ride" (the film of the lift).
 var state := ""
 var finished_id := ""
 var next_id := ""
@@ -73,6 +73,7 @@ func _process(delta: float) -> void:
 	match state:
 		"waiting": if scene_over(): _show_card()
 		"walk": _advance_walk(delta)
+		"ride": if world._transit.is_empty(): state = ""; outcome = "arrived" if world.active_subregion_id == next_id else "failed"
 		# Closed from outside (a fall, a reload): nothing moves.
 		"card": if input.modal != "completion": card.close(); state = ""; outcome = "canceled"
 
@@ -115,7 +116,7 @@ func _show_card() -> void:
 	if arrived: note = "You have arrived at %s." % next_name
 	elif not allowed: note = "The way on to %s is still closed." % next_name
 	input.open_completion()
-	card.present({"title":"%s complete" % row.get("name","Level"),"stars":profile.total_stars(),"learned":words.get("learned",""),
+	card.present({"region":finished_id,"title":"%s complete" % row.get("name","Level"),"stars":profile.total_stars(),"learned":words.get("learned",""),
 		"speaker":words.get("speaker",""),"line":words.get("line",""),"next_name":next_name,"can_go":allowed and not arrived,"note":note})
 	state = "card"
 
@@ -138,6 +139,9 @@ func _start_move() -> void:
 	if not move_allowed(next_id) or not _target.is_finite():
 		state = ""; outcome = "blocked"; return
 	_from = world.active_subregion_id; _back = world.player.position
+	# PX-29: the way to the Laboratory is the lift, and its ride is a film. connected_world.gd lands and saves.
+	if world.has_method("ride_on") and world.ride_on(finished_id,next_id):
+		state = "ride"; return
 	_path = PackedVector2Array() if _reduced() else walk_path()
 	if not _path.is_empty():
 		if not input.begin_cutscene("handoff_walk"): state = ""; outcome = "blocked"; return
@@ -253,5 +257,5 @@ func cancel() -> void:
 		_put_back_saved()
 		outcome = "canceled"
 		if input.modal in ["handoff_walk","handoff_fade"]: input.end_cutscene(input.modal)
-	elif state in ["waiting","card"]: outcome = "canceled"
+	elif state in ["waiting","card","ride"]: outcome = "canceled"
 	state = ""

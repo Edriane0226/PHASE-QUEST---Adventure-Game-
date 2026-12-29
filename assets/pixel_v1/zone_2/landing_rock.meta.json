@@ -1,0 +1,24 @@
+{
+  "group": "landing_rock",
+  "class": "prop",
+  "palette": "vale",
+  "cell": [
+    88,
+    60
+  ],
+  "pivot": [
+    44,
+    34
+  ],
+  "footprint": [
+    -34,
+    -17,
+    68,
+    34
+  ],
+  "clips": {
+    "idle_idle": {
+      "loop": true
+    }
+  }
+}

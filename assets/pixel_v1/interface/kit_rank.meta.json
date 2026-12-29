@@ -1,0 +1,17 @@
+{
+  "group": "kit_rank",
+  "class": "interface",
+  "palette": "master",
+  "cell": [40, 48],
+  "pivot": [20, 24],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_apprentice_on": {},
+    "idle_apprentice_off": {},
+    "idle_researcher_on": {},
+    "idle_researcher_off": {},
+    "idle_master_on": {},
+    "idle_master_off": {}
+  }
+}

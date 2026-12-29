@@ -14,8 +14,8 @@ extends RefCounted
 const HOUSE := [594, 599, 23, 28]
 ## The door: a gap in the south-west side (j = 28.5) from i DOOR[0] to DOOR[1].
 const DOOR := [595.6, 597.4]
-## The window: a section of the north-east side (j = 22.5) from i PANE[0] to PANE[1].
-const PANE := [594.5, 596.5]
+## The window: a section of the north-east side (j = 22.5) from i PANE[0] to PANE[1]. Three cells since PX-31.
+const PANE := [593.5, 596.5]
 ## The pond and the bed, as edges in cell units [i0, i1, j0, j1].
 const POND := [593.75, 595.35, 26.3, 28.3]
 const BED := [598.6, 599.3, 24.9, 28.0]
@@ -36,9 +36,9 @@ static func shed(u: float, v: float) -> Vector2:
 
 ## Places of the parts, the checkpoints, the exit and the story, in world units.
 static var PLACES := {
-	"pane": at(595.5, 22.5),
-	"spout": at(597.9, 22.6),
-	"can": at(597.9, 23.3),
+	"pane": at(595.0, 22.5),
+	"spout": at(598.0, 22.55),
+	"can": at(598.3, 23.3),
 	"bed": at((BED[0] + BED[1]) / 2.0, (BED[2] + BED[3]) / 2.0),
 	"pond": at((POND[0] + POND[1]) / 2.0, (POND[2] + POND[3]) / 2.0),
 	"door": at(596.5, 28.5),
@@ -52,11 +52,11 @@ static var PLACES := {
 	"explore3": Vector2(11740, 6950),
 }
 
-## Where the explorer stands to use each thing: beside it, in front, never inside it.
+## Where the explorer stands to use each thing: beside it or a step back, so that both the thing and its partner show.
 static var STANDS := {
-	"pane": at(595.5, 23.45),
-	"can": at(597.45, 24.0),
-	"bed": at(597.6, 26.45),
+	"pane": at(595.4, 24.2),
+	"can": at(597.2, 24.6),
+	"bed": at(597.1, 26.1),
 	"shed_pane": shed(2.5, 1.05),
 	"exit": Vector2(11378.56, 7135.86),
 }

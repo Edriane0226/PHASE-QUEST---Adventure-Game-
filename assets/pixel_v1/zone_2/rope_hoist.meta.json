@@ -1,2 +1,27 @@
-{"group": "rope_hoist", "class": "machine", "palette": "vale", "cell": [48, 184], "pivot": [16, 172], "footprint": [-4, -2, 8, 4],
- "clips": {"idle_empty": {"loop": true}, "idle_rising": {"loop": false}}}
+{
+ "group": "rope_hoist",
+ "class": "machine",
+ "palette": "vale",
+ "cell": [
+  88,
+  192
+ ],
+ "pivot": [
+  32,
+  170
+ ],
+ "footprint": [
+  -10,
+  -5,
+  20,
+  10
+ ],
+ "clips": {
+  "idle_empty": {
+   "loop": true
+  },
+  "idle_rising": {
+   "loop": false
+  }
+ }
+}

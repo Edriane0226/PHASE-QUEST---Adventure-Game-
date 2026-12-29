@@ -8,6 +8,8 @@
   "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
   "clips": {
     "idle_heater": {},
-    "idle_cooler": {}
+    "idle_cooler": {},
+    "idle_heater_under": {},
+    "idle_cooler_under": {}
   }
 }

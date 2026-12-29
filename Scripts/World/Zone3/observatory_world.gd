@@ -31,22 +31,22 @@ const LOOK_REACH := 110.0
 const LOOK_WIDTH := 24.0
 ## The explorer's thought at each stage: the next question, never the answer.
 const THOUGHTS := {
-	"start":"The dome is snowed shut, and the mirror is fogged.",
-	"mirror":"The slit is open. The mirror is still fogged.",
+	"start":"The dome is snowed shut, and the telescope's mirror is fogged. I can look at it with the Lens.",
+	"mirror":"The slit is open. The mirror is still fogged, so I need the Lens again.",
 	"jobs":"There is writing on the mirror's last page. And more jobs to do.",
 	"question":"The old page says ice is broken water. Is it?",
 	"solved":"The telescope looks out through the slit.",
 }
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
-	"start":"Stand at the telescope and clear the glass.",
-	"mirror":"Go back to the telescope. Fog is tiny drops of water. What must they become?",
-	"jobs":"Go back to the telescope. Which hand does each job need: heat in, or heat out?",
-	"question":"Go back to the telescope. Aster has one more question.",
+	"start":"Choose the Lens, stand at the telescope and push the Fire stick toward it.",
+	"mirror":"Aim the Lens at the telescope again. Fog is tiny drops of water. What must they become?",
+	"jobs":"Aim the Lens at the telescope again. Which hand does each job need: heat in, or heat out?",
+	"question":"Aim the Lens at the telescope again. Aster has one more question.",
 	"solved":"Follow the cable on to the Core.",
 }
 const PRINCIPLE := "Heat in: melting and evaporation. Heat out: freezing and condensation. Choose the change the job needs. Ice and water are the same particles, arranged differently."
-const MIRROR_HOT := "Aster: \"Not the beam! It is too strong for the mirror. Use the warm hand on the glass.\""
+const MIRROR_HOT := "Aster: \"Not the beam! It is too strong for the mirror. Look with the Lens, then use the warm hand on the glass.\""
 const MIRROR_COLD := "The mirror is cold already. Cold will not clear fog."
 const PAGES := {
 	"page1":"A torn page of Finn's log: \"The Core's ice looked cracked. Broken.\"",
@@ -289,15 +289,14 @@ func _near(id: String) -> bool:
 func action_allowed(id: String) -> bool:
 	# PERF-01: _near first (it tests the distance early); both only read and both must pass, so the answer is the same.
 	if not _near(id) or not _can_write() or world.player.carrying: return false
-	if id == "mirror": return not _state.solved
-	return id in ACTIONS
+	# The mirror is opened with the Lens alone (lens_look), so it is never offered and never glows.
+	return id in ACTIONS and id != "mirror"
 
 func _caption(id: String) -> String:
 	match id:
 		"page1", "page2", "page3": return "Read the torn page"
 		"desk": return "Read Finn's log"
 		"chart": return "Look at Finn's chart"
-		"mirror": return "Clear the glass"
 	return ""
 
 func world_context() -> Dictionary:
@@ -318,7 +317,6 @@ func world_context() -> Dictionary:
 func commit_action(id: String) -> bool:
 	if not action_allowed(id): return false
 	match id:
-		"mirror": return open_wipe()
 		"chart": return _open_chart()
 		"desk": _think(LOG if _state.log_read else LOG_MISSING)
 		_: _think(PAGES[id])
@@ -374,7 +372,7 @@ func _view(source: Variant = null) -> Dictionary:
 	var rooms := int(state.get("rooms", 0))
 	var solved: bool = state.get("solved", false)
 	var view := {"dome":"open" if rooms >= 1 else "snowed", "dome_words":"clear" if rooms >= 1 else "snowed",
-		"drain":"wet" if rooms >= 1 else "dry", "telescope":"raised" if solved else "parked",
+		"telescope":"raised" if solved else ("ready" if rooms >= ROOMS else "parked"),
 		"mirror":"" if solved else ("clear" if rooms >= 2 else "fogged"), "crank":"open" if rooms >= 1 else "closed",
 		"desk":"lit" if rooms >= ROOMS else "quiet", "finn":"waiting"}
 	if not live: return view
@@ -417,10 +415,10 @@ func present() -> void:
 		works.still = _reduced()
 		works.present(_view())
 	_place_aster()
-	var task := "Clear the glass (%d of %d)" % [_state.rooms + 1, ROOMS]
-	if _state.rooms == ROOMS: task = "Answer Aster's question at the telescope"
+	var task := "Aim the Lens at the telescope (%d of %d)" % [_state.rooms + 1, ROOMS]
+	if _state.rooms == ROOMS: task = "Aim the Lens at the telescope and answer Aster"
 	if _state.solved: task = "The telescope looks at the stars"
-	chunk.quests = [{"text":task, "state":"done" if _state.solved else "active"}]
+	chunk.quests = [{"at":points.mirror, "text":task, "state":"done" if _state.solved else "active"}]
 	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
@@ -549,4 +547,3 @@ func _exit_tree() -> void:
 	if is_instance_valid(board): board.queue_free()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

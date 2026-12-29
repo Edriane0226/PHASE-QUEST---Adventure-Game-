@@ -20,6 +20,8 @@ const STATE_COLOUR := {"solid":Color("dcefff"), "liquid":Color("6cc6cf"), "gas":
 ## What lies on the glass, from the palette: snow (snow5), the ice in the crack (ice5), frost (blue6), fog (snow3).
 const SNOW := Color("fcfdf5")
 const CRACK_ICE := Color("b4f5e3")
+## The drawn look of a cover (tags of pz_wipe_small), for the covers that would otherwise be one flat colour.
+const LOOKS := {"crack":"crack_ice", "lens":"fog", "snow":"snow"}
 const FROST := Color("dcefff")
 const FOG := Color("98b9d7")
 ## The fill round a picture that does not fill its patch, and the patch frames (blue4, amber4).
@@ -318,6 +320,7 @@ func _freshen(id: String) -> void:
 	for i in range(3, data.size(), 4):
 		var p := i >> 2
 		data[i] = 255 if data[i] > DITHER[((p / wide_shown) & 3) * 4 + ((p % wide_shown) & 3)] else 0
+	if LOOKS.has(id): _wear(id, data, wide_shown, shown.get_height())
 	shown.set_data(wide_shown, shown.get_height(), false, Image.FORMAT_RGBA8, data)
 	var texture: ImageTexture = covers[id].texture
 	if texture == null or texture.get_size() != Vector2(shown.get_size()):
@@ -325,6 +328,35 @@ func _freshen(id: String) -> void:
 		covers[id].texture = texture; covers[id].sharp.diffuse_texture = texture
 	else: texture.update(shown)
 	covers[id].dirty = false
+
+## Gives the covered pixels of a cover their drawn look, on the picture's own place in the patch. Frost keeps its own
+## plain white, so it cannot be taken for fog.
+func _wear(id: String, data: PackedByteArray, wide: int, tall: int) -> void:
+	var look := _look(id, wide, tall)
+	if look.size() != data.size(): return
+	for i in range(0, data.size(), 4):
+		if data[i + 3] == 0 or (id == "lens" and data[i] > 186): continue
+		data[i] = look[i]; data[i + 1] = look[i + 1]; data[i + 2] = look[i + 2]
+
+## A look at the cover's size, made once for each size.
+func _look(id: String, wide: int, tall: int) -> PackedByteArray:
+	var kept: Dictionary = covers[id].get("look", {})
+	if kept.get("size") == Vector2i(wide, tall): return kept.data
+	var sheet := PIXEL.sheet("pz_wipe_small")
+	if sheet.texture == null: return PackedByteArray()
+	var source: Image = (sheet.texture as CanvasTexture).diffuse_texture.get_image()
+	if source.is_compressed(): source.decompress()
+	var part := source.get_region(Rect2i(PIXEL.region("pz_wipe_small", LOOKS[id])))
+	var box := patch_box(id)
+	var k := maxf(1.0, floorf(minf(box.size.x / sheet.cell.x, box.size.y / sheet.cell.y)))
+	var corner: Vector2 = (box.size - sheet.cell * k) / 2
+	var out := Image.create_empty(wide, tall, false, Image.FORMAT_RGBA8)
+	for y in tall:
+		for x in wide:
+			var at := ((Vector2(x + 0.5, y + 0.5) / Vector2(wide, tall) * box.size - corner) / k).floor()
+			out.set_pixel(x, y, part.get_pixel(clampi(int(at.x), 0, part.get_width() - 1), clampi(int(at.y), 0, part.get_height() - 1)))
+	covers[id].look = {"size":Vector2i(wide, tall), "data":out.get_data()}
+	return covers[id].look.data
 
 # ---------------------------------------------------------------- pictures
 

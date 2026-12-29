@@ -1,19 +1,19 @@
 extends Node
-## Z3L1 The Particle Lab (ADV-06; rebuilt for ADV-14, 20 December 2026): the glass airlock's ground and its things.
-## Blockers (layer 8): the airlock, the speaker's post and the lectern with Aster's log.
-## Nothing is raised, and the airlock stays solid though its door is open: the way on to the Sample Sorting Room goes
-## round it, past the exit.
-## Drawn here: the airlock in two halves (its floor and far walls behind the block, its near walls, open door and roof
-## in front), the ice block with Pip in it in three sizes, the drip tray, the speaker and the log. It shows what
-## vanishing_ice_lab_world.gd gives it and decides nothing.
+## Z3L1 The Particle Lab (ADV-14, 20 December 2026; drawn larger in PX-31, 28 December 2026): the lab door's ground and
+## its things. Blockers (layer 8): the wall and the doorway's posts, the speaker, the lectern with Aster's log, and the
+## doorway while ice is in it. Nothing is raised.
+## Drawn here: the wall and the doorway, the block of ice with Pip in it in three sizes, the drain in the floor, the
+## speaker and the log. It shows what vanishing_ice_lab_world.gd gives it and decides nothing.
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
 const LAYOUT = preload("res://Scripts/World/Zone3/airlock_layout.gd")
+const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
 const ART := "res://assets/pixel_v1/zone_3/"
 const PATH := "Airlock:"
-## The airlock sheets share one frame, drawn at the airlock's middle. "back" sorts them: the far walls behind the
-## block, the block, the tray, then the near walls in front (and behind an explorer at the door).
-const BACK := {"back":26.0, "ice":10.0, "tray":4.0, "front":-4.0}
+## "back" sorts the things that share the door's place: the drain in the floor, the block, then the doorway round it.
+const BACK := {"drain":3.0, "ice":0.0, "gate":-1.0}
+## What the explorer works on: labels and prompts keep off it (interaction_glow.gd). From the pivot, sign and all.
+const DOOR_BOX := Rect2(-38, -80, 76, 100)
 ## The ice block's picture after none, one and two finished boards. After the third it is gone.
 const ICE := ["solid", "smaller", "smallest"]
 var world: Node2D
@@ -26,6 +26,8 @@ var art: Dictionary = {}
 var anchors: Dictionary = {}
 var still := false
 var ground := 120.0
+var door_record: Dictionary = {}
+var _door_body: StaticBody2D
 var _added_blockers: Array = []
 var _anchors: Array[Node2D] = []
 var _bodies: Array[StaticBody2D] = []
@@ -38,18 +40,26 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	var at: Dictionary = LAYOUT.PLACES
 	ground = float(model.height_record(LAYOUT.AIRLOCK).get("height", 120.0))
 	var things := _body("things")
-	_wall_shape(things, LAYOUT.airlock_poly(), "airlock")
-	_wall_shape(things, LAYOUT.diamond(at.speaker, 0.15, 0.15), "speaker")
-	_wall_shape(things, LAYOUT.diamond(at.log, 0.3, 0.25), "log")
+	for u in LAYOUT.WALLS: _wall_shape(things, LAYOUT.wall_poly(u), "wall_%d" % int(u))
+	for side in [-1, 1]: _wall_shape(things, LAYOUT.post_poly(side), "post_%d" % side)
+	_wall_shape(things, LAYOUT.box(at.speaker, -12, 12, -7, 7), "speaker")
+	_wall_shape(things, LAYOUT.box(at.log, -14, 14, -9, 9), "log")
 	things.collision_layer = 8
-	for id in ["back", "ice", "tray", "front"]:
-		var sheet: String = {"back":"airlock", "front":"airlock", "ice":"ice_block", "tray":"drip_tray"}[id]
-		var first: String = {"back":"back", "front":"open", "ice":"solid", "tray":"dry"}[id]
-		art[id] = PROP.attach(world.prop_art, _anchor(id, LAYOUT.AIRLOCK, ground, 0, BACK[id]), ART + sheet, first)
+	_door_body = _body("ice")
+	door_record = _wall_shape(_door_body, LAYOUT.ice_poly(), "ice")
+	_door_body.collision_layer = 8
+	for u in LAYOUT.WALLS:
+		var id := "wall_%d" % int(u)
+		art[id] = PROP.attach(world.prop_art, _anchor(id, LAYOUT.AIRLOCK + LAYOUT.uv(u, 0), ground), ART + "light_wall", "wall")
+	art.tray = PROP.attach(world.prop_art, _anchor("drain", LAYOUT.AIRLOCK, ground, 0, BACK.drain), ART + "lab_drain", "dry")
+	art.ice = PROP.attach(world.prop_art, _anchor("ice", LAYOUT.AIRLOCK, ground, 0, BACK.ice), ART + "lab_ice", "solid")
+	art.gate = PROP.attach(world.prop_art, _anchor("gate", LAYOUT.AIRLOCK, ground, 0, BACK.gate), ART + "lab_doorway", "iced")
+	anchors.ice.set_meta(GLOW.BOX, DOOR_BOX)
+	anchors.ice.add_to_group(GLOW.KEEP_CLEAR)
 	var speaker_height := float(model.height_record(at.speaker).get("height", ground))
-	art.speaker = PROP.attach(world.prop_art, _anchor("speaker", at.speaker, speaker_height), ART + "lab_speaker", "idle")
+	art.speaker = PROP.attach(world.prop_art, _anchor("speaker", at.speaker, speaker_height), ART + "lab_voice", "idle")
 	var log_height := float(model.height_record(at.log).get("height", 80.0))
-	art.log = PROP.attach(world.prop_art, _anchor("log", at.log, log_height), ART + "aster_log", "idle")
+	art.log = PROP.attach(world.prop_art, _anchor("log", at.log, log_height), ART + "lab_log", "idle")
 	return true
 
 # ---------------------------------------------------------------- ground
@@ -75,6 +85,12 @@ func _wall_shape(body: StaticBody2D, polygon: PackedVector2Array, id: String, la
 	body.add_child(shape)
 	return record
 
+## The doorway is solid while ice is in it, and opens a way through the wall once it has melted.
+func _door_solid(solid: bool) -> void:
+	var layer := 8 if solid else 0
+	if door_record.get("layer") != layer: door_record.layer = layer
+	if is_instance_valid(_door_body) and _door_body.collision_layer != layer: _door_body.set_deferred("collision_layer", layer)
+
 # ---------------------------------------------------------------- art
 
 ## An anchor at a place and height. "back" moves it up the screen and lowers its elevation as much: the picture stays,
@@ -94,12 +110,14 @@ func _anchor(id: String, at: Vector2, height: float, layer := 0, back := 0.0) ->
 # ---------------------------------------------------------------- states
 
 ## view: boards (finished, 0 to 3: the ice block's size), speaker ("idle", "talking"), instant (no motion).
-## The tray is wet while the block is melting away, dry before and after (the drain has taken the water).
+## The drain runs while the block is melting away, dry before and after (it has taken all the water).
 func present(view: Dictionary) -> void:
 	shown = view.duplicate()
 	var instant: bool = view.get("instant", false) or still
 	var boards: int = view.get("boards", 0)
 	art.ice.visible = boards < ICE.size()
+	_door_solid(art.ice.visible)
+	_show(art.gate, "iced" if boards == 0 else ("thaw" if art.ice.visible else "clear"), instant)
 	if art.ice.visible: _show(art.ice, ICE[boards], instant)
 	_show(art.tray, "wet" if boards in [1, 2] else "dry", instant)
 	_show(art.speaker, view.get("speaker", "idle"), instant)

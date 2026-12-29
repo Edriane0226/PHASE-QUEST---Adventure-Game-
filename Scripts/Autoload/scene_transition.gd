@@ -3,9 +3,14 @@ extends CanvasLayer
 const Screen = preload("res://Scripts/UI/phase_loading.gd")
 const LOADING_DURATION := 3.0
 const LOADING_FADE_DURATION := 0.25
+## The campaign loads in one long frame, so the screen stands still then. Progress waits here until the new scene is
+## ready, and only then runs to the end.
+const LOADING_HOLD := Screen.HOLD
+const LOADING_FINISH_DURATION := 0.8
 var busy := false
 var screen: Control
-var fact_index := 0
+## The loading page. A session starts on any of them, because most sessions load only once.
+var page := randi()
 
 func _loads_on_main_thread(path: String) -> bool:
 	# Keep the authored campaign's shader and atlas graph on the main thread.
@@ -29,9 +34,13 @@ func run(action: Callable, learning := false, scene_path := "") -> void:
 	if audio != null and learning: audio.set_loading(true)
 	if audio != null: audio.play("page")
 	screen.learning = learning
-	screen.fact_index = fact_index%6
+	screen.page = page%Screen.PAGES.size()
 	if learning:
-		fact_index += 1
+		page += 1
+	var profile := get_node_or_null("/root/PlayerSave")
+	screen.reduced = profile != null and profile.data.get("extras",{}).get("level1_reduced_effects",false)
+	screen.clock = 0.0
+	if learning: screen.prepare()
 	screen.progress = 0.0
 	screen.modulate.a = 0.0
 	screen.show()
@@ -40,17 +49,22 @@ func run(action: Callable, learning := false, scene_path := "") -> void:
 	await fade.finished
 	if learning:
 		var reading := create_tween()
-		reading.tween_property(screen,"progress",1.0,LOADING_DURATION - 2.0 * LOADING_FADE_DURATION)
+		reading.tween_property(screen,"progress",LOADING_HOLD,LOADING_DURATION - 2.0 * LOADING_FADE_DURATION - LOADING_FINISH_DURATION)
 		await reading.finished
 	if action.is_valid():
 		await action.call()
 	# Scene replacement is deferred; let the destination finish its first layout.
 	await get_tree().process_frame
 	await get_tree().process_frame
+	if learning:
+		var finish := create_tween()
+		finish.tween_property(screen,"progress",1.0,LOADING_FINISH_DURATION)
+		await finish.finished
 	fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	fade.tween_property(screen,"modulate:a",0.0,LOADING_FADE_DURATION if learning else 0.14)
 	await fade.finished
 	screen.hide()
+	screen.release()
 	busy = false
 	if audio != null and learning: audio.set_loading(false)
 

@@ -12,7 +12,6 @@ var active_subregion_id:=""
 var _active_chunk_id:=""
 var chunks: Dictionary={}
 var hp:=10.0
-var warmth:=100.0
 var dead:=false
 var last_error:=""
 var fall_count:=0
@@ -99,10 +98,8 @@ func restore_saved_world(policy: RefCounted, checkpoint_only:=false, expected_re
 	state=attempt.get("state",{}) if attempt is Dictionary else {}
 	if state is Dictionary:
 		var health: Variant=state.get("health",10.0)
-		var heat: Variant=state.get("warmth",100.0)
 		hp=clampf(float(health),0,10) if (health is int or health is float) and is_finite(float(health)) else 10.0
-		warmth=clampf(float(heat),0,100) if (heat is int or heat is float) and is_finite(float(heat)) else 100.0
-		if checkpoint_only or WORLD_SAVE.truth(state.get("death_pending")):hp=10;warmth=100
+		if checkpoint_only or WORLD_SAVE.truth(state.get("death_pending")):hp=10
 	dead=false
 	var chunk:=active_chunk()
 	# Providers restore their own unique item IDs; world layer never spawns copies.

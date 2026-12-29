@@ -4,33 +4,30 @@ extends RefCounted
 ## glass gallery stands, on the plateau (height 140) on the way from C0 to the exit. World ground units.
 ## The art's iso units: u runs up-right, v up-left; a step of u or v is one unit across and half a unit up the screen.
 ## iso(u, v) turns them into a world offset from GALLERY, the gallery's middle on the ground. Every edge runs along u or v.
-##   gallery   u -80 to 80, v -45 to 45. The plan's picture had the gallery the other way round; it is turned here so
-##             that both end walls face down-left, as the Frostprint wall does, and the light door's art serves them.
-##   wall A    the gallery's down-left end, u -83 to -77. Its lit face (u -83) faces out, toward the arriving player.
-##             Four pieces of 16.5 (v 12 to 45 and -45 to -12) and door A between them (v -12 to 12). Window A is in the
-##             piece at v -20.25, its thermometer on the piece at v -36.75. The ice jar stands in front of it, outside:
-##             the pipe builder is opened there (ADV-14).
-##   wall B    the up-right end, u 77 to 83, the same. Its lit face (u 77) faces into the gallery. Door B leads out to
-##             the exit. Window B and its thermometer as A's.
-##   glass     the two long sides, v -45 (near, toward the viewer) and v 45 (far), u -77 to 77, eight panes each.
-##   pipe      from the jar's lid, up, along v to window A's top; inside, from A along the near glass (v -41) to B.
+## PX-31 (28 December 2026): shorter and wider, with larger windows, so that both windows are seen from the jar.
+##   gallery   u -51.5 to 51.5, v -66 to 66. Both end walls face down-left, toward the arriving player.
+##   wall A    the gallery's down-left end. From v 66: two plain pieces of 18, door A between its posts (v -31 to 31), and
+##             36 of wall with window A (its middle at v -48).
+##   wall B    the up-right end, the same. Door B leads out to the exit.
+##   glass     the two long sides, five panes of 19 each, at v 63 (far) and v -63 (near, low, the pipe along its foot).
+##   jar       outside, straight before window A, with a rack for the pipe between them: the pipe builder is opened there.
+##   pipe      jar to window A (room 1); from its foot round the wall's end and half way along the glass (room 2); up
+##             wall B's end and into window B's top (room 3).
 ## Read by circuit_assembly.gd, circuit_works.gd, reversible_frost_world.gd, the tools and the art (as numbers).
 
 const GALLERY := Vector2(18250, 5800)
-const HALF_U := 80.0
-const HALF_V := 45.0
-const TALL := 40.0
-const GLASS_TALL := 30.0
-const WINDOW_H := 20.0
-const PIPE_H := 34.0
-const PIECE := 8.25
-## The middles of an end wall's four pieces, along v; the window is in WINDOW_V, the thermometer on THERMO_V.
-const PIECES := [36.75, 20.25, -20.25, -36.75]
-const WINDOW_V := -20.25
-const THERMO_V := -36.75
-## Glass panes along each long side: eight of 19.25, middles along u.
-const PANE := 9.625
-const PANES := [-67.375, -48.125, -28.875, -9.625, 9.625, 28.875, 48.125, 67.375]
+const HALF_U := 51.5
+const HALF_V := 66.0
+const TALL := 56.0
+const PIECE := 9.0
+const POST := 31.0
+## The middles along v: an end wall's plain pieces, and its piece with the window.
+const PIECES := [57.0, 39.0]
+const WINDOW_V := -48.0
+## Glass panes along each long side: middles along u, from wall A.
+const PANE := 9.5
+const PANES := [-38.0, -19.0, 0.0, 19.0, 38.0]
+const GLASS_V := 63.0
 
 static func iso(u: float, v: float) -> Vector2:
 	return Vector2(u - v, -(u + v) * 0.5)
@@ -46,11 +43,11 @@ static var WALL_B := g(HALF_U, 0)
 static var PLACES := {
 	"door_a": g(-HALF_U, 0),
 	"door_b": g(HALF_U, 0),
-	"window_a": g(-HALF_U - 3, WINDOW_V),
-	"window_b": g(HALF_U - 3, WINDOW_V),
-	"jar": g(-104, -66),
-	"finn": g(62, 24),
-	"aster": g(-132, 18),
+	"window_a": g(-HALF_U - 4, WINDOW_V),
+	"window_b": g(HALF_U - 4, WINDOW_V),
+	"jar": g(-100, -48),
+	"finn": g(28, 44),
+	"aster": g(-189, -9),
 	"note1": Vector2(18380, 4830),
 	"note2": Vector2(18420, 5100),
 	"note3": Vector2(18270, 5480),
@@ -59,45 +56,46 @@ static var PLACES := {
 	"exit": Vector2(18503, 6134),
 }
 
-## The outer pipe, from the jar's lid to window A's top, and the inner pipe, from A along the near glass to B's top.
-## Points in iso units (u, v, h) from GALLERY; the art draws the same lines.
-const PIPE_OUT := [Vector3(-104, -66, 23), Vector3(-104, -66, PIPE_H), Vector3(-104, -20.25, PIPE_H), Vector3(-84, -20.25, PIPE_H), Vector3(-84, -20.25, 28)]
-const PIPE_IN := [Vector3(-76, -20.25, 28), Vector3(-76, -20.25, PIPE_H), Vector3(-76, -41, PIPE_H), Vector3(76, -41, PIPE_H), Vector3(76, -20.25, PIPE_H), Vector3(76, -20.25, 28)]
-
 ## Where the explorer stands for the action: in front of a thing, never inside it.
 static var STANDS := {
-	"jar": g(-136, -66),
+	"jar": g(-138, -48),
 	"note1": Vector2(18380, 4850),
 	"note2": Vector2(18420, 5120),
 	"note3": Vector2(18270, 5500),
 }
 
-## The doors' slide (circuit_door idle_opening).
+## The doors' slide (circuit_leaves idle_opening: three frames of 200 ms).
 const SLIDE := 0.6
 
 ## A box footprint about a place, in iso units.
 static func box(at: Vector2, u0: float, u1: float, v0: float, v1: float) -> PackedVector2Array:
 	return PackedVector2Array([at + iso(u0, v0), at + iso(u1, v0), at + iso(u1, v1), at + iso(u0, v1)])
 
-## The two pieces beside a door stop 7 short of their drawn edge on the door side: the explorer's foot box (20 by 22,
-## square to the screen) reaches 16 either way in v as it passes a wall that runs on the diagonal, and the doorway is drawn 24 wide.
-const DOOR_EASE := 7.0
 static func piece_poly(wall: Vector2, v: float) -> PackedVector2Array:
-	var v0 := v - PIECE
-	var v1 := v + PIECE
-	if absf(v0) < 13.0: v0 += DOOR_EASE
-	if absf(v1) < 13.0: v1 -= DOOR_EASE
-	return box(wall, -3.0, 3.0, v0, v1)
+	return box(wall, -4.0, 4.0, v - PIECE, v + PIECE)
+
+## The piece with the window, with the pipe before it and round its end.
+static func window_poly(wall: Vector2) -> PackedVector2Array:
+	return box(wall, -10.0, 4.0, -73.0, -POST)
 
 static func door_poly(wall: Vector2) -> PackedVector2Array:
-	return box(wall, -3.0, 3.0, -12.0, 12.0)
+	return box(wall, -4.0, 4.0, -26.0, 26.0)
 
+## A door's two posts, side -1 (right) and 1 (left).
+static func post_poly(wall: Vector2, side: float) -> PackedVector2Array:
+	return box(wall, -5.0, 5.0, minf(26.0 * side, POST * side), maxf(26.0 * side, POST * side))
+
+## A pane; the near ones with the pipe's rack along their foot.
 static func pane_poly(side: float, u: float) -> PackedVector2Array:
-	return box(GALLERY + iso(u, side), -PANE, PANE, -1.5, 1.5)
+	return box(GALLERY + iso(u, side), -PANE, PANE, -2.0 if side > 0 else -10.0, 2.0)
+
+## The rack that carries the pipe from the jar to window A.
+static func rack_poly() -> PackedVector2Array:
+	return box(PLACES.jar, 13.0, 40.0, -5.0, 5.0)
 
 static func inside(poly: PackedVector2Array, at: Vector2) -> bool:
 	return Geometry2D.is_point_in_polygon(at, poly)
 
 ## Inside the gallery's glass and walls.
 static func in_gallery(at: Vector2) -> bool:
-	return inside(box(GALLERY, -77.0, 77.0, -43.5, 43.5), at)
+	return inside(box(GALLERY, -47.0, 47.0, -61.0, 61.0), at)

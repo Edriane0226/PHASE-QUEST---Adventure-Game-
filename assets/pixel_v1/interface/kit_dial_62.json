@@ -1,0 +1,83 @@
+{ "frames": [
+   {
+    "filename": "kit_dial_62 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 62, "h": 62 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 62, "h": 62 },
+    "sourceSize": { "w": 62, "h": 62 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_dial_62 1.aseprite",
+    "frame": { "x": 62, "y": 0, "w": 62, "h": 62 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 62, "h": 62 },
+    "sourceSize": { "w": 62, "h": 62 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_dial_62 2.aseprite",
+    "frame": { "x": 124, "y": 0, "w": 62, "h": 62 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 62, "h": 62 },
+    "sourceSize": { "w": 62, "h": 62 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_dial_62 3.aseprite",
+    "frame": { "x": 186, "y": 0, "w": 62, "h": 62 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 62, "h": 62 },
+    "sourceSize": { "w": 62, "h": 62 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_dial_62 4.aseprite",
+    "frame": { "x": 248, "y": 0, "w": 62, "h": 62 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 62, "h": 62 },
+    "sourceSize": { "w": 62, "h": 62 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_dial_62 5.aseprite",
+    "frame": { "x": 310, "y": 0, "w": 62, "h": 62 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 62, "h": 62 },
+    "sourceSize": { "w": 62, "h": 62 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_dial_62 6.aseprite",
+    "frame": { "x": 372, "y": 0, "w": 62, "h": 62 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 62, "h": 62 },
+    "sourceSize": { "w": 62, "h": 62 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "kit_dial_62.png",
+  "format": "I8",
+  "size": { "w": 434, "h": 62 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_normal", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_pressed", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_disabled", "from": 2, "to": 2, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_focus", "from": 3, "to": 3, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_thermal", "from": 4, "to": 4, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_cryo", "from": 5, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_lens", "from": 6, "to": 6, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

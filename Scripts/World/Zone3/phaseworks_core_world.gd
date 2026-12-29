@@ -7,10 +7,10 @@ extends "res://Scripts/World/Learning/subregion_adapter.gd"
 ## water wheel opens on its own screen (Scripts/UI/Puzzles/water_wheel.gd): Pip rides round solid, liquid, gas and back,
 ## and the player taps the change at each gate. Three rounds, with two of Finn's questions after each; Finn answers the
 ## last one himself. A finished round and each answered question are kept, and the player may leave at any time. In the
-## world, each round lights a third of the cable from the Core outward. The sixth answer is the Solve, saved at once: the
+## world, each round lights a third of the wheel and of the cable, from the Core outward. The sixth answer is the Solve, saved at once: the
 ## last gate was freezing, so the cartridge is ice, fitted and locked in the cradle, and the sun lamp is lit. Once the
 ## screen is closed, set piece 8 plays (the camera crosses the lands as the four changes run again), then the story's
-## Solve, which is the game's ending, and the completion panel. Every beacon wakes.
+## Solve, the ending film (PX-30, ending_film.gd) and the completion panel. Every beacon wakes.
 ## Wrong tries in the world: Thermal and Cryo on the cartridge and on the lamp change nothing, and the game says why. The
 ## screen has its own (a wrong tap at a gate, a wrong answer).
 ## Saved: opened (C1), rounds (0 to 3), asked (0 to 6; C2 from 2, C3 from 4), missed (a wrong answer to Finn), solved,
@@ -32,36 +32,36 @@ const VERSION := 3
 const CHECKPOINTS := ["C0", "C1", "C2", "C3"]
 const ITEM := PARTS.ITEM
 const NOTE_SECONDS := 4.0
+## The longest the ending film waits for toasts and messages to clear, in seconds.
+const FILM_PATIENCE := 15.0
 const ACTIONS := ["cradle", "cartridge", "finn"]
 ## How far the Lens sees the cartridge and the Core, and how near its line must pass.
 const LOOK_REACH := 110.0
 const LOOK_WIDTH := 24.0
 ## The explorer's thought at each stage: the next question, never the answer.
 const THOUGHTS := {
-	"start":"The Core is dark. Its cartridge holds only water.",
-	"wheel":"The cable is waking. The wheel has more rounds to turn.",
-	"questions":"Finn has a question for you at the cradle.",
+	"start":"The Core is dark. Its cartridge holds only water. I can look into it with the Lens.",
+	"wheel":"The cable is waking. The wheel has more rounds to turn, so I need the Lens again.",
+	"questions":"Finn has a question about the wheel. I need to look at the Core with the Lens.",
 	"running":"The Core is running. The circle turns again.",
 }
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
-	"start":"Stand at the cradle on the Core's front and turn the wheel.",
-	"wheel":"Go back to the cradle. At each gate: what is Pip now, and what comes next?",
-	"questions":"Go back to the cradle. Finn is waiting for your answer.",
+	"start":"Choose the Lens, stand in front of the Core and push the Fire stick toward it.",
+	"wheel":"Aim the Lens at the Core again. At each gate: what is Pip now, and what comes next?",
+	"questions":"Aim the Lens at the Core again. Finn is waiting for your answer.",
 	"running":"Look around.",
 }
 const PRINCIPLE := "Heat in: melting and evaporation. Heat out: condensation and freezing. Ice is not broken water: it is the same water with less heat in it. The circle ends with freezing, and the Core keeps its cold as ice."
-const CARTRIDGE_COLD := "Aster: \"Not the beam! The wheel freezes it, at its last gate. Turn the wheel at the cradle.\""
+const CARTRIDGE_COLD := "Aster: \"Not the beam! The wheel freezes it, at its last gate. Look at the Core with the Lens and turn the wheel.\""
 const CARTRIDGE_HOT := "It is water already. Heat in will not make ice."
 const LAMP_HOT := "Finn: \"Heat with no cold. That's what I did.\""
 const LAMP_COLD := "The lamp needs heat, not cold."
-const CARTRIDGE := "The cartridge holds only water. Nothing in it is broken. It is only warm."
-const CARTRIDGE_DONE := "The cartridge is ice again, locked in the Core's cradle."
 const STARTS := "The sun lamp lights. The Core hums."
 const FINN_LINES := {
 	"before":"Finn: \"It's only water now. I broke it.\"",
 	"wheel":"Finn: \"Keep it turning. I'll ask you when a round is done.\"",
-	"questions":"Finn: \"I still have a question. Come to the cradle.\"",
+	"questions":"Finn: \"I still have a question. Look at the Core with the Lens.\"",
 	"after":"Finn: \"It was never broken. It was only cold.\"",
 }
 
@@ -87,6 +87,8 @@ var _tour: Node
 var _tour_due := false
 var _ending := false
 var _ending_wait := 0.0
+## The ending film is still to play before the completion panel.
+var _film_due := false
 ## Seconds since the Core started (the cable lights from the Core outward in its first half), or -1.
 var _start := -1.0
 var _live_attempt := ""
@@ -320,6 +322,7 @@ func _wheel_left() -> void:
 
 ## The Lens on the cartridge or on the Core: what it is looking at, or "".
 func _looked_at() -> String:
+	if not LAYOUT.inside_hall(world.player.position): return "" # not through the hall's walls
 	for id in LAYOUT.AIMS:
 		if _off_beam(LAYOUT.AIMS[id], LOOK_REACH) < LOOK_WIDTH: return id
 	return ""
@@ -387,7 +390,8 @@ func _finish_due() -> bool:
 	var story: Node = world.input_adapter.get("story")
 	return story == null or not story.enabled() or story.seen(REGION + ".solve")
 
-## The game's ending: the level saved complete, the explorer back in it, every beacon awake, then the completion panel.
+## The game's ending: the level saved complete, the explorer back in it, every beacon awake, then the ending film and the
+## completion panel.
 func _finish_game() -> void:
 	if not finish():
 		_failed()
@@ -397,6 +401,8 @@ func _finish_game() -> void:
 	if beacons != null and beacons.has_method("wake_all"): beacons.wake_all()
 	_ending = true
 	_ending_wait = 0.0
+	var story: Node = world.input_adapter.get("story")
+	_film_due = is_instance_valid(story) and story.enabled()
 
 func _show_ending() -> bool:
 	return world.input_adapter.open_provider_panel(self, _ending_intent, "completion.campaign_complete", {"title":"Phase Quest complete",
@@ -422,13 +428,11 @@ func _near(id: String) -> bool:
 func action_allowed(id: String) -> bool:
 	# PERF-01: _near first (it tests the distance early); both only read and both must pass, so the answer is the same.
 	if not _near(id) or not _can_write() or world.player.carrying: return false
-	if id == "cradle": return not _state.solved
-	return id in ACTIONS
+	# The Core and its cartridge are opened with the Lens alone (lens_look), so only Finn is offered.
+	return id == "finn"
 
 func _caption_for(id: String) -> String:
 	match id:
-		"cradle": return "Answer Finn" if _stage() == "questions" else "Turn the wheel"
-		"cartridge": return "Look at the cartridge"
 		"finn": return "Speak to Finn"
 	return ""
 
@@ -450,8 +454,6 @@ func world_context() -> Dictionary:
 func commit_action(id: String) -> bool:
 	if not action_allowed(id): return false
 	match id:
-		"cradle": return open_wheel()
-		"cartridge": _think(CARTRIDGE_DONE if _state.solved else CARTRIDGE)
 		"finn": _think(FINN_LINES[{"start":"before", "wheel":"wheel", "questions":"questions", "running":"after"}[_stage()]])
 	return true
 
@@ -533,10 +535,10 @@ func present() -> void:
 		works.still = _reduced()
 		works.present(_view())
 	_place_aster()
-	var task := "Turn the wheel (round %d of %d)" % [mini(_state.rounds + 1, WHEEL.ROUNDS.size()), WHEEL.ROUNDS.size()]
-	if _stage() == "questions": task = "Answer Finn at the cradle (%d of %d)" % [_state.asked + 1, WHEEL.QUESTIONS.size()]
+	var task := "Aim the Lens at the Core (round %d of %d)" % [mini(_state.rounds + 1, WHEEL.ROUNDS.size()), WHEEL.ROUNDS.size()]
+	if _stage() == "questions": task = "Aim the Lens at the Core and answer Finn (%d of %d)" % [_state.asked + 1, WHEEL.QUESTIONS.size()]
 	if _state.solved: task = "The Core is running"
-	chunk.quests = [{"text":task, "state":"done" if _state.solved else "active"}]
+	chunk.quests = [{"at":points.cradle, "text":task, "state":"done" if _state.solved else "active"}]
 	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
@@ -554,7 +556,13 @@ func _process(delta: float) -> void:
 	if _ending and is_instance_valid(world):
 		if world.input_adapter.modal.is_empty() and world.input_adapter.allowed():
 			_ending_wait += delta
-			if _ending_wait >= 0.5 and active() and _show_ending(): _ending = false
+			# The film waits for the achievement toasts, but not for ever.
+			if _film_due:
+				if active() and _ending_wait >= 0.5 and (world.input_adapter.demonstration_ready() or _ending_wait >= FILM_PATIENCE):
+					_film_due = false
+					_ending_wait = 0.0
+					world.input_adapter.open_story(REGION + ".ending")
+			elif _ending_wait >= 0.5 and active() and _show_ending(): _ending = false
 		else: _ending_wait = 0.0
 	if _fall_recovery:
 		_retry = maxf(0, _retry - delta)
@@ -589,10 +597,14 @@ func _process(delta: float) -> void:
 	if _finish_due(): _finish_game()
 	present()
 
+## Aster does not answer through the hall's walls.
+func _professor_reachable() -> bool:
+	return super._professor_reachable() and LAYOUT.inside_hall(world.player.position)
+
 ## Aster's lesson is offered once a visit, the first time the explorer comes near, after the story's scenes.
 func _offer_lesson() -> void:
 	if _offered == _attempt or _state.solved or _state.rounds > 0: return
-	if world.player.position.distance_to(LAYOUT.PLACES.aster) >= 50: return
+	if world.player.position.distance_to(LAYOUT.PLACES.aster) >= 50 or not LAYOUT.inside_hall(world.player.position): return
 	var input: Node = world.input_adapter
 	if not input.work_allowed() or (world.has_method("fog_rolling") and world.fog_rolling()): return
 	var story: Node = input.get("story")
@@ -681,4 +693,3 @@ func _exit_tree() -> void:
 	if is_instance_valid(board): board.queue_free()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

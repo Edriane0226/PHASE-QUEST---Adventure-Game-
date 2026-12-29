@@ -1,0 +1,15 @@
+{
+  "group": "voyage_boat_back",
+  "class": "backdrop",
+  "palette": "master",
+  "cell": [208, 112],
+  "pivot": [104, 56],
+  "flat": true,
+  "flat_reason": "a layer of a short film; it is placed by its rectangle, not by a point on the ground",
+  "clips": {
+    "idle_sail": {"loop": true},
+    "idle_furled": {"loop": true},
+    "to_sail_from_furled": {},
+    "to_furled_from_sail": {}
+  }
+}

@@ -25,6 +25,7 @@ const THOUGHTS := {
 	"frozen":"The boat is stuck in ice. How do I free it?",
 	"finn":"The boat floats. The hooded figure is waiting on the dock.",
 	"board":"Time to go. Board the boat by the gate.",
+	"shut":"The gate is shut, and the boat has to go out through it. The wheel opens it.",
 }
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
@@ -34,9 +35,12 @@ const NUDGES := {
 	"frozen":"Ice holds the boat. What turns ice back into water?",
 	"finn":"Talk to the figure on the dock.",
 	"board":"Board the boat at the dock by the gate.",
+	"shut":"The boat leaves through the gate. Turn the wheel to open it.",
 }
 const PRINCIPLE := "Ice keeps its shape, so it cannot flow. Water flows and fills the space it is in. Wood floats on water."
 const NO_FLOW := "Pip: \"Ice doesn't pour. It has to be water first.\""
+const HELD_FAST := "The boat is stuck in the ice, so it can't sail. Melt the ice in the dock before you board."
+const GATE_SHUT := "The gate is shut, so the boat can't get out. Turn the wheel to open it before you board."
 const STUCK := "Scaldwell: \"Now it's stuck in ice.\""
 const ALREADY_ICE := "It's already ice."
 const ALREADY_WATER := "The water is already liquid."
@@ -59,7 +63,7 @@ const QUESTIONS := [
 	{"id":"plank_ice", "prompt":"You used Thermal on the harbor ice. What happened to it?",
 		"choices":["It froze harder.", "It took in heat and melted into liquid water.", "It turned into a new substance."], "correct":1,
 		"feedback":["Freezing takes heat out. Thermal put heat in, so the ice melted.", "Yes. Heat in changed solid ice into liquid water. It is still water.", "It is still water. Only its state changed, from solid to liquid."]},
-	{"id":"walkway", "prompt":"Why did nothing come in when the gate opened onto ice?",
+	{"id":"walkway", "prompt":"While the harbor was frozen, why could nothing come in through the gate?",
 		"choices":["Ice is solid. It keeps its shape, so it cannot flow.", "The gate was too small.", "Ice is heavier than water."], "correct":0,
 		"feedback":["Yes. A solid keeps its shape. Only once it was liquid could the water flow in.", "The water came through the same gate once the ice had melted.", "Ice is lighter than water: the pieces float. It could not flow because it is solid."]},
 	{"id":"jig", "prompt":"Why did the boat come off its blocks?",
@@ -243,7 +247,9 @@ func snapshot(next: Dictionary = {}) -> Dictionary:
 func _stage() -> String:
 	var c: Dictionary = _state.components
 	if c["dock/basin"].phase == "frozen": return "frozen"
-	if _state.solved: return "board" if finn.passed(_state.finn) else "finn"
+	if _state.solved:
+		if not finn.passed(_state.finn): return "finn"
+		return "board" if c["dock/gate"].phase == "open" else "shut"
 	if c["harbour/ice"].phase == "solid": return "gate_ice" if c["dock/gate"].phase == "open" else "melt"
 	return "gate"
 
@@ -400,8 +406,8 @@ func _near(id: String) -> bool:
 func action_allowed(id: String) -> bool:
 	if not _can_write() or world.player.carrying or not _near(id): return false
 	match id:
-		"wheel": return true
-		"finn": return true
+		# Once the boat has sailed, Finn is gone and the gate has done its work: neither is offered any more.
+		"wheel", "finn": return not boat_earned()
 		"exit": return _state.solved and finn.passed(_state.finn)
 	return false
 
@@ -455,12 +461,16 @@ func _complete() -> bool:
 	return not _state.is_empty() and _state.solved and finn.passed(_state.finn)
 
 func _completion_ready(state: Dictionary) -> bool:
-	return not state.is_empty() and state.get("solved", false) and finn.passed(state.finn) and not world.player.carrying and _near("exit")
+	return not state.is_empty() and state.get("solved", false) and finn.passed(state.finn) and not world.player.carrying and _near("exit") and _held_back(state).is_empty()
 
 func completion_authorized() -> bool:
 	return _pending_finish and active() and _complete() and _near("exit")
 
 func _board() -> bool:
+	var why := _held_back(_state)
+	if not why.is_empty():
+		_think(why)
+		return false
 	if store.is_level_complete(world.SAVE_ZONE, world.SAVE_LEVEL):
 		return world.start_transit(CONNECTION)
 	contract.completion_events = [{"id":"snow_scholar", "event":"board_boat", "members":[]}]
@@ -468,6 +478,11 @@ func _board() -> bool:
 		_failed()
 		return false
 	return world.start_transit(CONNECTION)
+
+## Why the boat cannot sail now, or "": it must float, and the gate it leaves by must be open.
+func _held_back(state: Dictionary) -> String:
+	if state.components["dock/boat"].phase != "floating": return HELD_FAST
+	return "" if state.components["dock/gate"].phase == "open" else GATE_SHUT
 
 ## The boat may cross to the Sunlit Landing, and back, once the level is complete (Finn passed it).
 func boat_earned() -> bool:
@@ -567,8 +582,9 @@ func _view(source: Variant = null) -> Dictionary:
 	if state.is_empty() or not state.has("components"): state = default_state()
 	var c: Dictionary = state.components
 	var gone: bool = store != null and store.is_level_complete("melting_and_freezing", 6)
+	# After the crossing the boat lies here only while the explorer is here to sail it back.
 	return {"harbour":c["harbour/ice"].phase, "gate":c["dock/gate"].phase, "basin":c["dock/basin"].phase,
-		"boat":"away" if gone else c["dock/boat"].phase, "away":gone or (state.get("solved", false) and finn.passed(state.get("finn", {})))}
+		"boat":"away" if gone and not active() else c["dock/boat"].phase, "away":gone or (state.get("solved", false) and finn.passed(state.get("finn", {})))}
 
 func sync_world_permissions() -> void:
 	if world.active_chunk() == chunk:
@@ -600,9 +616,9 @@ func present() -> void:
 	_show_finn()
 	var c: Dictionary = _state.components
 	chunk.quests = [
-		{"text":"Melt the ice by the gate", "state":"done" if _state.solved or c["harbour/ice"].phase == "liquid" else "active"},
-		{"text":"Let the water in", "state":"done" if _state.solved else "active"},
-		{"text":"Answer Finn and board the boat", "state":"done" if boat_earned() else ("active" if _state.solved else "blocked")},
+		{"at":LAYOUT.PLACES.gate, "text":"Melt the ice by the gate", "state":"done" if _state.solved or c["harbour/ice"].phase == "liquid" else "active"},
+		{"at":LAYOUT.PLACES.wheel, "text":"Let the water in", "state":"done" if _state.solved else "active"},
+		{"at":LAYOUT.PLACES.exit if finn.passed(_state.finn) else LAYOUT.PLACES.finn, "text":"Answer Finn and board the boat", "state":"done" if boat_earned() else ("active" if _state.solved else "blocked")},
 	]
 	chunk.tutorial = THOUGHTS[_stage()]
 
@@ -613,7 +629,14 @@ func _think(line: String) -> void:
 	_said = line
 	_note = NOTE_SECONDS
 
+var _was_here := false
+
 func _process(delta: float) -> void:
+	# The boat leaves with the explorer: from the far shore the dock lies empty.
+	var here := active()
+	if here != _was_here:
+		_was_here = here
+		if not here and boat_earned(): sync_world_permissions()
 	if _note > 0:
 		_note -= delta
 		# A refresh of the world's permissions after a save clears the line; it stays for its time.
@@ -785,4 +808,3 @@ func _exit_tree() -> void:
 		if is_instance_valid(art): art.show()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

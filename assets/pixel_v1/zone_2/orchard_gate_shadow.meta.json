@@ -1,0 +1,2 @@
+{"group": "orchard_gate_shadow", "class": "shadow", "palette": "master", "cell": [132, 140], "pivot": [64, 104], "footprint": [-22, -11, 44, 22],
+ "clips": {"idle_contact": {"loop": true}, "idle_cast": {"loop": true}}}

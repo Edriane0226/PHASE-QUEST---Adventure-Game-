@@ -1,0 +1,33 @@
+{ "frames": [
+   {
+    "filename": "voyage_dock 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 480, "h": 130 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 480, "h": 130 },
+    "sourceSize": { "w": 480, "h": 130 },
+    "duration": 1000
+   },
+   {
+    "filename": "voyage_dock 1.aseprite",
+    "frame": { "x": 480, "y": 0, "w": 480, "h": 130 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 480, "h": 130 },
+    "sourceSize": { "w": 480, "h": 130 },
+    "duration": 1000
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "voyage_dock.png",
+  "format": "I8",
+  "size": { "w": 960, "h": 130 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_back", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_quay", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

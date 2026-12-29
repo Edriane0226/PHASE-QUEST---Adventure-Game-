@@ -533,9 +533,9 @@ func _paint_page() -> void:
 		var box := tag_box(slot)
 		var heat: String = tags.get(slot, "")
 		var on: bool = keys_used and mode == "tags" and TAG_ORDER[mini(tag_aim, 3)] == slot and tag_aim != DOOR_AIM
-		if heat.is_empty(): nine("ui_square", "focus" if on else "normal", box)
+		if heat.is_empty(): nine("kit_plate", "focus" if on else "normal", box)
 		else: nine("pz_shelf_" + heat, "ready" if on else "lit", box)
-		text("Heat?" if heat.is_empty() else CONTENT.HEAT_NAMES[heat], box.get_center(), 20)
+		text("Heat?" if heat.is_empty() else CONTENT.HEAT_NAMES[heat], box.get_center(), 20, DARK if heat.is_empty() else INK)
 	for state: String in CONTENT.STATES:
 		var box := state_box(state)
 		nine("pz_lens", "idle", box)
@@ -546,8 +546,9 @@ func _paint_page() -> void:
 	if mode == "tags":
 		var ready := ready_to_open()
 		nine("pz_button", "ready" if ready else "off", door)
-		if keys_used and tag_aim == DOOR_AIM: nine("ui_square", "focus", door.grow(3 * art_scale()))
-		text("Open the door", door.get_center(), 20, INK if ready else Color("8ba0b5"))
+		var aimed := keys_used and tag_aim == DOOR_AIM
+		if aimed: nine("kit_plate", "focus", door.grow(3 * art_scale()))
+		text("Open the door", door.get_center(), 20, DARK if aimed else (INK if ready else Color("8ba0b5")))
 	elif opened >= 1.0: text("Tap to go through", door.get_center(), 19, GOLD)
 	else: _paint_door()
 

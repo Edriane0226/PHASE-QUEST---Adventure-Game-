@@ -725,7 +725,12 @@ func save_profile() -> bool:
 	if file == null:
 		last_error = "Cannot write save. Please try again."
 		return false
-	file.store_var(next)
+	# The same bytes as store_var writes: the length, then the value. Kept, so the checksum needs no second read.
+	var bytes := var_to_bytes(next)
+	var length := PackedByteArray([0,0,0,0])
+	length.encode_u32(0,bytes.size())
+	file.store_buffer(length)
+	file.store_buffer(bytes)
 	file.flush()
 	var write_error := file.get_error()
 	file.close()
@@ -747,7 +752,11 @@ func save_profile() -> bool:
 		return false
 	data = next
 	_loaded_path = save_path
-	_loaded_checksum = FileAccess.get_sha256(save_path)
+	var sum := HashingContext.new()
+	sum.start(HashingContext.HASH_SHA256)
+	sum.update(length)
+	sum.update(bytes)
+	_loaded_checksum = sum.finish().hex_encode()
 	_disk_document = next.duplicate(true)
 	recovered_backup = false
 	changed.emit()
@@ -941,10 +950,17 @@ func total_stars() -> int:
 			if is_level_complete(zone, number): count += 1
 	return count
 
-func rank_name() -> String:
+## The ranks and the stars each starts at (24 December 2026). Below the first there is no rank yet.
+const RANKS := [["apprentice","Apprentice",6],["researcher","Researcher",12],["master","Phase Master",18]]
+
+## The place in RANKS, or -1 for no rank yet.
+func rank_index() -> int:
 	var stars := total_stars()
-	return "Apprentice" if stars<=6 else ("Researcher" if stars<=12 else "Phase Master")
+	return RANKS.filter(func(rank): return stars >= rank[2]).size()-1
+
+func rank_name() -> String:
+	return "Unranked" if rank_index()<0 else str(RANKS[rank_index()][1])
 
 func stars_to_next_rank() -> int:
-	var stars := total_stars()
-	return 7-stars if stars<=6 else (13-stars if stars<=12 else 0)
+	var next := rank_index()+1
+	return 0 if next>=RANKS.size() else int(RANKS[next][2])-total_stars()

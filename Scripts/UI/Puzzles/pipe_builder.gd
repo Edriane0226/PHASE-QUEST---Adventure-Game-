@@ -361,7 +361,9 @@ func paint() -> void:
 	_paint_room()
 	_paint_pipe()
 	_paint_ends()
-	for at: Vector2i in rules.devices: _paint_device(rules.devices[at], middle_of(at), cell, true)
+	for at: Vector2i in rules.devices:
+		if at == rules.from: _paint_under_jar(rules.devices[at])
+		else: _paint_device(rules.devices[at], middle_of(at), cell, true)
 	_paint_pip()
 	_paint_tray()
 	bubble(talk())
@@ -422,8 +424,10 @@ func _piece(joins: Array[String]) -> String:
 
 func _paint_ends() -> void:
 	var jar := box_of(rules.from).grow(-cell * 0.14)
-	PIXEL.frame(self, "pz_jar", "idle", box_of(rules.from))
-	_label("Jar", Vector2(jar.get_center().x, box_of(rules.from).position.y + font_size(14) * 0.6))
+	# On a heater or a cooler the jar stands higher and smaller, so the plate never covers the ice in it.
+	var raised := rules.devices.has(rules.from)
+	PIXEL.frame(self, "pz_jar", "heated" if raised else "idle", box_of(rules.from))
+	if not raised: _label("Jar", Vector2(jar.get_center().x, box_of(rules.from).position.y + font_size(14) * 0.6))
 	var door := box_of(rules.to).grow(-cell * 0.05)
 	var open := mode == "clear"
 	PIXEL.frame(self, "pz_cell_door", "open" if open else "shut", box_of(rules.to))
@@ -443,6 +447,14 @@ func _paint_device(kind: String, at: Vector2, across: float, named: bool) -> voi
 	art("pz_device", kind, place)
 	if named: text(kind.capitalize(), place + Vector2(0, 8 * k), 14)
 
+## The plate under the jar: at the foot of the cell, scaled with the cell like the jar.
+func _paint_under_jar(kind: String) -> void:
+	var box := box_of(rules.from)
+	var k := PIXEL.fit(Vector2(48, 48), box.size)
+	var middle := box.get_center() + Vector2(0, 8 * k)
+	PIXEL.frame(self, "pz_device", kind + "_under", Rect2(middle - Vector2(20, 16) * k, Vector2(40, 32) * k))
+	text(kind.capitalize(), middle + Vector2(0, 8 * k), 14)
+
 func _paint_pip() -> void:
 	var state := "solid"
 	var at := middle_of(rules.from)
@@ -451,6 +463,8 @@ func _paint_pip() -> void:
 		state = ride.steps[k].state
 		at = middle_of(ride.steps[k].cell)
 		if k + 1 < ride.steps.size(): at = at.lerp(middle_of(ride.steps[k + 1].cell), along - k)
+	# In a raised jar Pip sits higher too, and comes down to the pipe as the ride begins.
+	if rules.devices.has(rules.from): at.y -= 8 * PIXEL.fit(Vector2(48, 48), Vector2(cell, cell)) * clampf(1.0 - (along if not ride.is_empty() else 0.0), 0.0, 1.0)
 	# Pip's own forms: an ice cube, a drop, a shimmer of vapour. Its sheet's cells stand on their feet, so the
 	# picture is lifted a little to sit in the middle of the pipe.
 	var form: String = {"solid":"ice", "liquid":"drop", "gas":"vapour"}[state]

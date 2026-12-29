@@ -1,0 +1,103 @@
+{ "frames": [
+   {
+    "filename": "kit_pocket 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 120, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 120, "h": 124 },
+    "sourceSize": { "w": 120, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_pocket 1.aseprite",
+    "frame": { "x": 120, "y": 0, "w": 120, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 120, "h": 124 },
+    "sourceSize": { "w": 120, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_pocket 2.aseprite",
+    "frame": { "x": 240, "y": 0, "w": 120, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 120, "h": 124 },
+    "sourceSize": { "w": 120, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_pocket 3.aseprite",
+    "frame": { "x": 360, "y": 0, "w": 120, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 120, "h": 124 },
+    "sourceSize": { "w": 120, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_pocket 4.aseprite",
+    "frame": { "x": 480, "y": 0, "w": 120, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 120, "h": 124 },
+    "sourceSize": { "w": 120, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_pocket 5.aseprite",
+    "frame": { "x": 600, "y": 0, "w": 120, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 120, "h": 124 },
+    "sourceSize": { "w": 120, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_pocket 6.aseprite",
+    "frame": { "x": 720, "y": 0, "w": 120, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 120, "h": 124 },
+    "sourceSize": { "w": 120, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_pocket 7.aseprite",
+    "frame": { "x": 840, "y": 0, "w": 120, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 120, "h": 124 },
+    "sourceSize": { "w": 120, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "kit_pocket 8.aseprite",
+    "frame": { "x": 0, "y": 124, "w": 120, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 120, "h": 124 },
+    "sourceSize": { "w": 120, "h": 124 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "kit_pocket.png",
+  "format": "I8",
+  "size": { "w": 960, "h": 248 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_guides_normal", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_guides_focus", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_guides_pressed", "from": 2, "to": 2, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_journal_normal", "from": 3, "to": 3, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_journal_focus", "from": 4, "to": 4, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_journal_pressed", "from": 5, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_settings_normal", "from": 6, "to": 6, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_settings_focus", "from": 7, "to": 7, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_settings_pressed", "from": 8, "to": 8, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

@@ -40,19 +40,21 @@ func _ready() -> void:
 	words = Label.new(); words.name = "Line"; words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; words.add_theme_font_size_override("font_size",18)
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; column.add_child(words)
 	var row := HBoxContainer.new(); row.alignment = BoxContainer.ALIGNMENT_END; column.add_child(row)
-	close_button = Button.new(); close_button.name = "Close"; close_button.text = "Close"; close_button.custom_minimum_size = Vector2(150,48); row.add_child(close_button)
+	close_button = Button.new(); close_button.name = "Close"; close_button.text = "Close"; close_button.theme_type_variation = &"Tag"; close_button.custom_minimum_size = Vector2(150,48); row.add_child(close_button)
 	close_button.pressed.connect(func(): if visible: closed.emit())
 	resized.connect(reflow)
 	hide()
 
 ## Opens the view on one sample. False when the sample names no state or change the model knows.
-func present(value: Dictionary, reduced_effects: bool) -> bool:
+## from_journal: its button says Back, because it returns to the Journal.
+func present(value: Dictionary, reduced_effects: bool, from_journal := false) -> bool:
 	var change := str(value.get("change",""))
 	var state := str(value.get("state",""))
 	if not MODEL.CHANGES.has(change) and not MODEL.SPEED.has(state): return false
 	sample = value.duplicate(true); reduced = reduced_effects; time = 0.0
 	model.reduced = reduced
 	title.text = str(value.get("title","Lens"))
+	close_button.text = "Back" if from_journal else "Close"
 	words.text = str(value.get("line",""))
 	words.visible = not words.text.is_empty()
 	_pose()

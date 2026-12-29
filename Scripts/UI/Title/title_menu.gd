@@ -17,6 +17,8 @@ var orientation: Label
 var dialog: Control
 var dialog_specs: Dictionary={}
 var dialog_id:=""
+## The windows behind the open one, nearest last. Back goes to the nearest; Close leaves them all.
+var trail: Array[String]=[]
 var revision:=0
 var safe_override:=Rect2()
 var safe:=Rect2()
@@ -44,7 +46,7 @@ func _ready() -> void:
 	resized.connect(reflow);present({})
 
 func present(value: Dictionary) -> void:
-	revision+=1;model=value.duplicate(true);dialog_id="";dialog.hide()
+	revision+=1;model=value.duplicate(true);dialog_id="";trail.clear();dialog.hide()
 	var region:=str(model.get("region","gardens"));var reduce: bool=model.get("reduced_motion",true)
 	backdrop.present(region,reduce,str(model.get("variant","static")),model.get("force_missing_background",false))
 	buttons["continue"].visible=bool(model.get("continue_available",false))
@@ -89,14 +91,24 @@ func _activate(id: String) -> void:
 
 func open_dialog(key: String) -> bool:
 	if not supported or not dialog_specs.has(key):return false
-	if dialog_id.is_empty():_before_modal_reduce=backdrop.reduced_motion
+	if dialog_id.is_empty():_before_modal_reduce=backdrop.reduced_motion;trail.clear()
+	elif key in trail:trail.resize(trail.find(key))
+	elif key!=dialog_id:trail.append(dialog_id)
 	dialog_id=key;menu.hide();backdrop.reduced_motion=true;backdrop.queue_redraw()
 	var spec: Dictionary=dialog_specs[key].duplicate(true);spec.large_text=model.get("large_text",false);spec.high_contrast=model.get("high_contrast",false);spec.context_key=model.get("context_key","")
+	if not trail.is_empty():spec.back="menu_back"
 	dialog.open_panel("pause.open",spec);return true
+
+## The phone's Back goes one window back, as the Back tag does; on the bare menu it asks before leaving. It never quits at once.
+func _notification(what: int) -> void:
+	if what!=NOTIFICATION_WM_GO_BACK_REQUEST or not is_node_ready() or not is_visible_in_tree():return
+	if dialog_id.is_empty():_activate("exit")
+	elif dialog.visible:_dialog_intent("","menu_back",{})
 
 func _dialog_intent(_panel: String,action: String,payload: Dictionary) -> void:
 	if dialog_id.is_empty() or not dialog.visible:return
+	if action=="menu_back" and not trail.is_empty():open_dialog(trail[-1]);return
 	if action in ["menu_back","close"]:
-		dialog_id="";dialog.hide();menu.visible=supported;backdrop.reduced_motion=_before_modal_reduce;backdrop.queue_redraw();return
+		dialog_id="";trail.clear();dialog.hide();menu.visible=supported;backdrop.reduced_motion=_before_modal_reduce;backdrop.queue_redraw();return
 	payload=payload.duplicate(true);payload.menu_dialog=dialog_id;payload.menu_revision=revision
 	action_requested.emit(action,payload) # No reset/save/scene change/quit here, even for confirmations.

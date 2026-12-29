@@ -1,0 +1,12 @@
+{
+  "group": "voyage_hush",
+  "class": "backdrop",
+  "palette": "master",
+  "cell": [400, 130],
+  "pivot": [200, 65],
+  "flat": true,
+  "flat_reason": "a layer of a short film; it is placed by its rectangle, not by a point on the ground",
+  "clips": {
+    "idle": {}
+  }
+}

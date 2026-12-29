@@ -17,6 +17,9 @@ const MARGIN := 24
 ## Props further away than this, in ground units, are not checked.
 const PROP_REACH := 220.0
 const RESCAN_SECONDS := 3.0
+## A puzzle piece with this meta stays solid in front of the player: what it shows is the answer to what they did, and
+## it is low enough to leave their head clear (the plants of Z2L3).
+const SOLID := &"stays_solid"
 var world: Node2D
 var surface: RefCounted
 var _overlay: Sprite2D
@@ -189,6 +192,7 @@ func _update_props(body: Rect2, delta: float) -> void:
 		# so it is checked). A piece raised above the sorted ground (a roof,
 		# z_index 2) is drawn over the player wherever it stands, so it is checked too (PX-16 step 5).
 		if prop.global_position.y < feet and prop.z_index <= 0: continue
+		if prop.has_meta(SOLID): continue
 		var hits := _hits(prop.visuals,body)
 		if hits.size() >= 2:
 			covering[prop] = true

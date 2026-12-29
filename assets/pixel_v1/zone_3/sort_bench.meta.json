@@ -1,0 +1,2 @@
+{"group": "sort_bench", "class": "machine", "palette": "laboratory", "cell": [128,112], "pivot": [64,72], "footprint": [-51,-26,102,52],
+ "clips": {"idle_mixed": {"loop": true}, "idle_some": {"loop": true}, "idle_few": {"loop": true}, "idle_done": {"loop": true}}}

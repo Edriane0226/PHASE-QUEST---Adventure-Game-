@@ -4,6 +4,7 @@ extends RefCounted
 ## Whole cells use autotiled sheets. Cells cut by a floor edge are painted column by column, so the
 ## drawn edge is exactly the edge of the floor.
 const GRID = preload("res://Scripts/World/terrain_relief.gd")
+const RIVERS = preload("res://Scripts/World/river_course.gd")
 const HALF := [Vector2(0,-10),Vector2(20,0),Vector2(0,10),Vector2(-20,0)]
 const ROAD_BIN := 256.0
 const PAGE := Vector2i(768,384)
@@ -12,7 +13,7 @@ const REACH := 440
 ## Floors this close can touch the cells of a page or their neighbour lookups.
 const PAGE_MARGIN := 64.0
 ## Raise after any change to the painter or the tiles, then run tools/world/terrain_bake/bake.gd.
-const BAKE_VERSION := 9 # 9: whole gravel strip where the kerb runs up the screen (PX-16); 8: bands between zones (PX-16); 7: straight edges, rows of V teeth cut clean (PX-04B); 6: weathered cliff tips (PX-08 review L1)
+const BAKE_VERSION := 13 # 13: no step of the hills crosses a bridge (PX-26); 12: bridges made of the land itself, in all zones (PX-26); 11: natural rivers (river_course.gd), and each pixel of a cut cell keeps its own ground beside a dry bed (PX-26); 10: plank decks with a timber rim, ragged ends and land where the ground is higher (deck_shape.gd); 9: whole gravel strip where the kerb runs up the screen (PX-16); 8: bands between zones (PX-16); 7: straight edges, rows of V teeth cut clean (PX-04B); 6: weathered cliff tips (PX-08 review L1)
 const BAKE_DIR := "res://assets/world/terrain_bake_v3/"
 const SHEETS := "res://assets/pixel_v1/terrain/"
 const SETS := ["cap","patch_a","patch_b","over","path","path_over","foot","edge","side","corner","ramp","decal"]
@@ -70,6 +71,11 @@ var _raw: Dictionary = {}
 var _kinds: Dictionary = {}
 var _bands: Dictionary = {}
 var _shallow: Dictionary = {}
+## The land bridges (river_course.gd): cell -> the bridge on it, cell -> the bridge whose trail it leads to, and the small
+## things that grow on the edges.
+var _arches: Dictionary = {}
+var _leads: Dictionary = {}
+var _tufts: Dictionary = {}
 static var _tiles: Dictionary = {}
 static var _head := PackedInt32Array()
 static var _foot := PackedInt32Array()
@@ -204,7 +210,9 @@ func begin(page: Vector2i) -> Dictionary:
 	_prepare_roads()
 	_info.clear(); _raw.clear(); _kinds.clear(); _shallow.clear(); _bands.clear()
 	var rect := Rect2i(page*PAGE,PAGE)
-	return {"page":page,"rect":rect,"image":Image.create(PAGE.x,PAGE.y,false,Image.FORMAT_RGBA8),"water":PackedInt32Array(),
+	var image := Image.create(PAGE.x,PAGE.y,false,Image.FORMAT_RGBA8)
+	_arch_shade(image,rect)
+	return {"page":page,"rect":rect,"image":image,"water":PackedInt32Array(),
 		"row":ceili((rect.position.y-40)/10.0),"last":floori((rect.end.y+REACH+10)/10.0)}
 
 ## Paints rows from back to front until the time is used. Returns true when the page is complete.
@@ -258,6 +266,7 @@ func _prepare_roads() -> void:
 			for portal in source.portal_routes: _road(portal.points,model)
 		for chamber in model.data.get("chambers",[]): _road(chamber.service_loop,model)
 		for route in routes[i]: _road(route.points,model)
+	_prepare_arches()
 
 func _on_road(point: Vector2) -> bool:
 	var distance := INF
@@ -352,7 +361,7 @@ func _look(cell: Vector2i) -> Dictionary:
 					var diamond := PackedVector2Array()
 					for p: Vector2 in HALF: diamond.append(at+p)
 					if Geometry2D.intersect_polygons(diamond,floor.polygon).is_empty(): continue
-				var entry := {"h":roundi(model.surface_height(floor,at)),"floor":floor,"mi":index,"all":inside == 4 and centre,"centre":centre,"deck":floor.kind == "bridge","bed":floor.kind == "channel"}
+				var entry := {"h":roundi(model.surface_height(floor,at)),"floor":floor,"mi":index,"all":inside == 4 and centre,"centre":centre,"deck":floor.kind == "bridge" and not floor.has("arch"),"bed":floor.kind == "channel"}
 				found.append(entry)
 				# Land wins over a deck at the same height: planks show only over water.
 				if entry.all and (best.is_empty() or entry.h > best.h or (entry.h == best.h and best.deck and not entry.deck)): best = entry
@@ -390,7 +399,7 @@ func _look(cell: Vector2i) -> Dictionary:
 	var filled := 0
 	for entry in found:
 		for piece: PackedVector2Array in Geometry2D.intersect_polygons(PackedVector2Array([box.position,box.position+Vector2(40,0),box.end,box.position+Vector2(0,20)]),entry.floor.polygon):
-			_raster(piece,box.position,heights,decks,entry.h,1 if entry.deck else 0)
+			_raster(piece,box.position,heights,decks,entry.h,_ground(entry))
 	var main: int = NONE
 	for i in 800:
 		if heights[i] != NONE: filled += 1; main = maxi(main,heights[i])
@@ -399,12 +408,15 @@ func _look(cell: Vector2i) -> Dictionary:
 	if filled == 400:
 		var same := true
 		for i in 800:
-			if heights[i] != NONE and (heights[i] != main or decks[i] != (1 if owner.deck else 0)): same = false; break
+			if heights[i] != NONE and (heights[i] != main or decks[i] != _ground(owner)): same = false; break
 		if same: return _whole(owner)
 	var planks := 0
 	for entry in found:
 		if entry.deck: planks = _boards(entry.floor)
 	return {"k":CUT,"h":main,"deck":owner.deck,"mi":owner.mi,"heights":heights,"decks":decks,"boards":planks,"bed":owner.get("bed",false)}
+
+## What a pixel of a cut cell shows: 0 land, 1 planks, 2 the dry bed of a channel.
+static func _ground(entry: Dictionary) -> int: return 1 if entry.deck else (2 if entry.get("bed",false) else 0)
 
 func _whole(entry: Dictionary) -> Dictionary:
 	return {"k":WHOLE,"h":entry.h,"deck":entry.deck,"mi":entry.mi,"boards":_boards(entry.floor) if entry.deck else 0,"bed":entry.get("bed",false)}
@@ -533,7 +545,9 @@ func kind_of(cell: Vector2i, data: Dictionary) -> String:
 		elif data.get("bed",false): result = "bed"
 		else:
 			var at: Vector2 = GRID.center(cell)
-			if _on_road(at): result = "path"
+			var trail := _arch_kind(cell,at)
+			if trail != "": result = trail
+			elif _on_road(at): result = "path"
 			else:
 				var n := _patches.get_noise_2d(cell.x,cell.y)
 				var land: String = biomes[data.mi]
@@ -567,11 +581,13 @@ func _dot(job: Dictionary, x: int, y: int, colour: Color) -> void:
 func _paint_cell(job: Dictionary, cell: Vector2i) -> void:
 	var data := info(cell)
 	var at := Vector2i(GRID.center(cell))
-	if data.k != WHOLE: _paint_water(job,cell,at)
+	# Under a land bridge the water goes on.
+	if data.k != WHOLE or _arches.has(cell): _paint_water(job,cell,at)
 	if data.k == EMPTY: return
 	if at.y-data.h-30 > job.rect.end.y: return
 	if data.k == CUT: _paint_cut(job,cell,at,data)
 	else: _paint_whole(job,cell,at,data)
+	if _arches.has(cell): _dress_arch(job,cell,at,data)
 
 func _paint_whole(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionary) -> void:
 	var h: int = data.h
@@ -654,6 +670,9 @@ func _paint_whole(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionar
 			var base: int = WATER if side.k == EMPTY else side.h
 			if kind == "deck":
 				for x in _face(bit): _deck_wall(job,at.x-20+x,at.y-10+_foot[x],h,base)
+			elif side.k == EMPTY and _arches.has(cell):
+				for x in _face(bit): _column(job,at.x-20+x,at.y-10+_foot[x],h,base,true,bit == SW,biome,false)
+				_close_wall(job,cell,at,bit,h,base,true,biome)
 			else:
 				var level := h
 				# The bank of a dry channel is the damp stone the water ran along.
@@ -673,7 +692,7 @@ func _paint_whole(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionar
 				var below := height_at(wx,wy+1)
 				if below < h and height_at(wx,wy+2) < h: _column(job,wx,wy,h,maxi(below,WATER),below == NONE,_faces_left(wx,wy,h),biome,kind == "deck")
 	if kind != "deck":
-		if (lower & SW) and (lower & SE) and climbed == 0: _stamp(job,biome+"_corner",0,corner)
+		if (lower & SW) and (lower & SE) and climbed == 0 and not _arches.has(cell): _stamp(job,biome+"_corner",0,corner)
 		if (higher & NE) and (higher & NW) and _ramp(cell,h) == 0: _stamp(job,biome+"_corner",1,corner-Vector2i(0,20))
 		if lower & ~climbed and kind == "path": _path_edge(job,corner,lower & ~climbed,biome)
 		elif lower & ~climbed: _stamp(job,biome+"_edge",lower & ~climbed,corner)
@@ -849,8 +868,9 @@ func _column(job: Dictionary, x: int, y: int, h: int, base: int, water: bool, le
 	var u := posmod(x,20)
 	var c := (1 if left else 19)+u
 	var d := 0
-	while d < h-base:
-		var part := mini(20-d%20,h-base-d)
+	var drop := _arch_drop(x,y,h-base) if water and _arches.has(owner(x,y)) else h-base
+	while d < drop:
+		var part := mini(20-d%20,drop-d)
 		var frame := (0 if left else 4)+scatter(Vector2i(floori(x/20.0),(h-d)/20),6)%4
 		job.image.blend_rect(side,Rect2i(frame*40+c,_foot[c]+1+d%20,1,part),Vector2i(x,y+1-h+d)-job.rect.position)
 		d += part
@@ -858,7 +878,10 @@ func _column(job: Dictionary, x: int, y: int, h: int, base: int, water: bool, le
 	var mask := SW if left else SE
 	var e := (1 if left else 20)+posmod(x,19)
 	job.image.blend_rect(lip,Rect2i(mask%8*40+e,mask/8*24+_foot[e]-2,1,7),Vector2i(x,y-2-h)-job.rect.position)
-	if water: _shore_column(job,x,y+1-base)
+	if drop < h-base:
+		_far_bank(job,x,y+1-h+drop,y+1-base,h,biome)
+		_underside(job,x,y+1-h+drop,biome)
+	elif water: _shore_column(job,x,y+1-base)
 
 ## A deck has a beam and piers instead of a wall of earth.
 func _deck_wall(job: Dictionary, x: int, y: int, h: int, base: int) -> void:
@@ -891,6 +914,8 @@ func _paint_cut(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionary)
 	var band := band_of(cell,data) if kind in ["plain","a","b"] else ""
 	var land: Image = tiles()["channel_cap"] if kind == "bed" else (tiles()[band] if band != "" else tiles()[biome+{"path":"_path","a":"_patch_a","b":"_patch_b"}.get(kind,"_cap")])
 	var frame := scatter(cell,1)%(8 if kind == "bed" else (4 if band != "" else 2))
+	var bed: Image = tiles()["channel_cap"]
+	var bed_frame := scatter(cell,1)%8
 	var banks := 0
 	for bit: int in SIDES:
 		var side := info(cell+SIDES[bit])
@@ -907,9 +932,10 @@ func _paint_cut(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionary)
 			if h == NONE: y += 1; continue
 			var deck := decks[y*40+x] == 1
 			var end := y
-			while end < last and heights[(end+1)*40+x] == h and (decks[(end+1)*40+x] == 1) == deck: end += 1
+			while end < last and heights[(end+1)*40+x] == h and decks[(end+1)*40+x] == decks[y*40+x]: end += 1
 			var dst: Vector2i = Vector2i(origin.x+x,origin.y+y-h)-job.rect.position
 			if deck: job.image.blend_rect(planks,Rect2i(board*40+x,y,1,end-y+1),dst)
+			elif decks[y*40+x] == 2: job.image.blend_rect(bed,Rect2i(bed_frame*40+x,y,1,end-y+1),dst)
 			else:
 				job.image.blend_rect(land,Rect2i(frame*40+x,y,1,end-y+1),dst)
 				if banks: job.image.blend_rect(over,Rect2i(banks%8*40+x,banks/8*24+y,1,end-y+1),dst)
@@ -934,7 +960,7 @@ func _paint_cut(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionary)
 	# lower ground beside it: shaded where the high ground lies west (the face looks away from the light), lit where it
 	# lies east. Wider for a higher drop.
 	var straight: String = data.get("straight","")
-	if straight == "E" or straight == "W":
+	if (straight == "E" or straight == "W") and not _arches.has(cell):
 		var side: Image = tiles()[biome+"_side"]
 		var face: Color = side.get_pixel(4*40+30,24) if straight == "E" else side.get_pixel(10,24)
 		var dark: Color = side.get_pixel(4*40+30,36)
@@ -955,6 +981,143 @@ func _paint_cut(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionary)
 ## The end cap of a deck: a dark line on the ground side, then a lit beam.
 func _end_beam(job: Dictionary, x: int, y: int, step: int, count: int) -> void:
 	for k in count: _dot(job,x,y+step*k,[WOOD[5],WOOD[0],WOOD[1],WOOD[4]][k])
+
+# ---------------------------------------------------------------- the land bridges
+
+## How far beyond its shores a bridge shapes the trail that leads to it, in steps of river_course.gd.
+const LEAD := 20.0
+## Under a land bridge: the edge of the dark, the dark, and its shadow on the water.
+const UNDER := [Color("14141f"),Color("0d2f57"),Color("0d2f57")]
+const SHADE := Color(.078,.078,.122,.42)
+const BELLY := {"snow":Color("3a1f24"),"grass":Color("3a1f24"),"lab":Color("434a58")}
+## What hangs under a bridge: icicles, or roots.
+const HANG := {"snow":[Color("b4f5e3"),Color("6cc6cf")],"grass":[Color("4a8c4a"),Color("1f6247")]}
+
+func _prepare_arches() -> void:
+	_arches.clear(); _leads.clear(); _tufts.clear()
+	for model in models:
+		for arch: Dictionary in model.get("arches") if model.get("arches") != null else []:
+			arch.road = _on_road(arch.at)
+			_mark(_arches,arch,12.0)
+			_mark(_leads,arch,60.0)
+			if arch.built: continue
+			var number := roundi(arch.at.x)
+			for side: int in [-1,1]:
+				for k in 5:
+					if scatter(Vector2i(number+k,side),41)%4 == 0: continue
+					var u: float = [-31,-15,3,17,33][k]+scatter(Vector2i(number+k,side),42)%5
+					var at: Vector2 = RIVERS.place(arch,u,side*(RIVERS.HALF-4.0))
+					if not Geometry2D.is_point_in_polygon(at,arch.outline): continue
+					var cell: Vector2i = GRID.cell_at(at)
+					if not _tufts.has(cell): _tufts[cell] = []
+					_tufts[cell].append([Vector2i(at.floor()),number+k])
+
+static func _mark(cells: Dictionary, arch: Dictionary, reach: float) -> void:
+	for wide: PackedVector2Array in Geometry2D.offset_polygon(arch.outline,reach):
+		var box := Rect2(wide[0],Vector2.ZERO)
+		for p in wide: box = box.expand(p)
+		for y in range(floori(box.position.y/10.0),ceili(box.end.y/10.0)+1):
+			for x in range(floori(box.position.x/20.0),ceili(box.end.x/20.0)+1):
+				if posmod(x+y,2) == 0 and Geometry2D.is_point_in_polygon(Vector2(x*20,y*10),wide): cells[Vector2i((y+x)>>1,(y-x)>>1)] = arch
+
+## The trail on a bridge is three rows of tiles with the zone's own ground beside it, and it widens again on the land.
+func _arch_kind(cell: Vector2i, at: Vector2) -> String:
+	var arch: Variant = _leads.get(cell)
+	if arch == null: return ""
+	var on: Vector2 = RIVERS.axes(arch,at); var ends: Vector2 = RIVERS.shores(arch,on.y)
+	var beyond := maxf(0.0,maxf(ends.x-on.x,on.x-ends.y))
+	if beyond >= LEAD or absf(on.y) > RIVERS.SIDE: return ""
+	if beyond > 0.0 and not _on_road(at): return ""
+	return "path" if arch.road and absf(on.y) < RIVERS.WAY-.5+10.0*ceilf(beyond/5.0) else "plain"
+
+## How deep the side of a bridge hangs: thin over the middle of the river, the whole bank at the shores.
+func _arch_drop(x: int, y: int, deep: int) -> int:
+	var arch: Dictionary = _arches[owner(x,y)]
+	var t: float = RIVERS.along(arch,Vector2(x+.5,y+.5)); var w: float = RIVERS.axes(arch,Vector2(x+.5,y+.5)).y
+	# Beside the bridge it is the bank.
+	if t <= 0.0 or t >= 1.0 or absf(w) > RIVERS._half(arch,t,1 if w > 0.0 else -1)+2.5: return deep
+	var g := maxf(0.0,(absf(2.0*t-1.0)-.28)/.5)
+	var thick := 8.0+26.0*g*g if arch.built else 8.0+2.0*RIVERS.wave(x/7.0,21)+(deep-8)*g*g
+	return mini(deep,int(thick))
+
+## Seen under a bridge: where the river ends behind it, the face of the bank there.
+func _far_bank(job: Dictionary, x: int, from: int, to: int, h: int, biome: String) -> void:
+	var arch: Dictionary = _arches[owner(x,to-1+WATER)]
+	var foot := to
+	while foot > from and RIVERS.within(Vector2(x+.5,foot-.5+WATER),arch.waters): foot -= 1
+	if foot <= from: return
+	var line: PackedVector2Array = arch.shores[0 if RIVERS.along(arch,Vector2(x+.5,foot-.5+WATER)) < .5 else 1]
+	var left := (line[-1].y-line[0].y)*(line[-1].x-line[0].x) > 0.0
+	var side: Image = tiles()[biome+"_side"]
+	var c := (1 if left else 19)+posmod(x,20)
+	var top := foot+WATER-h
+	for y in range(from,foot):
+		var d := y-top
+		if d < 0: continue
+		var frame := (0 if left else 4)+scatter(Vector2i(floori(x/20.0),(h-d)/20),6)%4
+		var colour := side.get_pixel(frame*40+c,_foot[c]+1+d%20)
+		if colour.a > .5: _dot(job,x,y,colour)
+	_shore_column(job,x,foot)
+
+func _underside(job: Dictionary, x: int, y: int, biome: String) -> void:
+	for k in 2: _dot(job,x,y-1-k,BELLY[biome])
+	for k in 3: _dot(job,x,y+k,UNDER[k])
+	var bunch := Vector2i(floori(x/3.0),40)
+	if not HANG.has(biome) or scatter(bunch,1)%100 >= 26: return
+	var u := posmod(x,3)
+	if u == 0: return
+	for k in range(-1,4+scatter(bunch,2)%7-(2 if u == 2 else 0)): _dot(job,x,y+k,HANG[biome][u-1])
+
+## The shadow of a bridge on the water. Painted first, so all ground covers it.
+func _arch_shade(image: Image, rect: Rect2i) -> void:
+	for model in models:
+		for arch: Dictionary in model.get("arches") if model.get("arches") != null else []:
+			if arch.built: continue
+			var line := PackedVector2Array()
+			for p: Vector2 in arch.outline: line.append(p+Vector2(-3,-WATER)-Vector2(rect.position))
+			for y in PAGE.y:
+				var cross: Array = []
+				for i in line.size():
+					var a := line[i]; var b := line[(i+1)%line.size()]
+					if (a.y <= y+.5) != (b.y <= y+.5): cross.append(a.x+(y+.5-a.y)/(b.y-a.y)*(b.x-a.x))
+				cross.sort()
+				for k in range(0,cross.size()-1,2):
+					var from := clampi(ceili(cross[k]-.5),0,PAGE.x); var to := clampi(ceili(cross[k+1]-.5),0,PAGE.x)
+					if to > from: image.fill_rect(Rect2i(from,y,to-from,1),SHADE)
+
+## Footprints over the snow where no trail runs, and small tufts or lumps on the edges.
+func _dress_arch(job: Dictionary, cell: Vector2i, at: Vector2i, data: Dictionary) -> void:
+	var arch: Dictionary = _arches[cell]
+	var biome := biome_of(cell,data)
+	if biome == "snow" and not arch.road:
+		for x in range(1,39):
+			for y in range(_head[x],_foot[x]+1):
+				var here := Vector2(at.x-20+x+.5,at.y-10+y+.5)
+				var on: Vector2 = RIVERS.axes(arch,here)
+				if absf(on.y) > 6.0 or not Geometry2D.is_point_in_polygon(here,arch.outline): continue
+				var pace := floori(on.x/7.0)
+				var u := on.x-pace*7.0
+				if u <= 2.0 or u >= 4.2 or absf(on.y-(3.0 if posmod(pace,2) == 0 else -3.0)-2.0*(RIVERS.wave(on.x/9.0,3)-.5)) >= 1.4: continue
+				var h: int = data.h if data.k == WHOLE else data.heights[y*40+x]
+				if h != NONE: _dot(job,at.x-20+x,at.y-10+y-h,Color("7396bd") if u < 2.8 else Color("98b9d7"))
+	for tuft: Array in _tufts.get(cell,[]):
+		var p: Vector2i = tuft[0]; var number: int = tuft[1]
+		var h := height_at(p.x,p.y)
+		if h == NONE: continue
+		# They wait for the rows in front, so the ground there cannot cut them.
+		if not job.has("faces"): job.faces = []
+		var row: int = job.get("row",0)
+		if biome == "grass":
+			for k in range(-3,4):
+				if posmod(k+number,2) != 0: continue
+				var tall := 2+scatter(Vector2i(k,number),43)%4
+				for j in tall+1: job.faces.append([row,p.x+k,p.y-j-h,Color("8dbb5c") if j == tall else Color("1f6247")])
+			if number%2 == 0:
+				for j in [5,6]: job.faces.append([row,p.x+1,p.y-j-h,Color("f5b23c") if j == 5 else Color("fff0a3")])
+		elif biome == "snow":
+			for k in range(-5,6):
+				var tall := int(3.4*sqrt(1.0-pow(k/5.5,2.0)))
+				for j in tall+1: job.faces.append([row,p.x+k,p.y-j-h,LIGHT.snow if j == tall else (Color("98b9d7") if k > 1 else Color("c8dcea"))])
 
 # ---------------------------------------------------------------- water
 

@@ -3,18 +3,18 @@
   "class": "machine",
   "palette": "gardens",
   "cell": [
-    64,
-    64
+    128,
+    144
   ],
   "pivot": [
-    32,
-    54
+    40,
+    124
   ],
   "footprint": [
-    -6,
-    -3,
-    12,
-    6
+    -10,
+    -10,
+    20,
+    17
   ],
   "clips": {
     "idle_locked": {

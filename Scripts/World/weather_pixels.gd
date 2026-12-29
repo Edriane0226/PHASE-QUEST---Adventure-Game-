@@ -61,13 +61,14 @@ static func _layer(want: float, density: float, seed: float, tw: int, th: int, u
 					drawn += 1
 	return drawn
 
-## Particles living P frames, dealt over world tiles of LIFE_TILE; f(c, s, frame, key, corner).
-static func _lives(want: float, density: float, P: int, salt: float, t: int, view: Rect2i, f: Callable) -> int:
+## Particles living P frames, dealt over world tiles of LIFE_TILE; f(c, s, frame, key, corner). reach is how far beside
+## and below the view a particle can start and still reach into it.
+static func _lives(want: float, density: float, P: int, salt: float, t: int, view: Rect2i, f: Callable, reach := Vector2i(16,16)) -> int:
 	var n := _per_tile(want,density,LIFE_TILE.x,LIFE_TILE.y)
 	var x0 := view.position.x
 	var y0 := view.position.y
-	for gy in range(floori((y0-16)/float(LIFE_TILE.y)),floori((y0+view.size.y+16)/float(LIFE_TILE.y))+1):
-		for gx in range(floori((x0-16)/float(LIFE_TILE.x)),floori((x0+view.size.x+16)/float(LIFE_TILE.x))+1):
+	for gy in range(floori((y0-16)/float(LIFE_TILE.y)),floori((y0+view.size.y+reach.y)/float(LIFE_TILE.y))+1):
+		for gx in range(floori((x0-reach.x)/float(LIFE_TILE.x)),floori((x0+view.size.x+reach.x)/float(LIFE_TILE.x))+1):
 			for i in range(1,n+1):
 				var lt := posmod(t+floori(_hash(i*5.3+gx*7.1+gy*3.7)*P),T)
 				var c := lt/P
@@ -85,7 +86,7 @@ static func _stamp(out: Dictionary, x: int, y: int, rows: Array, colours: Dictio
 
 static func draw(kind: String, out: Dictionary, t: int, view: Rect2i, reduced: bool, density: float, extra: Variant = null) -> int:
 	match kind:
-		"snow": return snow(out,t,view,reduced,density)
+		"snow": return snow(out,t,view,reduced,density,extra)
 		"dust": return dust(out,t,view,reduced,density)
 		"vapour": return vapour(out,t,view,reduced,extra if extra is Array else [])
 		"rain": return rain(out,t,view,reduced,density,extra)
@@ -94,25 +95,71 @@ static func draw(kind: String, out: Dictionary, t: int, view: Rect2i, reduced: b
 	return 0
 
 # ---------------------------------------------------------------- snow
-static func snow(out: Dictionary, t: int, view: Rect2i, reduced: bool, density: float) -> int:
+const FLAKE := {"near":FLAKE_NEAR,"mid":FLAKE_MID,"far":FLAKE_FAR}
+## What a flake leaves where it lands, from the moment it touches down until it has melted.
+const SETTLE := {
+	"near":[["b....b",".aaaa.",".cccc."],[".aaa.","bcccb"],[".aa.",".cc."],["ab"]],
+	"mid":[["b...b",".aaa."],[".aa.",".cc."],["ab"],["b"]],
+	"far":[["aa"],["ab"],["b"],["b"]],
+}
+## size, density, salt, pixels a frame, sway, frames a sway takes, gust push
+const SNOW := [["far",50.0,17.3,1.0,1.5,48.0,6.0],["mid",35.0,23.9,1.25,2.0,32.0,12.0],["near",22.0,31.1,1.5,3.0,24.0,20.0]]
+const SNOW_FALL := 72 # frames in the air; the rest of the loop is spent on the ground
+const SNOW_REACH := Vector2i(32,240) # y: the fall (108) and the highest ground a flake can land on
+## ground: Callable(Vector2i) -> Vector2i(what, height), or null for flat land everywhere. What is 0 for none of this
+## weather's ground, 1 for land, 2 for water. A flake falls only toward its own zone's ground.
+static func snow(out: Dictionary, t: int, view: Rect2i, reduced: bool, density: float, ground: Variant = null) -> int:
 	var k := 0.4 if reduced else 1.0
 	var gust := not reduced and t >= 56 and t < 80
 	var push := (1-cos((t-56)/24.0*TAU))/2 if gust else 0.0
 	var n := 0
-	n += _layer(50*k,density,1,160,48,0,0.5,t,view,func(x: float, y: float, i: int) -> void:
-		_stamp(out,rnd(x+sin(t*TAU/48+i)*1.5+push*6),rnd(y),FLAKE_FAR,SNOW_C))
-	n += _layer(35*k,density,2,160,96,0,1,t,view,func(x: float, y: float, i: int) -> void:
-		_stamp(out,rnd(x+sin(t*TAU/32+i)*2+push*12),rnd(y),FLAKE_MID,SNOW_C))
-	n += _layer(22*k,density,3,160,144,0,1.5,t,view,func(x: float, y: float, i: int) -> void:
-		_stamp(out,rnd(x+sin(t*TAU/24+i)*3+push*20),rnd(y),FLAKE_NEAR,SNOW_C))
+	for s: Array in SNOW:
+		var size: String = s[0]
+		var speed: float = s[3]
+		var sway: float = s[4]
+		var turn: float = s[5]
+		var blown: float = s[6]
+		n += _lives(s[1]*k,density,T,s[2],t,view,func(_c: int, _s: float, f: int, key: float, corner: Vector2i) -> void:
+			var gx := corner.x+rnd(_hash(key)*LIFE_TILE.x)
+			var gy := corner.y+rnd(_hash(key+1.1)*LIFE_TILE.y)
+			if gx+SNOW_REACH.x < view.position.x or gx-SNOW_REACH.x >= view.end.x: return
+			var under: Vector2i = ground.call(Vector2i(gx,gy)) if ground is Callable else Vector2i(1,0)
+			if under.x == 0: return
+			gy -= under.y
+			if gy+4 < view.position.y or gy-112 >= view.end.y: return
+			if f < SNOW_FALL:
+				var left := SNOW_FALL-f
+				var air := float(left)/SNOW_FALL # sway and gusts die away as it comes down, so it lands where it is meant to
+				# Its shadow waits on the ground for the last stretch.
+				if under.x == 1 and size != "far" and left <= 20:
+					out[Vector2i(gx,gy+1)] = "snow3"
+					if left <= 10: out[Vector2i(gx-1,gy+1)] = "snow3"; out[Vector2i(gx+1,gy+1)] = "snow3"
+				var shape := "far" if f < 4 else "mid" if f < 8 and size == "near" else size
+				var bend := minf(1.0,air*4)
+				_stamp(out,rnd(gx+(sin(f*TAU/turn+key)*sway+push*blown)*bend),rnd(gy-left*speed),FLAKE[shape],SNOW_C)
+				return
+			var rest := f-SNOW_FALL
+			if under.x == 2:
+				if rest < 6:
+					var r := 1+rest/2
+					out[Vector2i(gx-r,gy)] = "ice5"; out[Vector2i(gx+r,gy)] = "ice5"
+					if r > 1: out[Vector2i(gx,gy-1)] = "ice4"; out[Vector2i(gx,gy+1)] = "ice4"
+				return
+			_stamp(out,gx,gy,SETTLE[size][0 if rest < 3 else 1 if rest < 12 else 2 if rest < 19 else 3],SNOW_C),SNOW_REACH)
 	if gust:
+		# Wind lines sweep over the ground, each from its own place in the world.
 		var g := (t-56)/24.0
-		for j in range(1,maxi(1,rnd(8*density*view.size.x*view.size.y/VIEW))+1):
-			var y := view.position.y+rnd(_hash(j*3.1)*view.size.y)
-			var x := view.position.x+rnd(g*(view.size.x+80)-40-_hash(j*7.7)*40)
-			var length := 8+rnd(_hash(j*1.9)*10)
-			for d in length: out[Vector2i(x-d,y+(1 if d > length/2 else 0))] = "snow5" if d < 3 else "snow3"
-			n += 1
+		for gy in range(floori((view.position.y-16)/float(LIFE_TILE.y)),floori((view.end.y+16)/float(LIFE_TILE.y))+1):
+			for gx in range(floori((view.position.x-200)/float(LIFE_TILE.x)),floori((view.end.x+32)/float(LIFE_TILE.x))+1):
+				for j in range(1,_per_tile(8,density,LIFE_TILE.x,LIFE_TILE.y)+1):
+					var key := j*3.1+gx*101.3+gy*57.1
+					var x := gx*LIFE_TILE.x+rnd(_hash(key)*LIFE_TILE.x+g*160)
+					var y := gy*LIFE_TILE.y+rnd(_hash(key+1.1)*LIFE_TILE.y)
+					if x+1 <= view.position.x or x-20 >= view.end.x or y+2 <= view.position.y or y >= view.end.y: continue
+					if ground is Callable and (ground.call(Vector2i(x,y)) as Vector2i).x == 0: continue
+					var length := rnd((8+_hash(key+2.3)*10)*sin(g*PI))
+					for d in length: out[Vector2i(x-d,y+(1 if d > length/2 else 0))] = "snow5" if d < 3 else "snow3"
+					n += 1
 	return n
 
 # ---------------------------------------------------------------- dust

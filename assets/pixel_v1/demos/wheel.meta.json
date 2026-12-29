@@ -1,0 +1,2 @@
+{"group": "wheel", "class": "machine", "palette": "gardens", "cell": [104,92], "pivot": [52,68], "footprint": [-38,-19,76,38],
+ "clips": {"idle_stopped": {"loop": true}, "to_turn_from_stopped": {"loop": false, "next": "idle_turn"}, "idle_turn": {"loop": true}, "to_stopped_from_turn": {"loop": false, "next": "idle_stopped"}}}

@@ -1,0 +1,2 @@
+{"group": "orchard_trough_shadow", "class": "shadow", "palette": "master", "cell": [92, 84], "pivot": [44, 48], "footprint": [-34, -17, 68, 34],
+ "clips": {"idle_contact": {"loop": true}, "idle_cast": {"loop": true}}}

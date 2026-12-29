@@ -1,2 +1,2 @@
-{"group": "sluice", "class": "machine", "palette": "gardens", "cell": [128, 96], "pivot": [64, 90], "footprint": [-60, -50, 120, 44],
- "clips": {"idle_flowing": {"loop": true}, "to_still_from_flowing": {"loop": false, "next": "idle_still"}, "idle_still": {"loop": true}}}
+{"group": "sluice", "class": "machine", "palette": "gardens", "cell": [176,112], "pivot": [88,60], "footprint": [-84,-42,168,84],
+ "clips": {"idle_flowing": {"loop": true}, "to_still_from_flowing": {"loop": false, "next": "idle_still"}, "idle_still": {"loop": true}, "idle_blocked": {"loop": true}, "to_open_from_blocked": {"loop": false, "next": "idle_open"}, "idle_open": {"loop": true}, "idle_frozen": {"loop": true}}}

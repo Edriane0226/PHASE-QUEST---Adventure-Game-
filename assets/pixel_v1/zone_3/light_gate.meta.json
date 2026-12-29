@@ -1,0 +1,2 @@
+{"group": "light_gate", "class": "machine", "palette": "laboratory", "cell": [128,144], "pivot": [64,104], "footprint": [-36,-18,72,36],
+ "clips": {"idle_shut": {"loop": true}, "idle_open": {"loop": true}}}

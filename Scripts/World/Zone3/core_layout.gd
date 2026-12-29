@@ -5,10 +5,11 @@ extends RefCounted
 ## arrival. World ground units.
 ## The art's iso units: u runs up-right, v up-left; a step of u or v is one unit across and half a unit up the screen.
 ## g(u, v) is a place on the dais, from D, its middle. c(u, v) is a place from CORE, the Core's middle (D's (40, 40)).
-##   the Core      a brass drum of radius 36 on a stone plinth of radius 44 (phaseworks_core), the sun lamp on its cap
-##                 (core_sun_lamp), the cradle on its front, toward the viewer (core_cradle).
-##   the cartridge on its cold stand at the front left of the dais (frost_cartridge, cartridge_stand).
-##   the cable     from C0 straight up the screen to the plinth's front (core_cable, a piece every 64).
+##   the Core      a brass drum of radius 36 on a stone plinth of radius 44 (core_drum), the sun lamp on its cap
+##                 (core_lamp), and on its front, toward the viewer, the water wheel with the cradle in its middle
+##                 (core_wheel). Drawn larger in PX-31, 28 December 2026.
+##   the cartridge on its cold stand at the plinth's front left (ice_cartridge, cold_stand), a pipe joining the two.
+##   the cable     from C0 straight up the screen to the plinth's front (core_cord, a piece every 64).
 ## Read by core_assembly.gd, core_works.gd, phaseworks_core_world.gd, the tools and the art (as numbers).
 
 const D := Vector2(16700, 4000)
@@ -16,7 +17,7 @@ const R := 36.0
 const PLINTH := 44.0
 ## The cradle's middle, out from the Core's middle toward the viewer, and the cartridge's height in it.
 const CRADLE_OUT := 41.0
-const STAND_TALL := 12.0
+const STAND_TALL := 14.0
 
 static func iso(u: float, v: float) -> Vector2:
 	return Vector2(u - v, -(u + v) * 0.5)
@@ -33,13 +34,47 @@ static func c(u: float, v: float) -> Vector2:
 static func front(out: float) -> Vector2:
 	return c(-out * 0.7071, -out * 0.7071)
 
+## The hall round the Core (28 December 2026, core_hall.gd; the art's numbers in build_zone3_corehall.lua must match), in
+## units from D: a diamond with its front corner cut straight across, facing the viewer, where the door is. The cable
+## runs in through the doorway.
+##   side   half its width          back, west, front   how far down the screen the back corner, the side corners and
+##   face   half the straight front                     the front stand
+##   door   half the doorway
+const HALL := {"side":220.0, "face":80.0, "back":-100.0, "west":10.0, "front":80.0, "door":26.0}
+
+## The hall floor's height, and the middles of the pools of daylight from its windows (light_pass.gd), on the floor.
+const HALL_FLOOR := 180.0
+const HALL_LIGHTS := [Vector2(16590, 3985), Vector2(16810, 3985)]
+
+## The front walls' foot at x from the middle, down the screen from D.
+static func hall_front_y(x: float) -> float:
+	return HALL.front - maxf(0.0, absf(x) - HALL.face) * 0.5
+
+## Inside the walls. slack widens the hall a little, for someone already in it.
+static func inside_hall(at: Vector2, slack := 0.0) -> bool:
+	var d := at - D
+	return absf(d.x) < HALL.side and d.y > HALL.back + absf(d.x) * 0.5 - slack and d.y < hall_front_y(d.x) + slack
+
+## The walls as ground polygons, 6 thick, with the doorway open.
+static func hall_walls() -> Array:
+	var back := Vector2(0, HALL.back)
+	var west := Vector2(-HALL.side, HALL.west)
+	var east := Vector2(HALL.side, HALL.west)
+	var left := Vector2(-HALL.face, HALL.front)
+	var right := Vector2(HALL.face, HALL.front)
+	var result: Array = []
+	for pair: Array in [[west, back], [back, east], [west, left], [right, east], [left, Vector2(-HALL.door, HALL.front)], [Vector2(HALL.door, HALL.front), right]]:
+		var across: Vector2 = ((pair[1] - pair[0]) as Vector2).normalized().orthogonal() * 3.0
+		result.append(PackedVector2Array([D + pair[0] + across, D + pair[1] + across, D + pair[1] - across, D + pair[0] - across]))
+	return result
+
 ## Places of the things, the checkpoints and the story, in world units.
 static var PLACES := {
 	"core": CORE,
 	"cradle": front(CRADLE_OUT),
-	"stand": g(-40, 30),
-	"finn": g(30, -5),
-	"aster": g(10, -60),
+	"stand": g(-32, 28),
+	"finn": g(47, -31),
+	"aster": g(16, -88),
 	"foot": Vector2(16700, 4180),
 	"C0": Vector2(16699.45, 4951.38),
 	"C1": Vector2(17105, 4775),
@@ -47,11 +82,11 @@ static var PLACES := {
 	"C3": Vector2(17275, 4845),
 }
 
-## Where the explorer stands for an action: in front of a thing, never inside it.
+## Where the explorer stands for an action: beside or in front of a thing, never inside it or over what it shows.
 static var STANDS := {
-	"cartridge": g(-60, 10),
-	"cradle": front(78),
-	"finn": g(10, -25),
+	"cartridge": g(-52, 40),
+	"cradle": front(88),
+	"finn": g(19, -47),
 }
 
 ## Where the Lens and the beams aim: the cartridge on its stand, and the lamp on the Core (its ground point is the Core's
@@ -87,12 +122,12 @@ static func plinth_poly() -> PackedVector2Array:
 static func box(at: Vector2, u0: float, u1: float, v0: float, v1: float) -> PackedVector2Array:
 	return PackedVector2Array([at + iso(u0, v0), at + iso(u1, v0), at + iso(u1, v1), at + iso(u0, v1)])
 
+## The foot of the wheel, a little in front of the plinth.
 static func cradle_poly() -> PackedVector2Array:
-	var out := front(CRADLE_OUT + 4)
-	return box(out, -5, 5, -5, 5)
+	return PackedVector2Array([CORE + Vector2(-14, 24), CORE + Vector2(14, 24), CORE + Vector2(14, 36), CORE + Vector2(-14, 36)])
 
 static func stand_poly() -> PackedVector2Array:
-	return box(PLACES.stand, -6, 6, -6, 6)
+	return box(PLACES.stand, -10, 10, -10, 10)
 
 ## The tour of set piece 8: each land's water moving again, one of the four changes at each stop, with its heat (the
 ## caption's arrow, core_works.gd). Ground places in the other levels.

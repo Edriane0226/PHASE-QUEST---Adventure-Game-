@@ -1,0 +1,2 @@
+{"group": "sort_shelf", "class": "machine", "palette": "laboratory", "cell": [80,112], "pivot": [40,94], "footprint": [-28,-14,56,28],
+ "clips": {"idle_in_empty": {"loop": true}, "idle_in_some": {"loop": true}, "idle_in_more": {"loop": true}, "idle_in_lit": {"loop": true}, "idle_out_empty": {"loop": true}, "idle_out_some": {"loop": true}, "idle_out_more": {"loop": true}, "idle_out_lit": {"loop": true}}}

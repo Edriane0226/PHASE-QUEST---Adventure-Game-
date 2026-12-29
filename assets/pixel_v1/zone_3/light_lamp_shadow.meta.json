@@ -1,0 +1,27 @@
+{
+  "group": "light_lamp_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    112,
+    112
+  ],
+  "pivot": [
+    72,
+    80
+  ],
+  "footprint": [
+    -12,
+    -6,
+    24,
+    12
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

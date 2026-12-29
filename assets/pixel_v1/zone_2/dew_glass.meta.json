@@ -1,0 +1,2 @@
+{"group": "dew_glass", "class": "machine", "palette": "vale", "cell": [48, 144], "pivot": [24, 122], "footprint": [-11, -6, 22, 12],
+ "clips": {"idle_back_a": {"loop": true}, "idle_back_b": {"loop": true}, "idle_front_a": {"loop": true}, "idle_front_b": {"loop": true}}}

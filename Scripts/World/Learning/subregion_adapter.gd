@@ -245,7 +245,8 @@ func bind_professor_help(ground: Vector2, topic: String) -> void:
 	_professor_help = Marker2D.new()
 	_professor_help.position = ground - chunk.ground_origin - Vector2(0,world.raised_surface(ground).get("height",0))
 	_professor_help.set_meta("ground_xy",ground)
-	add_child(_professor_help)
+	# On the level, not on this node, which has no place in the world: the marker must stand where Scaldwell does.
+	chunk.add_child(_professor_help)
 
 func _professor_reachable() -> bool:
 	if not is_instance_valid(_professor_help) or not _can_write() or world.player.carrying or world.player.jump_elapsed >= 0 or world.player.action_elapsed >= 0: return false
@@ -265,7 +266,6 @@ func present() -> void:
 	for assembly in assemblies.values():assembly.present(_state.components,_state.items,locations)
 	_update_carry()
 func _update_carry() -> void:
-	if is_instance_valid(chunk.optional_activity) and chunk.optional_activity.holding_item():return
 	var carried: String=""
 	for id in contract.items:
 		if _state.items[id]=="player":carried=id;break
@@ -341,7 +341,10 @@ func discover_each(pairs: Array) -> void:
 		store.discover_guide(pair[0],int(REGISTRY.field(subregion_id,"level")),pair[1],str(REGISTRY.field(subregion_id,"zone_id")))
 		if not is_same(extras,store.data.extras):open=_can_write()
 func suspend() -> void:
-	if is_instance_valid(world) and is_instance_valid(world.input_adapter):world.input_adapter.stop_all("provider_suspended",true)
+	if is_instance_valid(world) and is_instance_valid(world.input_adapter):
+		# The explorer walked on into another level: this one ends its work, and the walk goes on.
+		if _was_active and not str(world.active_subregion_id).is_empty() and world.active_subregion_id!=subregion_id:world.input_adapter.emitter.interrupt("provider_suspended")
+		else:world.input_adapter.stop_all("provider_suspended",true)
 	for target in targets.values():
 		if is_instance_valid(target):target.remove_from_group(TARGET.TARGET_GROUP)
 	if is_instance_valid(_held):

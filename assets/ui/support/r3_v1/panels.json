@@ -2734,7 +2734,7 @@
 					"title": "Progress"
 				}
 			],
-			"status": "Apprentice · 0–6 stars",
+			"status": "Apprentice · 6–11 stars",
 			"title": "Adventure ranks"
 		},
 		"journal.rank_1": {
@@ -2767,7 +2767,7 @@
 					"title": "Progress"
 				}
 			],
-			"status": "Researcher · 7–12 stars",
+			"status": "Researcher · 12–17 stars",
 			"title": "Adventure ranks"
 		},
 		"journal.rank_2": {
@@ -2800,7 +2800,7 @@
 					"title": "Progress"
 				}
 			],
-			"status": "Phase Master · 13–18 stars",
+			"status": "Phase Master · 18 stars",
 			"title": "Adventure ranks"
 		},
 		"pause.open": {

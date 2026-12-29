@@ -1,0 +1,2 @@
+{"group": "plumb_loose", "class": "prop", "palette": "gardens", "cell": [40, 32], "pivot": [20, 24], "footprint": [-12, -6, 24, 12],
+ "clips": {"idle_new": {"loop": true}, "idle_old": {"loop": true}}}

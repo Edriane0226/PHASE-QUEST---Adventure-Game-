@@ -172,6 +172,17 @@ static func _rectangle_covered(rect: Rect2, input: Array[PackedVector2Array]) ->
 	if _covered_memo.size() > _COVERED_KEEP: _covered_memo.pop_front()
 	return answer
 
+## One floor of any shape holds the whole rectangle: what it shares with the rectangle is the rectangle. The answer
+## is the one the exact pass below gives, sooner: the plank decks (Scripts/World/deck_shape.gd) have many corners.
+static func _holds_all(rect: Rect2, corners: Array, polygon: PackedVector2Array) -> bool:
+	var shared := 0.0
+	for piece in Geometry2D.intersect_polygons(PackedVector2Array(corners),polygon):
+		var sum := 0.0
+		for i in piece.size(): sum += (piece[i]-rect.position).cross(piece[(i+1)%piece.size()]-rect.position)
+		if Geometry2D.is_polygon_clockwise(piece): return false
+		shared += absf(sum*.5)
+	return shared > rect.get_area()-.001
+
 static func _rectangle_covered_now(rect: Rect2, input: Array[PackedVector2Array]) -> bool:
 	var corners := [rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)]
 	# PERF-01: a convex polygon that holds all four corners holds the whole rectangle. Cube floors are convex tiles,
@@ -186,7 +197,7 @@ static func _rectangle_covered_now(rect: Rect2, input: Array[PackedVector2Array]
 		var inside := true
 		for corner: Vector2 in corners:
 			if not Geometry2D.is_point_in_polygon(corner,polygon): inside = false; break
-		if inside and _convex(polygon): return true
+		if inside and (_convex(polygon) or _holds_all(rect,corners,polygon)): return true
 	for corner: Vector2 in corners:
 		var covered := false
 		# PERF-01: the native inside test on every polygon first; the edge-distance loop only when no polygon holds it.

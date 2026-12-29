@@ -1,23 +1,25 @@
 extends Node
 ## Z3L4 The Reversible Circuit (ADV-06, 11 December 2026; ADV-14, 21 December 2026): the glass gallery's ground and its
-## things. Blockers (layer 8): both end walls in four pieces each, the sixteen glass panes, the jar's stand, Finn, and
+## things. Blockers (layer 8): both end walls, the doors' posts, the glass panes, the jar's stand and its rack, Finn, and
 ## each door while it is shut. Nothing is raised.
-## Drawn here: the end walls (the Frostprint wall pieces and doorway frames, with circuit_window pieces holding windows A
-## and B), the door panels, the thermometers (frost_window's), the drains, the glass sides, the jar of ice, the glass
-## pipe in two parts, Finn's three notes, Finn himself and the windows' words. It shows what reversible_frost_world.gd
-## gives it and decides nothing. The pumps, the lamps and the cold store of ADV-06 are gone (adv-14/z3l4/before-build/).
+## Drawn here: the end walls with windows A and B, the doors, the glass sides, the jar of ice, the glass pipe as far as
+## the finished rooms have laid it, Finn's three notes, Finn himself and the windows' words. It shows what
+## reversible_frost_world.gd gives it and decides nothing. PX-31 (28 December 2026) drew the set larger.
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
 const CAST = preload("res://Actors/Characters/CastActor.tscn")
 const LAYOUT = preload("res://Scripts/World/Zone3/circuit_layout.gd")
+const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
 const ART := "res://assets/pixel_v1/zone_3/"
 const PATH := "Circuit:"
-## "back" sorts things drawn in a wall's frame against its pieces and the explorer: the frame in front of the panel, the
-## thermometer on its piece's face, the drain in front of the wall. The pipe's outer part sorts with the jar, its inner
-## part with the near glass, so the gallery's inside is behind it.
-const BACK := {"frame":-1.0, "door":0.0, "thermo":-12.0, "drain":-6.0}
-const PIPE_OUT_BACK := -62.0
-const PIPE_IN_BACK := -21.0
+## "back" sorts the gate in front of the door's halves.
+const BACK := {"gate":-1.0, "door":0.0}
+## What the explorer works on and what it changes: labels and prompts keep off these (interaction_glow.gd). From the pivot.
+const JAR_BOX := Rect2(-28, -56, 56, 72)
+const WINDOW_BOX := Rect2(-24, -68, 54, 88)
+const DOOR_BOX := Rect2(-34, -86, 68, 104)
+## The jar after each finished room: less ice, then none.
+const JARS := ["start", "one", "two", "loop"]
 const WINDOW_WORDS := {"clear":"", "ice":"Ice"}
 var world: Node2D
 var chunk: Node2D
@@ -48,51 +50,50 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	for side in ["a", "b"]:
 		var wall: Vector2 = LAYOUT.WALL_A if side == "a" else LAYOUT.WALL_B
 		for v in LAYOUT.PIECES: _wall_shape(things, LAYOUT.piece_poly(wall, v), "wall_%s_%d" % [side, int(v)])
+		_wall_shape(things, LAYOUT.window_poly(wall), "window_" + side)
+		for end in [-1, 1]: _wall_shape(things, LAYOUT.post_poly(wall, end), "post_%s_%d" % [side, end])
 		_door_bodies[side] = _body("door_" + side)
 		door_records[side] = _wall_shape(_door_bodies[side], LAYOUT.door_poly(wall), "door_" + side)
 		_door_bodies[side].collision_layer = 8
-	for side in [-LAYOUT.HALF_V, LAYOUT.HALF_V]:
+	for side in [-LAYOUT.GLASS_V, LAYOUT.GLASS_V]:
 		for u in LAYOUT.PANES: _wall_shape(things, LAYOUT.pane_poly(side, u), "glass_%d_%d" % [int(side), int(u)])
-	_wall_shape(things, LAYOUT.box(at.jar, -8.5, 8.5, -8.5, 8.5), "jar")
+	_wall_shape(things, LAYOUT.box(at.jar, -13, 13, -13, 13), "jar")
+	_wall_shape(things, LAYOUT.rack_poly(), "rack")
 	_wall_shape(things, LAYOUT.box(at.finn, -4, 4, -4, 4), "finn")
 	things.collision_layer = 8
-	# The end walls: Frostprint pieces, and in each the piece with its window.
 	for side in ["a", "b"]:
 		var wall: Vector2 = LAYOUT.WALL_A if side == "a" else LAYOUT.WALL_B
 		for v in LAYOUT.PIECES:
 			var id := "wall_%s_%d" % [side, int(v)]
-			if is_equal_approx(v, LAYOUT.WINDOW_V):
-				art["window_" + side] = PROP.attach(world.prop_art, _anchor("window_" + side, wall + LAYOUT.iso(0, v), ground), ART + "circuit_window", "clear")
-			else:
-				art[id] = PROP.attach(world.prop_art, _anchor(id, wall + LAYOUT.iso(0, v), ground), ART + "frost_door", "wall")
-		art["door_" + side] = PROP.attach(world.prop_art, _anchor("door_" + side, wall, ground, 0, BACK.door), ART + "circuit_door", "shut")
-		art["frame_" + side] = PROP.attach(world.prop_art, _anchor("frame_" + side, wall, ground, 0, BACK.frame), ART + "frost_door", "frame")
-		# frost_window draws its thermometer at v -15 from its anchor: anchored so that it hangs on the piece at THERMO_V.
-		art["thermo_" + side] = PROP.attach(world.prop_art, _anchor("thermo_" + side, wall + LAYOUT.iso(0, LAYOUT.THERMO_V + 15), ground, 0, BACK.thermo), ART + "frost_window", "thermo_warm")
-		art["drain_" + side] = PROP.attach(world.prop_art, _anchor("drain_" + side, wall + LAYOUT.iso(-7, LAYOUT.WINDOW_V), ground, 0, BACK.drain), ART + "circuit_drain", "dry")
-		labels["thermo_" + side] = _label(anchors["thermo_" + side].visuals, Vector2(-16, -48))
-		var words := _anchor("window_words_" + side, wall + LAYOUT.iso(-10, LAYOUT.WINDOW_V), ground, 3)
-		labels["window_" + side] = _label(words.visuals, Vector2(0, 6))
-	for side in [-LAYOUT.HALF_V, LAYOUT.HALF_V]:
+			art[id] = PROP.attach(world.prop_art, _anchor(id, wall + LAYOUT.iso(0, v), ground), ART + "light_wall", "wall")
+		art["window_" + side] = PROP.attach(world.prop_art, _anchor("window_" + side, wall + LAYOUT.iso(0, LAYOUT.WINDOW_V), ground), ART + "circuit_eye", side + "_clear")
+		art["door_" + side] = PROP.attach(world.prop_art, _anchor("door_" + side, wall, ground, 0, BACK.door), ART + "circuit_leaves", "shut")
+		art["gate_" + side] = PROP.attach(world.prop_art, _anchor("gate_" + side, wall, ground, 0, BACK.gate), ART + "circuit_gate", side + "_shut")
+		_keep_clear("window_" + side, WINDOW_BOX)
+		_keep_clear("door_" + side, DOOR_BOX)
+		var words := _anchor("window_words_" + side, wall + LAYOUT.iso(-16, LAYOUT.WINDOW_V), ground, 3)
+		labels["window_" + side] = _label(words.visuals, Vector2(46, 26) if side == "a" else Vector2(36, 24))
+	for side in [-LAYOUT.GLASS_V, LAYOUT.GLASS_V]:
 		for u in LAYOUT.PANES:
 			var id := "glass_%d_%d" % [int(side), int(u)]
-			art[id] = PROP.attach(world.prop_art, _anchor(id, LAYOUT.GALLERY + LAYOUT.iso(u, side), ground), ART + "circuit_glass", "idle")
-	art.jar = PROP.attach(world.prop_art, _anchor("jar", at.jar, ground), ART + "ice_jar", "ice")
-	art.pipe_out = PROP.attach(world.prop_art, _anchor("pipe_out", LAYOUT.GALLERY, ground, 0, PIPE_OUT_BACK), ART + "glass_pipe", "out")
-	art.pipe_in = PROP.attach(world.prop_art, _anchor("pipe_in", LAYOUT.GALLERY, ground, 0, PIPE_IN_BACK), ART + "glass_pipe", "in")
+			art[id] = PROP.attach(world.prop_art, _anchor(id, LAYOUT.GALLERY + LAYOUT.iso(u, side), ground), ART + "circuit_pane", "glass" if side > 0 else "rack")
+	art.jar = PROP.attach(world.prop_art, _anchor("jar", at.jar, ground), ART + "circuit_jar", "start")
+	_keep_clear("jar", JAR_BOX)
 	for k in 3:
 		var id := "note%d" % (k + 1)
 		var height := float(model.height_record(at[id]).get("height", ground))
-		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], height), ART + "finn_note", "note%d" % (k + 1))
+		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], height), ART + "circuit_notes", "note%d" % (k + 1))
 	var place := _anchor("finn", at.finn, ground)
 	finn = CAST.instantiate()
 	finn.cast_id = "finn"
 	finn.facing = "south_west"
 	place.visuals.add_child(finn)
-	labels.jar = _label(anchors.jar.visuals, Vector2(0, 8))
-	var pipe_words := _anchor("pipe_words", LAYOUT.g(0, -41), ground + LAYOUT.PIPE_H, 3)
-	labels.pipe = _label(pipe_words.visuals, Vector2(0, -12))
+	labels.jar = _label(anchors.jar.visuals, Vector2(0, 18))
 	return true
+
+func _keep_clear(id: String, box: Rect2) -> void:
+	anchors[id].set_meta(GLOW.BOX, box)
+	anchors[id].add_to_group(GLOW.KEEP_CLEAR)
 
 # ---------------------------------------------------------------- ground
 
@@ -141,7 +142,8 @@ func _anchor(id: String, at: Vector2, height: float, layer := 0, back := 0.0) ->
 	return anchor
 
 func _label(parent: Node2D, offset: Vector2) -> Label:
-	var label := Label.new()
+	var label := preload("res://Scripts/World/Runtime/state_label.gd").new()
+	label.world = world
 	label.position = Vector2(-80, -4) + offset
 	label.size = Vector2(160, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -155,39 +157,35 @@ func _label(parent: Node2D, offset: Vector2) -> Label:
 
 # ---------------------------------------------------------------- states
 
-## view: door_a, door_b ("shut", "opening", "open"); window_a, window_b ("clear", "ice"); thermo_a, thermo_b ("warm",
-## "cold"); jar ("ice", "empty"); flow_out, flow_in (bool: the pipe is lit, as far as the rooms have reached); finn
-## ("waiting", "gone"); instant (no motion).
+## view: door_a, door_b ("shut", "opening", "open"); window_a, window_b ("clear", "ice"); jar ("ice", "empty"); rooms (0
+## to 3 finished: how much ice is left and how far the pipe is laid); flow_out, flow_in (bool: the water runs, before and
+## after window A); finn ("waiting", "gone"); instant (no motion).
 func present(view: Dictionary) -> void:
 	shown = view.duplicate()
 	var instant: bool = view.get("instant", false) or still
+	var rooms: int = view.get("rooms", 0)
+	# Under Reduced Effects the pipe is full and the water stands still.
+	var out := "_flow" if view.get("flow_out", false) and not still else ""
+	var along := "_flow" if view.get("flow_in", false) and not still else ""
 	for side in ["a", "b"]:
 		var door: String = view.get("door_" + side, "shut")
 		_door_solid(side, door == "shut")
 		_show(art["door_" + side], door, instant)
-		_show(art["frame_" + side], "frame_lit" if door == "open" else "frame", instant)
+		_show(art["gate_" + side], side + ("_open" if door == "open" else "_shut"), instant)
 		var window := str(view.get("window_" + side, "clear"))
-		_show(art["window_" + side], window, instant)
-		_show(art["thermo_" + side], "thermo_" + str(view.get("thermo_" + side, "warm")), instant)
-		_show(art["drain_" + side], "dry", instant)
-		labels["thermo_" + side].text = "0 °C"
+		var look := window
+		if window == "ice": look = "ice" + along if side == "b" else ("on" + along if rooms >= 2 else "ice")
+		_show(art["window_" + side], side + "_" + look, instant)
 		var name := "Window A" if side == "a" else "Window B"
 		var words: String = WINDOW_WORDS.get(window, "")
-		labels["window_" + side].text = name if words.is_empty() else name + ": " + words
-		for v in LAYOUT.PIECES:
-			var id := "wall_%s_%d" % [side, int(v)]
-			if art.has(id): _show(art[id], "wall", instant)
-	for id in art:
-		if str(id).begins_with("glass_"): _show(art[id], "idle", instant)
-	var jar := str(view.get("jar", "ice"))
-	_show(art.jar, jar, instant)
-	labels.jar.text = "Jar of ice" if jar == "ice" else "Jar: empty"
-	# The pipe's flow is a lit pipe here, not a journey: still under Reduced Effects.
-	var flow_out: bool = view.get("flow_out", false) and not still
-	var flow_in: bool = view.get("flow_in", false) and not still
-	_show(art.pipe_out, "out_flow" if flow_out else "out", instant)
-	_show(art.pipe_in, "in_flow" if flow_in else "in", instant)
-	labels.pipe.text = ""
+		labels["window_" + side].text = name + ": " + ("no ice" if words.is_empty() else words.to_lower())
+	for k in LAYOUT.PANES.size():
+		var laid := "rack"
+		if rooms >= 3 or rooms == 2 and k < 2: laid = "pipe" + along
+		elif rooms == 2 and k == 2: laid = "end" + along
+		_show(art["glass_%d_%d" % [int(-LAYOUT.GLASS_V), int(LAYOUT.PANES[k])]], laid, instant)
+	_show(art.jar, JARS[rooms] + (out if rooms > 0 else ""), instant)
+	labels.jar.text = "Jar: ice" if str(view.get("jar", "ice")) == "ice" else "Jar: empty"
 	for k in 3: _show(art["note%d" % (k + 1)], "note%d" % (k + 1), instant)
 	if is_instance_valid(finn): finn.visible = view.get("finn", "waiting") != "gone"
 

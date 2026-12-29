@@ -241,9 +241,11 @@ func _solve(next: Dictionary) -> bool:
 	var events: Array = _events([{"id":"four_changes", "event":"observe-condensation", "members":["condensation"]},
 		{"id":"dew_detective", "members":[]}], "bed")
 	var successes: Array = [{"puzzle":"greenhouse_window", "type":"condense_collect", "topic":"condensation", "object":"greenhouse_pane"}]
-	if not _commit(next, successes, events): return false
+	# Set first: the commit draws the new state, and the scene that follows may hold the level still.
 	_pip = PIP_SECONDS
-	return true
+	if _commit(next, successes, events): return true
+	_pip = 0.0
+	return false
 
 func _failed() -> void:
 	last_error = store.last_error
@@ -299,12 +301,18 @@ func world_context() -> Dictionary:
 		if action_allowed(id) and world.player.position.distance_to(points[id]) < distance:
 			chosen = id
 			distance = world.player.position.distance_to(points[id])
+	if markers.has(chosen): markers[chosen].set_meta("glow_on", _object_of(chosen))
 	if chosen.is_empty():
 		var help := _professor_context()
 		if not help.is_empty(): return help
 		return travel.world_context() if is_instance_valid(travel) else {}
 	return {"key":REGION + ":" + chosen, "caption":_caption(chosen), "target":markers[chosen], "enabled":true,
 		"allowed":Callable(self, "action_allowed").bind(chosen), "invoke":Callable(self, "commit_action").bind(chosen)}
+
+## What glows: the thing itself, or the slab under the spout while its can is in the explorer's hands.
+func _object_of(id: String) -> Node2D:
+	if not is_instance_valid(works): return null
+	return works.anchors.get("gutter" if id == "can" and _carrying() else id)
 
 func commit_action(id: String) -> bool:
 	if not action_allowed(id): return false
@@ -413,10 +421,10 @@ func present() -> void:
 		works.present(_view())
 	var can := _phase(_state, "can")
 	chunk.quests = [
-		{"text":"Cool the window", "state":"done" if _state.dewed or _state.solved else "active"},
-		{"text":"Fill the watering can", "state":"done" if can == "full" or _carrying() or _state.solved else "active"},
-		{"text":"Water the plants", "state":"done" if _state.solved else "active"},
-		{"text":"Find Pip", "state":"done" if _state.solved else "active"},
+		{"at":points.pane, "text":"Cool the window", "state":"done" if _state.dewed or _state.solved else "active"},
+		{"at":points.can, "area":true, "text":"Fill the watering can", "state":"done" if can == "full" or _carrying() or _state.solved else "active"},
+		{"at":points.bed if _carrying() else points.can, "text":"Water the plants", "state":"done" if _state.solved else "active"},
+		{"at":points.exit, "text":"Find Pip", "state":"done" if _state.solved else "active"},
 	]
 	chunk.tutorial = THOUGHTS[_stage()]
 
@@ -430,6 +438,8 @@ func _pixel_hands() -> void:
 	_held.texture = texture
 	_held.scale = Vector2.ONE
 	_held.set_meta("pixel", fill)
+	# Held overhead at its world size, by its foot.
+	_held.set_meta("carry_grip", WORKS.CAN_PIVOT - WORKS.HELD.get_center())
 	world.player._fit_carried_objects()
 
 func _think(line: String) -> void:
@@ -516,7 +526,7 @@ func _tick(delta: float) -> void:
 func _aimed_at(at: Vector2, reach: float, width: float) -> bool:
 	var emitter: Node = world.input_adapter.emitter
 	var here: Vector2 = world.player.position
-	if here.distance_to(at) > reach + width: return false
+	if here.distance_to(at) > reach + width or emitter.facing.dot(at - here) <= 0: return false
 	var end: Vector2 = here + emitter.facing.normalized() * reach
 	return Geometry2D.get_closest_point_to_segment(at, here, end).distance_to(at) <= width
 
@@ -533,7 +543,7 @@ func _watch_device(delta: float) -> void:
 	var mode: String = store.selected_device_mode()
 	var at: Dictionary = LAYOUT.PLACES
 	var line := ""
-	if _aimed_at(at.pane, 105.0, 20.0):
+	if _aimed_at(at.pane, 105.0, 32.0):
 		var pane := _phase(_state, "pane")
 		if mode == "cryo":
 			_beam_on_pane = true
@@ -653,4 +663,3 @@ func _exit_tree() -> void:
 		if is_instance_valid(marker): marker.queue_free()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

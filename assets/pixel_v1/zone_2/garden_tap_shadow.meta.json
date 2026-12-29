@@ -3,12 +3,12 @@
   "class": "shadow",
   "palette": "master",
   "cell": [
-    112,
-    72
+    120,
+    88
   ],
   "pivot": [
-    24,
-    56
+    28,
+    64
   ],
   "footprint": [
     -12,

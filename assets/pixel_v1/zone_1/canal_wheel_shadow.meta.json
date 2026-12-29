@@ -2,11 +2,26 @@
   "group": "canal_wheel_shadow",
   "class": "shadow",
   "palette": "master",
-  "cell": [128, 128],
-  "pivot": [64, 104],
-  "footprint": [-28, -15, 56, 30],
+  "cell": [
+    176,
+    152
+  ],
+  "pivot": [
+    80,
+    108
+  ],
+  "footprint": [
+    -60,
+    -30,
+    120,
+    60
+  ],
   "clips": {
-    "idle_contact": {"loop": true},
-    "idle_cast": {"loop": true}
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
   }
 }

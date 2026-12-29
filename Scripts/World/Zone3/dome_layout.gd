@@ -4,25 +4,24 @@ extends RefCounted
 ## observatory stands, on the knoll's flat top (height 220), about 1,100 south of the arrival. World ground units.
 ## The art's iso units: u runs up-right, v up-left; a step of u or v is one unit across and half a unit up the screen.
 ## g(u, v) is a place on the knoll, from K, the middle of its top. d(u, v) is a place in the observatory, from DOME, the
-## middle of its round floor (K's (0, 55)).
-##   the dome      a round room of radius 45, drawn cut away (observatory_dome): its back half stands to 22 under the
-##                 shell, the front half is a low wall (8). The doorway is at the front, toward the viewer, 40 degrees
+## middle of its round floor. PX-31 (28 December 2026) made the room and everything in it larger.
+##   the dome      a round room of radius 60, drawn cut away (dome_room, dome_front): its back half stands to 27 under the
+##                 shell, the front half is a low wall (9). The doorway is at the front, toward the viewer, 41 degrees
 ##                 wide. The wall is solid all round except there.
-##   the pier      the telescope's pier, at d(-6, 12). The mirror is at the parked tube's lower end, at the pier's u -7.
-##   the crank     on the floor by the front wall, at d(12, -34).
-##   the gutter    round the dome's foot, to the downpipe on the left (angle 3/4 pi) and the drain at d(-45, 45).
+##   the pier      the telescope's pier, at d(0, 14). The mirror is at the parked tube's lower end, 27 down-left of it.
+##   the crank     the wheel that slides the slit's shutters, on the floor at d(14, -44).
 ##   Finn's corner on the knoll's south-east end, in the open: his desk, Finn behind it, the wall chart.
 ## Read by dome_assembly.gd, dome_works.gd, observatory_world.gd, the tools and the art (as numbers).
 
 const K := Vector2(16500, 6980)
-const R := 45.0
-const WALL := 22.0
-const LOW := 8.0
+const R := 60.0
+const WALL := 27.0
+const LOW := 9.0
 const DOOR := 5.0 * PI / 4.0
-## The doorway's half width round the wall, in radians: 40 degrees in all, about 32 units, as the art draws it.
+## The doorway's half width round the wall, in radians: 40 degrees in all, about 43 units, as the art draws it.
 const DOOR_HALF := 0.36
-const MIRROR_U := -7.0
-const MIRROR_H := 21.0
+const MIRROR_U := -27.0
+const MIRROR_H := 40.0
 
 static func iso(u: float, v: float) -> Vector2:
 	return Vector2(u - v, -(u + v) * 0.5)
@@ -30,7 +29,7 @@ static func iso(u: float, v: float) -> Vector2:
 static func g(u: float, v: float) -> Vector2:
 	return K + iso(u, v)
 
-static var DOME := g(0, 55)
+static var DOME := g(17, 75)
 
 static func d(u: float, v: float) -> Vector2:
 	return DOME + iso(u, v)
@@ -38,15 +37,14 @@ static func d(u: float, v: float) -> Vector2:
 ## Places of the things, the checkpoints and the story, in world units.
 static var PLACES := {
 	"dome": DOME,
-	"pier": d(-6, 12),
-	"mirror": d(-6 + MIRROR_U, 12),
-	"crank": d(12, -34),
-	"drain": d(-45, 45),
-	"doorway": d(-32, -32),
+	"pier": d(0, 14),
+	"mirror": d(MIRROR_U, 14),
+	"crank": d(14, -44),
+	"doorway": d(-42, -42),
 	"desk": g(-10, -50),
-	"chart": g(35, -60),
-	"finn": g(10, -35),
-	"aster": g(-5, -5),
+	"chart": g(48, -72),
+	"finn": g(34, -42),
+	"aster": g(-13, -15),
 	"page1": Vector2(16620, 6170),
 	"page2": Vector2(16560, 6400),
 	"page3": Vector2(16500, 6630),
@@ -55,12 +53,11 @@ static var PLACES := {
 	"exit": Vector2(16400, 5698),
 }
 
-## Where the explorer stands for Hand: in front of a thing, never inside it. "mirror" is the cover's stand.
+## Where the explorer stands for Hand: in front of a thing, never inside it.
 static var STANDS := {
-	"mirror": d(-18, -10),
-	"crank": d(4, -22),
-	"desk": g(-38, -45),
-	"chart": g(20, -78),
+	"mirror": d(-20, -20),
+	"desk": g(-46, -48),
+	"chart": g(22, -76),
 	"page1": PLACES.page1,
 	"page2": PLACES.page2,
 	"page3": PLACES.page3,
@@ -91,16 +88,16 @@ static func wall_pieces() -> Array:
 	return pieces
 
 static func pier_poly() -> PackedVector2Array:
-	return box(PLACES.pier, -10, 5, -4, 4)
+	return box(PLACES.pier, -30, 12, -14, 14)
 
 static func crank_poly() -> PackedVector2Array:
-	return box(PLACES.crank, -3, 3, -3, 3)
+	return box(PLACES.crank, -7, 7, -9, 9)
 
 static func desk_poly() -> PackedVector2Array:
-	return box(PLACES.desk, -14, 14, -8, 8)
+	return box(PLACES.desk, -19, 19, -11, 11)
 
 static func chart_poly() -> PackedVector2Array:
-	return box(PLACES.chart, -6, 6, -3, 3)
+	return box(PLACES.chart, -3, 9, -20, 20)
 
 ## Inside the round wall.
 static func in_dome(at: Vector2) -> bool:

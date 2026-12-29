@@ -1,2 +1,30 @@
-{"group": "steam_valve", "class": "machine", "palette": "vale", "cell": [64, 112], "pivot": [32, 96], "footprint": [-8, -4, 16, 8],
- "clips": {"idle_closed": {"loop": true}, "idle_venting": {"loop": true}, "idle_open": {"loop": true}}}
+{
+  "group": "steam_valve",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    80,
+    124
+  ],
+  "pivot": [
+    40,
+    104
+  ],
+  "footprint": [
+    -14,
+    -7,
+    28,
+    14
+  ],
+  "clips": {
+    "idle_closed": {
+      "loop": true
+    },
+    "idle_venting": {
+      "loop": true
+    },
+    "idle_open": {
+      "loop": true
+    }
+  }
+}

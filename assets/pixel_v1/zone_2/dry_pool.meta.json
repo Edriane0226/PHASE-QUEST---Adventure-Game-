@@ -1,2 +1,33 @@
-{"group": "dry_pool", "class": "prop", "palette": "vale", "cell": [96, 48], "pivot": [48, 24], "footprint": [-36, -14, 72, 28],
- "clips": {"idle_dry": {"loop": true}, "idle_filling": {"loop": false}, "idle_full": {"loop": true}, "idle_rain": {"loop": true}}}
+{
+ "group": "dry_pool",
+ "class": "machine",
+ "palette": "vale",
+ "cell": [
+  112,
+  64
+ ],
+ "pivot": [
+  56,
+  32
+ ],
+ "footprint": [
+  -46,
+  -22,
+  92,
+  44
+ ],
+ "clips": {
+  "idle_dry": {
+   "loop": true
+  },
+  "idle_filling": {
+   "loop": false
+  },
+  "idle_full": {
+   "loop": true
+  },
+  "idle_rain": {
+   "loop": true
+  }
+ }
+}

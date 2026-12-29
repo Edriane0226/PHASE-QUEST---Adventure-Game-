@@ -1,0 +1,17 @@
+{
+  "group": "ride_car_front",
+  "class": "backdrop",
+  "palette": "master",
+  "cell": [128, 112],
+  "pivot": [64, 56],
+  "flat": true,
+  "flat_reason": "a layer of a short film; it is placed by its rectangle, not by a point on the ground",
+  "clips": {
+    "idle_ride0": {"loop": true},
+    "idle_still0": {},
+    "idle_ride1": {"loop": true},
+    "idle_still1": {},
+    "idle_ride2": {"loop": true},
+    "idle_still2": {}
+  }
+}

@@ -1,0 +1,2 @@
+{"group": "landing_pump", "class": "machine", "palette": "vale", "cell": [112, 124], "pivot": [48, 100], "footprint": [-16, -8, 32, 16],
+ "clips": {"idle_idle": {"loop": true}, "idle_pumping": {"loop": true}, "idle_priming": {"loop": true}, "idle_splash": {"loop": true}}}

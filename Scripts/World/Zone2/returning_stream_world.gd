@@ -51,7 +51,7 @@ const POND_SUN := "Reed: \"Don't cool the pond. The sun has to warm it so the wa
 const WARM_GLASS := "Reed: \"Warm glass can't turn vapor back into water.\""
 const WHILE_HELD := "Reed: \"That works while you hold it. What could keep the glass cool all the time?\""
 const SUN_ALREADY := "The sun is doing that already."
-const FINN_SILENT := "The hooded figure turns away and says nothing."
+const FINN_SILENT := "Finn turns away and says nothing."
 const PREDICTION := "Which should be warm, the pond or the glass roof? Which should be cool?"
 const PREDICTIONS := {
 	"stream_predict_pond":"A warm pond and a cool roof. Try it, and watch the glass.",
@@ -121,6 +121,7 @@ func bind_stream(host: Node2D) -> bool:
 	for id in LAYOUT.STANDS:
 		points[id] = LAYOUT.STANDS[id]
 		_marker(id, points[id])
+		if id != "exit": markers[id].set_meta("glow_on", works.anchors[{"shade":"shade", "tap":"spring"}[id]])
 	points.finn = LAYOUT.PLACES.finn + Vector2(22, 16)
 	_marker("finn", points.finn)
 	# The old stream circuit's three courts are hidden reservations now: their art and their footprints go.
@@ -443,9 +444,9 @@ func present() -> void:
 			works.ground_changed = false
 			_keep_footing()
 	chunk.quests = [
-		{"text":"Open the sun shade", "state":"done" if _shade_open() or _state.solved else "active"},
-		{"text":"Turn on the spring tap", "state":"done" if _spring_on() or _state.solved else "active"},
-		{"text":"Bring the stream back", "state":"done" if _state.solved else "active"},
+		{"at":points.shade, "text":"Open the sun shade", "state":"done" if _shade_open() or _state.solved else "active"},
+		{"at":points.tap, "text":"Turn on the spring tap", "state":"done" if _spring_on() or _state.solved else "active"},
+		{"at":LAYOUT.PLACES.still, "area":true, "text":"Bring the stream back", "state":"done" if _state.solved else "active"},
 	]
 	chunk.tutorial = THOUGHTS[_stage()]
 
@@ -546,6 +547,8 @@ func _off_beam(at: Vector2, reach: float) -> float:
 	var emitter: Node = world.input_adapter.emitter
 	var here: Vector2 = world.player.position
 	if here.distance_to(at) > reach: return INF
+	# Behind the explorer, or beside them, is not aimed at, however near.
+	if emitter.facing.normalized().dot(at - here) <= 0: return INF
 	var end: Vector2 = here + emitter.facing.normalized() * reach
 	var closest := Geometry2D.get_closest_point_to_segment(at, here, end)
 	return closest.distance_to(at)
@@ -678,8 +681,6 @@ func _exit_tree() -> void:
 	for marker in markers.values():
 		if is_instance_valid(marker): marker.queue_free()
 	super._exit_tree()
-
-func warm_points() -> Array: return []
 
 ## A beam held or an action in progress: a save now would stop it.
 func _busy() -> bool:

@@ -1,2 +1,27 @@
-{"group": "spring_tap", "class": "machine", "palette": "vale", "cell": [96, 80], "pivot": [40, 56], "footprint": [-12, -6, 24, 12],
- "clips": {"idle_off": {"loop": true}, "idle_on": {"loop": true}}}
+{
+ "group": "spring_tap",
+ "class": "machine",
+ "palette": "vale",
+ "cell": [
+  80,
+  100
+ ],
+ "pivot": [
+  40,
+  76
+ ],
+ "footprint": [
+  -20,
+  -10,
+  40,
+  20
+ ],
+ "clips": {
+  "idle_off": {
+   "loop": true
+  },
+  "idle_on": {
+   "loop": true
+  }
+ }
+}

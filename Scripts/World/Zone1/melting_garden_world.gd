@@ -55,7 +55,9 @@ func bind_garden(host: Node2D) -> bool:
 		_bind_rotor()
 		_bind_idle()
 		for id in pieces:
-			var marker:=Marker2D.new();marker.position=chunk.to_local(pieces[id].global_position);chunk.add_child(marker);_context_markers[id]=marker
+			var ground: Vector2=pieces[id].global_position
+			# Lifted to the height the piece is drawn at, as in every other level, or the glow and words miss a piece on a ledge.
+			var marker:=Marker2D.new();marker.position=chunk.to_local(ground)-Vector2(0,float(host.raised_surface(ground).get("height",0)));marker.set_meta("ground_xy",ground);chunk.add_child(marker);_context_markers[id]=marker
 		for source in host.models[0].data.sources:
 			if source.subregion=="Z1L1":_jumps=source.get("jumps",[])
 		world.player.landed.connect(_landed)
@@ -273,13 +275,31 @@ func _puzzle_events(index: int) -> Array:
 	var waypoint := "melting_and_freezing:1:waypoint%d" % (index+1)
 	return _events([{"id":["first_thaw","helping_breeze","follow_light"][index],"event":"puzzle%d"%index,"members":[]},{"id":"four_changes","event":"observe-melting","members":["melting"]},{"id":"field_notes","event":"lesson-melting","members":["melting"],"guide":{"topic":"melting","object":"lesson_melting"}},{"id":"trail_mapper","event":"attune","members":[waypoint]}],"puzzle%d"%index)
 
+## Where the guide points for each task (guide_service.gd): the next thing to carry or use, never how to use it.
+func _task_place(index: int) -> Vector2:
+	var s: Dictionary=_state.legacy
+	var id:="ice%d"%index
+	match index:
+		1:
+			if not s.lit[1]:id="brazier1" if s.carry_item=="wood" else "wood"
+			elif not s.fan_installed:id="vent" if s.carry_item=="blades" else "blades"
+		2:if not s.receiver_lit:id="mirror2"
+		3:
+			var best:=INF
+			for k in 6:
+				if s.collected.has(k):continue
+				var far: float=world.player.position.distance_to(pieces["crystal%d"%k].global_position)
+				if far<best:best=far;id="crystal%d"%k
+			if best==INF:id="exit"
+	return pieces[id].global_position
+
 func present() -> void:
 	if _state.is_empty(): return
 	var s: Dictionary = _state.legacy
 	_sound_changes(s)
 	_present_apparatus(s)
 	_update_carry()
-	chunk.quests=[{"text":"First thaw · select Thermal, push the Fire stick","state":"done" if s.melted[0]>=1 else "active"},{"text":"Fuel heater and repair fan","state":"done" if s.melted[1]>=1 else "active"},{"text":"Align three mirrors","state":"done" if s.melted[2]>=1 else "active"},{"text":"Crystals %d/6"%s.collected.size(),"state":"done" if s.collected.size()==6 else "active"}]
+	chunk.quests=[{"at":_task_place(0), "text":"First thaw · select Thermal, push the Fire stick","state":"done" if s.melted[0]>=1 else "active"},{"at":_task_place(1), "text":"Fuel heater and repair fan","state":"done" if s.melted[1]>=1 else "active"},{"at":_task_place(2), "area":true, "text":"Align three mirrors","state":"done" if s.melted[2]>=1 else "active"},{"at":_task_place(3), "text":"Crystals %d/6"%s.collected.size(),"state":"done" if s.collected.size()==6 else "active"}]
 	# The explorer's thoughts, one per step: a nudge, never the full steps (those are in Guides).
 	if s.melted[0]<1:chunk.tutorial="That ice is blocking the path. Maybe Thermal can melt it."
 	elif s.melted[1]<1:chunk.tutorial="That heater is cold and its fan is broken. Maybe I should find fuel and the fan blades."
@@ -499,20 +519,6 @@ func _present_effects() -> void:
 		_effects.heats.append({"at":_art_point("brazier1",-40),"ground":_art_point("brazier1",0),"strength":1.0 if s.fan_installed else 0.6,"range":80.0})
 	if s.fan_installed and is_instance_valid(pieces.get("vent")) and is_instance_valid(pieces.get("ice1")):
 		_effects.flows.append({"from":_art_point("vent",-20),"to":_art_point("ice1",-20),"warm":s.lit[1],"width":16.0})
-
-## Heat that refills the warmth meter: lit heaters and burning checkpoint stones.
-func warm_points() -> Array:
-	var result: Array = []
-	if _state.is_empty(): return result
-	if is_instance_valid(_lamp) and _state.legacy.lit[2]: result.append({"at":_lamp.global_position,"radius":60.0})
-	var s: Dictionary = _state.legacy
-	if s.lit[1] and is_instance_valid(pieces.get("brazier1")): result.append({"at":pieces.brazier1.global_position,"radius":80.0})
-	if s.receiver_lit and is_instance_valid(pieces.get("brazier2")): result.append({"at":pieces.brazier2.global_position,"radius":80.0})
-	for i in _stones.size():
-		# The stone art sits under holder, visuals and its ground anchor.
-		var anchor: Node = _stones[i].get_parent().get_parent().get_parent() if is_instance_valid(_stones[i]) else null
-		if (i==0 or s.melted[i-1]>=1) and anchor is Node2D:result.append({"at":anchor.global_position,"radius":60.0})
-	return result
 
 ## A point on a piece's drawn artwork: its ground place, lifted by its elevation and then by rise.
 func _art_point(id: String, rise: float) -> Vector2:

@@ -11,6 +11,8 @@ extends Node
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
 const LAYOUT = preload("res://Scripts/World/Zone1/canal_layout.gd")
+const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
+const COVER = preload("res://Scripts/World/Runtime/cover_fade.gd")
 const GRID = preload("res://Scripts/World/terrain_relief.gd")
 const ART := "res://assets/pixel_v1/zone_1/"
 const PATH := "Canal:"
@@ -25,6 +27,10 @@ const FREEZE_SECONDS := 1.2
 ## Water runs down a channel at this speed when the plug lets go (the flow marks only; the ground changes at once).
 const SWEEP_SPEED := 260.0
 const WORDS := {"dry":"Dry", "flowing":"Moving water", "still":"Still water", "frozen":"Frozen"}
+## What the explorer works on and what it changes: labels and prompts keep off these (interaction_glow.gd). From the pivot.
+const HANDLE_BOX := Rect2(-32, -78, 60, 86)
+const ROAD_BOX := Rect2(-78, -70, 156, 110)
+const PLUG_BOX := Rect2(-58, -66, 122, 96)
 const BOARD_WORDS := {"out":"Board: out", "road":"Board: road channel", "village":"Board: village channel"}
 var world: Node2D
 var chunk: Node2D
@@ -54,6 +60,9 @@ var _view: Dictionary = {}
 var _skins: Array = []
 var _sweep := INF
 var _plug_wall: Dictionary = {}
+var _rest_wall: Dictionary = {}
+## The handle's own anchor: the glow goes on it (canal_world.gd).
+var handle_anchor: Node2D
 
 ## First, before the parts are placed: the walkway is ground, so the explorer can stand by the plug.
 func lay_walkway(host: Node2D, owner_chunk: Node2D) -> bool:
@@ -82,20 +91,23 @@ func lay_walkway(host: Node2D, owner_chunk: Node2D) -> bool:
 ## Then, with the parts in place, the canal is cut around them.
 func install(_host: Node2D = null, _owner_chunk: Node2D = null, _points: Dictionary = {}) -> bool:
 	if model == null: return false
-	var banks := {}
-	for id in ["fork", "village", "road"]: banks[id] = _bank(id)
 	var island: Dictionary = model.height_record(LAYOUT.PLACES.C2)
+	var banks := {"fork":_bank("fork"), "road":_bank("road"), "village":float(island.get("height", 0.0))}
+	for line in LAYOUT.RIVERS.shore(LAYOUT.village(), func(_at: Vector2) -> String: return "bank"):
+		var out: Vector2 = (line[1] - line[0]).normalized().orthogonal() * 24.0
+		if LAYOUT.in_channel("village", (line[0] + line[1]) * 0.5 + out): out = -out
+		var record: Dictionary = model.height_record((line[0] + line[1]) * 0.5 + out)
+		if not record.is_empty(): banks.village = minf(banks.village, float(record.height))
 	# The cut leaves the canal's own floors alone, so the walkway stays over the basin.
-	_cut_floors(LAYOUT.cuts() + [LAYOUT.poly(LAYOUT.ISLAND)])
-	# The island is laid again as one level floor at the height of the land that was there, which squares off the
-	# pond's ragged shore and leaves no step along the old one.
-	_add(LAYOUT.poly(LAYOUT.ISLAND), "terrace", float(island.get("height", 0.0)), "island")
-	# The walls along the old shore now stand on dry ground, so they go.
-	_gap_walls(LAYOUT.poly(LAYOUT.ISLAND))
+	_cut_floors(LAYOUT.cuts())
+	# The island is laid again as one level floor at the height of the land that was there. A hair wider, so no line of
+	# water shows between it and the road channel.
+	for ground in LAYOUT.RIVERS.without(Geometry2D.offset_polygon(LAYOUT.island(), 1.5), [LAYOUT.poly(LAYOUT.ROAD), LAYOUT.poly(LAYOUT.FORK)]):
+		if absf(_area(ground)) > 100.0: _add(ground, "terrace", float(island.get("height", 0.0)), "island")
 	for id in ["fork", "village", "road"]:
 		_beds[id] = []
-		for band in LAYOUT.bands(id):
-			_beds[id].append({"polygon":LAYOUT.poly(band), "height":maxf(0.0, banks[id] - 20.0), "path":"bed:%s:%d" % [id, _beds[id].size()]})
+		for bed in ([LAYOUT.village()] if id == "village" else LAYOUT.bands(id).map(func(band): return LAYOUT.poly(band))):
+			_beds[id].append({"polygon":bed, "height":maxf(0.0, banks[id] - 20.0), "path":"bed:%s:%d" % [id, _beds[id].size()]})
 		_rails[id] = _build_rails(id)
 		if id != "fork": _ice[id] = _build_ice(id, banks[id])
 		_marks[id] = _build_marks(id)
@@ -104,13 +116,11 @@ func install(_host: Node2D = null, _owner_chunk: Node2D = null, _points: Diction
 	_build_wall()
 	_build_wheel()
 	_build_village()
-	# The sled's runner lines go on across the island: whoever dragged it crossed on ice.
-	art.drag = PROP.attach(world.prop_art, _anchor(LAYOUT.PLACES.drag_island, 0.0, -1), "res://assets/pixel_v1/story/drag_marks", "drag")
 	labels.plug = _label(LAYOUT.PLACES.plug + Vector2(0, -22), _surface(LAYOUT.PLACES.walkway_plug))
-	labels.board = _label(LAYOUT.PLACES.handle + Vector2(0, -34), _surface(LAYOUT.PLACES.handle))
+	labels.board = _label(LAYOUT.PLACES.handle_post + Vector2(52, -62), _surface(LAYOUT.PLACES.handle_post))
 	labels.road = _label(LAYOUT.PLACES.road, 0.0)
 	labels.village = _label(LAYOUT.PLACES.village, 0.0)
-	labels.wheel = _label(LAYOUT.PLACES.wheel + Vector2(0, -70), 0.0)
+	labels.wheel = _label(LAYOUT.PLACES.wheel + Vector2(0, -92), 0.0)
 	return true
 
 # ---------------------------------------------------------------- heights
@@ -290,6 +300,10 @@ static func _strip(a: Vector2, b: Vector2, width: float) -> PackedVector2Array:
 func _build_rails(id: String) -> Dictionary:
 	var body := _body(id + "_rails")
 	var records: Array = []
+	if id == "village":
+		# Also where the bed meets the pond: a jump over a corner of the pond would land in the dry bed.
+		for line in LAYOUT.RIVERS.shore(LAYOUT.village(), func(_at: Vector2) -> String: return "bank"):
+			records.append(_wall_shape(body, _strip(line[0], line[1], RAIL), "rail:" + id))
 	for band in LAYOUT.bands(id):
 		var p := LAYOUT.poly(band)
 		for k in 4:
@@ -309,9 +323,7 @@ func _build_rails(id: String) -> Dictionary:
 	return {"body":body, "records":records, "shut":false}
 
 static func _water_at(point: Vector2) -> bool:
-	for poly in LAYOUT.cuts():
-		if Geometry2D.is_point_in_polygon(point, poly): return true
-	return false
+	return LAYOUT.water_at(point)
 
 func _shut(rails: Dictionary, shut: bool) -> void:
 	if rails.shut == shut: return
@@ -339,7 +351,8 @@ static func _poly(parent: Node2D, points: PackedVector2Array, color: Color) -> P
 	return shape
 
 func _label(point: Vector2, height: float) -> Label:
-	var label := Label.new()
+	var label := preload("res://Scripts/World/Runtime/state_label.gd").new()
+	label.world = world
 	label.position = Vector2(-60, -4)
 	label.size = Vector2(120, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -354,63 +367,75 @@ func _label(point: Vector2, height: float) -> Label:
 ## its south-east edges, some with a crack. Each cell remembers how far it lies from the nearer bank, so the ice can
 ## grow in from both banks.
 func _build_ice(id: String, height: float) -> Dictionary:
-	var root := _anchor(LAYOUT.at(LAYOUT.bands(id)[0][0], LAYOUT.bands(id)[0][2]).round(), height, -1)
+	var water := LAYOUT.village() if id == "village" else LAYOUT.poly(LAYOUT.ROAD)
+	var box := _box(water)
+	var root := _anchor(box.position.round(), height, -1)
 	var pieces: Array = []
-	var index := 0
-	for band in LAYOUT.bands(id):
-		var run: String = LAYOUT.RUNS["village%d" % index] if id == "village" else LAYOUT.RUNS.get(id, "se")
-		index += 1
-		# Water running along i is crossed along j, and the other way round.
-		var across_i := run == "sw"
-		for cell in LAYOUT.cells(band):
-			var lane: int = (cell.x - band[0]) if across_i else (cell.y - band[2])
-			var lanes: int = (band[1] - band[0]) if across_i else (band[3] - band[2])
-			var depth := mini(lane, lanes - lane)
+	var banks: Array = LAYOUT.RIVERS.shore(water, func(at: Vector2) -> String: return "" if _water_at(at) else "bank")
+	var here := PackedVector2Array()
+	for p in water: here.append(p - root.position)
+	for cell in _cells(water):
+			var at: Vector2 = LAYOUT.at(cell.x, cell.y)
+			var nearest := INF
+			for bank in banks: nearest = minf(nearest, at.distance_to(Geometry2D.get_closest_point_to_segment(at, bank[0], bank[1])))
+			var depth := int(nearest / 20.0) if is_finite(nearest) else 0
 			var group := Node2D.new()
-			root.visuals.add_child(group)
-			var top: Vector2 = (LAYOUT.at(cell.x, cell.y) - root.position).round()
+			var top: Vector2 = (at - root.position).round()
 			var diamond := PackedVector2Array([top + Vector2(0, -10), top + Vector2(20, 0), top + Vector2(0, 10), top + Vector2(-20, 0)])
 			var tone := absi(cell.x * 7 + cell.y * 13) % 5
-			_poly(group, diamond, ICE if tone != 0 else ICE_ALT)
+			# A cell on a curved bank is cut by it.
+			var shapes := Geometry2D.intersect_polygons(diamond, here)
+			if shapes.is_empty(): continue
+			root.visuals.add_child(group)
+			for shape in shapes: _poly(group, shape, ICE if tone != 0 else ICE_ALT)
 			for edge in [[top + Vector2(-20, 0), top + Vector2(0, -10), ICE_LIT], [top + Vector2(0, 10), top + Vector2(20, 0), ICE_DEEP]]:
-				var line := Line2D.new()
-				line.width = 1
-				line.default_color = edge[2]
-				line.antialiased = false
-				line.points = PackedVector2Array([edge[0], edge[1]])
-				group.add_child(line)
-			if tone == 2:
+				for part in Geometry2D.intersect_polyline_with_polygon(PackedVector2Array([edge[0], edge[1]]), here):
+					var line := Line2D.new()
+					line.width = 1
+					line.default_color = edge[2]
+					line.antialiased = false
+					line.points = part
+					group.add_child(line)
+			if tone == 2 and Geometry2D.is_point_in_polygon(top + Vector2(8, 2), here) and Geometry2D.is_point_in_polygon(top + Vector2(-8, -2), here):
 				for s in 4: _poly(group, LAYOUT.rect_poly(Rect2(top + Vector2(-8 + s * 4, -2 + (s % 2) * 2), Vector2(4, 1))), ICE_DEEP)
 			group.visible = false
 			pieces.append({"node":group, "depth":depth})
-	return {"root":root, "pieces":pieces, "height":height, "grow":-1.0, "goal":0.0}
+	var floors: Array = [LAYOUT.poly(LAYOUT.ROAD_ICE)]
+	if id == "village": floors = LAYOUT.RIVERS.without(Geometry2D.offset_polygon(water, LAYOUT.ICE_REACH), [LAYOUT.poly(LAYOUT.FORK), LAYOUT.poly(LAYOUT.ROAD), LAYOUT.poly(LAYOUT.POND[0]), LAYOUT.poly(LAYOUT.POND[1])] + LAYOUT.RIVERS.course().water).filter(func(p): return absf(_area(p)) > 400.0)
+	return {"root":root, "pieces":pieces, "height":height, "grow":-1.0, "goal":0.0, "floors":floors}
+
+## The cells a water touches.
+static func _cells(water: PackedVector2Array) -> Array:
+	var box := _box(water)
+	var result: Array = []
+	for sum in range(floori(box.position.y / 10.0) - 1, ceili(box.end.y / 10.0) + 2):
+		for across in range(floori(box.position.x / 20.0) - 1, ceili(box.end.x / 20.0) + 2):
+			if posmod(sum + across, 2) == 0: result.append(Vector2i((sum + across) / 2, (sum - across) / 2))
+	return result
 
 ## Flow marks on every other cell of a channel: bright streaks that run with the water, or flat glints on still water.
 func _build_marks(id: String) -> Array:
 	var result: Array = []
-	var index := 0
-	for band in LAYOUT.bands(id):
-		var run: String = LAYOUT.RUNS.get(id, "")
-		if id == "village": run = LAYOUT.RUNS["village%d" % index]
-		index += 1
-		var line: Array = LAYOUT.centre_line(band, run)
-		for cell in LAYOUT.cells(band):
-			if (cell.x + cell.y) % 2 != 0: continue
-			var at: Vector2 = LAYOUT.at(cell.x, cell.y)
-			var prop: Node2D = PROP.attach(world.prop_art, _anchor(at, 0.0, -1), ART + "channel_flow", "still")
-			prop.visible = false
-			result.append({"prop":prop, "run":run, "along":line[0].distance_to(Geometry2D.get_closest_point_to_segment(at, line[0], line[1])) + _offset(id, index - 1)})
+	var water := LAYOUT.village() if id == "village" else LAYOUT.poly(LAYOUT.bands(id)[0])
+	for cell in _cells(water):
+		var at: Vector2 = LAYOUT.at(cell.x, cell.y)
+		# A mark is as wide as its cell: on a curved bank only whole cells carry one.
+		if (cell.x + cell.y) % 2 != 0 or not [Vector2.ZERO, Vector2(14, 0), Vector2(-14, 0)].all(func(by): return Geometry2D.is_point_in_polygon(at + by, water)): continue
+		var prop: Node2D = PROP.attach(world.prop_art, _anchor(at, 0.0, -1), ART + "channel_flow", "still")
+		prop.visible = false
+		result.append({"prop":prop, "run":LAYOUT.run_at(id, at), "along":_along(id, cell)})
 	return result
 
-## How far the water has to run to reach the start of a stretch, from the plug.
-static func _offset(id: String, index: int) -> float:
-	if id == "village" and index == 1:
-		var first: Array = LAYOUT.VILLAGE[0]
-		return float(first[3] - first[2] + 1) * 22.4 + 134.0
-	return 134.0 if id != "fork" else 0.0
+## How far the water has run from the plug when it reaches a cell. A step from cell to cell is 22.4 units.
+static func _along(id: String, cell: Vector2i) -> float:
+	if id == "fork": return (cell.y - 35.5) * 22.4
+	if id == "road" or cell.x > 391: return 134.0 + (cell.x - 391.5) * 22.4 + (314.0 if id == "village" else 0.0)
+	return 134.0 + (cell.y - 41.5) * 22.4
 
 func _build_plug() -> void:
-	art.plug = PROP.attach(world.prop_art, _anchor(LAYOUT.PLACES.plug, 0.0), ART + "ice_plug", "solid")
+	var place := _anchor(LAYOUT.PLACES.plug, 0.0)
+	art.plug = PROP.attach(world.prop_art, place, ART + "ice_plug", "solid")
+	_keep_clear(place, PLUG_BOX)
 	# The block of ice is solid: nobody walks over the mouth while it stands there.
 	var body := _body("plug")
 	_plug_wall = {"body":body, "records":[_wall_shape(body, LAYOUT.poly(LAYOUT.PLUG), "plug")], "shut":false}
@@ -419,13 +444,38 @@ func _build_plug() -> void:
 func plug_body() -> StaticBody2D:
 	return _plug_wall.get("body")
 
-## The fork: a stone slot in each mouth, and the handle post on the east bank, each standing on its own place.
+## The fork: a stone slot in each mouth, the handle post on the east bank, and the rack the board lies on when it is
+## out. A rope runs from the handle over the posts of both mouths.
 func _build_fork() -> void:
 	var mi: float = (LAYOUT.FORK[0] + LAYOUT.FORK[1]) * 0.5
 	var mj: float = (LAYOUT.FORK[2] + LAYOUT.FORK[3]) * 0.5
-	art.road_mouth = PROP.attach(world.prop_art, _anchor(LAYOUT.at(mi + 3.05, mj), 0.0), ART + "sluice_road", "open")
+	var road_place := _anchor(LAYOUT.at(mi + 3.05, mj), 0.0)
+	art.road_mouth = PROP.attach(world.prop_art, road_place, ART + "sluice_road", "open")
 	art.village_mouth = PROP.attach(world.prop_art, _anchor(LAYOUT.at(mi, mj + 3.05), 0.0), ART + "sluice_village", "open")
-	art.handle = PROP.attach(world.prop_art, _anchor(LAYOUT.at(mi + 4.5, mj - 3.5), 0.0), ART + "sluice_handle", "out")
+	handle_anchor = _anchor(LAYOUT.PLACES.handle_post, 0.0)
+	art.handle = PROP.attach(world.prop_art, handle_anchor, ART + "sluice_handle", "out")
+	# The lever shows what the pull did, so it stays solid beside the explorer.
+	handle_anchor.set_meta(COVER.SOLID, true)
+	_keep_clear(handle_anchor, HANDLE_BOX)
+	_keep_clear(road_place, ROAD_BOX)
+	var post := _body("handle")
+	post.collision_layer = 8
+	_wall_shape(post, LAYOUT.poly([393.4, 392.6, 35.4, 34.6]), "handle").layer = 8
+	# The board out of the water, in three pieces, each sorted by its own foot.
+	var rest: Array = LAYOUT.REST
+	art.rest = []
+	for k in 3:
+		var foot := LAYOUT.at((rest[0] + rest[1]) * 0.5 + (k - 1) * 1.8, rest[2])
+		var piece := _anchor(foot, 0.0)
+		piece.set_meta(COVER.SOLID, true)
+		art.rest.append(PROP.attach(world.prop_art, piece, ART + "sluice_rest", ["a", "b", "c"][k]))
+	var rack := _body("rest")
+	_rest_wall = {"body":rack, "records":[_wall_shape(rack, _strip(LAYOUT.at(rest[0], rest[2]), LAYOUT.at(rest[1], rest[2]), 8.0), "rest")], "shut":false}
+
+## Labels and prompts stay off a picture.
+func _keep_clear(anchor: Node2D, box: Rect2) -> void:
+	anchor.set_meta(GLOW.BOX, box)
+	anchor.add_to_group(GLOW.KEEP_CLEAR)
 
 func _build_wall() -> void:
 	var road: Array = LAYOUT.ROAD
@@ -463,8 +513,7 @@ func present(view: Dictionary) -> void:
 		_shut(_rails[id], state == "dry")
 		if _ice.has(id):
 			var ice: Dictionary = _ice[id]
-			for band_index in LAYOUT.ICE_FLOORS[id].size():
-				changed = _support("ice:%s:%d" % [id, band_index], LAYOUT.poly(LAYOUT.ICE_FLOORS[id][band_index]), "terrace", ice.height, state == "frozen") or changed
+			for k in ice.floors.size(): changed = _support("ice:%s:%d" % [id, k], ice.floors[k], "terrace", ice.height, state == "frozen") or changed
 			ice.goal = 1.0 if state == "frozen" else 0.0
 			var now: bool = view.get("instant", false) or still or ice.grow < 0.0 or was.get(id, "") == ""
 			if now: ice.grow = ice.goal
@@ -479,16 +528,19 @@ func present(view: Dictionary) -> void:
 	var board: String = view.get("board", "out")
 	art.road_mouth.set_state("shut" if board == "road" else "open")
 	art.village_mouth.set_state("shut" if board == "village" else "open")
-	art.handle.set_state("out" if board == "out" else "empty")
+	# The lever leans toward the channel that is shut, and stands up while the board is out.
+	art.handle.set_state(board)
+	for piece in art.rest: piece.visible = board == "out"
+	_shut(_rest_wall, board == "out")
 	art.wall.set_state("spill" if states.road == "flowing" else "dry")
 	if is_instance_valid(wheel): wheel.set_state("turn" if view.get("wheel", "stopped") == "turning" else "stopped")
 	for entry in houses: entry.prop.set_state(entry.house.warm if view.get("wheel", "stopped") == "turning" else entry.house.cold)
 	if not labels.is_empty():
-		labels.plug.text = "Ice plug" if plug == "solid" else ""
+		labels.plug.text = "Blocked by ice" if plug == "solid" else ""
 		labels.board.text = BOARD_WORDS.get(view.get("board", "out"), "")
 		labels.road.text = WORDS.get(states.road, "")
 		labels.village.text = WORDS.get(states.village, "")
-		labels.wheel.text = "Wheel turning" if view.get("wheel", "stopped") == "turning" else "Wheel stopped"
+		labels.wheel.text = "Wheel: turning" if view.get("wheel", "stopped") == "turning" else "Wheel: stopped"
 	channels.fork = fork
 	if changed: _repaint()
 
@@ -534,12 +586,7 @@ func skin(point: Vector2, downstream: Vector2) -> void:
 ## Which way water runs at a place, or zero where none runs.
 func downstream(point: Vector2) -> Vector2:
 	for id in ["road", "village"]:
-		var index := 0
-		for band in LAYOUT.bands(id):
-			if LAYOUT.inside(band, point):
-				var run: String = LAYOUT.RUNS.get(id, "se") if id != "village" else LAYOUT.RUNS["village%d" % index]
-				return Vector2(20, 10).normalized() if run == "se" else Vector2(-20, 10).normalized()
-			index += 1
+		if LAYOUT.in_channel(id, point): return Vector2(20, 10).normalized() if LAYOUT.run_at(id, point) == "se" else Vector2(-20, 10).normalized()
 	return Vector2.ZERO
 
 func _process(delta: float) -> void:

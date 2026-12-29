@@ -8,17 +8,27 @@ extends Node
 ## It shows the states sunlit_landing_world.gd gives it and decides nothing.
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
+const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
 const CANAL = preload("res://Scripts/World/Zone1/canal_waterworks.gd")
 const LAYOUT = preload("res://Scripts/World/Zone2/landing_layout.gd")
 const ART := "res://assets/pixel_v1/zone_2/"
 const BOAT := "res://assets/pixel_v1/zone_1/finn_boat"
 const PATH := "Landing:"
 const RAIL := 4.0
-## How high the kettle stands on the fire's wood.
-const ON_FIRE_HEIGHT := 4.0
-const KETTLE_WORDS := {"empty":"Kettle: empty", "full":"Kettle: full", "sun":"Kettle: full", "warm":"Kettle: heating",
+## PX-31: how high the kettle stands: on the ring of the fire's stand, and on the sunny rock.
+const HEIGHTS := {"fire":18.0, "rock":7.0}
+## Where the kettle's words stand, from its foot: below it, or on the fire beside it, clear of the flames and the steam.
+const WORDS_AT := {"fire":Vector2(72, -10), "rock":Vector2(14, 28)}
+const WORDS_BELOW := Vector2(4, 10)
+## The part of the pump and the kettle that nothing may cover, from the foot. Their water and steam move, so the words and
+## the thought bubble would hop about if they followed the whole picture.
+const PUMP_BOX := Rect2(-36, -84, 72, 88)
+const KETTLE_BOX := Rect2(-24, -52, 62, 54)
+const FIRE_BOX := Rect2(-31, -26, 62, 42)
+const BASIN_BOX := Rect2(-32, -36, 64, 48)
+const KETTLE_WORDS := {"empty":"Kettle: empty", "full":"Kettle: full", "sun":"Kettle: full", "warm":"Kettle: heating", "dry":"Kettle: empty",
 	"boiling":"Kettle: boiling", "whistling":"Kettle: boiling", "steaming":"Kettle: boiling"}
-const FIRE_WORDS := {"cold":"Fire pit", "burning":"Fire: burning"}
+const FIRE_WORDS := {"cold":"Fire: out", "burning":"Fire: burning"}
 const BASIN_WORDS := {"full":"Basin: full", "lower":"Basin: lower", "low":"Basin: nearly dry"}
 var world: Node2D
 var chunk: Node2D
@@ -48,24 +58,28 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 		_rails[edge[2]] = {"record":_wall_shape(body, CANAL._strip(edge[0], edge[1], RAIL), "rail:" + edge[2]), "shut":true}
 	# The things that stand in the way: the hut on the stage, the pump, the fire's stones, the basin and the boat.
 	var things := _body("things")
-	_wall_shape(things, LAYOUT.poly([515, 516, 73, 73.3]), "hut")
+	_wall_shape(things, LAYOUT.poly([514.2, 515.9, 73.1, 73.9]), "hut")
 	for id in ["pump", "fire", "basin", "boat"]:
-		var half: Vector2 = {"pump":Vector2(9, 5), "fire":Vector2(14, 7), "basin":Vector2(30, 15), "boat":Vector2(36, 14)}[id]
+		var half: Vector2 = {"pump":Vector2(17, 8), "fire":Vector2(28, 13), "basin":Vector2(35, 17), "boat":Vector2(36, 14)}[id]
 		var c: Vector2 = LAYOUT.PLACES[id]
 		_wall_shape(things, PackedVector2Array([c + Vector2(-half.x, 0), c + Vector2(0, -half.y), c + Vector2(half.x, 0), c + Vector2(0, half.y)]), id)
 	things.collision_layer = 8
 	body.collision_layer = 8
 	var at: Dictionary = LAYOUT.PLACES
-	art.basin = PROP.attach(world.prop_art, _anchor("basin", at.basin, 0.0, -1), ART + "sunny_basin", "full")
-	art.fire = PROP.attach(world.prop_art, _anchor("fire", at.fire, 0.0, -1), ART + "fire_pit", "cold")
-	art.pump = PROP.attach(world.prop_art, _anchor("pump", at.pump, 0.0), ART + "hand_pump", "idle")
-	art.kettle = PROP.attach(world.prop_art, _anchor("kettle", at.spout, 0.0), ART + "whistle_kettle", "empty")
+	art.basin = PROP.attach(world.prop_art, _anchor("basin", at.basin, 0.0), ART + "sunny_basin", "full")
+	art.fire = PROP.attach(world.prop_art, _anchor("fire", at.fire, 0.0), ART + "landing_fire", "cold")
+	art.rock = PROP.attach(world.prop_art, _anchor("rock", at.rock, 0.0, -1), ART + "landing_rock", "idle")
+	art.pump = PROP.attach(world.prop_art, _anchor("pump", at.pump, 0.0), ART + "landing_pump", "idle")
+	art.kettle = PROP.attach(world.prop_art, _anchor("kettle", at.spout, 0.0), ART + "landing_kettle", "empty")
+	for piece in [["pump", PUMP_BOX], ["kettle", KETTLE_BOX], ["fire", FIRE_BOX], ["basin", BASIN_BOX]]:
+		anchors[piece[0]].set_meta(GLOW.BOX, piece[1])
+		anchors[piece[0]].add_to_group(GLOW.KEEP_CLEAR)
 	art.ramp = PROP.attach(world.prop_art, _anchor("ramp", at.ramp_foot, 0.0), ART + "landing_ramp", "up")
 	art.hut = PROP.attach(world.prop_art, _anchor("hut", at.hut, LAYOUT.STAGE_HEIGHT), ART + "keeper_hut", "asleep")
 	art.boat = PROP.attach(world.prop_art, _anchor("boat", at.boat, 0.0), BOAT, "blocks")
-	labels.kettle = _label(anchors.kettle.visuals, Vector2(0, -64))
-	labels.fire = _label(_anchor("fire_words", at.fire + Vector2(0, 18), 0.0, 3).visuals, Vector2.ZERO)
-	labels.basin = _label(_anchor("basin_words", at.basin + Vector2(0, 20), 0.0, 3).visuals, Vector2.ZERO)
+	labels.kettle = _label(anchors.kettle.visuals, WORDS_BELOW)
+	labels.fire = _label(_anchor("fire_words", at.fire + Vector2(0, 24), 0.0, 3).visuals, Vector2.ZERO)
+	labels.basin = _label(_anchor("basin_words", at.basin + Vector2(0, 30), 0.0, 3).visuals, Vector2.ZERO)
 	_repaint.call_deferred()
 	return true
 
@@ -122,7 +136,8 @@ func _anchor(id: String, at: Vector2, height: float, layer := 0) -> Node2D:
 	return anchor
 
 func _label(parent: Node2D, offset: Vector2) -> Label:
-	var label := Label.new()
+	var label := preload("res://Scripts/World/Runtime/state_label.gd").new()
+	label.world = world
 	label.position = Vector2(-60, -4) + offset
 	label.size = Vector2(120, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -136,7 +151,7 @@ func _label(parent: Node2D, offset: Vector2) -> Label:
 
 # ---------------------------------------------------------------- states
 
-## view: kettle ("empty", "full", "sun", "warm", "boiling", "whistling", "steaming"), kettle_at ("pump", "fire", "rock",
+## view: kettle ("empty", "full", "sun", "dry", "warm", "boiling", "whistling", "steaming"), kettle_at ("pump", "fire", "rock",
 ## "player"), fire ("cold", "burning"), basin ("full", "lower", "low"), ramp ("up", "down"), keeper ("asleep", "awake"),
 ## pump ("idle", "pumping", "splash"), instant (no motion).
 func present(view: Dictionary) -> void:
@@ -149,7 +164,6 @@ func present(view: Dictionary) -> void:
 	anchors.ramp.z_index = -1 if ramp == "down" else 0
 	_show(art.ramp, ramp, instant)
 	_show(art.hut, view.get("keeper", "asleep"), instant)
-	_show(art.pump, view.get("pump", "idle"), instant)
 	var fire: String = view.get("fire", "cold")
 	_show(art.fire, fire, instant)
 	var basin: String = view.get("basin", "full")
@@ -158,11 +172,16 @@ func present(view: Dictionary) -> void:
 	var where: String = view.get("kettle_at", "pump")
 	var spot: Vector2 = LAYOUT.PLACES.get(LAYOUT.SPOTS.get(where, "spout"), LAYOUT.PLACES.spout)
 	anchors.kettle.visible = where != "player"
-	# On the fire the kettle stands just in front of the stones, so it sorts over the wood.
+	# On the fire the kettle stands just in front of the stand, so it sorts over the flames behind it.
 	anchors.kettle.position = spot + (Vector2(0, 1) if where == "fire" else Vector2.ZERO)
-	anchors.kettle.elevation = ON_FIRE_HEIGHT if where == "fire" else 0.0
-	if where != "player": _show(art.kettle, kettle, instant)
-	labels.kettle.text = KETTLE_WORDS.get(kettle, "")
+	anchors.kettle.elevation = HEIGHTS.get(where, 0.0)
+	labels.kettle.position = Vector2(-60, -4) + WORDS_AT.get(where, WORDS_BELOW)
+	# While the lever goes, the water rises in the kettle under the spout. With no kettle there the pump only draws.
+	var pump: String = view.get("pump", "idle")
+	var filling := pump == "pumping" and where == "pump" and kettle == "empty"
+	_show(art.pump, "priming" if pump == "pumping" and not filling else pump, instant)
+	if where != "player": _show(art.kettle, "filling" if filling else kettle, instant)
+	labels.kettle.text = "Kettle: filling" if filling else KETTLE_WORDS.get(kettle, "")
 	labels.fire.text = FIRE_WORDS.get(fire, "")
 	labels.basin.text = BASIN_WORDS.get(basin, "")
 	art.boat.get_parent().get_parent().get_parent().visible = true
@@ -181,13 +200,17 @@ func _repaint() -> void:
 func bake_views() -> Array:
 	return [{"instant":true}]
 
-## Where the kettle sits on its picture: the middle of its base (whistle_kettle.meta.json).
-const CARRIER_PIVOT := Vector2(20, 56)
-## The kettle in the explorer's hands: its own pixel picture.
-static func carried_texture() -> Texture2D:
-	var sheet: RefCounted = preload("res://Scripts/World/Art/prop_sheet.gd").read(ART + "whistle_kettle")
-	if sheet == null or not sheet.clips.has("idle_held"): return null
-	var rect: Rect2 = sheet.rects[sheet.clips.idle_held.frames[0]]
+## Where the kettle sits on its picture: the middle of its base (landing_kettle.meta.json).
+const CARRIER_PIVOT := Vector2(40, 100)
+## The part of the picture that the kettle itself fills, without the room for its steam.
+const HELD := Rect2(16, 46, 64, 56)
+## The kettle in the explorer's hands: its own pixel picture, full or empty.
+static func carried_texture(full: bool) -> Texture2D:
+	var sheet: RefCounted = preload("res://Scripts/World/Art/prop_sheet.gd").read(ART + "landing_kettle")
+	var clip := "idle_held_full" if full else "idle_held_empty"
+	if sheet == null or not sheet.clips.has(clip): return null
+	var cell: Rect2 = sheet.rects[sheet.clips[clip].frames[0]]
+	var rect := Rect2(cell.position + HELD.position, HELD.size)
 	return ImageTexture.create_from_image(sheet.texture.get_image().get_region(Rect2i(rect)))
 
 func _exit_tree() -> void:

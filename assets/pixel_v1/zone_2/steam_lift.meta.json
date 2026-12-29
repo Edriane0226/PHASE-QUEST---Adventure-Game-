@@ -1,2 +1,27 @@
-{"group": "steam_lift", "class": "machine", "palette": "vale", "cell": [112, 136], "pivot": [56, 104], "footprint": [-36, -18, 72, 36],
- "clips": {"idle": {"loop": true}}}
+{
+  "group": "steam_lift",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    128,
+    148
+  ],
+  "pivot": [
+    60,
+    120
+  ],
+  "footprint": [
+    -36,
+    -18,
+    72,
+    36
+  ],
+  "clips": {
+    "idle_none": {
+      "loop": true
+    },
+    "idle_steam": {
+      "loop": true
+    }
+  }
+}

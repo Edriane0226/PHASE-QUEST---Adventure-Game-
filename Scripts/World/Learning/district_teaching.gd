@@ -4,7 +4,7 @@ const LESSONS := {
 	"Z1L1": {
 		"melting": {"title": "First thaw · Thermal", "paragraphs": [
 			"Ice is water in its solid state. When ice gains heat, it melts and becomes liquid water. It is still water, only in a different state.",
-			"1. Tap Thermal in the device slot at the lower left. 2. Walk up to the first ice barrier until its target ring appears. 3. Push the Fire stick toward the ice, past the ring, and hold it. Heat goes into the ice and it melts into a puddle. Let go to stop.",
+			"1. Tap Thermal in the device slot at the lower left.\n2. Walk up to the first ice barrier until its target ring appears.\n3. Push the Fire stick toward the ice, past the ring, and hold it. Heat goes into the ice and it melts into a puddle. Let go to stop.",
 			"Thermal can't do every job here. You will also jump the marked low log, fuel and fix the fan heater, and turn three mirrors to aim the sunlight. The Guides and their demonstrations are free to use.",
 		]},
 	},
@@ -27,7 +27,7 @@ const LESSONS := {
 		"freezing": {"title": "Stillwater Crossing · take the heat out", "paragraphs": [
 			"I am Professor Scaldwell. Freezing turns liquid water into solid ice. It happens when the water loses heat. Cryo takes heat out of water. It does not make water, and it does not add some new cold stuff.",
 			"Moving water keeps carrying thin ice away before it can grow. Water that stands still can freeze into one solid sheet.",
-			"1. Turn the hand wheel on the pier to lower the dam gate. 2. Wait until the pool lies still. 3. Choose Cryo and push the Fire stick past its ring at the pool for three seconds. Heat leaves the water and ice spreads. 4. Walk across the ice to the islet.",
+			"1. Turn the hand wheel on the pier to lower the dam gate.\n2. Wait until the pool lies still.\n3. Choose Cryo and push the Fire stick past its ring at the pool for three seconds. Heat leaves the water and ice spreads.\n4. Walk across the ice to the islet.",
 		]},
 		"melting": {"title": "Thermal on ice · heat goes back in", "paragraphs": [
 			"Thermal puts heat back into the ice bridge, and it melts into liquid water again. It is the same water as before.",
@@ -37,19 +37,19 @@ const LESSONS := {
 	"Z1L4": {
 		"canal": {"title": "Two-State Canal · which water flows, which stands", "paragraphs": [
 			"The village needs running water for its wheel and a road to the island. One canal can give both. One channel must keep flowing as liquid water. The other must stand still and freeze into solid ice. Melting undoes freezing, so you can put every mistake right.",
-			"1. From the walkway, melt the ice plug in the basin with Thermal. 2. Slide the sluice board into the road channel. No new water comes in, so the water there stands still. 3. Freeze the still road channel with Cryo. 4. Walk over the ice to the island.",
+			"1. From the walkway, melt the ice plug in the basin with Thermal.\n2. Slide the sluice board into the road channel. No new water comes in, so the water there stands still.\n3. Freeze the still road channel with Cryo.\n4. Walk over the ice to the island.",
 		]},
 	},
 	"Z1L5": {
 		"workshop": {"title": "Snowbound Workshop · a plug of ice", "paragraphs": [
 			"Finn's tap is broken and will not close, so water keeps coming. Water flows, but ice keeps its shape. Ice in a pipe plugs it, so no water can get through. Plumbers use this trick to change a tap without turning the water off.",
-			"1. Freeze the pipe with Cryo until the drip stops. Heat leaves the water inside, and it turns into a plug of ice. 2. Take off the broken tap. 3. Fetch the new tap from Finn's bench and fit it. 4. Melt the pipe with Thermal. The ice turns back into liquid water and runs into the barrel.",
+			"1. Freeze the pipe with Cryo until the drip stops. Heat leaves the water inside, and it turns into a plug of ice.\n2. Take off the broken tap.\n3. Fetch the new tap from Finn's bench and fit it.\n4. Melt the pipe with Thermal. The ice turns back into liquid water and runs into the barrel.",
 		]},
 	},
 	"Z1L6": {
 		"dock": {"title": "Frozen Dock · ice in the way", "paragraphs": [
 			"Finn's boat sits on blocks in a dry dock. The harbour outside the dock gate is frozen. Water flows and fills the space it is in, but ice keeps its shape. Ice cannot pour through a gate. Wood floats on liquid water.",
-			"1. Melt the ice in front of the gate with Thermal. 2. Turn the wheel on the south quay to open the gate. Water pours in, the dock fills, and the boat floats.",
+			"1. Melt the ice in front of the gate with Thermal.\n2. Turn the wheel on the south quay to open the gate. Water pours in, the dock fills, and the boat floats.",
 			"If you open the gate first, nothing comes in until the ice is water. If you freeze the full dock, the ice holds the boat fast. Melt it again to set the boat free.",
 		]},
 		"melting": {"title": "Frozen Dock · melting", "paragraphs": [
@@ -62,22 +62,22 @@ const LESSONS := {
 	"Z2L1": {
 		"vaporization": {"title": "Sunlit Landing · two ways water leaves", "paragraphs": [
 			"Liquid water can turn into a gas in two ways. In the sun it evaporates: slowly, and only from the top. Heated hard, it boils: bubbles of water vapor form all through it, fast. Water vapor is a gas, and you can't see it.",
-			"1. Fill the whistle kettle at the hand pump. 2. Carry it to the fire pit and set it on the fire.",
-			"3. Light the fire with Thermal. The fire keeps putting heat into the water until it boils, and the steam blows the whistle. 4. The keeper wakes up and lowers her ramp. Walk up to her door.",
+			"1. Fill the whistle kettle at the hand pump.\n2. Carry it to the fire pit and set it on the fire.",
+			"3. Light the fire with Thermal. The fire keeps putting heat into the water until it boils, and the steam blows the whistle.\n4. The keeper wakes up and lowers her ramp. Walk up to her door.",
 		]},
 	},
 	"Z2L2": {
 		"vaporization": {"title": "Drying Orchard · what speeds up drying", "paragraphs": [
 			"A wet thing dries when the water in it evaporates. The water leaves as water vapor, a gas you can't see, long before it could boil. The sun's warmth gives the water heat to leave. Moving air carries the vapor away, so more water can follow.",
-			"1. Take the wet belt out of the trough. 2. Hang it on one of the three clothes lines: in the shade with wind, in the sunny hollow with no wind, or on the sunny, windy hilltop. It dries on all three, but at different speeds. Which do you think is fastest?",
+			"1. Take the wet belt out of the trough.\n2. Hang it on one of the three clothes lines: in the shade with wind, in the sunny hollow with no wind, or on the sunny, windy hilltop. It dries on all three, but at different speeds. Which do you think is fastest?",
 			"3. When the belt is light and dry, fit it to the pulley at the bottom of the windmill. A dry belt grips, the windmill winds the gate's rope, and the harvest gate opens.",
 		]},
 	},
 	"Z2L3": {
 		"condensation": {"title": "Dewglass Greenhouse · where drops come from", "paragraphs": [
 			"Warm, damp air holds water you can't see: water vapor, a gas. The steaming pond keeps putting more into the greenhouse air. When that vapor touches something cold, it gives up heat to it and turns back into liquid drops. That change, gas to liquid, is condensation.",
-			"1. Use Cryo on the window until its thermometer reaches the blue band: cool, but not freezing. 2. Watch the glass. A mist comes first, then drops, which run down into the gutter and the watering can.",
-			"3. When the can is full, carry it to the plant bed and pour. 4. Next door, in the drying shed, the stove's fan keeps the air hot and dry. Cool that window too, and see what happens when the air has almost no vapor.",
+			"1. Use Cryo on the window until its thermometer reaches the blue band: cool, but not freezing.\n2. Watch the glass. A mist comes first, then drops, which run down into the gutter and the watering can.",
+			"3. When the can is full, carry it to the plant bed and pour.\n4. Next door, in the drying shed, the stove's fan keeps the air hot and dry. Cool that window too, and see what happens when the air has almost no vapor.",
 		]},
 	},	"Z2L4": {
 		"return_circuit": {"title": "Returning Stream · where the stream comes from", "paragraphs": [
@@ -89,9 +89,9 @@ const LESSONS := {
 	"Z2L5": {
 		"steamworks": {"title": "Steamworks Garden · where the steam goes", "paragraphs": [
 			"Finn's boiler stands on a brick firebox. Beside it, an old steam lift is the only way up to the gantry, where the engine plan lies. The used steam leaves the lift by a pipe with a red valve. When the valve is shut, the steam blows out of a vent. When it is open, the steam goes through a copper coil in a tub of cold spring water, and a pipe runs from the coil back to the boiler.",
-			"1. Fill the boiler at the garden tap. 2. Use Thermal on the firebox to put heat in. The water boils: it turns from liquid to gas (steam), with bubbles all through it.",
+			"1. Fill the boiler at the garden tap.\n2. Use Thermal on the firebox to put heat in. The water boils: it turns from liquid to gas (steam), with bubbles all through it.",
 			"3. Stand on the lift. The steam pushes it up. With the valve shut, the used steam blows away, the boiler runs low, and the lift sinks back.",
-			"4. Open the valve. The used steam gives its heat to the cold coil and condenses back into liquid water, which runs back to the boiler. The same water boils again, and the lift rides to the top. Heat goes in to boil water, and comes out again when steam turns back into water.",
+			"4. Open the valve. The used steam gives its heat to the cold coil and condenses back into liquid water, which runs back to the boiler. The same water boils again, and the lift rides to the top. Heat goes in to boil water and comes out when steam turns back into water.",
 		]},
 	},
 	"Z2L6": {
@@ -107,7 +107,7 @@ const LESSONS := {
 			"Ice fills the lab door. It has to melt, but the water must not spill onto the instruments below.",
 			"Everything is made of tiny particles, much too small to see. The Lens shows you a model of them. In ice, the particles sit close together and shake in place. That is why ice is a solid and keeps its shape.",
 			"When heat goes in, the particles shake faster. With enough heat, they break out of their places and slide past each other. Now the ice is liquid water. It is the same water, made of the same particles.",
-			"At the lab bench: 1. Drag Heat onto a piece of ice. Its particles shake faster. 2. Drag Heat onto the same piece again. It melts. 3. The water runs into the tray. When the tray is nearly full, tap the drain wheel to empty it.",
+			"Choose the Lens, stand at the open door and push the Fire stick toward the ice. Then:\n1. Drag Heat onto a piece of ice. Its particles shake faster.\n2. Drag Heat onto the same piece again. It melts.\n3. The water runs into the tray. When the tray is nearly full, tap the drain wheel to empty it.",
 		]},
 	},
 	"Z3L2": {
@@ -115,7 +115,7 @@ const LESSONS := {
 			"These cards show water changing. My ledger sorts them by one thing: where the heat goes.",
 			"When heat goes into water, its particles speed up. That happens in melting (solid to liquid) and evaporation (liquid to gas). When heat goes out, the particles slow down. That happens in freezing (liquid to solid) and condensation (gas to liquid).",
 			"For example, an ice cube on a warm plate turns into a puddle. It started as a solid and ended as a liquid, so it melted, and heat went in.",
-			"At the bench, look at each card. What is the water at the start, and what is it at the end? Then swipe the card to its shelf: Heat in or Heat out.",
+			"Aim the Lens at the cards on the bench to start. Look at each card. What is the water at the start, and what is it at the end? Then swipe the card to its shelf: Heat in or Heat out.",
 		]},
 	},
 	"Z3L3": {
@@ -123,7 +123,7 @@ const LESSONS := {
 			"My light door reads the change-of-state diagram: solid, liquid and gas, and the changes between them.",
 			"Each arrow on the diagram is one change, from the state it starts in to the state it ends in. Melting: solid to liquid. Freezing: liquid to solid. Evaporation: liquid to gas. Condensation: gas to liquid.",
 			"The light starts as a solid. Each gate needs a change that starts from the light's state. For example, the light is a solid, so the first gate needs melting. After that gate, the light is a liquid.",
-			"At the door, tap a mirror to turn it, so the light reaches every lamp. Drag a change tile into each gate. At the end, tap a tag on each arrow to show whether heat goes in or out.",
+			"Aim the Lens at the door to start. Tap a mirror to turn it, so the light reaches every lamp. Drag a change tile into each gate. At the end, tap a tag on each arrow to show whether heat goes in or out.",
 		]},
 	},
 	"Z3L4": {
@@ -131,7 +131,7 @@ const LESSONS := {
 			"Finn is shut in behind door B. Each door opens when ice fills its window, and there is only one jar of ice.",
 			"Heat in melts ice and evaporates water. Heat out condenses vapor and freezes water.",
 			"Each state moves in its own way. Ice can't flow. Liquid water runs down or along, but never up. Vapor, water as a gas, can go every way, even up. So to reach a high door, Pip has to become vapor on the way, and turn back into ice before the window.",
-			"At the jar: 1. Drag a pipe to the door. 2. Put heaters and coolers on the pipe. 3. Open the valve and watch Pip ride. The same water changes and then changes back: these changes are reversible.",
+			"Aim the Lens at the jar of ice to start. Then:\n1. Drag a pipe to the door.\n2. Put heaters and coolers on the pipe.\n3. Open the valve and watch Pip ride. The same water changes and then changes back: these changes are reversible.",
 		]},
 	},
 	"Z3L5": {
@@ -139,14 +139,14 @@ const LESSONS := {
 			"Snow covers Finn's dome, and the telescope's mirror is fogged. Every job here needs one of the four changes.",
 			"Heat in: melting and evaporation. Heat out: freezing and condensation.",
 			"Snow is solid water. Heat in melts it, and it runs off. Fog is tiny drops of liquid water. Heat in evaporates them into vapor, and the glass clears. Taking heat out of fog only freezes it into frost, which still hides the glass.",
-			"At the telescope, choose the warm hand (heat in) or the cold hand (heat out). Then rub the glass with your finger. Think first: which change does this job need?",
+			"Aim the Lens at the telescope to start. Choose the warm hand (heat in) or the cold hand (heat out). Then rub the glass with your finger. Think first: which change does this job need?",
 		]},
 	},
 	"Z3L6": {
 		"core": {"title": "The Phaseworks Core · The whole circle", "paragraphs": [
 			"Ice is not broken water. It is the same water with less heat in it. Freezing takes heat out, and no particle breaks. The Core needs its cartridge frozen, and it needs the whole circle of changes turning again.",
 			"Heat in: melting and evaporation. Heat out: condensation and freezing. Water goes round: ice, water, vapor, water, and back to ice.",
-			"At the cradle on the front of the Core, turn the wheel. Pip rides it from station to station. At each gate, look at what Pip is now and what Pip must become, and tap the change between them. Finn asks two questions after each round. The last gate is always freezing, because the Core needs ice.",
+			"Aim the Lens at the Core to start, then turn the wheel. Pip rides it from station to station. At each gate, look at what Pip is now and what Pip must become, and tap the change between them. Finn asks two questions after each round. The last gate is always freezing, because the Core needs ice.",
 		]},
 	},
 }

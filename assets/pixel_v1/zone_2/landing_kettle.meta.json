@@ -1,0 +1,2 @@
+{"group": "landing_kettle", "class": "machine", "palette": "vale", "cell": [128, 112], "pivot": [40, 100], "footprint": [-14, -7, 28, 14],
+ "clips": {"idle_empty": {"loop": true}, "idle_filling": {"loop": true}, "idle_full": {"loop": true}, "idle_sun": {"loop": true}, "idle_dry": {"loop": true}, "idle_warm": {"loop": true}, "idle_boiling": {"loop": true}, "idle_whistling": {"loop": true}, "idle_steaming": {"loop": true}, "idle_held_full": {"loop": true}, "idle_held_empty": {"loop": true}}}

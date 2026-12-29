@@ -1,0 +1,2 @@
+{"group": "circuit_jar", "class": "machine", "palette": "laboratory", "cell": [144,128], "pivot": [44,96], "footprint": [-26,-13,52,26],
+ "clips": {"idle_start": {"loop": true}, "idle_one": {"loop": true}, "idle_one_flow": {"loop": true}, "idle_two": {"loop": true}, "idle_two_flow": {"loop": true}, "idle_loop": {"loop": true}, "idle_loop_flow": {"loop": true}}}

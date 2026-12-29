@@ -1,0 +1,2 @@
+{"group": "dew_gutter", "class": "machine", "palette": "vale", "cell": [64, 88], "pivot": [40, 60], "footprint": [-20, -10, 24, 20],
+ "clips": {"idle_dry": {"loop": true}, "idle_running": {"loop": true}}}

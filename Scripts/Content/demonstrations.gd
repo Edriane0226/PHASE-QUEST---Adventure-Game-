@@ -25,7 +25,7 @@ const CATALOG := {
 	# ------------------------------------------------------------------ device modes
 	"mode_thermal":{"kind":"mode","title":"Thermal","line":"Push the Fire stick past its ring to fire. Thermal puts heat in: warm ice melts into water.","introduced":["Z1L1"],
 		"clip":{"size":[176,112],"stick":[156,20],"length":5.0,"still":3.4,
-			"layers":[{"sheet":"zone_1/barrier_direct","at":[116,104],"steps":[["idle_solid",1.0],["to_melting_early_from_solid",0],["idle_melting_early",0.6],["to_melting_late_from_melting_early",0],["idle_melting_late",0.6],["to_liquid_from_melting_late",0],["idle_liquid",5.0]]},
+			"layers":[{"sheet":"zone_1/barrier_direct","at":[124,134],"steps":[["idle_solid",1.0],["to_melting_early_from_solid",0],["idle_melting_early",0.6],["to_melting_late_from_melting_early",0],["idle_melting_late",0.6],["to_liquid_from_melting_late",0],["idle_liquid",5.0]]},
 				{"sheet":"cast/explorer","at":[30,100],"steps":[["idle_east",0.24],["aim_east",0.36],["fire_east",2.6],["idle_east",5.0]]}],
 			"beams":[{"mode":"thermal","from":[47,76],"to":[100,74],"start":0.6,"end":3.2}]}},
 	"mode_cryo":{"kind":"mode","title":"Cryo","line":"Push the Fire stick past its ring to fire. Cryo takes heat out: water freezes into ice.","introduced":["Z1L3"],
@@ -34,9 +34,9 @@ const CATALOG := {
 				{"sheet":"cast/explorer","at":[30,100],"steps":[["idle_east",0.24],["aim_east",0.36],["fire_east",2.4],["idle_east",5.0]]}],
 			"beams":[{"mode":"cryo","from":[47,76],"to":[104,80],"start":0.6,"end":3.0}]}},
 	# ADV-14 (18 December 2026): Lens replaces Vacuum and Pressure. It never fires: a dotted sight line, no beam.
-	"mode_lens":{"kind":"mode","title":"Lens","line":"Push the Fire stick to look through the Lens. It shows the water's particles and changes nothing.","introduced":["Z3L1"],
+	"mode_lens":{"kind":"mode","title":"Lens","line":"Push the Fire stick to look through the Lens. It heats and cools nothing, but it opens every puzzle in the Laboratory.","introduced":["Z3L1"],
 		"clip":{"size":[176,112],"stick":[156,20],"length":5.0,"still":3.0,
-			"layers":[{"sheet":"zone_1/barrier_direct","at":[116,104],"steps":[["idle_solid",5.0]]},
+			"layers":[{"sheet":"zone_1/barrier_direct","at":[124,134],"steps":[["idle_solid",5.0]]},
 				{"sheet":"cast/explorer","at":[30,100],"steps":[["idle_east",0.44],["aim_east",0.36],["fire_east",2.2],["idle_east",5.0]]}],
 			"beams":[{"mode":"lens","from":[47,76],"to":[100,74],"start":0.8,"end":3.0}]}},
 	# ------------------------------------------------------------------ mechanics
@@ -64,7 +64,7 @@ const CATALOG := {
 	# ------------------------------------------------------------------ Level 2, the Frozen Mill
 	"bell":{"kind":"object","title":"Bell","line":"Each bell rings its own note. Listen to it.","introduced":["Z1L2"],
 		"clip":{"size":[176,112],"length":5.0,"still":1.6,
-			"layers":[{"sheet":"zone_1/bell_low","at":[88,104],"steps":[["idle_idle",1.0],["use",0],["idle_played",1.4],["to_idle_from_played",0],["idle_idle",5.0]]}]}},
+			"layers":[{"sheet":"zone_1/bell_mid","at":[91,89],"steps":[["idle_idle",1.0],["use",0],["idle_played",1.4],["to_idle_from_played",0],["idle_idle",5.0]]}]}},
 	# ------------------------------------------------------------------ Level 3, Stillwater Crossing
 	"dam_gate":{"kind":"object","title":"Dam gate","line":"A dam gate holds water back.","introduced":["Z1L3"],
 		"clip":{"size":[176,112],"length":5.0,"still":4.0,
@@ -72,26 +72,26 @@ const CATALOG := {
 	# ------------------------------------------------------------------ Level 4, the Two-State Canal
 	"sluice_board":{"kind":"object","title":"Sluice board","line":"The board keeps water out of a channel.","introduced":["Z1L4"],
 		"clip":{"size":[176,112],"length":5.0,"still":4.0,
-			"layers":[{"sheet":"demos/sluice","at":[88,104],"steps":[["idle_flowing",1.6],["to_still_from_flowing",0],["idle_still",5.0]]}]}},
+			"layers":[{"sheet":"demos/sluice","at":[88,60],"steps":[["idle_flowing",1.6],["to_still_from_flowing",0],["idle_still",5.0]]}]}},
 	"sluice_crank":{"kind":"object","title":"Sluice crank","line":"Turn the crank to lift the sluice gate and let water through.","introduced":["Z1L2"],
 		"clip":{"size":[176,112],"length":5.0,"still":3.6,
-			"layers":[{"sheet":"world/mill_sluice","at":[110,104],"steps":[["idle_thawed",1.6],["to_raised_from_thawed",0],["idle_raised",5.0]]},
-				{"sheet":"world/mill_crank","at":[40,96],"steps":[["idle_locked",1.0],["use",0],["idle_turned",5.0]]}]}},
+			"layers":[{"sheet":"demos/mill_crank","at":[32,104],"steps":[["idle_locked",1.0],["use",0],["idle_turned",5.0]]},
+				{"sheet":"world/mill_sluice","at":[116,104],"steps":[["idle_thawed",1.6],["to_raised_from_thawed",0],["idle_raised",5.0]]}]}},
 	# ------------------------------------------------------------------ Zone 2 Level 1, the Sunlit Landing (ADV-05)
 	"hand_pump":{"kind":"object","title":"Hand pump","line":"Pump the lever to get water.","introduced":["Z2L1"],
 		"clip":{"size":[176,112],"length":5.0,"still":3.4,
-			"layers":[{"sheet":"zone_2/hand_pump","at":[76,100],"steps":[["idle_idle",0.8],["idle_pumping",2.2],["idle_idle",5.0]]},
-				{"sheet":"zone_2/whistle_kettle","at":[90,108],"steps":[["idle_empty",3.0],["idle_full",5.0]]}]}},
+			"layers":[{"sheet":"zone_2/landing_pump","at":[66,92],"steps":[["idle_idle",0.8],["idle_pumping",2.0],["idle_idle",5.0]]},
+				{"sheet":"zone_2/landing_kettle","at":[96,104],"steps":[["idle_empty",0.8],["idle_filling",2.0],["idle_full",5.0]]}]}},
 	"fire_pit":{"kind":"object","title":"Fire pit","line":"Fire puts heat into what sits on it.","introduced":["Z2L1"],
 		"clip":{"size":[176,112],"stick":[156,20],"length":6.0,"still":4.4,
-			"layers":[{"sheet":"zone_2/fire_pit","at":[112,100],"steps":[["idle_cold",1.6],["to_burning_from_cold",0],["idle_burning",6.0]]},
-				{"sheet":"zone_2/whistle_kettle","at":[112,97],"steps":[["idle_full",2.8],["idle_warm",6.0]]},
+			"layers":[{"sheet":"zone_2/landing_fire","at":[112,96],"steps":[["idle_cold",1.6],["to_burning_from_cold",0],["idle_burning",6.0]]},
+				{"sheet":"zone_2/landing_kettle","at":[112,78],"steps":[["idle_full",2.8],["idle_warm",6.0]]},
 				{"sheet":"cast/explorer","at":[30,100],"steps":[["idle_east",6.0]]}],
 			"beams":[{"mode":"thermal","from":[44,78],"to":[104,94],"start":0.4,"end":1.8}]}},
 	# ------------------------------------------------------------------ Zone 2 Level 2, the Drying Orchard (ADV-05)
 	"clothes_line":{"kind":"object","title":"Clothes line","line":"Water leaves wet things as they dry.","introduced":["Z2L2"],
 		"clip":{"size":[176,112],"length":6.0,"still":4.6,
-			"layers":[{"sheet":"zone_2/clothes_line","at":[88,96],"steps":[["idle_wet_wind",2.0],["idle_damp_wind",1.8],["idle_dry_wind",6.0]]}]}},
+			"layers":[{"sheet":"zone_2/orchard_line","at":[88,92],"steps":[["idle_wet_wind",1.4],["idle_wet2_wind",0.9],["idle_damp_wind",0.9],["idle_damp2_wind",0.9],["idle_dry_wind",6.0]]}]}},
 	# ------------------------------------------------------------------ Zone 2 Level 3, the Dewglass Greenhouse (ADV-05)
 	"cold_glass":{"kind":"object","title":"Cold glass","line":"Water from the air collects on cold things.","introduced":["Z2L3"],
 		"clip":{"size":[176,112],"length":6.0,"still":4.6,
@@ -99,8 +99,8 @@ const CATALOG := {
 	# ------------------------------------------------------------------ Zone 2 Level 4, the Returning Stream (ADV-05)
 	"spring_tap":{"kind":"object","title":"Spring tap","line":"Running cold water keeps the glass cool.","introduced":["Z2L4"],
 		"clip":{"size":[176,112],"length":5.0,"still":3.6,
-			"layers":[{"sheet":"zone_2/cold_slab","at":[88,84],"steps":[["idle_dry",1.6],["idle_running",5.0]]},
-				{"sheet":"zone_2/spring_tap","at":[60,72],"steps":[["idle_off",1.4],["idle_on",5.0]]}]}},
+			"layers":[{"sheet":"zone_2/cold_slab","at":[96,100],"steps":[["idle_dry",1.6],["idle_running",5.0]]},
+				{"sheet":"zone_2/spring_tap","at":[54,84],"steps":[["idle_off",1.4],["idle_on",5.0]]}]}},
 	# ------------------------------------------------------------------ Zone 2 Level 5, the Steamworks Garden (ADV-05)
 	"cold_coil":{"kind":"object","title":"Cold coil","line":"Cold turns steam back into water.","introduced":["Z2L5"],
 		"clip":{"size":[176,112],"length":5.0,"still":3.6,
@@ -108,7 +108,7 @@ const CATALOG := {
 	# ------------------------------------------------------------------ Zone 2 Level 6, the Skybridge Engine (ADV-05)
 	"cold_cap":{"kind":"object","title":"Cold cap","line":"Snow in the cap keeps the top of the tower cold.","introduced":["Z2L6"],
 		"clip":{"size":[176,112],"length":5.0,"still":3.6,
-			"layers":[{"sheet":"zone_2/cold_cap","at":[88,76],"steps":[["idle_warm",1.6],["idle_basket",5.0]]}]}},
+			"layers":[{"sheet":"zone_2/cold_cap","at":[88,80],"steps":[["idle_warm",1.6],["idle_basket",5.0]]}]}},
 	# ADV-06 had a thermometer for Z3L4 (frost_thermometer). No level showed it after ADV-14, and it was retired in step 4
 	# (21 December 2026). A save that saw it keeps the id; nothing reads it.
 }

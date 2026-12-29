@@ -1,0 +1,12 @@
+{
+  "group": "voyage_walker",
+  "class": "backdrop",
+  "palette": "master",
+  "cell": [12, 16],
+  "pivot": [6, 8],
+  "flat": true,
+  "flat_reason": "a layer of a short film; it is placed by its rectangle, not by a point on the ground",
+  "clips": {
+    "idle_walk": {"loop": true}
+  }
+}

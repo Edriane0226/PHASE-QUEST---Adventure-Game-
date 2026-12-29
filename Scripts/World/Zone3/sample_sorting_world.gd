@@ -27,19 +27,19 @@ const LOOK_REACH := 110.0
 const LOOK_WIDTH := 24.0
 ## The explorer's thought at each stage: the next question, never the answer.
 const THOUGHTS := {
-	"start":"Sample cards, all mixed up. Each one shows water changing. Which shelf is each one for?",
-	"sorting":"Some cards are on their shelves. There are more on the bench.",
+	"start":"Sample cards, all mixed up. Each one shows water changing. Which shelf is each one for? I can look at them with the Lens.",
+	"sorting":"Some cards are on their shelves. The Lens can show me the rest on the bench.",
 	"solved":"Both lamps are lit.",
 }
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
-	"start":"Stand at the bench and sort the cards.",
-	"sorting":"Go back to the bench. In each card, does heat go into the water, or out of it?",
+	"start":"Choose the Lens, stand at the bench and push the Fire stick toward the cards.",
+	"sorting":"Aim the Lens at the cards on the bench again. In each card, does heat go into the water, or out of it?",
 	"solved":"Go on to the light door.",
 }
 const PRINCIPLE := "When heat goes in, the particles speed up: melting and evaporation. When heat goes out, they slow down: freezing and condensation."
 const CARDS_HOT := "Aster: \"Not on the cards! They're paper!\""
-const CARDS_COLD := "Cold won't sort the cards. What does each one show?"
+const CARDS_COLD := "Cold won't sort the cards. Look at them with the Lens."
 
 var points: Dictionary = {}
 var markers: Dictionary = {}
@@ -237,35 +237,15 @@ func lens_look() -> bool:
 
 # ---------------------------------------------------------------- actions and help
 
-## Near enough to reach: the explorer stands by it and nothing is in between.
-func _near(id: String) -> bool:
-	if _state.is_empty() or not markers.has(id) or world.player.jump_elapsed >= 0 or world.player.action_elapsed >= 0: return false
-	var at: Vector2 = points[id]
-	if world.player.position.distance_to(at) >= 30 or not world.world_contact_allowed(world.player.position, at): return false
-	var query := PhysicsRayQueryParameters2D.create(world.player.position, at, 1 | 2 | 8, [world.player.get_rid()])
-	query.hit_from_inside = true
-	return world.get_world_2d().direct_space_state.intersect_ray(query).is_empty()
-
-func action_allowed(id: String) -> bool:
-	return id == "cards" and _can_write() and _near(id) and not world.player.carrying and not _state.solved
+## The cards are opened with the Lens alone (lens_look): there is nothing here to tap, so nothing glows.
+func action_allowed(_id: String) -> bool:
+	return false
 
 func world_context() -> Dictionary:
-	if not active() or _state.is_empty(): return travel.world_context() if is_instance_valid(travel) else {}
-	var chosen := ""
-	var distance := INF
-	for id in markers:
-		if action_allowed(id) and world.player.position.distance_to(points[id]) < distance:
-			chosen = id
-			distance = world.player.position.distance_to(points[id])
-	if chosen.is_empty():
+	if active() and not _state.is_empty():
 		var help := _professor_context()
 		if not help.is_empty(): return help
-		return travel.world_context() if is_instance_valid(travel) else {}
-	return {"key":REGION + ":" + chosen, "caption":"Sort the cards", "target":markers[chosen], "enabled":true,
-		"allowed":Callable(self, "action_allowed").bind(chosen), "invoke":Callable(self, "commit_action").bind(chosen)}
-
-func commit_action(id: String) -> bool:
-	return action_allowed(id) and open_sorter()
+	return travel.world_context() if is_instance_valid(travel) else {}
 
 func _completion_ready(state: Dictionary) -> bool:
 	return not state.is_empty() and state.get("solved", false)
@@ -342,7 +322,7 @@ func present() -> void:
 		var cards: int = BOARD.RULES.ROUNDS[k].cards.size()
 		total += cards
 		if k < _state.rounds: sorted += cards
-	chunk.quests = [{"text":"Sort the sample cards (%d of %d)" % [sorted, total], "state":"done" if _state.solved else "active"}]
+	chunk.quests = [{"at":points.cards, "text":"Aim the Lens at the cards (%d of %d sorted)" % [sorted, total], "state":"done" if _state.solved else "active"}]
 	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
@@ -395,6 +375,8 @@ func _off_beam(at: Vector2, reach: float) -> float:
 	var emitter: Node = world.input_adapter.emitter
 	var here: Vector2 = world.player.position
 	if here.distance_to(at) > reach: return INF
+	# Behind the explorer, or beside them, is not aimed at, however near.
+	if emitter.facing.normalized().dot(at - here) <= 0: return INF
 	var end: Vector2 = here + emitter.facing.normalized() * reach
 	var closest := Geometry2D.get_closest_point_to_segment(at, here, end)
 	return closest.distance_to(at)
@@ -463,4 +445,3 @@ func _exit_tree() -> void:
 	if is_instance_valid(board): board.queue_free()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

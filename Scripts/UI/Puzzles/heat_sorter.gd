@@ -14,7 +14,7 @@ const MODEL := preload("res://Scripts/UI/water_molecules.gd")
 const CONTENT := preload("res://Scripts/Content/heat_particles.gd")
 signal round_finished(index: int)
 signal predicted(right: bool)
-const IN_COLOUR := Color("b8452f")
+const IN_COLOUR := Color("8a4a2a")
 const OUT_COLOUR := Color("2e6fb0")
 const PAPER := Color("f3ead2")
 const LEDGER_INK := Color("2b2a3a")
@@ -304,13 +304,17 @@ func _paint_stamp(shelf: String, at: Vector2) -> void:
 	nine("pz_shelf_" + shelf, "ready", place)
 	text(words, place.get_center(), 30)
 
+## Where the card being drawn stands: its place, turn and size. The glass of a Lens card is drawn inside it.
+var _card_pose := Transform2D.IDENTITY
+
 func _paint_card(id: String, at: Vector2, turn: float, grow: float, clock: float) -> void:
 	if id.is_empty(): return
-	draw_set_transform(at + shake_offset, turn, Vector2(grow, grow))
+	_card_pose = Transform2D(turn, Vector2(grow, grow), 0.0, at + shake_offset)
+	draw_set_transform_matrix(_card_pose)
 	var box := Rect2(-rest.size / 2, rest.size)
 	draw_rect(Rect2(box.position + Vector2(5, 7) * unit, box.size), Color(0, 0, 0, 0.35))
 	nine("pz_card", "idle", Rect2(at + box.position * grow, box.size * grow), maxf(1.0, roundf(art_scale() * grow)))
-	draw_set_transform(at + shake_offset, turn, Vector2(grow, grow))
+	draw_set_transform_matrix(_card_pose)
 	var pad := 12.0 * unit
 	var named: bool = RULES.ROUNDS[rules.index].named
 	var below := font_size(21) * 1.5 + (font_size(19) * 1.4 if named else 0.0) + (font_size(13) * 1.4 if PICTURES.VAPOUR.has(id) else 0.0)
@@ -342,7 +346,7 @@ func _paint_card(id: String, at: Vector2, turn: float, grow: float, clock: float
 
 func _paint_scene(id: String, box: Rect2, t: float, clock: float) -> void:
 	if id.begins_with("lens_"):
-		nine("pz_lens", "idle", box)
+		PIXEL.nine(self, "pz_lens", "idle", box, art_scale(), _card_pose)
 		_particles(RULES.change_of(id), box.get_center(), minf(box.size.y, box.size.x) / 190.0, t, clock)
 	else: PICTURES.paint(self, id, box, t, clock)
 

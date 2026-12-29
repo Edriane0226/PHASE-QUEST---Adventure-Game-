@@ -2,8 +2,8 @@ extends Node
 ## PX-16 step 4: light that leads the way. A few lamps stand on the trail before each level's way on (its exits and
 ## beacon, then its stations): one near the goal and one further back, and never more than two in one view, so the eye
 ## follows the light to the next
-## thing to do. Open ground away from the goals stays dark. Presentation only: lamps are not solid, give no warmth
-## (zone_warmth.gd does not read them) and change nothing that is saved.
+## thing to do. Open ground away from the goals stays dark. Presentation only: lamps are not solid
+## and change nothing that is saved.
 ## Zone 1 uses the PX-03 lantern (world/lantern), Zone 2 the same lantern on grass (world/lamp_vale) and Zone 3 a steel
 ## lamp (world/lamp_lab), all from tools/art/pixel_v1/build_lamps.lua and build_zone1_props.lua. Under each lamp a faint
 ## pool of light is drawn on the ground in two hard pixel steps: pale yellow, not orange (orange is heat), and white in
@@ -13,6 +13,7 @@ const ANCHOR := preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const SHEETS := ["res://assets/pixel_v1/world/lantern","res://assets/pixel_v1/world/lamp_vale","res://assets/pixel_v1/world/lamp_lab"]
 const POOL_COLOURS := [Color("fff0a3"),Color("fff0a3"),Color("fcfdf5")]
 const NONE := -999
+const CORE := preload("res://Scripts/World/Zone3/core_layout.gd")
 ## Distances back along the trail from a goal, in world units: one lamp near the goal, one further back.
 const LEAD := [70.0,260.0]
 const SIDE := 30.0 ## From the trail's middle line to a lamp's foot.
@@ -82,6 +83,8 @@ func lanterns_of(id: String) -> Array:
 
 func _fits(id: String, at: Vector2, lines: Array, places: Array, chosen: Array, lit: Array) -> bool:
 	if world.access.region_at(at) != id: return false
+	# A trail lamp stands outdoors, never in the Core's hall (core_hall.gd) or against its walls.
+	if id == "Z3L6" and CORE.inside_hall(at,24.0): return false
 	if surface != null:
 		var h: int = surface.height_at(floori(at.x),floori(at.y))
 		if h == NONE: return false
@@ -91,6 +94,8 @@ func _fits(id: String, at: Vector2, lines: Array, places: Array, chosen: Array, 
 		var floor: Variant = world.geometry.height_record(at).get("height")
 		if floor == null or absf(float(floor)-h) > 2.0: return false
 	if not world.geometry.standable(at,false,false,false): return false
+	# Nothing grows or stands on the planks of a bridge.
+	if world.geometry.height_record(at).get("kind","") == "bridge": return false
 	for line: Dictionary in lines:
 		if _distance_to_line(at,line.points) < TRAIL_CLEAR: return false
 	for p: Vector2 in places:

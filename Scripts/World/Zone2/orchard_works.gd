@@ -4,18 +4,27 @@ extends Node
 ## walked up from any side. Blockers: the hedges round the sunny hollow, the trough, the clue's fire ring, the
 ## windmill, the line posts, the two shade trees, and the harvest gate while it is shut.
 ## Drawn here: the trough (with the belt soaking in it), the three clothes lines (with the belt on one of them,
-## swinging where the wind blows), the windmill (turning, slipping, driving), the gate, Finn's scorched belt and note,
+## swinging where the wind blows), the windmill and its wheel stand (turning, slipping, driving: with the belt, these
+## are the PX-31 set, build_zone2_bigbelt.lua), the gate, Finn's scorched belt and note,
 ## the hedges, the shade trees and their shade, the grass on the crest and in the hollow, and the words on them.
 ## It shows the states drying_orchard_world.gd gives it and decides nothing.
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
 const CANAL = preload("res://Scripts/World/Zone1/canal_waterworks.gd")
+const COVER = preload("res://Scripts/World/Runtime/cover_fade.gd")
+const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
 const LAYOUT = preload("res://Scripts/World/Zone2/orchard_layout.gd")
 const ART := "res://assets/pixel_v1/zone_2/"
 const PATH := "Orchard:"
 const BELT_WORDS := {"wet":"Belt: wet", "damp":"Belt: damp", "dry":"Belt: dry", "frost":"Belt: frozen"}
 const LINE_WORDS := {"line_crest":"Sun and wind", "line_still":"Sun, no wind", "line_shade":"Shade and wind"}
 const GATE_WORDS := {"closed":"Harvest gate: shut", "open":"Harvest gate: open"}
+## The parts of the pictures that words, bubbles and arrows keep off, from each foot.
+const TROUGH_BOX := Rect2(-32, -46, 64, 60)
+const LINE_BOX := Rect2(-30, -76, 60, 76)
+const WHEELS_BOX := Rect2(-28, -42, 58, 54)
+## Half of the wheel stand's fall along its frame: how far its sorting place moves (see _process).
+const WHEELS_FALL := 12.0
 var world: Node2D
 var chunk: Node2D
 var model: RefCounted
@@ -32,6 +41,7 @@ var _added_floors: Array = []
 var _added_blockers: Array = []
 var _anchors: Array[Node2D] = []
 var _bodies: Array[StaticBody2D] = []
+var _front := 0
 
 func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	world = host
@@ -42,11 +52,13 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	var at: Dictionary = LAYOUT.PLACES
 	var things := _body("things")
 	for hedge in LAYOUT.hedges(): _wall_shape(things, LAYOUT.strip(hedge[2]), "hedge")
-	var sizes := {"trough":Vector2(24, 12), "clue":Vector2(16, 8), "windmill":Vector2(18, 9), "drum":Vector2(7, 4),
+	var sizes := {"clue":Vector2(16, 8), "windmill":Vector2(18, 9),
 		"tree1":Vector2(8, 4), "tree2":Vector2(8, 4)}
 	for id in sizes: _wall_shape(things, _diamond(at[id], sizes[id]), id)
+	_wall_shape(things, _along(at.trough, 1.25, 0.55), "trough")
+	_wall_shape(things, _along(at.wheels, 1.25, 0.2), "wheels")
 	for id in LAYOUT.LINES:
-		for side in [-1.2, 1.2]: _wall_shape(things, _diamond(at[id] + Vector2(20, 10) * side, Vector2(4, 2)), id + ":post")
+		for side in [-1.3, 1.3]: _wall_shape(things, _diamond(at[id] + Vector2(20, 10) * side, Vector2(4, 2)), id + ":post")
 	things.collision_layer = 8
 	var gate_body := _body("gate")
 	_gate = _wall_shape(gate_body, CANAL._strip(at.gate + Vector2(-24, 12), at.gate + Vector2(24, -12), 6.0), "gate")
@@ -61,13 +73,18 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	patch.polygon = points
 	patch.color = Color(0.08, 0.16, 0.1, 0.32)
 	shade.visuals.add_child(patch)
-	art.trough = PROP.attach(world.prop_art, _anchor("trough", at.trough, 0.0), ART + "water_trough", "belt")
+	art.trough = PROP.attach(world.prop_art, _anchor("trough", at.trough, 0.0), ART + "orchard_trough", "belt")
 	art.clue = PROP.attach(world.prop_art, _anchor("clue", at.clue, 0.0), ART + "scorched_belt", "idle")
 	for id in LAYOUT.LINES:
 		var height: float = LAYOUT.CREST_HEIGHT if id == "line_crest" else 0.0
-		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], height), ART + "clothes_line", "empty")
-	art.windmill = PROP.attach(world.prop_art, _anchor("windmill", at.windmill, 0.0), ART + "windmill", "turning")
-	art.gate = PROP.attach(world.prop_art, _anchor("gate", at.gate, 0.0), ART + "harvest_gate", "closed")
+		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], height), ART + "orchard_line", "empty")
+	art.windmill = PROP.attach(world.prop_art, _anchor("windmill", at.windmill, 0.0), ART + "orchard_mill", "turning")
+	art.wheels = PROP.attach(world.prop_art, _anchor("wheels", at.wheels, 0.0), ART + "orchard_wheels", "turning")
+	for piece in [["trough", TROUGH_BOX], ["line_crest", LINE_BOX], ["line_still", LINE_BOX], ["line_shade", LINE_BOX], ["wheels", WHEELS_BOX]]:
+		anchors[piece[0]].set_meta(GLOW.BOX, piece[1])
+		anchors[piece[0]].add_to_group(GLOW.KEEP_CLEAR)
+		anchors[piece[0]].set_meta(COVER.SOLID, true)
+	art.gate = PROP.attach(world.prop_art, _anchor("gate", at.gate, 0.0), ART + "orchard_gate", "closed")
 	for id in ["tree1", "tree2"]:
 		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], 0.0), ART + "tree_orchard", "idle")
 	var hedges: Array = LAYOUT.hedges()
@@ -84,12 +101,17 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	for id in LAYOUT.LINES:
 		var height: float = LAYOUT.CREST_HEIGHT if id == "line_crest" else 0.0
 		labels[id] = _label(_anchor(id + "_words", at[id] + Vector2(0, 26), height, 3).visuals, Vector2.ZERO)
-	labels.windmill = _label(_anchor("windmill_words", LAYOUT.STANDS.pulley + Vector2(0, 16), 0.0, 3).visuals, Vector2.ZERO)
+	labels.windmill = _label(_anchor("windmill_words", at.wheels + Vector2(14, 28), 0.0, 3).visuals, Vector2.ZERO)
 	labels.gate = _label(_anchor("gate_words", at.gate + Vector2(0, 20), 0.0, 3).visuals, Vector2.ZERO)
 	_repaint.call_deferred()
 	return true
 
 # ---------------------------------------------------------------- ground
+
+## A block along the a diagonal: half its length and half its depth, in cells.
+static func _along(c: Vector2, a: float, b: float) -> PackedVector2Array:
+	var cell := LAYOUT.cell_of(c)
+	return LAYOUT.strip([cell.x - a, cell.x + a, cell.y - b, cell.y + b])
 
 static func _diamond(c: Vector2, half: Vector2) -> PackedVector2Array:
 	return PackedVector2Array([c + Vector2(-half.x, 0), c + Vector2(0, -half.y), c + Vector2(half.x, 0), c + Vector2(0, half.y)])
@@ -144,7 +166,8 @@ func _anchor(id: String, at: Vector2, height: float, layer := 0) -> Node2D:
 	return anchor
 
 func _label(parent: Node2D, offset: Vector2) -> Label:
-	var label := Label.new()
+	var label := preload("res://Scripts/World/Runtime/state_label.gd").new()
+	label.world = world
 	label.position = Vector2(-70, -4) + offset
 	label.size = Vector2(140, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -169,7 +192,7 @@ func present(view: Dictionary) -> void:
 	_show(art.trough, "belt" if where == "trough" else "empty", instant)
 	for id in LAYOUT.LINES:
 		var look := "empty"
-		if where == id: look = belt
+		if where == id: look = _drying_look(belt, view.get("drying", 0.0))
 		if LAYOUT.WIND[id] and look != "frost": look += "_wind"
 		_show(art[id], look, instant)
 		var words: String = LINE_WORDS[id]
@@ -177,14 +200,31 @@ func present(view: Dictionary) -> void:
 			words = BELT_WORDS.get(belt, "")
 			if belt != "dry" and belt != "frost": words += "  %d%%" % int(round(clampf(view.get("drying", 0.0), 0.0, 1.0) * 100.0))
 		labels[id].text = words
-	labels.trough.text = "Water trough" + (": wet belt" if where == "trough" else "")
+	labels.trough.text = "Belt: wet" if where == "trough" else ""
 	var mill: String = view.get("windmill", "turning")
 	_show(art.windmill, mill, instant)
-	labels.windmill.text = {"turning":"Windmill pulley", "slipping":"Belt slipping", "driving":"Belt gripping"}.get(mill, "")
+	_show(art.wheels, mill, instant)
+	labels.windmill.text = {"turning":"Pulley: no belt", "slipping":"Belt: slipping", "driving":"Belt: gripping"}.get(mill, "")
 	var gate: String = view.get("gate", "closed")
 	_show(art.gate, gate, instant)
 	labels.gate.text = GATE_WORDS.get(gate, "")
 	_shut_gate(gate != "open")
+
+## The belt on a line dries from the top down in five steps, two for each saved stage.
+static func _drying_look(belt: String, drying: float) -> String:
+	if belt == "wet" and drying >= LAYOUT.DAMP * 0.5: return "wet2"
+	if belt == "damp" and drying >= (1.0 + LAYOUT.DAMP) * 0.5: return "damp2"
+	return belt
+
+## The wheel stand is one long picture on a slant, so no single sorting place suits both sides. With the explorer in
+## front it sorts by its far end, with the explorer behind it by its near end.
+func _process(_delta: float) -> void:
+	if not is_instance_valid(world) or not anchors.has("wheels"): return
+	var side := -1 if LAYOUT.cell_of(world.player.position).y > LAYOUT.cell_of(LAYOUT.PLACES.wheels).y else 1
+	if side == _front: return
+	_front = side
+	anchors.wheels.position.y = LAYOUT.PLACES.wheels.y + side * WHEELS_FALL
+	anchors.wheels.elevation = side * WHEELS_FALL
 
 func _show(prop: Node2D, state: String, instant: bool) -> void:
 	prop.set_state(state)
@@ -200,12 +240,16 @@ func _repaint() -> void:
 func bake_views() -> Array:
 	return [{"instant":true}]
 
+## Where the belt sits on its picture (orchard_loop.meta.json), and the part the belt itself fills.
+const BELT_PIVOT := Vector2(28, 38)
+const HELD := Rect2(2, 2, 52, 36)
 ## The belt in the explorer's hands: its own pixel picture, wet, damp or dry.
 static func carried_texture(stage: String) -> Texture2D:
-	var sheet: RefCounted = preload("res://Scripts/World/Art/prop_sheet.gd").read(ART + "orchard_belt")
+	var sheet: RefCounted = preload("res://Scripts/World/Art/prop_sheet.gd").read(ART + "orchard_loop")
 	var clip := "idle_" + stage
 	if sheet == null or not sheet.clips.has(clip): return null
-	var rect: Rect2 = sheet.rects[sheet.clips[clip].frames[0]]
+	var cell: Rect2 = sheet.rects[sheet.clips[clip].frames[0]]
+	var rect := Rect2(cell.position + HELD.position, HELD.size)
 	return ImageTexture.create_from_image(sheet.texture.get_image().get_region(Rect2i(rect)))
 
 func _exit_tree() -> void:

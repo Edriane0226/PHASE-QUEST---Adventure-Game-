@@ -3,18 +3,18 @@
   "class": "shadow",
   "palette": "master",
   "cell": [
-    96,
-    80
+    80,
+    100
   ],
   "pivot": [
     40,
-    56
+    76
   ],
   "footprint": [
-    -12,
-    -6,
-    24,
-    12
+    -20,
+    -10,
+    40,
+    20
   ],
   "clips": {
     "idle_contact": {

@@ -1,0 +1,2 @@
+{"group": "torn_pages", "class": "prop", "palette": "laboratory", "cell": [64,64], "pivot": [32,40], "footprint": [-20,-10,40,20],
+ "clips": {"idle_page1": {"loop": true}, "idle_page2": {"loop": true}, "idle_page3": {"loop": true}}}

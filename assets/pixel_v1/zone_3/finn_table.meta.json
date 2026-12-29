@@ -1,0 +1,2 @@
+{"group": "finn_table", "class": "prop", "palette": "laboratory", "cell": [96,96], "pivot": [48,64], "footprint": [-30,-15,60,30],
+ "clips": {"idle_quiet": {"loop": true}, "idle_lit": {"loop": true}}}

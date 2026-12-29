@@ -9,14 +9,19 @@ extends Node
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
 const LAYOUT = preload("res://Scripts/World/Zone2/still_layout.gd")
+const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
 const CAST = preload("res://Actors/Characters/CastActor.tscn")
 const ART := "res://assets/pixel_v1/zone_2/"
 const PATH := "Still:"
 const RAIL := 8.0
+## What the explorer works on and what it changes: labels and prompts keep off these (interaction_glow.gd). From the pivot.
+const POND_BOX := Rect2(-54, -66, 110, 90)
+const TAP_BOX := Rect2(-34, -56, 60, 68)
+const SHADE_BOX := Rect2(-62, -96, 122, 124)
 const SHADE_WORDS := {"closed":"Sun shade: closed", "open":"Sun shade: open"}
 const SPRING_WORDS := {"off":"Spring tap: off", "on":"Spring tap: on, cold water"}
-const POND_WORDS := {"still":"Salty pond", "steaming":"Salty pond: warm in the sun", "cold":"Salty pond: cold"}
-const GLASS_WORDS := {"drops":"Drops under the glass", "running":"Fresh water running"}
+const POND_WORDS := {"still":"Pond: in the shade", "steaming":"Pond: warm", "cold":"Pond: cold"}
+const GLASS_WORDS := {"drops":"Glass: drops forming", "running":"Glass: fresh water running"}
 var world: Node2D
 var chunk: Node2D
 var model: RefCounted
@@ -52,7 +57,8 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	var things := _body("things")
 	_wall_shape(things, LAYOUT.still_poly(), "still")
 	_wall_shape(things, LAYOUT.trough_poly(), "trough")
-	_wall_shape(things, _diamond(at.rock, Vector2(13, 7)), "rock")
+	_wall_shape(things, _diamond(at.rock, Vector2(18, 9)), "rock")
+	_wall_shape(things, _diamond(at.shade, Vector2(9, 5)), "winch")
 	_wall_shape(things, LAYOUT.dam_poly(), "dam")
 	things.collision_layer = 8
 	_finn_body = _body("finn")
@@ -60,20 +66,25 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	_finn_body.collision_layer = 8
 	_build_bed()
 	art.still = PROP.attach(world.prop_art, _anchor("still", at.still, bank), ART + "solar_still", "still")
-	art.shade = PROP.attach(world.prop_art, _anchor("shade", at.still + Vector2(0, 0.5), bank, 1), ART + "sun_shade", "closed")
+	art.shade = PROP.attach(world.prop_art, _anchor("shade", at.still + Vector2(0, 0.5), bank), ART + "sun_shade", "closed")
 	art.spring = PROP.attach(world.prop_art, _anchor("spring", at.rock, bank), ART + "spring_tap", "off")
 	art.dam = PROP.attach(world.prop_art, _anchor("dam", at.dam, bed_height), ART + "finn_dam", "shut")
+	for piece in [["still", POND_BOX], ["spring", TAP_BOX], ["shade", SHADE_BOX]]:
+		anchors[piece[0]].set_meta(GLOW.BOX, piece[1])
+		anchors[piece[0]].add_to_group(GLOW.KEEP_CLEAR)
 	# Finn, the hooded figure from the Frozen Dock, watching from the dam's east end.
 	var place := _anchor("finn", at.finn, bank)
 	finn = CAST.instantiate()
 	finn.cast_id = "finn"
 	finn.facing = "south_west"
 	place.visuals.add_child(finn)
-	labels.still = _label(_anchor("still_words", at.still + Vector2(0, 1), bank, 3).visuals, Vector2(0, -58))
-	labels.glass = _label(_anchor("glass_words", at.still + Vector2(0, 1), bank, 3).visuals, Vector2(0, -44))
-	labels.shade = _label(_anchor("shade_words", LAYOUT.STANDS.shade + Vector2(0, 1), bank, 3).visuals, Vector2(-40, 22))
-	labels.spring = _label(_anchor("spring_words", at.rock + Vector2(0, 1), bank, 3).visuals, Vector2(-56, -26))
-	labels.stream = _label(_anchor("stream_words", Vector2(10440, 7860), bed_height, 3).visuals, Vector2.ZERO)
+	labels.still = _label(_anchor("still_words", at.still + Vector2(0, 1), bank, 3).visuals, Vector2(142, -42))
+	labels.glass = _label(_anchor("glass_words", at.still + Vector2(0, 1), bank, 3).visuals, Vector2(142, -28))
+	for id in ["still", "glass"]: labels[id].horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	labels.shade = _label(_anchor("shade_words", LAYOUT.STANDS.shade + Vector2(0, 1), bank, 3).visuals, Vector2(-20, 22))
+	labels.spring = _label(_anchor("spring_words", at.rock + Vector2(0, 1), bank, 3).visuals, Vector2(-70, 38))
+	labels.stream = _label(_anchor("stream_words", Vector2(10415, 7838), bed_height, 3).visuals, Vector2.ZERO)
+	labels.stream.reach = 110.0
 	return true
 
 # ---------------------------------------------------------------- ground
@@ -231,7 +242,8 @@ func _anchor(id: String, at: Vector2, height: float, layer := 0) -> Node2D:
 	return anchor
 
 func _label(parent: Node2D, offset: Vector2) -> Label:
-	var label := Label.new()
+	var label := preload("res://Scripts/World/Runtime/state_label.gd").new()
+	label.world = world
 	label.position = Vector2(-80, -4) + offset
 	label.size = Vector2(160, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

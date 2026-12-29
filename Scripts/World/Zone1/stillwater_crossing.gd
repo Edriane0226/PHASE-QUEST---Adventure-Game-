@@ -5,6 +5,7 @@ extends Node
 ## It shows and applies states that stillwater_world.gd owns. It decides nothing.
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
+const RIVERS = preload("res://Scripts/World/river_course.gd")
 const ART := "res://assets/pixel_v1/zone_1/"
 const REGION := "Z1L3"
 const PATH := "Stillwater:"
@@ -21,17 +22,19 @@ const ICE := Rect2(-97,-80,209,158)
 ## Where the explorer counts as standing on the ice: anywhere on the ice where only the ice holds them up. A fixed
 ## rectangle (the old ON_ICE) missed the pool's north edge, so Thermal there melted the ground under the explorer
 ## (found in ADV-14 step 2).
-## They close every deck of the islet until the player has crossed.
-const GATES := {"west":Rect2(-247,2,8,236), "east":Rect2(117,58,8,240), "south":Rect2(-137,362,238,8)}
-## The ground behind the gates.
-const ISLET := Rect2(-239,54,356,308)
-## The river's channel west of the dam, where it runs south under the bridge.
-const RIVER := Rect2(-240,-210,130,400)
-## Along the pier and the islet beside the pool. The middle of each edge is open: the way onto the ice.
-const RAILS := [
-	Rect2(-112,-240,6,40), Rect2(-112,-110,6,52), Rect2(-97,-62,29,6), Rect2(70,-62,42,6),
-	Rect2(-97,56,29,6), Rect2(70,64,42,6),
-]
+## The two bridges of the islet, by a point on each (course.json). A gate stands across the islet end of each until the
+## player has crossed the ice. PX-26: they follow the curved bank.
+const GATES := {"west":Vector2(7268,3365), "south":Vector2(7600,3602)}
+## How far inland of the bank a gate stands.
+const GATE_IN := 8.0
+## The land south of the pool that the rivers cut off, inside this box, is the islet. The exit stands on it.
+const ISLET_BOX := Rect2(7200,3159,700,580)
+const EXIT := Vector2(7430,3240)
+## Moving water this near the pool answers a cold beam.
+const RIVER_REACH := 460.0
+## Along the pier and the islet beside the pool. The middle of each edge is open: the way onto the ice. The river banks
+## have walls of their own.
+const RAILS := [Rect2(-97,-62,29,6), Rect2(70,-62,42,6), Rect2(-97,56,29,6), Rect2(70,64,42,6)]
 const FERRY := Vector2(185,396)
 const WOOD := Color("574739")
 const WOOD_LIT := Color("8f6a50")
@@ -41,12 +44,13 @@ var world: Node2D
 var chunk: Node2D
 var model: RefCounted
 var at := Vector2.ZERO
+var islet := PackedVector2Array()
 var gates: Dictionary = {}
 var art: Dictionary = {}
 ## Plain words on the objects (section 5A, rule 8): the pool says what its water is doing, the wheel where the gate is.
 var labels: Dictionary = {}
 const POOL_WORDS := {"flowing":"Moving water","still":"Still water","frozen":"Frozen"}
-const GATE_WORDS := {"up":"Gate up","down":"Gate down"}
+const GATE_WORDS := {"up":"Gate: up","down":"Gate: down"}
 var _original_floors: Array = []
 var _anchors: Array[Node2D] = []
 var _bodies: Array[StaticBody2D] = []
@@ -69,8 +73,10 @@ func install(host: Node2D, owner_chunk: Node2D, points: Dictionary) -> void:
 			piece.polygon = fragment
 			kept.append(piece)
 	_reindex(kept)
-	for rail: Rect2 in RAILS: _fence("rail",moved(rail,at),false)
-	for id in GATES: gates[id] = _fence(id,moved(GATES[id],at),true)
+	for rail: Rect2 in RAILS: _fence("rail",moved(rail,at))
+	for land in RIVERS.without([model.rect_poly(ISLET_BOX)],RIVERS.course().water):
+		if Geometry2D.is_point_in_polygon(EXIT,land): islet = land
+	for id in GATES: gates[id] = _gate(id,GATES[id])
 	_wall("dam",moved(DAM,at))
 	_wall("weir",moved(WEIR,at))
 	art.pool = PROP.attach(world.prop_art,_anchor(at+POOL.get_center(),0.0,-1),ART+"pool","flowing")
@@ -117,7 +123,8 @@ func _anchor(point: Vector2, height: float, layer := 0) -> Node2D:
 	return anchor
 
 func _label(point: Vector2, height: float) -> Label:
-	var label := Label.new()
+	var label := preload("res://Scripts/World/Runtime/state_label.gd").new()
+	label.world = world
 	label.position = Vector2(-50,-4)
 	label.size = Vector2(100,16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -155,43 +162,91 @@ func _wall(id: String, area: Rect2) -> void:
 	_body(id,area)
 	model.add_blocker(model.rect_poly(area),REGION,8,false,PATH+id)
 
-## Posts every 32 units with beams between. A gate has iron bars and sinks when it opens.
-func _fence(id: String, area: Rect2, gate: bool) -> Dictionary:
+## Posts every 32 units with beams between.
+func _fence(id: String, area: Rect2) -> void:
 	var along := Vector2.RIGHT if area.size.x > area.size.y else Vector2.DOWN
 	var length := maxf(area.size.x,area.size.y)
-	var body := _body(id,area)
-	model.add_blocker(model.rect_poly(area),REGION,8,false,PATH+id)
-	var record: Dictionary = model.blockers.back()
-	var bars: Array = []
+	_wall(id,area)
 	var start := area.get_center()-along*length*0.5
 	var count := maxi(1,ceili(length/32.0))
 	var step := length/count
 	for k in count+1:
 		var post_at := start+along*step*k
 		var anchor := _anchor(post_at,_height(post_at))
+		_box(anchor.visuals,Rect2(-3,-26,6,26),WOOD)
+		_box(anchor.visuals,Rect2(-3,-26,2,26),WOOD_LIT)
+		_box(anchor.visuals,Rect2(-3,-28,6,2),Color("fcfdf5"))
+		if k == count: continue
+		for rise in [10,19]: _box(anchor.visuals,Rect2(3,-rise,step-6,3) if along == Vector2.RIGHT else Rect2(-1,-rise,3,step),WOOD)
+
+## The islet end of a bridge: the shore that lies nearest the exit.
+func _landing(bridge: Vector2) -> PackedVector2Array:
+	var best := PackedVector2Array(); var least := INF
+	for arch in model.arches:
+		if arch.at.distance_to(bridge) > 40.0: continue
+		for line: PackedVector2Array in arch.shores:
+			var middle: Vector2 = model.box_of(line).get_center()
+			if middle.distance_to(EXIT) < least: least = middle.distance_to(EXIT); best = line
+	return best
+
+## Iron bars across the islet end of a bridge, on the land beside the bank. Both ends turn back to the bank, where the
+## walls of the bank go on. It sinks when it opens.
+func _gate(id: String, bridge: Vector2) -> Dictionary:
+	var bank := _landing(bridge)
+	var inland := (bank[-1]-bank[0]).normalized().orthogonal()
+	if not Geometry2D.is_point_in_polygon((bank[0]+bank[-1])*.5+inland*20.0,islet): inland = -inland
+	var line := PackedVector2Array([bank[0]])
+	for p in bank: line.append(p+inland*GATE_IN)
+	line.append(bank[-1])
+	var area: PackedVector2Array = Geometry2D.offset_polyline(line,4.0,Geometry2D.JOIN_MITER,Geometry2D.END_SQUARE)[0]
+	var body := StaticBody2D.new()
+	body.name = "Stillwater_%s_%d" % [id,_bodies.size()]
+	body.collision_layer = 8
+	body.collision_mask = 4
+	var shape := CollisionPolygon2D.new()
+	var local := PackedVector2Array()
+	for p in area: local.append(p-chunk.ground_origin)
+	shape.polygon = local
+	body.add_child(shape)
+	chunk.add_child(body)
+	_bodies.append(body)
+	model.add_blocker(area,REGION,8,false,PATH+id)
+	var record: Dictionary = model.blockers.back()
+	# Posts every 32 units along the curve.
+	var curve := Curve2D.new()
+	for p in line.slice(1,line.size()-1): curve.add_point(p)
+	var count := maxi(1,ceili(curve.get_baked_length()/32.0))
+	var posts: Array = []
+	for k in count+1: posts.append(curve.sample_baked(curve.get_baked_length()*k/count).round())
+	var bars: Array = []
+	for k in posts.size():
+		var here: Vector2 = posts[k]
+		var anchor := _anchor(here,_height(here))
 		var post := [
-			_box(anchor.visuals,Rect2(-3,-26,6,26),IRON if gate else WOOD),
-			_box(anchor.visuals,Rect2(-3,-26,2,26),IRON_LIT if gate else WOOD_LIT),
+			_box(anchor.visuals,Rect2(-3,-26,6,26),IRON), _box(anchor.visuals,Rect2(-3,-26,2,26),IRON_LIT),
 			_box(anchor.visuals,Rect2(-3,-28,6,2),Color("fcfdf5")),
 		]
 		# An open gate leaves only its two end posts. A row of posts up the screen would still look closed.
-		if gate and k > 0 and k < count: bars.append_array(post)
+		if k > 0 and k < count: bars.append_array(post)
 		if k == count: continue
-		for rise in ([8,15,22] if gate else [10,19]):
-			var beam := Rect2(3,-rise,step-6,3) if along == Vector2.RIGHT else Rect2(-1,-rise,3,step)
-			var bar := _box(anchor.visuals,beam,IRON if gate else WOOD)
-			if gate: bars.append(bar)
-		if gate and k%2 == 0:
-			var plate := Rect2(step*0.5-5,-20,10,9) if along == Vector2.RIGHT else Rect2(-5,step*0.5-20,10,9)
-			bars.append(_box(anchor.visuals,plate,Color("f5b23c")))
+		var way: Vector2 = posts[k+1]-here-Vector2(0,_height(posts[k+1])-_height(here))
+		for rise in [8,15,22]:
+			var beam := _box(anchor.visuals,Rect2(0,0,1,1),IRON)
+			# As thick along a steep bank as along a level one.
+			var ends := PackedVector2Array()
+			for corner: Vector2 in [Vector2(-1,0),Vector2(2,0),Vector2(2,3),Vector2(-1,3)]: ends.append(corner+Vector2(0,-rise)); ends.append(corner+way+Vector2(0,-rise))
+			beam.polygon = Geometry2D.convex_hull(ends)
+			bars.append(beam)
+		if k%2 == 0: bars.append(_box(anchor.visuals,Rect2((way*.5).round()+Vector2(-5,-20),Vector2(10,9)),Color("f5b23c")))
 	return {"body":body,"record":record,"bars":bars}
 
 # ---------------------------------------------------------------- places
 
 func pool_rect() -> Rect2: return moved(POOL,at)
 func ice_rect() -> Rect2: return moved(ICE,at)
-func river_rect() -> Rect2: return moved(RIVER,at)
-func islet_rect() -> Rect2: return moved(ISLET,at)
+func on_river(point: Vector2) -> bool: return point.distance_to(at) < RIVER_REACH and RIVERS.within(point,RIVERS.course().water) and not model.supported_box(Rect2(point-Vector2.ONE,Vector2(2,2)))
+func on_islet(point: Vector2) -> bool: return Geometry2D.is_point_in_polygon(point,islet)
+func islet_rect() -> Rect2: return model.box_of(islet)
 func on_ice(point: Vector2) -> bool: return _ice and ice_rect().has_point(point) and not model.supported_without(point,PATH+"ice")
 
 # ---------------------------------------------------------------- states

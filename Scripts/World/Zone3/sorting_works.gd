@@ -1,20 +1,21 @@
 extends Node
-## Z3L2 The Heat Ledger (ADV-14, 20 December 2026): the sorting room's ground and its things.
-## Blockers (layer 8): the bench, the two shelves and the two low glass dividers. Nothing is raised.
-## Drawn here: the bench, Aster's ledger with the sample cards still loose on it, the two sample boxes, the two shelves
-## with their signs, cards and lamps, and the dividers. It shows what sample_sorting_world.gd gives it and decides
-## nothing.
+## Z3L2 The Heat Ledger (ADV-14, 20 December 2026; drawn larger in PX-31, 28 December 2026): the sorting desk's ground
+## and its things. Blockers (layer 8): the bench and the two shelves at its ends. Nothing is raised.
+## Drawn here: the bench with Aster's ledger and the sample cards still loose on it, and the two shelves with their
+## signs, cards and lamps. It shows what sample_sorting_world.gd gives it and decides nothing.
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
 const LAYOUT = preload("res://Scripts/World/Zone3/sorting_layout.gd")
+const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
 const ART := "res://assets/pixel_v1/zone_3/"
 const PATH := "Sorting:"
-## The bench and the ledger share one frame, drawn at the bench's middle. "back" sorts them: the bench's anchor goes back
-## to the top tip of its footprint, so an explorer anywhere in front of its long face draws over it; the ledger comes
-## after it.
-const BACK := {"bench":25.0, "ledger":1.0}
+## The bench sorts a little farther back than its middle, so an explorer at its near left end draws over it.
+const BACK := {"bench":10.0}
+## What the explorer works on: labels and bubbles keep off it (interaction_glow.gd). From the pivot.
+const BENCH_BOX := Rect2(-52, -58, 104, 84)
+const SHELF_BOX := Rect2(-30, -98, 60, 112)
 const SHELF_WORDS := {"in":"Heat in", "out":"Heat out"}
-## The sample_shelf and heat_ledger clips after each finished round.
+## The sort_shelf and sort_bench clips after each finished round.
 const FILLED := ["empty", "some", "more", "lit"]
 const CARDS := ["mixed", "some", "few", "done"]
 var world: Node2D
@@ -43,19 +44,17 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	_wall_shape(things, LAYOUT.bench_poly(), "bench")
 	_wall_shape(things, LAYOUT.shelf_poly(at.out), "shelf_out")
 	_wall_shape(things, LAYOUT.shelf_poly(at["in"]), "shelf_in")
-	_wall_shape(things, LAYOUT.divider_poly(at.divider_west), "divider_west")
-	_wall_shape(things, LAYOUT.divider_poly(at.divider_east), "divider_east")
 	things.collision_layer = 8
-	art.bench = PROP.attach(world.prop_art, _anchor("bench", LAYOUT.BENCH, ground, 0, BACK.bench), ART + "sorting_bench", "idle")
-	art.ledger = PROP.attach(world.prop_art, _anchor("ledger", LAYOUT.BENCH, ground, 0, BACK.ledger), ART + "heat_ledger", "mixed")
-	for id in ["divider_west", "divider_east"]:
-		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], ground), ART + "sorting_bench", "divider")
+	art.bench = PROP.attach(world.prop_art, _anchor("bench", LAYOUT.BENCH, ground, 0, BACK.bench), ART + "sort_bench", "mixed")
+	anchors.bench.set_meta(GLOW.BOX, BENCH_BOX)
+	anchors.bench.add_to_group(GLOW.KEEP_CLEAR)
 	for id: String in SHELF_WORDS:
-		art["shelf_" + id] = PROP.attach(world.prop_art, _anchor("shelf_" + id, at[id], ground), ART + "sample_shelf", id + "_empty")
-		labels["shelf_" + id] = _label(anchors["shelf_" + id].visuals, Vector2(0, -LAYOUT.SHELF_TALL - 34))
+		var anchor := _anchor("shelf_" + id, at[id], ground)
+		art["shelf_" + id] = PROP.attach(world.prop_art, anchor, ART + "sort_shelf", id + "_empty")
+		anchor.set_meta(GLOW.BOX, SHELF_BOX)
+		anchor.add_to_group(GLOW.KEEP_CLEAR)
+		labels["shelf_" + id] = _label(anchor.visuals, Vector2(0, -LAYOUT.SHELF_TALL - 18))
 		labels["shelf_" + id].text = SHELF_WORDS[id]
-	for id in ["a", "b"]:
-		art["box_" + id] = PROP.attach(world.prop_art, _anchor("box_" + id, at["box_" + id], ground + LAYOUT.TOP, 0, -0.5), ART + "sample_box", id + "_shut")
 	return true
 
 # ---------------------------------------------------------------- ground
@@ -98,7 +97,8 @@ func _anchor(id: String, at: Vector2, height: float, layer := 0, back := 0.0) ->
 	return anchor
 
 func _label(parent: Node2D, offset: Vector2) -> Label:
-	var label := Label.new()
+	var label := preload("res://Scripts/World/Runtime/state_label.gd").new()
+	label.world = world
 	label.position = Vector2(-80, -4) + offset
 	label.size = Vector2(160, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -117,7 +117,7 @@ func present(view: Dictionary) -> void:
 	shown = view.duplicate()
 	var instant: bool = view.get("instant", false) or still
 	var rounds: int = view.get("rounds", 0)
-	_show(art.ledger, CARDS[rounds], instant)
+	_show(art.bench, CARDS[rounds], instant)
 	for id: String in SHELF_WORDS: _show(art["shelf_" + id], id + "_" + FILLED[rounds], instant)
 
 func _show(prop: Node2D, state: String, instant: bool) -> void:

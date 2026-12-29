@@ -16,7 +16,7 @@ func _ready() -> void:
 	for entry in catalog.entries:
 		if entry.id.begins_with("bell_"):textures[entry.id]=load(entry.path)
 	for id in ["race_ice","sluice"]:sheets[id]=SHEET.read("res://assets/pixel_v1/world/mill_"+id)
-	sheets.wheel=SHEET.read("res://assets/pixel_v1/zone_1/canal_wheel")
+	sheets.wheel=SHEET.read("res://assets/pixel_v1/demos/wheel")
 	replay()
 func replay() -> void:
 	elapsed=0;playing=true;queue_redraw()
@@ -53,7 +53,7 @@ func _draw() -> void:
 		# The wheel on the left; lump 1 beside it melts first, then 2, then 3.
 		var water:=Rect2(10,size.y*.35,size.x-20,size.y*.5)
 		draw_rect(water,Color("2f8fa6"))
-		_sheet("wheel","turn" if elapsed>=9.5 else "stopped",Vector2(size.x*.1,size.y*.75),.8)
+		_sheet("wheel","turn" if elapsed>=9.5 else "stopped",Vector2(size.x*.12,size.y*.7))
 		for i in 3:
 			var start:=1.0+i*3.0;var t:=elapsed-start
 			var state:="frozen" if t<0 else ("melting_early" if t<1 else ("melting_late" if t<2 else "clear"))

@@ -1,0 +1,18 @@
+{
+  "group": "kit_icons",
+  "class": "interface",
+  "palette": "master",
+  "cell": [24, 24],
+  "pivot": [12, 12],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_thermal": {},
+    "idle_cryo": {},
+    "idle_lens": {},
+    "idle_run": {},
+    "idle_jump": {},
+    "idle_use": {},
+    "idle_lock": {}
+  }
+}

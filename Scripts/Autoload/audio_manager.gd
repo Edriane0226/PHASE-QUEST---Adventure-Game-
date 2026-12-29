@@ -13,6 +13,22 @@ const SFX := ["hover","click","page","achievement","interact","collect","rotate"
 	"not_yet","bell_low","bell_middle","bell_high","valve","freeze_complete","melt","melt_finish","thaw_once","heater","vent",
 	"ignite","whistle","land","step_snow0","step_snow1","step_snow2","step_cement0","step_cement1","step_cement2"]
 const SFX_LOOPS := ["water_run","wind","wheel_turn"]
+## The murmur of a voice while someone speaks in the dialogue box (28 December 2026, tools/audio/adv07/murmur.mjs): each
+## speaker's own short syllables, a few at the start of each line, like a word or two of greeting. The story's
+## narrator has no voice.
+const MURMUR_DIR := "res://assets/audio/Sfx/murmur/"
+const MURMURS := {"professor_z1":"scaldwell","professor_z2":"reed","professor_z3":"aster","finn":"finn","pip":"pip",
+	"miller":"miller","ferryman":"ferryman","carter":"carter","keeper":"keeper"}
+const MURMUR_SYLLABLES := 6
+const MURMUR_DB := -15.0
+const MURMUR_LONGEST := 0.9 # seconds; the user found 4.5 too long (29 December 2026)
+var murmur_voice: AudioStreamPlayer
+var _murmur := "" # who is speaking, or ""
+var _murmur_words: Array = [] # syllables left in each word, and a pause (0) at each comma or full stop
+var _murmur_wait := 0.0
+var _murmur_left := 0.0
+var _murmur_last := -1
+var _murmur_clips: Dictionary = {}
 var music_enabled := true
 var sfx_enabled := true
 var music: AudioStreamPlayer
@@ -59,6 +75,7 @@ var duck_until := 0
 const BED_DIR := "res://assets/audio/Ambience/adv07/"
 const BED_DB := -20.0
 const BED_FADE := 2.5 # seconds
+const VALE_RAIN := "z2rain_solved"
 const BED_ZONES := ["Z1","Z2","Z3"]
 var bed_deck: Array[AudioStreamPlayer] = []
 var bed_gain := [0.0,0.0]
@@ -93,6 +110,10 @@ func _ready() -> void:
 		player.volume_db = -80.0
 		add_child(player)
 		bed_deck.append(player)
+	murmur_voice = AudioStreamPlayer.new()
+	murmur_voice.name = "Murmur"
+	murmur_voice.volume_db = MURMUR_DB
+	add_child(murmur_voice)
 	for i in range(10):
 		var voice := AudioStreamPlayer.new()
 		voice.name = "SoundEffect%d"%i
@@ -236,6 +257,48 @@ func play(cue: String) -> void:
 			voice.play()
 			return
 
+## Someone starts a line in the dialogue box. A speaker with no voice, or "", only stops the one before.
+func murmur(speaker: String, line: String) -> void:
+	hush_murmur()
+	if not MURMURS.has(speaker) or not sfx_enabled: return
+	_murmur = MURMURS[speaker]
+	if not _murmur_clips.has(_murmur):
+		_murmur_clips[_murmur] = range(MURMUR_SYLLABLES).map(func(k: int): return load("%s%s_%d.wav"%[MURMUR_DIR,_murmur,k]))
+	for word: String in line.split(" ",false):
+		_murmur_words.append(clampi(ceili(word.length()/3.5),1,3))
+		if word.trim_suffix("\"").right(1) in [".",",","?","!",":"]: _murmur_words.append(0)
+	_murmur_left = MURMUR_LONGEST
+
+func hush_murmur() -> void:
+	_murmur = ""
+	_murmur_words.clear()
+	_murmur_wait = 0.0
+	if is_instance_valid(murmur_voice): murmur_voice.stop()
+
+func _speak(delta: float) -> void:
+	if _murmur.is_empty() or suspended: return
+	_murmur_left -= delta
+	_murmur_wait -= delta
+	if _murmur_wait > 0.0: return
+	if _murmur_words.is_empty() or _murmur_left <= 0.0:
+		_murmur = "" # the last syllable rings out
+		return
+	if _murmur_words[0] == 0:
+		_murmur_words.pop_front()
+		_murmur_wait = 0.16
+		return
+	var k := randi_range(0,MURMUR_SYLLABLES-1)
+	if k == _murmur_last: k = (k+1)%MURMUR_SYLLABLES
+	_murmur_last = k
+	murmur_voice.stream = _murmur_clips[_murmur][k]
+	murmur_voice.pitch_scale = randf_range(0.94,1.08)
+	murmur_voice.play()
+	_murmur_wait = murmur_voice.stream.get_length()/murmur_voice.pitch_scale
+	_murmur_words[0] -= 1
+	if _murmur_words[0] == 0:
+		_murmur_words.pop_front()
+		_murmur_wait += 0.03 # between words
+
 func play_footstep(surface: String) -> void:
 	if surface not in ["snow","cement","water"]:
 		surface = "snow"
@@ -282,6 +345,7 @@ func set_enabled(kind: String, enabled: bool) -> void:
 		sfx_enabled = enabled
 		_pause_beds()
 		if not enabled:
+			hush_murmur()
 			for voice in voices:
 				voice.stop()
 	var config := ConfigFile.new()
@@ -324,6 +388,7 @@ func _wire(node: Node) -> void:
 		node.text_changed.connect(func(_value: String): play("hover"))
 
 func _process(delta: float) -> void:
+	_speak(delta)
 	var ducked := Time.get_ticks_msec() < duck_until
 	duck = move_toward(duck,DUCK_DB if ducked else 0.0,(60.0 if ducked else 8.0)*delta)
 	for i in range(2):
@@ -363,6 +428,8 @@ func _solved_now(level: String) -> bool:
 func _wanted_bed() -> String:
 	var level: Variant = _world_level()
 	if level == null or str(level).length() < 4 or str(level).substr(0,2) not in BED_ZONES: return ""
+	# Once the Skybridge Engine has made it rain, it rains over the whole Vale (weather_layer.gd RAINY).
+	if str(level).begins_with("Z2") and _solved_now("Z2L6") and review_solved < 0: return VALE_RAIN
 	return str(level).to_lower()+("_solved" if _solved_now(level) else "_bed")
 
 func _schedule_bed() -> void:
@@ -459,6 +526,7 @@ func _notification(what: int) -> void:
 		return
 	if is_instance_valid(music): _pause_music()
 	if not bed_deck.is_empty(): _pause_beds()
+	if suspended: hush_murmur()
 	for voice in voices:
 		if suspended: voice.stop()
 

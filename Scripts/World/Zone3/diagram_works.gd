@@ -1,19 +1,23 @@
 extends Node
 ## Z3L3 The Diagram Door (ADV-14, 21 December 2026): the light door's ground and its things.
-## Blockers (layer 8): the wall's four pieces, the ice lamp's stand, and the door while it is shut. Nothing is raised.
-## Drawn here: the wall in four pieces and the doorway's frame, the door panel with the diagram's lamps on it, the ice
-## lamp and its beam, and Finn's diagrams (three on the ground and three pinned on the wall). It shows what
+## Blockers (layer 8): the wall's four pieces, the gate's posts, the ice lamp's stand, and the door while it is shut. Nothing is raised.
+## Drawn here: the wall in four pieces and the gate, the door with its three bolts, the diagram over it, the ice lamp
+## and its beam, and Finn's diagrams (three on the ground and three pinned on the wall). It shows what
 ## frostprint_world.gd gives it and decides nothing.
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
 const LAYOUT = preload("res://Scripts/World/Zone3/diagram_layout.gd")
+const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
 const ART := "res://assets/pixel_v1/zone_3/"
 const PATH := "Diagram:"
-## "back" sorts the things drawn in the door's frame against the wall's pieces (whose middles are 10 and 18 up or down
-## the screen from the door) and the explorer at the stand (15 down): the frame in front of the panel; the pinned
-## diagrams on the left pieces' face.
-const BACK := {"frame":-1.0, "door":0.0, "diagrams":8.0}
-## The diagram_door clips after each finished room.
+## "back" sorts the things that share the door's place: the gate in front of the door's halves, the board in front of
+## both, and the pinned diagrams on the left pieces' face (whose middles are 20 and 28 up the screen from the door).
+const BACK := {"gate":-1.0, "door":0.0, "board":-1.5, "diagrams":-6.0}
+## What the explorer works on and what it changes: labels and prompts keep off these (interaction_glow.gd). From the pivot.
+## The door's box holds the board too, so the door's prompt stands above the diagram.
+const DOOR_BOX := Rect2(-46, -124, 92, 144)
+const LAMP_BOX := Rect2(-46, -52, 66, 60)
+## The door's and the diagram's clips after each finished room.
 const LIT := ["start", "one", "two", "loop"]
 var world: Node2D
 var chunk: Node2D
@@ -41,6 +45,7 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	ground = float(model.height_record(LAYOUT.DOOR).get("height", 140.0))
 	var things := _body("things")
 	for v in LAYOUT.PIECES: _wall_shape(things, LAYOUT.piece_poly(v), "wall_%d" % int(v))
+	for side in [-1, 1]: _wall_shape(things, LAYOUT.post_poly(side), "post_%d" % side)
 	_wall_shape(things, LAYOUT.lamp_poly(), "lamp")
 	things.collision_layer = 8
 	_door_body = _body("door")
@@ -48,20 +53,22 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	_door_body.collision_layer = 8
 	for v in LAYOUT.PIECES:
 		var id := "wall_%d" % int(v)
-		art[id] = PROP.attach(world.prop_art, _anchor(id, LAYOUT.DOOR + LAYOUT.iso(0, v), ground), ART + "frost_door", "wall")
-	art.door = PROP.attach(world.prop_art, _anchor("door", LAYOUT.DOOR, ground, 0, BACK.door), ART + "diagram_door", "start")
-	art.frame = PROP.attach(world.prop_art, _anchor("frame", LAYOUT.DOOR, ground, 0, BACK.frame), ART + "frost_door", "frame")
-	art.diagrams = PROP.attach(world.prop_art, _anchor("diagrams", LAYOUT.DOOR, ground, 0, BACK.diagrams), ART + "finn_diagram", "pinned")
-	art.lamp = PROP.attach(world.prop_art, _anchor("lamp", at.lamp, ground), ART + "ice_lamp", "on")
+		art[id] = PROP.attach(world.prop_art, _anchor(id, LAYOUT.DOOR + LAYOUT.iso(0, v), ground), ART + "light_wall", "wall")
+	art.door = PROP.attach(world.prop_art, _anchor("door", LAYOUT.DOOR, ground, 0, BACK.door), ART + "light_leaves", "start")
+	art.gate = PROP.attach(world.prop_art, _anchor("gate", LAYOUT.DOOR, ground, 0, BACK.gate), ART + "light_gate", "shut")
+	art.board = PROP.attach(world.prop_art, _anchor("board", LAYOUT.DOOR, ground, 0, BACK.board), ART + "light_diagram", "start")
+	art.diagrams = PROP.attach(world.prop_art, _anchor("diagrams", at.diagrams, ground, 0, BACK.diagrams), ART + "finn_papers", "pinned")
+	art.lamp = PROP.attach(world.prop_art, _anchor("lamp", at.lamp, ground), ART + "light_lamp", "on")
+	for piece in [["door", DOOR_BOX], ["lamp", LAMP_BOX]]:
+		anchors[piece[0]].set_meta(GLOW.BOX, piece[1])
+		anchors[piece[0]].add_to_group(GLOW.KEEP_CLEAR)
 	for k in 3:
 		var id := "trail%d" % (k + 1)
 		var height := float(model.height_record(at[id]).get("height", ground))
-		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], height), ART + "finn_diagram", "ground%d" % (k + 1))
-	# Over the wall, where the explorer at the door does not hide it.
+		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], height), ART + "finn_papers", "ground%d" % (k + 1))
+	# Over the board.
 	var door_words := _anchor("door_words", LAYOUT.DOOR, ground, 3)
-	labels.door = _label(door_words.visuals, Vector2(0, -LAYOUT.TALL - 14))
-	labels.lamp = _label(anchors.lamp.visuals, Vector2(0, 6))
-	labels.lamp.text = "Ice lamp"
+	labels.door = _label(door_words.visuals, Vector2(0, -LAYOUT.TALL - 18))
 	return true
 
 # ---------------------------------------------------------------- ground
@@ -110,7 +117,8 @@ func _anchor(id: String, at: Vector2, height: float, layer := 0, back := 0.0) ->
 	return anchor
 
 func _label(parent: Node2D, offset: Vector2) -> Label:
-	var label := Label.new()
+	var label := preload("res://Scripts/World/Runtime/state_label.gd").new()
+	label.world = world
 	label.position = Vector2(-80, -4) + offset
 	label.size = Vector2(160, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -130,9 +138,11 @@ func present(view: Dictionary) -> void:
 	var instant: bool = view.get("instant", false) or still
 	var door: String = view.get("door", "shut")
 	_door_solid(door == "shut")
+	# Each finished room draws back a bolt and lights the next part of the diagram, which stays lit over the open door.
 	_show(art.door, LIT[view.get("rooms", 0)] if door == "shut" else door, instant)
-	_show(art.frame, "frame_lit" if door == "open" else "frame", instant)
-	labels.door.text = "Light door" if door == "shut" else ""
+	_show(art.board, LIT[view.get("rooms", 0)] if door == "shut" else "loop", instant)
+	_show(art.gate, "open" if door == "open" else "shut", instant)
+	labels.door.text = "Door: shut" if door == "shut" else ""
 
 func _show(prop: Node2D, state: String, instant: bool) -> void:
 	prop.set_state(state)

@@ -151,7 +151,7 @@ func travel_reason() -> String:
 	var id: String = world.active_subregion_id
 	var chunk: Node = world.active_chunk()
 	if world.dead or world.hp <= 0 or chunk == null or not world._transit.is_empty(): return "Travel is not possible now."
-	if world.player.carrying or (is_instance_valid(chunk.optional_activity) and chunk.optional_activity.holding_item()): return "Put down what you carry before you travel."
+	if world.player.carrying: return "Put down what you carry before you travel."
 	if world.player.jump_elapsed >= 0 or world.player.action_elapsed >= 0: return "Stand still before you travel."
 	if not awake.has(id) or not at_beacon(id): return "Stand at an awake beacon to travel."
 	return ""

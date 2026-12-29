@@ -1,0 +1,18 @@
+{
+  "group": "kit_dial_110",
+  "class": "interface",
+  "palette": "master",
+  "cell": [110, 110],
+  "pivot": [55, 55],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_normal": {},
+    "idle_pressed": {},
+    "idle_disabled": {},
+    "idle_focus": {},
+    "idle_thermal": {},
+    "idle_cryo": {},
+    "idle_lens": {}
+  }
+}

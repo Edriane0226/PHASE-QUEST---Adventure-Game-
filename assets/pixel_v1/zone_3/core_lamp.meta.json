@@ -1,0 +1,2 @@
+{"group": "core_lamp", "class": "machine", "palette": "laboratory", "cell": [64,80], "pivot": [32,56], "footprint": [-14,-7,28,14],
+ "clips": {"idle_dark": {"loop": true}, "idle_lit": {"loop": true}}}

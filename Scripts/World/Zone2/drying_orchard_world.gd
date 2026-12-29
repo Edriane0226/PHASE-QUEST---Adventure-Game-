@@ -300,12 +300,18 @@ func world_context() -> Dictionary:
 		if action_allowed(id) and world.player.position.distance_to(points[id]) < distance:
 			chosen = id
 			distance = world.player.position.distance_to(points[id])
+	if markers.has(chosen): markers[chosen].set_meta("glow_on", _object_of(chosen))
 	if chosen.is_empty():
 		var help := _professor_context()
 		if not help.is_empty(): return help
 		return travel.world_context() if is_instance_valid(travel) else {}
 	return {"key":REGION + ":" + chosen, "caption":_caption(chosen), "target":markers[chosen], "enabled":true,
 		"allowed":Callable(self, "action_allowed").bind(chosen), "invoke":Callable(self, "commit_action").bind(chosen)}
+
+## The thing that glows for an action: its picture, not the place where the explorer stands.
+func _object_of(id: String) -> Node2D:
+	if not is_instance_valid(works): return null
+	return works.anchors.get({"pulley":"wheels", "exit":"gate"}.get(id, id))
 
 func commit_action(id: String) -> bool:
 	if not action_allowed(id): return false
@@ -421,10 +427,10 @@ func present() -> void:
 		works.present(_view())
 	var spot := _spot(_state)
 	chunk.quests = [
-		{"text":"Take the wet belt", "state":"done" if spot != "trough" or _state.solved else "active"},
-		{"text":"Dry the belt", "state":"done" if _phase(_state, "belt") == "dry" or _state.solved else "active"},
-		{"text":"Fit it to the windmill", "state":"done" if _state.solved else "active"},
-		{"text":"Find Pip", "state":"active"},
+		{"at":points.trough, "text":"Take the wet belt", "state":"done" if spot != "trough" or _state.solved else "active"},
+		{"at":(points.line_crest + points.line_still + points.line_shade) / 3.0, "area":true, "text":"Dry the belt", "state":"done" if _phase(_state, "belt") == "dry" or _state.solved else "active"},
+		{"at":points.get(spot, points.pulley), "text":"Fit it to the windmill", "state":"done" if _state.solved else "active"},
+		{"at":points.exit, "text":"Find Pip", "state":"active"},
 	]
 	chunk.tutorial = THOUGHTS[_stage()]
 
@@ -438,6 +444,8 @@ func _pixel_hands() -> void:
 	_held.texture = texture
 	_held.scale = Vector2.ONE
 	_held.set_meta("pixel", stage)
+	# Held at its world size, by its foot.
+	_held.set_meta("carry_grip", WORKS.BELT_PIVOT - WORKS.HELD.get_center())
 	world.player._fit_carried_objects()
 
 func _think(line: String) -> void:
@@ -508,7 +516,7 @@ func _tick(delta: float) -> void:
 func _aimed_at(at: Vector2, reach: float, width: float) -> bool:
 	var emitter: Node = world.input_adapter.emitter
 	var here: Vector2 = world.player.position
-	if here.distance_to(at) > reach + width: return false
+	if here.distance_to(at) > reach + width or emitter.facing.dot(at - here) <= 0: return false
 	var end: Vector2 = here + emitter.facing.normalized() * reach
 	return Geometry2D.get_closest_point_to_segment(at, here, end).distance_to(at) <= width
 
@@ -522,9 +530,8 @@ func _watch_device(_delta: float) -> void:
 	var mode: String = store.selected_device_mode()
 	var spot := _spot(_state)
 	if spot == "player" or _state.solved: return
-	var at: Vector2 = LAYOUT.PLACES.get(spot, LAYOUT.PLACES.drum) if spot != "trough" else LAYOUT.PLACES.trough
-	if spot == "pulley": at = LAYOUT.PLACES.drum
-	if not _aimed_at(at, 105.0, 18.0): return
+	var at: Vector2 = LAYOUT.PLACES.wheels if spot == "pulley" else LAYOUT.PLACES[spot]
+	if not _aimed_at(at, 105.0, 26.0): return
 	var line := ""
 	if mode == "thermal": line = SCORCH
 	elif mode == "cryo":
@@ -642,4 +649,3 @@ func _exit_tree() -> void:
 		if is_instance_valid(marker): marker.queue_free()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

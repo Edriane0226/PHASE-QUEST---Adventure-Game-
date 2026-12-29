@@ -19,6 +19,7 @@ const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
 const LAYOUT = preload("res://Scripts/World/Zone2/steam_layout.gd")
 const CAST = preload("res://Actors/Characters/CastActor.tscn")
+const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
 const ART := "res://assets/pixel_v1/zone_2/"
 const PATH := "Steam:"
 const RAIL := 6.0
@@ -32,6 +33,12 @@ const GANTRY_BACK := 54.0
 const PIPES_BACK := 200.0
 ## The pipes' sheet hangs from a point 12 right of the boiler's middle, where they start.
 const PIPES_AT := Vector2(12, 0)
+## The still part of each piece the player acts on or that shows the change, from its foot: no words or bubble may cover
+## it (PX-31).
+const BOILER_BOX := Rect2(-34, -90, 72, 106)
+const TAP_BOX := Rect2(-18, -40, 36, 50)
+const VALVE_BOX := Rect2(-28, -68, 48, 76)
+const COIL_BOX := Rect2(-34, -48, 72, 66)
 const BOILER_WORDS := {"empty":"Boiler: empty", "full":"Boiler: full", "boiling":"Boiler: boiling", "low":"Boiler: low"}
 const FIRE_WORDS := {"cold":"Firebox: cold", "lit":"Firebox: burning"}
 const VALVE_WORDS := {"closed":"Valve: shut. Steam to the vent", "venting":"Valve: shut. Steam to the vent",
@@ -81,24 +88,27 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	art.pipes = PROP.attach(world.prop_art, _anchor("pipes", LAYOUT.BOILER + PIPES_AT, ground, 0, PIPES_BACK), ART + "steam_pipes", "cold")
 	art.boiler = PROP.attach(world.prop_art, _anchor("boiler", LAYOUT.BOILER, ground), ART + "steam_boiler", "empty_cold")
 	art.tap = PROP.attach(world.prop_art, _anchor("tap", at.tap, ground), ART + "garden_tap", "off")
-	art.pit = PROP.attach(world.prop_art, _anchor("pit", at.lift, ground, 0, PIT_BACK), ART + "steam_lift", "idle")
+	art.pit = PROP.attach(world.prop_art, _anchor("pit", at.lift, ground, 0, PIT_BACK), ART + "steam_lift", "none")
 	art.platform = PROP.attach(world.prop_art, _anchor("platform", at.lift, ground, 0, PLATFORM_BACK), ART + "lift_platform", "h00")
 	art.gantry = PROP.attach(world.prop_art, _anchor("gantry", at.lift, ground, 0, GANTRY_BACK), ART + "steam_gantry", "shut")
 	art.desk = PROP.attach(world.prop_art, _anchor("desk", at.desk, ground + LAYOUT.RISE), ART + "plan_desk", "plan")
 	art.valve = PROP.attach(world.prop_art, _anchor("valve", at.valve, ground), ART + "steam_valve", "closed")
 	art.coil = PROP.attach(world.prop_art, _anchor("coil", at.coil, ground), ART + "cold_coil", "idle")
 	art.coat = PROP.attach(world.prop_art, _anchor("coat", at.coat, ground), ART + "coat_hook", "idle")
+	for piece in [["boiler", BOILER_BOX], ["tap", TAP_BOX], ["valve", VALVE_BOX], ["coil", COIL_BOX]]:
+		anchors[piece[0]].set_meta(GLOW.BOX, piece[1])
+		anchors[piece[0]].add_to_group(GLOW.KEEP_CLEAR)
 	# Finn, coat off, at the firebox: the hooded figure of the Frozen Dock and the Returning Stream.
 	var place := _anchor("finn", at.finn, ground)
 	finn = CAST.instantiate()
 	finn.cast_id = "finn"
 	finn.facing = "north_east"
 	place.visuals.add_child(finn)
-	labels.boiler = _label(_anchor("boiler_words", LAYOUT.BOILER + Vector2(0, 1), ground, 3).visuals, Vector2(0, -96))
-	labels.fire = _label(_anchor("fire_words", at.firebox + Vector2(0, 1), ground, 3).visuals, Vector2(-30, 18))
-	labels.gauge = _label(_anchor("gauge_words", at.lift + Vector2(0, 1), ground, 3).visuals, Vector2(44, 6))
-	labels.valve = _label(_anchor("valve_words", at.valve + Vector2(0, 1), ground, 3).visuals, Vector2(30, 14))
-	labels.coil = _label(_anchor("coil_words", at.coil + Vector2(0, 1), ground, 3).visuals, Vector2(30, -50))
+	labels.boiler = _label(_anchor("boiler_words", LAYOUT.BOILER + Vector2(0, 1), ground, 3).visuals, Vector2(0, -116))
+	labels.fire = _label(_anchor("fire_words", at.firebox + Vector2(0, 1), ground, 3).visuals, Vector2(22, 34))
+	labels.gauge = _label(_anchor("gauge_words", at.lift + Vector2(0, 1), ground, 3).visuals, Vector2(112, -52))
+	labels.valve = _label(_anchor("valve_words", at.valve + Vector2(0, 1), ground, 3).visuals, Vector2(0, 40))
+	labels.coil = _label(_anchor("coil_words", at.coil + Vector2(0, 1), ground, 3).visuals, Vector2(64, 8))
 	return true
 
 # ---------------------------------------------------------------- ground
@@ -195,7 +205,8 @@ func _anchor(id: String, at: Vector2, height: float, layer := 0, back := 0.0) ->
 	return anchor
 
 func _label(parent: Node2D, offset: Vector2) -> Label:
-	var label := Label.new()
+	var label := preload("res://Scripts/World/Runtime/state_label.gd").new()
+	label.world = world
 	label.position = Vector2(-80, -4) + offset
 	label.size = Vector2(160, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -224,6 +235,7 @@ func present(view: Dictionary) -> void:
 	_show(art.valve, view.get("valve", "closed"), instant)
 	_show(art.coil, view.get("coil", "idle"), instant)
 	_show(art.pipes, view.get("pipes", "cold"), instant)
+	_show(art.pit, "steam" if view.get("pressure", false) else "none", instant)
 	_show(art.desk, view.get("desk", "plan"), instant)
 	labels.boiler.text = BOILER_WORDS.get("boiling" if boiling else water, "")
 	labels.fire.text = FIRE_WORDS.get(fire, "")

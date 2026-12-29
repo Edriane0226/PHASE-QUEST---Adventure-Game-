@@ -1,0 +1,27 @@
+{
+  "group": "finn_table_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    100,
+    96
+  ],
+  "pivot": [
+    48,
+    64
+  ],
+  "footprint": [
+    -30,
+    -15,
+    60,
+    30
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

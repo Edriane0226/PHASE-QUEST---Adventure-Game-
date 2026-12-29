@@ -1,0 +1,14 @@
+{
+  "group": "kit_trail",
+  "class": "backdrop",
+  "palette": "master",
+  "cell": [248, 236],
+  "pivot": [124, 118],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_gardens": {},
+    "idle_vale": {},
+    "idle_laboratory": {}
+  }
+}

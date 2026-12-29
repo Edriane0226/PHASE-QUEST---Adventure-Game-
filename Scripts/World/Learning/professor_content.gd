@@ -5,6 +5,7 @@ const VISUAL=preload("res://Scripts/UI/mechanic_visual.gd")
 const DISTRICTS=preload("res://Scripts/World/Learning/district_teaching.gd")
 const RULES=preload("res://Scripts/Content/phase_transition_rules.gd")
 const GARDEN_DEMO=preload("res://Scripts/UI/Support/garden_guide_preview.gd")
+const GUIDE_CLIPS=preload("res://Scripts/Content/guide_clips.gd")
 const PHASE_EXPLANATIONS := {
 	"freeze_controlled": "The liquid water lost heat and froze into solid ice. It is still water.",
 	"evaporate_surface": "Water left the top of the liquid as vapor, a gas you can't see. It had enough heat to leave, but the water did not boil.",
@@ -12,8 +13,8 @@ const PHASE_EXPLANATIONS := {
 	"condense_collect": "Water vapor lost heat and turned into drops of liquid water. The collector caught the water.",
 }
 const WORLD_REFERENCES := {
-	"map": ["Map and travel", ["Tap the small map, or open Pause and then Map. Stand at an awake beacon to travel to another awake beacon. Pause also has the Checkpoint map of this district."]],
-	"task_sidebar": ["Current objectives", ["Read the objectives below your nameplate. Open Pause, then Objectives for the full list."]],
+	"map": ["Map and travel", ["The gold arrow and the star show where your next task is. Tap the small map to open the full map. Stand at an awake beacon to travel to another awake beacon."]],
+	"task_sidebar": ["Current objectives", ["Your current task is written above your device buttons. Open Pause, then Objectives for the full list."]],
 	"professor": ["Professor", ["Ask your district Professor for free lessons and puzzle help."]],
 	"exit": ["District exits", ["Finish the required tasks, then use the exit. Follow the trail or transit to the next district."]],
 	"movement": ["Moving and running", ["Use the movement stick to walk. Hold Run to move faster. Walk up to a machine, and its action button appears."]],
@@ -80,27 +81,44 @@ static func guide(record: Dictionary) -> Dictionary:
 		result.guide_processes = processes
 	return result
 
-static func preview(record: Dictionary) -> Control:
+## The Guides as the player reads them: one for each lesson of a level, though the save keeps a record for every object
+## that taught it. Each has the id of its first record, all its "keys", and in its body every record's explanation once.
+## A lesson the game no longer has (ADV-14 changed Zone 3's topics) has nothing to read and is left out.
+static func library(records: Dictionary) -> Array:
+	var result: Array=[]
+	var places:={}
+	for key: String in records:
+		var record: Dictionary=records[key]
+		var content:=guide(record)
+		if str(content.body).strip_edges().is_empty():continue
+		var region:=region_for(record.zone,record.level)
+		var lesson_key:="%s:%s"%[region,record.topic]
+		if not places.has(lesson_key):
+			places[lesson_key]=result.size()
+			result.append({"id":key,"keys":[key],"record":record,"guide":content,"level":REGISTRY.definition(region).get("name","")})
+			continue
+		var entry: Dictionary=result[places[lesson_key]]
+		entry.keys.append(key)
+		var known: PackedStringArray=str(entry.guide.body).split("\n\n")
+		for paragraph: String in str(content.body).split("\n\n"):
+			if not paragraph in known:known.append(paragraph)
+		entry.guide.body="\n\n".join(known)
+	return result
+
+## The demonstration at the top of a Guide. Every topic a level teaches has a clip (guide_clips.gd); the map lesson keeps
+## its own live one, and the help topics only old saves have keep the picture strip of garden_guide_preview.gd.
+static func preview(record: Dictionary, reduced:=false) -> Control:
 	var region := region_for(record.zone,record.level)
 	if record.topic in ["map","checkpoint"] and not region.is_empty():
 		var map_demo = preload("res://Scripts/UI/map_lesson_scenario.gd").new()
 		map_demo.mode = "map"
 		map_demo.district = region
 		return map_demo
-	match region:
-		"Z1L2":
-			if record.topic in ["resonance","melting","balance"]:
-				var model=load("res://Scripts/World/Zone1/mill_guide_preview.gd").new()
-				model.topic=record.topic
-				return model
-		"Z1L3":
-			if record.topic in ["melting","freezing"]:
-				var model=load("res://Scripts/World/Zone1/stillwater_guide_preview.gd").new()
-				model.topic=record.topic
-				return model
-	# ADV-14: the sublimation and deposition previews are gone; Zone 3 gets its particle views in step 3.
-	if {"Z2L3":"condensation"}.get(region) == record.topic:
-		return load("res://Scripts/UI/Support/%s_preview.gd" % record.topic).new()
+	var clip:=GUIDE_CLIPS.find(region,record.topic)
+	if not clip.is_empty():
+		var view: Control=load("res://Scripts/UI/guide_clip.gd").new()
+		view.reduced=reduced
+		return view.setup(clip)
 	if region == "Z1L1" and GARDEN_DEMO.supports(record.topic):
 		var model := GARDEN_DEMO.new()
 		model.topic=record.topic

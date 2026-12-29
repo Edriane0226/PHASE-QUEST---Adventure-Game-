@@ -1,0 +1,2 @@
+{"group": "core_wheel", "class": "machine", "palette": "laboratory", "cell": [144,160], "pivot": [72,120], "footprint": [-14,24,28,8],
+ "clips": {"idle_round0": {"loop": true}, "idle_round1": {"loop": true}, "idle_round2": {"loop": true}, "idle_round3": {"loop": true}, "idle_off": {"loop": true}, "idle_locked": {"loop": true}}}

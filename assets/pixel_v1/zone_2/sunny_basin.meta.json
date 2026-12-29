@@ -1,3 +1,43 @@
-{"group": "sunny_basin", "class": "machine", "palette": "vale", "cell": [80, 48], "pivot": [40, 36], "footprint": [-34, -17, 68, 34],
- "order": ["full", "lower", "low"],
- "clips": {"idle_full": {"loop": true}, "to_lower_from_full": {"loop": false, "next": "idle_lower"}, "idle_lower": {"loop": true}, "to_low_from_lower": {"loop": false, "next": "idle_low"}, "idle_low": {"loop": true}}}
+{
+  "group": "sunny_basin",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    104,
+    80
+  ],
+  "pivot": [
+    52,
+    52
+  ],
+  "footprint": [
+    -40,
+    -20,
+    80,
+    40
+  ],
+  "order": [
+    "full",
+    "lower",
+    "low"
+  ],
+  "clips": {
+    "idle_full": {
+      "loop": true
+    },
+    "to_lower_from_full": {
+      "loop": false,
+      "next": "idle_lower"
+    },
+    "idle_lower": {
+      "loop": true
+    },
+    "to_low_from_lower": {
+      "loop": false,
+      "next": "idle_low"
+    },
+    "idle_low": {
+      "loop": true
+    }
+  }
+}

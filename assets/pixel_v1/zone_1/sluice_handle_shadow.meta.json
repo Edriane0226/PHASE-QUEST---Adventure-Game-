@@ -1,0 +1,27 @@
+{
+  "group": "sluice_handle_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    110,
+    112
+  ],
+  "pivot": [
+    64,
+    92
+  ],
+  "footprint": [
+    -18,
+    -9,
+    36,
+    18
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

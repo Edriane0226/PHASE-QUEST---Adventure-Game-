@@ -1,0 +1,2 @@
+{"group": "sluice_rest", "class": "machine", "palette": "gardens", "cell": [72,80], "pivot": [36,54], "footprint": [-18,-9,36,18],
+ "clips": {"idle_a": {"loop": true}, "idle_b": {"loop": true}, "idle_c": {"loop": true}}}

@@ -22,7 +22,7 @@ const THOUGHTS := {
 	"fetch":"No tap, and no water. Finn's bench had a new one.",
 	"fit":"Now the new tap goes on the pipe.",
 	"melt":"The new tap is on. Now let the water through.",
-	"spray":"Water everywhere! Put a tap back on.",
+	"spray":"Water everywhere! I have to put the old tap back on.",
 	"done":"Water again. The way out is through the door.",
 }
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
@@ -32,14 +32,17 @@ const NUDGES := {
 	"fetch":"Finn left a new tap on his bench.",
 	"fit":"Fit the new tap on the end of the pipe.",
 	"melt":"The ice is still in the pipe. What turns ice back into water?",
-	"spray":"Moving water won't freeze. Put a tap on first, then try again.",
+	"spray":"Moving water won't freeze. Put the old tap back on first, then freeze the pipe.",
 	"done":"The workshop has water. The way out is through the door.",
 }
 const PRINCIPLE := "Water flows. Ice does not. Freeze the water in the pipe and it plugs the pipe. Melt it, and it flows again."
 const SPRAY := "Pip: \"That's a lot of me! With no tap, the water just pours out.\""
-const MOVING := "Scaldwell: \"The water keeps moving. Put a tap on first.\""
+const MOVING := "Scaldwell: \"The water keeps moving. Put the old tap back on first.\""
 const ALREADY_ICE := "It's already ice."
 const ALREADY_WATER := "The water is already liquid."
+## The new tap on running water: it will not go on, so the level cannot be finished without freezing the pipe.
+const PUSHED_OFF := "The rushing water pushes the new tap off. Put it back on the bench, put the old tap back on, and freeze the pipe first."
+const HANDS_FULL := "The water is too strong for the new tap. Put it on the bench, then put the old tap back on."
 const OLD_FIRST := "The old tap is still on. Take it off first."
 const PREDICTION := "If the water in the pipe freezes, can it still flow?"
 const PREDICTIONS := {
@@ -95,6 +98,7 @@ func bind_workshop(host: Node2D) -> bool:
 	points.tap = LAYOUT.PLACES.tap_stand
 	points.bench = LAYOUT.PLACES.bench_stand
 	for id in ["exit", "tap", "bench"]: _marker(id, points[id])
+	if is_instance_valid(pipeworks): markers.tap.set_meta("glow_on", pipeworks.tap_anchor)
 	for art in world.props:
 		if str(art.get_meta("station_id", "")).begins_with(REGION + ".court"):
 			_reservation_art.append(art)
@@ -305,6 +309,7 @@ func commit_target(target: Node) -> bool:
 ## The first time water runs through the new tap, the level is solved: the barrel fills, the stove is lit and the boat
 ## plan is found. Its receipt keeps the old workshop's ID and type, which the Dock reads.
 func _solve(next: Dictionary) -> Array:
+	# Only a melt calls this: the water runs through the new tap because the ice behind it has melted.
 	if next.solved or next.components["pipe/tap"].phase != "fitted" or next.components["pipe/water"].phase != "flowing": return []
 	next.solved = true
 	return [{"puzzle":"boat_blueprint", "type":"freeze_jig_release", "topic":"melting", "object":"workshop_pipe"}]
@@ -386,13 +391,16 @@ func _use(id: String) -> bool:
 	elif tap.phase == "broken":
 		tap.phase = "removed"
 	elif carrying:
+		# Only ice holds the water back long enough to fit it.
+		if next.components["pipe/water"].phase != "frozen":
+			_think(PUSHED_OFF)
+			return false
 		tap.phase = "fitted"
 		next.items[ITEM] = PARTS.FITTED_OWNER
 	else:
 		tap.phase = "broken"
-	var successes := _solve(next)
 	settle(next)
-	if not _commit(next, successes): return false
+	if not _commit(next): return false
 	if spraying(next): _think(SPRAY)
 	return true
 
@@ -463,12 +471,15 @@ func present() -> void:
 	if is_instance_valid(pipeworks): pipeworks.present(_view())
 	var c: Dictionary = _state.components
 	chunk.quests = [
-		{"text":"Stop the water in the pipe", "state":"done" if _state.solved or c["pipe/water"].phase == "frozen" or c["pipe/tap"].phase == "fitted" else "active"},
-		{"text":"Fit the new tap", "state":"done" if c["pipe/tap"].phase == "fitted" else "active"},
-		{"text":"Get the water running", "state":"done" if _state.solved else "active"},
+		{"at":LAYOUT.PLACES.pipe_target, "text":"Stop the water in the pipe", "state":"done" if _state.solved or c["pipe/water"].phase == "frozen" or c["pipe/tap"].phase == "fitted" else "active"},
+		{"at":points.bench if c["pipe/tap"].phase != "broken" and _state.items[ITEM] != "player" else points.tap, "text":"Fit the new tap", "state":"done" if c["pipe/tap"].phase == "fitted" else "active"},
+		{"at":LAYOUT.PLACES.pipe_target, "text":"Get the water running", "state":"done" if _state.solved else "active"},
 	]
 	var stage := _stage()
-	chunk.tutorial = OLD_FIRST if stage in ["freeze", "swap"] and _state.items[ITEM] == "player" else THOUGHTS[stage]
+	chunk.tutorial = THOUGHTS[stage]
+	if _state.items[ITEM] == "player":
+		if stage in ["freeze", "swap"]: chunk.tutorial = OLD_FIRST
+		elif stage == "spray": chunk.tutorial = HANDS_FULL
 
 ## The new tap in the explorer's hands is its own pixel picture, not the kit sprite that holds its place.
 func _pixel_hands() -> void:
@@ -478,6 +489,8 @@ func _pixel_hands() -> void:
 	_held.texture = texture
 	_held.scale = Vector2.ONE
 	_held.set_meta("pixel", true)
+	# Held overhead at its world size, by its underside.
+	_held.set_meta("carry_grip", Vector2(0, 13))
 	world.player._fit_carried_objects()
 
 func _think(line: String) -> void:
@@ -644,4 +657,3 @@ func _exit_tree() -> void:
 		if is_instance_valid(art): art.show()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

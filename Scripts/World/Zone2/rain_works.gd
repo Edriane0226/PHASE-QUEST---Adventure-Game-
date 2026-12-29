@@ -8,13 +8,19 @@ extends Node
 ## skybridge_engine_world.gd gives it and decides nothing.
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
+const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
 const LAYOUT = preload("res://Scripts/World/Zone2/rain_layout.gd")
 const CAST = preload("res://Actors/Characters/CastActor.tscn")
 const ART := "res://assets/pixel_v1/zone_2/"
 const PATH := "Rain:"
 ## Flat things sort behind whoever stands on them: the anchor moves back (up the screen) and its elevation down by as
 ## much, and the picture stays where it is.
-const POOL_BACK := 18.0
+const POOL_BACK := 26.0
+## What the explorer works on and what it changes: labels and prompts keep off these (interaction_glow.gd). From the pivot.
+const HEARTH_BOX := Rect2(-46, -56, 42, 82)
+const CAP_BOX := Rect2(-42, -44, 84, 60)
+const HOOK_BOX := Rect2(4, -56, 34, 70)
+const BASKET_BOX := Rect2(-14, -34, 28, 42)
 const FIRE_WORDS := {"cold":"Fire: cold", "burning":"Fire: burning"}
 const CAP_WORDS := {"warm":"Top: warm", "cold":"Top: cold", "basket":"Top: cold, snow in it"}
 var world: Node2D
@@ -44,7 +50,8 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	var things := _body("things")
 	_wall_shape(things, LAYOUT.tower_poly(), "tower")
 	_wall_shape(things, LAYOUT.rocks_poly(), "rocks")
-	_wall_shape(things, LAYOUT.diamond(at.board, 0.3, 0.2), "board")
+	_wall_shape(things, LAYOUT.diamond(at.hoist, 0.25, 0.25), "hoist")
+	_wall_shape(things, LAYOUT.diamond(at.board, 1.3, 0.25), "board")
 	things.collision_layer = 8
 	var finn_body := _body("finn")
 	_wall_shape(finn_body, LAYOUT.diamond(at.finn, 0.3, 0.3), "finn")
@@ -59,14 +66,17 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	art.hoist = PROP.attach(world.prop_art, _anchor("hoist", at.hoist, ground), ART + "rope_hoist", "empty")
 	art.cloud = PROP.attach(world.prop_art, _anchor("cloud", at.tower + Vector2(0, 2), ground + LAYOUT.TALL + LAYOUT.CAP, 2), ART + "rain_cloud", "wisp")
 	art.board = PROP.attach(world.prop_art, _anchor("board", at.board, ground), ART + "engine_plan_board", "idle")
+	for piece in [["tower", HEARTH_BOX], ["cap", CAP_BOX], ["hoist", HOOK_BOX], ["basket", BASKET_BOX]]:
+		anchors[piece[0]].set_meta(GLOW.BOX, piece[1])
+		anchors[piece[0]].add_to_group(GLOW.KEEP_CLEAR)
 	# Finn, at the tower's foot, facing it: the hooded figure of the Frozen Dock, the Returning Stream and the Steamworks.
 	var place := _anchor("finn", at.finn, ground)
 	finn = CAST.instantiate()
 	finn.cast_id = "finn"
 	finn.facing = "north_west"
 	place.visuals.add_child(finn)
-	labels.fire = _label(_anchor("fire_words", at.mouth + Vector2(0, 1), ground, 3).visuals, Vector2(-34, 16))
-	labels.cap = _label(_anchor("cap_words", at.tower + Vector2(0, 3), ground + LAYOUT.TALL, 3).visuals, Vector2(0, -34))
+	labels.fire = _label(_anchor("fire_words", at.mouth + Vector2(0, 1), ground, 3).visuals, Vector2(-30, 38))
+	labels.cap = _label(_anchor("cap_words", at.tower + Vector2(0, 3), ground + LAYOUT.TALL, 3).visuals, Vector2(-88, -28))
 	rain = _rain()
 	return true
 
@@ -110,7 +120,8 @@ func _anchor(id: String, at: Vector2, height: float, layer := 0, back := 0.0) ->
 	return anchor
 
 func _label(parent: Node2D, offset: Vector2) -> Label:
-	var label := Label.new()
+	var label := preload("res://Scripts/World/Runtime/state_label.gd").new()
+	label.world = world
 	label.position = Vector2(-80, -4) + offset
 	label.size = Vector2(160, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -185,7 +196,8 @@ func bake_views() -> Array:
 	return [{"instant":true}]
 
 ## Where the basket sits on its picture: the middle of its base (snow_basket.meta.json).
-const CARRIER_PIVOT := Vector2(16, 26)
+const CARRIER_PIVOT := Vector2(28, 42)
+const HELD := Rect2(0, 0, 56, 56)
 ## The basket in the explorer's hands: its own pixel picture.
 static func carried_texture() -> Texture2D:
 	var sheet: RefCounted = PROP_SHEET.read(ART + "snow_basket")

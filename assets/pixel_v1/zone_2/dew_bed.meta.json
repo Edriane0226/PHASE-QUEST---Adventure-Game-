@@ -1,0 +1,2 @@
+{"group": "dew_bed", "class": "machine", "palette": "vale", "cell": [112, 112], "pivot": [56, 76], "footprint": [-38, -19, 76, 38], "chain": true,
+ "clips": {"idle_dry": {"loop": true}, "to_watered_from_dry": {"loop": false, "next": "idle_watered"}, "idle_watered": {"loop": true}}}

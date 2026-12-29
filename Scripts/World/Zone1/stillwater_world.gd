@@ -30,7 +30,7 @@ var _note:=0.0
 var _help_stage:=""
 var _help_step:=0
 var _retry:=0.0
-var _question_attempt:=""
+var _prediction_attempt:=""
 var _fall_recovery:=false
 var _death_saved:=false
 var _at_contact:=false
@@ -54,11 +54,12 @@ func bind_crossing(host: Node2D) -> bool:
 		var artwork=component(key).visuals.get_node_or_null("Artwork")
 		if artwork:artwork.visible=false
 	for id in ["professor","exit","wheel"]:_marker(id,points[id])
-	_marker("question",points.professor+Vector2(65,20))
 	for art in host.props:
 		if str(art.name).begins_with("Z1L3.court") or str(art.name).begins_with("Z1L3_court"):_reservation_art.append(art);art.hide()
 	crossing=CROSSING.new();crossing.name="StillPool";add_child(crossing);crossing.install(host,owner,points)
-	world.panels.intent_requested.connect(_question_intent)
+	# What glows for a place whose picture stands elsewhere (interaction_glow.gd): the wheel is drawn with the dam.
+	markers.wheel.set_meta("glow_on",crossing.art.dam.get_parent().get_parent().get_parent())
+	world.panels.intent_requested.connect(_prediction_intent)
 	present();return true
 func _marker(id: String,at: Vector2) -> void:
 	var marker:=Marker2D.new();marker.position=at-chunk.ground_origin-Vector2(0,float(world.raised_surface(at).get("height",0)));chunk.add_child(marker);markers[id]=marker;points[id]=at
@@ -197,12 +198,12 @@ func _near(id: String) -> bool:
 func action_allowed(id: String) -> bool:
 	if not _near(id) or world.player.carrying:return false
 	match id:
-		"professor","question","wheel":return true
+		"professor","wheel":return true
 		"exit":return _complete()
 	return false
 func world_context() -> Dictionary:
 	var gate: String=_state.components["dam/gate"].phase if not _state.is_empty() else "up"
-	var captions:={"professor":"Professor: freezing lesson and free help","wheel":"Turn the hand wheel: gate down" if gate=="up" else "Turn the hand wheel: gate up","exit":"Leave Stillwater Crossing","question":"Optional observation question"}
+	var captions:={"professor":"Professor: freezing lesson and free help","wheel":"Turn the hand wheel: gate down" if gate=="up" else "Turn the hand wheel: gate up","exit":"Leave Stillwater Crossing"}
 	var chosen:="";var distance:=INF
 	for id in markers:
 		if action_allowed(id) and world.player.position.distance_to(points[id])<distance:chosen=id;distance=world.player.position.distance_to(points[id])
@@ -213,7 +214,6 @@ func commit_action(id: String) -> bool:
 	if id=="professor":
 		_next_help()
 		return world.input_adapter.open_lesson("freezing","z1l3_freezing")
-	if id=="question":return open_question()
 	if id=="exit":return finish()
 	world.input_adapter.stop_all("stillwater_action",true)
 	var attempt: String=_attempt
@@ -279,11 +279,11 @@ func present() -> void:
 	super.present()
 	_geometry(_state)
 	var c: Dictionary=_state.components
-	chunk.quests=[{"text":"Make the pool hold still","state":"done" if c["dam/gate"].phase=="down" or c["dam/pool"].phase=="frozen" or _state.crossed else "active"},{"text":"Freeze the still pool","state":"done" if c["dam/pool"].phase=="frozen" or _state.crossed else "active"},{"text":"Cross to the islet","state":"done" if _state.crossed else "active"}]
+	chunk.quests=[{"at":points.wheel, "text":"Make the pool hold still","state":"done" if c["dam/gate"].phase=="down" or c["dam/pool"].phase=="frozen" or _state.crossed else "active"},{"at":points.pool, "text":"Freeze the still pool","state":"done" if c["dam/pool"].phase=="frozen" or _state.crossed else "active"},{"at":points.exit, "text":"Cross to the islet","state":"done" if _state.crossed else "active"}]
 	var stage:=_stage()
 	if stage=="guided":chunk.tutorial="Talk to the Professor about freezing."
 	else:chunk.tutorial={"gate":"Moving water. Can you make the pool hold still?","freeze":"Still water. Take the heat out of it.","cross":"Ice. Walk across to the islet.","done":"The gates are open. The exit is on the islet."}[stage]
-func _on_islet(at: Vector2) -> bool:return crossing.islet_rect().has_point(at)
+func _on_islet(at: Vector2) -> bool:return crossing.on_islet(at)
 func _complete() -> bool:return not _state.is_empty() and _state.crossed
 func completion_authorized() -> bool:return _pending_finish and active() and _complete()
 func finish() -> bool:
@@ -344,7 +344,7 @@ func _watch_device(delta: float) -> void:
 	if mode!="cryo":return
 	var point: Vector2=here+emitter.facing.normalized()*70.0
 	var on_pool: bool=crossing.pool_rect().has_point(point) and _state.components["dam/pool"].phase=="flowing"
-	var on_river: bool=crossing.river_rect().has_point(point)
+	var on_river: bool=crossing.on_river(point)
 	if not on_pool and not on_river:return
 	if _skin_clock==0:
 		crossing.skin(point,Vector2.RIGHT if on_pool else Vector2.DOWN);_skin_clock=SKIN_EVERY
@@ -375,19 +375,15 @@ func world_checkpoints() -> Array:
 func _travel_allowed(id: String) -> bool:return active() and not _state.is_empty() and not world.player.carrying and id in snapshot().checkpoint_progress.unlock_sequence
 func world_travel_checkpoint(id: String) -> bool:return _travel_allowed(id) and world.activate("Z1L3",world.checkpoint_anchor("Z1L3",id))
 
-# ---------------------------------------------------------------- the prediction and the optional question
+# ---------------------------------------------------------------- the prediction
 
 ## Asked once, before the first freeze: what will still water become if it loses its heat?
 func open_prediction() -> bool:
-	_question_attempt=_attempt;world.input_adapter._begin_modal("stillwater_prediction")
+	_prediction_attempt=_attempt;world.input_adapter._begin_modal("stillwater_prediction")
 	world.panels.open_panel("guides.library",{"title":"Predict","body":PREDICTION,"speaker":"professor_z1","search":false,"rows":[],"actions":[{"id":"stillwater_predict_ice","label":"Ice","enabled":true},{"id":"stillwater_predict_steam","label":"Steam","enabled":true},{"id":"stillwater_predict_nothing","label":"Nothing","enabled":true}]})
 	return true
-func open_question() -> bool:
-	_question_attempt=_attempt;world.input_adapter._begin_modal("stillwater_question");_show_question("");return true
-func _show_question(feedback: String) -> void:
-	world.panels.open_panel("guides.library",{"title":"A question you can skip","body":"Your body feels cold. Does that mean your body is changing from a liquid into a solid?\n\n"+feedback,"speaker":"professor_z1","search":false,"rows":[],"actions":[{"id":"stillwater_answer_yes","label":"Yes","enabled":true},{"id":"stillwater_answer_no","label":"No","enabled":true},{"id":"close","label":"Return to game","enabled":true}]})
-func _question_intent(_panel: String,id: String,payload: Dictionary) -> void:
-	if payload.get("view_revision")!=world.panels.revision or not active() or _question_attempt!=_attempt or not world._focused or world._suspended or world.dead:return
+func _prediction_intent(_panel: String,id: String,payload: Dictionary) -> void:
+	if payload.get("view_revision")!=world.panels.revision or not active() or _prediction_attempt!=_attempt or not world._focused or world._suspended or world.dead:return
 	var modal: String=world.input_adapter.modal
 	if modal=="stillwater_prediction" and PREDICTIONS.has(id):
 		world.panels.open_panel("guides.library",{"title":"Predict","body":PREDICTION+"\n\n"+PREDICTIONS[id],"speaker":"professor_z1","search":false,"rows":[],"actions":[{"id":"close","label":"Try it","enabled":true}]})
@@ -395,14 +391,10 @@ func _question_intent(_panel: String,id: String,payload: Dictionary) -> void:
 		# Writes wait for the panel; the answer is kept in memory until the world runs again.
 		_state=next;store.data.active_run.state[STATE_KEY]=next.duplicate(true)
 		return
-	if modal!="stillwater_question" or id not in ["stillwater_answer_yes","stillwater_answer_no"]:return
-	_show_question(("Correct. " if id=="stillwater_answer_no" else "Try again. ")+"When you feel cold, heat is leaving your body. But your body does not change state. The pool lost its heat too, and it froze from liquid water into solid ice.")
 func _exit_tree() -> void:
 	for art in _reservation_art:
 		if is_instance_valid(art):art.show()
 	super._exit_tree()
-func warm_points() -> Array:return []
-
 ## One sound for each change of the saved state, heard once when it happens. A load only remembers the state.
 func _sound_changes(state: Dictionary) -> void:
 	var was: Dictionary=_heard;_heard=state.duplicate(true)

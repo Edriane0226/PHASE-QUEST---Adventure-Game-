@@ -1,0 +1,50 @@
+{ "frames": [
+   {
+    "filename": "voyage_gull 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 16, "h": 10 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 10 },
+    "sourceSize": { "w": 16, "h": 10 },
+    "duration": 140
+   },
+   {
+    "filename": "voyage_gull 1.aseprite",
+    "frame": { "x": 16, "y": 0, "w": 16, "h": 10 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 10 },
+    "sourceSize": { "w": 16, "h": 10 },
+    "duration": 140
+   },
+   {
+    "filename": "voyage_gull 2.aseprite",
+    "frame": { "x": 32, "y": 0, "w": 16, "h": 10 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 10 },
+    "sourceSize": { "w": 16, "h": 10 },
+    "duration": 140
+   },
+   {
+    "filename": "voyage_gull 3.aseprite",
+    "frame": { "x": 48, "y": 0, "w": 16, "h": 10 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 10 },
+    "sourceSize": { "w": 16, "h": 10 },
+    "duration": 140
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "voyage_gull.png",
+  "format": "I8",
+  "size": { "w": 64, "h": 10 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_fly", "from": 0, "to": 3, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

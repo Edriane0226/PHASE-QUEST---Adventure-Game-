@@ -1,0 +1,33 @@
+{ "frames": [
+   {
+    "filename": "hall_roof_w 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 232, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 232, "h": 216 },
+    "sourceSize": { "w": 232, "h": 216 },
+    "duration": 100
+   },
+   {
+    "filename": "hall_roof_w 1.aseprite",
+    "frame": { "x": 232, "y": 0, "w": 232, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 232, "h": 216 },
+    "sourceSize": { "w": 232, "h": 216 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "hall_roof_w.png",
+  "format": "I8",
+  "size": { "w": 464, "h": 216 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_dark", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_lit", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

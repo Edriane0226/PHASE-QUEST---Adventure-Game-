@@ -316,7 +316,8 @@ func _status(mode: String) -> String:
 	if requires_release and held: return "LET GO, THEN FIRE AGAIN"
 	# ADV-14: Lens never fires, so its targets are never "wrong": it looks at what is in front.
 	if mode == "lens": return "LENS · PUSH TO LOOK"
-	if not held and reason == "no_target": return ""
+	# What is wrong is said only while the beam is held; just walking past something is no mistake.
+	if not held and not aiming(): return ""
 	return {"occluded":"PATH BLOCKED","out_of_range":"OUT OF RANGE","unsupported_mode":"WRONG MODE","locked_capability":"LEARN CAPABILITY FIRST","prerequisite_missing":"PREPARE TARGET FIRST","unsuitable_conditions":"CHECK SAMPLE CONDITIONS","wrong_state":"CHECK SAMPLE STATE","no_target":"NO TARGET"}.get(reason,"NO CLEAR TARGET")
 
 func _physics_process(delta: float) -> void:

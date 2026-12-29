@@ -161,6 +161,8 @@ func _fits(id: String, at: Vector2, height: int, size: int, lines: Array, places
 	for o in [Vector2(-6,0),Vector2(6,0),Vector2(0,-3),Vector2(0,3),Vector2(-4,-2),Vector2(4,-2),Vector2(-4,2),Vector2(4,2)]:
 		if surface.height_at(floori(at.x+o.x),floori(at.y+o.y)) != height: return false
 	if not world.geometry.standable(at,false,false,false): return false
+	# Nothing grows or stands on the planks of a bridge.
+	if world.geometry.height_record(at).get("kind","") == "bridge": return false
 	var lane := TREE_LANE if size == 0 else LOW_LANE
 	for line: Dictionary in lines:
 		if _distance_to_line(at,line.points) < lane: return false

@@ -1,0 +1,20 @@
+{
+  "group": "kit_pocket",
+  "class": "interface",
+  "palette": "master",
+  "cell": [120, 124],
+  "pivot": [60, 62],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_guides_normal": {},
+    "idle_guides_focus": {},
+    "idle_guides_pressed": {},
+    "idle_journal_normal": {},
+    "idle_journal_focus": {},
+    "idle_journal_pressed": {},
+    "idle_settings_normal": {},
+    "idle_settings_focus": {},
+    "idle_settings_pressed": {}
+  }
+}

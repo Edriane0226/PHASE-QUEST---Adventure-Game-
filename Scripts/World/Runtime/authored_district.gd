@@ -60,6 +60,7 @@ static func prepare_terrain(model: RefCounted) -> void:
 	model.terraces.configure(model)
 	model.relief = RELIEF.new()
 	model.relief.build(model, false)
+	preload("res://Scripts/World/river_course.gd").finish(model)
 
 func legacy_layout() -> Dictionary:
 	var jumps: Array = []
@@ -86,6 +87,7 @@ func index_collision(body: StaticBody2D) -> void:
 		if not shape is CollisionPolygon2D or shape.disabled:continue
 		geometry.add_blocker(world_polygon(shape),subregion_id,body.collision_layer,gate,path)
 		var record: Dictionary = geometry.blockers.back()
+		record.shape = shape
 		record.original_layer = body.collision_layer
 		if body.has_meta("station"):
 			record.station = body.get_meta("station")

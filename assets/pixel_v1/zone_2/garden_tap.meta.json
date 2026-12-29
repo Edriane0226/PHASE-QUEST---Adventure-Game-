@@ -1,2 +1,27 @@
-{"group": "garden_tap", "class": "machine", "palette": "vale", "cell": [112, 72], "pivot": [24, 56], "footprint": [-12, -6, 24, 12],
- "clips": {"idle_off": {"loop": true}, "idle_running": {"loop": true}}}
+{
+  "group": "garden_tap",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    120,
+    88
+  ],
+  "pivot": [
+    28,
+    64
+  ],
+  "footprint": [
+    -12,
+    -6,
+    24,
+    12
+  ],
+  "clips": {
+    "idle_off": {
+      "loop": true
+    },
+    "idle_running": {
+      "loop": true
+    }
+  }
+}

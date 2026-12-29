@@ -1,6 +1,7 @@
 extends "res://Scripts/World/Navigation/connected_world.gd"
 ## The staged campaign binds its directly owned districts to the shared world services.
 const DISTRICT = preload("res://Scripts/World/Runtime/authored_district.gd")
+const RIVERS = preload("res://Scripts/World/river_course.gd")
 const GEOMETRY_MODELS := [
 	preload("res://Scripts/World/Zone1/zone1_geometry.gd"),
 	preload("res://Scripts/World/Zone2/zone2_geometry.gd"),
@@ -11,6 +12,8 @@ const WEATHER = preload("res://Scripts/World/weather_layer.gd")
 const WILDLIFE = preload("res://Scripts/World/wildlife_layer.gd")
 const LIGHTS = preload("res://Scripts/World/Art/light_service.gd")
 var lights: Node
+const GUIDE = preload("res://Scripts/World/Navigation/guide_service.gd")
+var guide: Node2D
 const LIGHT_PASS = preload("res://Scripts/World/Art/light_pass.gd")
 var light_pass: Node2D
 const TRAIL_DRESSING = preload("res://Scripts/World/Art/trail_dressing.gd")
@@ -99,10 +102,6 @@ func _apply_menu_entry() -> void:
 	puzzle_feedback.name = "PuzzleFeedback"
 	add_child(puzzle_feedback)
 	puzzle_feedback.bind(self)
-	var cold: Node2D = preload("res://Scripts/World/Runtime/zone_warmth.gd").new()
-	cold.name = "ZoneWarmth"
-	add_child(cold)
-	cold.bind(self)
 	sync_permissions()
 	# Location authority is available only once the real title request has been consumed.
 	entry_authorized = true
@@ -117,6 +116,11 @@ func _apply_menu_entry() -> void:
 	map_provider.name = "AtmosphericFog"
 	add_child(map_provider)
 	map_provider.bind(self)
+	# PX-27: the way to the current task, in the world and on both maps (guide_service.gd).
+	guide = GUIDE.new()
+	guide.name = "Guide"
+	add_child(guide)
+	guide.bind(self)
 	profile.changed.connect(sync_permissions)
 	profile.restored.connect(sync_permissions)
 	profile.restored.connect(map_provider.settle)
@@ -152,9 +156,12 @@ func _bind_authored_map(profile: Node) -> bool:
 		gate_bodies.append_array(district.gate_bodies)
 		permissions[id] = district.permission_bodies
 		for prop in district.get_node("Scenery").get_children():
+			# PX-26: trees and plants where the river runs now.
+			if RIVERS.drowned(prop.global_position): prop.free(); continue
 			props.append(prop)
 			var art := prop.get_node_or_null("Visuals/Artwork") as Sprite2D
 			if art != null: prop_art.attach_known(art)
+	_close_seams(polygons)
 	access = ACCESS.new()
 	access.bind(profile, false, polygons)
 	geometry = GEOMETRY.new()
@@ -177,6 +184,21 @@ func _bind_authored_map(profile: Node) -> bool:
 			last_error = "Cannot bind authored provider " + district.subregion_id
 			return false
 	return true
+
+## Neighbouring levels share their border corners, but the scene stores some of them a hundredth of a unit apart. That
+## hairline belongs to no level, so world_access.gd stopped the explorer along the whole border (Z3L1 to Z3L6 and Z3L5).
+## Corners this close become one corner.
+const SEAM := 0.5
+static func _close_seams(polygons: Dictionary) -> void:
+	var corners: Array[Vector2] = []
+	for id in polygons:
+		var polygon: PackedVector2Array = polygons[id]
+		for i in polygon.size():
+			var shared := false
+			for corner in corners:
+				if corner.distance_to(polygon[i]) < SEAM: polygon[i] = corner; shared = true; break
+			if not shared: corners.append(polygon[i])
+		polygons[id] = polygon
 
 func district_art_parent(district: Node) -> Node2D:
 	return district.get_node("LiveArt")
@@ -228,7 +250,7 @@ func _read_connections() -> void:
 		path[-1] = destination
 		record.source_anchor = DISTRICT.coordinates(start)
 		record.destination_anchor = DISTRICT.coordinates(destination)
-		record.polyline = DISTRICT.points(path)
+		record.polyline = RIVERS.trail(record.id, DISTRICT.points(path))
 		connections.append(record)
 
 func _learning_provider_spec(id: String) -> Array:

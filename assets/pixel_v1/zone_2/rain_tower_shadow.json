@@ -1,20 +1,20 @@
 { "frames": [
    {
     "filename": "rain_tower_shadow 0.aseprite",
-    "frame": { "x": 0, "y": 0, "w": 140, "h": 208 },
+    "frame": { "x": 0, "y": 0, "w": 170, "h": 179 },
     "rotated": false,
     "trimmed": false,
-    "spriteSourceSize": { "x": 0, "y": 0, "w": 140, "h": 208 },
-    "sourceSize": { "w": 140, "h": 208 },
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 170, "h": 179 },
+    "sourceSize": { "w": 170, "h": 179 },
     "duration": 250
    },
    {
     "filename": "rain_tower_shadow 1.aseprite",
-    "frame": { "x": 140, "y": 0, "w": 140, "h": 208 },
+    "frame": { "x": 170, "y": 0, "w": 170, "h": 179 },
     "rotated": false,
     "trimmed": false,
-    "spriteSourceSize": { "x": 0, "y": 0, "w": 140, "h": 208 },
-    "sourceSize": { "w": 140, "h": 208 },
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 170, "h": 179 },
+    "sourceSize": { "w": 170, "h": 179 },
     "duration": 250
    }
  ],
@@ -23,7 +23,7 @@
   "version": "1.3.18.6-dev",
   "image": "rain_tower_shadow.png",
   "format": "I8",
-  "size": { "w": 280, "h": 208 },
+  "size": { "w": 340, "h": 179 },
   "scale": "1",
   "frameTags": [
    { "name": "idle_contact", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },

@@ -51,8 +51,8 @@ func _ready() -> void:
 		var tile := Button.new(); tile.name = "Tile_" + token; tile.text = CONTENT.short_name(token); tile.toggle_mode = true
 		tile.custom_minimum_size = Vector2(96,TARGET); tile.add_theme_font_size_override("font_size",16); tile.pressed.connect(_tile_pressed.bind(token)); tray.add_child(tile); tile_buttons[token] = tile
 	var buttons := HBoxContainer.new(); buttons.alignment = BoxContainer.ALIGNMENT_END; buttons.add_theme_constant_override("separation",10); column.add_child(buttons)
-	check_button = Button.new(); check_button.name = "Check"; check_button.text = "Check"; check_button.custom_minimum_size = Vector2(150,TARGET); buttons.add_child(check_button)
-	close_button = Button.new(); close_button.name = "Close"; close_button.text = "Close"; close_button.custom_minimum_size = Vector2(150,TARGET); buttons.add_child(close_button)
+	check_button = Button.new(); check_button.name = "Check"; check_button.text = "Check"; check_button.theme_type_variation = &"MainTag"; check_button.custom_minimum_size = Vector2(150,TARGET); buttons.add_child(check_button)
+	close_button = Button.new(); close_button.name = "Close"; close_button.text = "Close"; close_button.theme_type_variation = &"Tag"; close_button.custom_minimum_size = Vector2(150,TARGET); buttons.add_child(close_button)
 	check_button.pressed.connect(check)
 	close_button.pressed.connect(func(): if visible: closed.emit())
 	resized.connect(reflow)
@@ -71,6 +71,7 @@ func present(id: String, start: Array = [], journal := false) -> bool:
 			if CONTENT.token_kind(str(boxes[i])) == "change": heat[i] = CONTENT.change_heat(str(placed[i]))
 	title.text = str(chart.title)
 	tray.visible = not read_only; check_button.visible = not read_only
+	close_button.text = "Back" if read_only else "Close"
 	status.text = "Your flowchart." if read_only else "Put the steps in order: a state, the change that comes next with its heat, then the new state."
 	_build_boxes()
 	if read_only: result = CONTENT.check_flowchart(chart_id, placed, heat)

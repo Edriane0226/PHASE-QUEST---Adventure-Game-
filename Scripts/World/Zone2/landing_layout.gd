@@ -22,10 +22,10 @@ static func cell_of(point: Vector2) -> Vector2:
 ## Places of the parts, the checkpoints, the exit and the story, in world units.
 static var PLACES := {
 	"pump": Vector2(8626, 5966),
-	"spout": Vector2(8638, 5974),
+	"spout": Vector2(8656, 5978),
 	"fire": Vector2(8700, 6050),
 	"basin": Vector2(8520, 6090),
-	"rock": Vector2(8556, 6066),
+	"rock": Vector2(8574, 6058),
 	"ramp_foot": at(513.5, 79.2),
 	"ramp_top": at(513.5, 76.5),
 	"hut": at(515.2, 73.6),

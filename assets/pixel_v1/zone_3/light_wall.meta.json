@@ -1,0 +1,2 @@
+{"group": "light_wall", "class": "machine", "palette": "laboratory", "cell": [64,112], "pivot": [32,80], "footprint": [-13,-6,26,12],
+ "clips": {"idle_wall": {"loop": true}}}

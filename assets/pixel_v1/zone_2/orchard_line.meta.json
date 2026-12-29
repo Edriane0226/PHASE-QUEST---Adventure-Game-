@@ -1,0 +1,2 @@
+{"group": "orchard_line", "class": "machine", "palette": "vale", "cell": [96, 108], "pivot": [48, 84], "footprint": [-28, -14, 56, 28],
+ "clips": {"idle_wet": {"loop": true}, "idle_wet2": {"loop": true}, "idle_damp": {"loop": true}, "idle_damp2": {"loop": true}, "idle_dry": {"loop": true}, "idle_frost": {"loop": true}, "idle_empty": {"loop": true}, "idle_empty_wind": {"loop": true}, "idle_wet_wind": {"loop": true}, "idle_wet2_wind": {"loop": true}, "idle_damp_wind": {"loop": true}, "idle_damp2_wind": {"loop": true}, "idle_dry_wind": {"loop": true}}}

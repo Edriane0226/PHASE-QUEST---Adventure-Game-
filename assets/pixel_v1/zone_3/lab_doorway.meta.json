@@ -1,0 +1,2 @@
+{"group": "lab_doorway", "class": "machine", "palette": "laboratory", "cell": [128,144], "pivot": [64,104], "footprint": [-36,-18,72,36],
+ "clips": {"idle_iced": {"loop": true}, "idle_thaw": {"loop": true}, "idle_clear": {"loop": true}}}

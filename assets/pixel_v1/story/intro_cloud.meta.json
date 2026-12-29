@@ -1,0 +1,12 @@
+{
+  "group": "intro_cloud",
+  "class": "backdrop",
+  "palette": "master",
+  "cell": [96, 44],
+  "pivot": [48, 22],
+  "flat": true,
+  "flat_reason": "a layer of a short film; it is placed by its rectangle, not by a point on the ground",
+  "clips": {
+    "idle": {}
+  }
+}

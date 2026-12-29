@@ -1,0 +1,14 @@
+{
+  "group": "intro_fall",
+  "class": "backdrop",
+  "palette": "master",
+  "cell": [480, 130],
+  "pivot": [240, 65],
+  "flat": true,
+  "flat_reason": "a layer of a short film; it is placed by its rectangle, not by a point on the ground",
+  "clips": {
+    "idle_frozen": {},
+    "to_flow_from_frozen": {},
+    "idle_flow": {"loop": true}
+  }
+}

@@ -1,0 +1,2 @@
+{"group": "big_scope", "class": "machine", "palette": "laboratory", "cell": [144,144], "pivot": [72,112], "footprint": [-24,-12,48,24],
+ "clips": {"idle_parked": {"loop": true}, "idle_ready": {"loop": true}, "idle_rising": {"loop": false}, "idle_raised": {"loop": true}}}

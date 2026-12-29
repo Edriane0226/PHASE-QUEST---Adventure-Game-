@@ -1,0 +1,30 @@
+{
+  "group": "track_prints",
+  "class": "prop",
+  "palette": "master",
+  "cell": [
+    28,
+    24
+  ],
+  "pivot": [
+    14,
+    12
+  ],
+  "footprint": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "clips": {
+    "snow": {
+      "loop": false
+    },
+    "earth": {
+      "loop": false
+    },
+    "lit": {
+      "loop": false
+    }
+  }
+}

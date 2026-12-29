@@ -1,0 +1,2 @@
+{"group": "cold_stand", "class": "machine", "palette": "laboratory", "cell": [112,80], "pivot": [48,44], "footprint": [-20,-10,40,20],
+ "clips": {"idle_holding": {"loop": true}, "idle_empty": {"loop": true}}}

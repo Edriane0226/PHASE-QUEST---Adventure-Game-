@@ -9,6 +9,7 @@ const PROGRESS=preload("res://Scripts/World/Zone1/frozen_mill_progress.gd")
 const ANCHOR=preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const SHEET_PROP=preload("res://Scripts/World/Art/sheet_prop.gd")
 const TOUR=preload("res://Scripts/World/Runtime/camera_tour.gd")
+const GLOW=preload("res://Scripts/World/Runtime/interaction_glow.gd")
 const BELLS=["MillDock","HeatRouteStation","HeaterCartridge"]
 ## The three lumps of race ice, nearest the wheel first. The station IDs are kept from the old parts.
 const RACE=["runtime_gear","runtime_crank","runtime_brake_shoe"]
@@ -31,6 +32,9 @@ const TERRACE:=Rect2(5870,1560,350,820)
 ## The middle of the lower race, where its ice lies; and the bridge deck's height.
 const RACE_Y:=2520.0
 const BRIDGE_HEIGHT:=60.0
+## The parts of the crank (without its rope) and of the sluice that no words or bubble may cover, from their feet (PX-31).
+const CRANK_BOX:=Rect2(-17,-60,34,62)
+const SLUICE_BOX:=Rect2(-51,-68,102,70)
 var pieces: Dictionary={}
 var markers: Dictionary={}
 var points: Dictionary={}
@@ -59,7 +63,6 @@ var _refreeze: Dictionary={}
 var _tour: Node
 var _tour_view: Dictionary={}
 var _crank_feedback:=""
-var _question_attempt:=""
 var _at_contact:=false
 var _death_seen:=false
 var _fall_recovery:=false
@@ -97,14 +100,12 @@ func bind_mill(host: Node2D) -> bool:
 	if not okay:return false
 	chunk.checkpoint_provider=self
 	# On open yard east of C1, clear of the wheelhouse and the trail.
-	_add_sign("question",points.C1+Vector2(170,40),.5)
 	_add_marker("help",points.professor_area)
 	var authored_exit := owner.get_node_or_null("Layout/Exit") as Marker2D
 	var exit_xy: Array = REGISTRY.definition("Z1L2").get("exit",[5810,1523])
 	points.exit=authored_exit.global_position if authored_exit else Vector2(exit_xy[0],exit_xy[1])
 	_add_marker("exit",points.exit)
 	_build_art(owner)
-	world.panels.intent_requested.connect(_question_intent)
 	return true
 
 ## Art for the race, the sluice, the crank, the wheel, the wheelhouse, the line shaft and the race water.
@@ -113,6 +114,9 @@ func _place(at: Vector2,base: String,state: String,height:=NAN) -> Node2D:
 	var anchor=ANCHOR.new();anchor.position=at;anchor.elevation=height if is_finite(height) else float(world.raised_surface(at).get("height",0))
 	world.district_art_parent(chunk).add_child(anchor);_owned_art.append(anchor)
 	return SHEET_PROP.attach(world.prop_art,anchor,base,state)
+func _keep_clear(anchor: Node2D,box: Rect2) -> void:
+	anchor.set_meta(GLOW.BOX,box)
+	anchor.add_to_group(GLOW.KEEP_CLEAR)
 func _layout_point(owner: Node,name: String,fallback: Vector2) -> Vector2:
 	var node:=owner.get_node_or_null("Layout/"+name) as Node2D
 	return node.global_position if node else fallback
@@ -144,7 +148,10 @@ func _build_art(owner: Node) -> void:
 	# A lump's station stands on the near half of the race, in reach from the yard bank; its ice fills the channel.
 	for id in RACE:_race_art.append(_place(Vector2(points[id].x,RACE_Y),ART+"race_ice","frozen"))
 	_sluice_art=_place(points.sluice,ART+"sluice","frozen")
+	_keep_clear(_owned_art.back(),SLUICE_BOX)
 	_crank_art=_place(points[CRANK],ART+"crank","locked")
+	_keep_clear(_owned_art.back(),CRANK_BOX)
+	markers[CRANK].set_meta("glow_on",_owned_art.back())
 	for piece in along(_layout_line(owner,"MillShaft"),40.0):
 		_shaft.append({"actor":_place(piece.at,ART+("shaft_ns" if piece.ns else "shaft_ew"),"still"),"at":piece.at})
 	var upper:=_layout_line(owner,"RaceFlowNS");var lower:=_layout_line(owner,"RaceFlowEW")
@@ -322,7 +329,7 @@ func present() -> void:
 		piece.actor.get_parent().visible=shown
 		piece.actor.set_state("running" if _tour_view.get("race",running) else "still")
 	if active():_carry()
-	chunk.quests=[{"text":"Ring the bells: low, middle, high","state":"done" if s.clear else "active"},{"text":"Clear the frozen race to the wheel","state":"done" if s.latch_thawed else "active"},{"text":"Open the sluice","state":"done" if s.sluice_open else "active"}]
+	chunk.quests=[{"at":(points[BELLS[0]]+points[BELLS[1]]+points[BELLS[2]])/3.0, "area":true, "text":"Ring the bells: low, middle, high","state":"done" if s.clear else "active"},{"at":points[RACE[maxi(0,s.race.find(0))]], "text":"Clear the frozen race to the wheel","state":"done" if s.latch_thawed else "active"},{"at":points[CRANK] if s.hinges==[true,true] else points[HINGES[0 if not s.hinges[0] else 1]], "text":"Open the sluice","state":"done" if s.sluice_open else "active"}]
 	# The HUD tracker (U6): the current part, one icon per step, glowing as each is done. A wrong bell lowers the count.
 	if not s.clear:chunk.set_meta("tracker",{"title":"Ringing the Bells","steps":["bell","bell","bell"],"scales":[1.0,.8,.62],"lit":int(s.bell_count)}) # Low, middle, high: big to small.
 	elif not s.latch_thawed:chunk.set_meta("tracker",{"title":"Clearing the Race","steps":["ice","ice","ice"],"lit":int(s.race.count(1))})
@@ -353,7 +360,6 @@ func _reachable(id: String) -> bool:
 func action_allowed(id: String) -> bool:
 	if not _reachable(id) or is_instance_valid(_tour):return false
 	var s: Dictionary=_state.legacy
-	if id=="question":return not world.player.carrying
 	if id=="help":return not world.player.carrying
 	if id in BELLS:return not s.clear and not s.furnace_on and not world.player.carrying
 	if id==CRANK:return s.latch_thawed and not s.sluice_open and _crank_feedback.is_empty()
@@ -364,11 +370,10 @@ func world_context() -> Dictionary:
 	for key in markers:
 		if action_allowed(key) and world.player.position.distance_to(points[key])<distance:id=key;distance=world.player.position.distance_to(points[key])
 	if id.is_empty():return {}
-	var caption: String={"MillDock":"Ring low bell","HeatRouteStation":"Ring middle bell","HeaterCartridge":"Ring high bell",CRANK:"Turn sluice crank","exit":"Leave Frozen Mill","question":"Optional observation question","help":"Free Mill help"}.get(id,"")
+	var caption: String={"MillDock":"Ring low bell","HeatRouteStation":"Ring middle bell","HeaterCartridge":"Ring high bell",CRANK:"Turn sluice crank","exit":"Leave Frozen Mill","help":"Free Mill help"}.get(id,"")
 	return {"key":"Z1L2:"+id,"caption":caption,"target":markers[id],"enabled":true,"allowed":Callable(self,"action_allowed").bind(id),"invoke":Callable(self,"commit_action").bind(id)}
 func commit_action(id: String) -> bool:
 	if not action_allowed(id):return false
-	if id=="question":return open_question()
 	if id=="help":return world.input_adapter.open_lesson("resonance" if not _state.legacy.clear else ("melting" if not _state.legacy.latch_thawed else "balance"))
 	if id=="exit":return finish()
 	world.input_adapter.stop_all("mill_context",true)
@@ -518,21 +523,6 @@ func finish() -> bool:
 	else:chunk.tutorial="Follow the trail to Stillwater Crossing."
 	return okay
 func explanation() -> Dictionary:return super.explanation() if not _state.is_empty() else {}
-func open_question() -> bool:
-	if not _can_write():return false
-	_question_attempt=_attempt;world.input_adapter._begin_modal("mill_question");_show_question("");return true
-func _show_question(feedback: String) -> void:
-	var question: Dictionary=store.LEVEL_REGISTRY.definition("melting_and_freezing",2).practice_question;var actions: Array=[]
-	for i in range(question.choices.size()):actions.append({"id":"mill_answer_"+str(i),"label":question.choices[i],"enabled":true})
-	actions.append({"id":"close","label":"Return to game","enabled":true})
-	world.panels.open_panel("guides.library",{"title":"A question you can skip","body":question.text+"\n\n"+feedback,"speaker":"professor_z1","search":false,"rows":[],"actions":actions})
-func _question_intent(_panel: String,id: String,payload: Dictionary) -> void:
-	if world.input_adapter.modal!="mill_question" or payload.get("view_revision")!=world.panels.revision or not active() or _question_attempt!=_attempt or not id.begins_with("mill_answer_") or not world._focused or world._suspended or world.dead:return
-	var question: Dictionary=store.LEVEL_REGISTRY.definition("melting_and_freezing",2).practice_question
-	var choice := id.trim_prefix("mill_answer_")
-	if not choice.is_valid_int(): return
-	var answer := CONTENT.answer(subregion_id,question,choice.to_int())
-	if not answer.is_empty(): _show_question(answer.feedback)
 func acknowledge_help(topic: String) -> bool:
 	if not _can_write():return false
 	var s: Dictionary=_state.legacy

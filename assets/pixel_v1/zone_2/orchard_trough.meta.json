@@ -1,0 +1,2 @@
+{"group": "orchard_trough", "class": "machine", "palette": "vale", "cell": [88, 72], "pivot": [44, 48], "footprint": [-34, -17, 68, 34],
+ "clips": {"idle_belt": {"loop": true}, "idle_empty": {"loop": true}}}

@@ -1,0 +1,2 @@
+{"group": "lab_voice", "class": "machine", "palette": "laboratory", "cell": [64,80], "pivot": [32,68], "footprint": [-16,-8,32,16],
+ "clips": {"idle_idle": {"loop": true}, "idle_talking": {"loop": true}}}

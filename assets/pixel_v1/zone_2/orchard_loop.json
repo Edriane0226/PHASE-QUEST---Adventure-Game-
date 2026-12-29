@@ -1,0 +1,61 @@
+{ "frames": [
+   {
+    "filename": "orchard_loop 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 56, "h": 44 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 56, "h": 44 },
+    "sourceSize": { "w": 56, "h": 44 },
+    "duration": 180
+   },
+   {
+    "filename": "orchard_loop 1.aseprite",
+    "frame": { "x": 56, "y": 0, "w": 56, "h": 44 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 56, "h": 44 },
+    "sourceSize": { "w": 56, "h": 44 },
+    "duration": 180
+   },
+   {
+    "filename": "orchard_loop 2.aseprite",
+    "frame": { "x": 112, "y": 0, "w": 56, "h": 44 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 56, "h": 44 },
+    "sourceSize": { "w": 56, "h": 44 },
+    "duration": 180
+   },
+   {
+    "filename": "orchard_loop 3.aseprite",
+    "frame": { "x": 168, "y": 0, "w": 56, "h": 44 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 56, "h": 44 },
+    "sourceSize": { "w": 56, "h": 44 },
+    "duration": 1000
+   },
+   {
+    "filename": "orchard_loop 4.aseprite",
+    "frame": { "x": 224, "y": 0, "w": 56, "h": 44 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 56, "h": 44 },
+    "sourceSize": { "w": 56, "h": 44 },
+    "duration": 1000
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "orchard_loop.png",
+  "format": "I8",
+  "size": { "w": 280, "h": 44 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_wet", "from": 0, "to": 2, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_damp", "from": 3, "to": 3, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_dry", "from": 4, "to": 4, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

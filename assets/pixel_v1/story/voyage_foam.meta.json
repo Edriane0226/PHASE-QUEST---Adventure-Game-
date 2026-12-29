@@ -1,0 +1,13 @@
+{
+  "group": "voyage_foam",
+  "class": "backdrop",
+  "palette": "master",
+  "cell": [72, 16],
+  "pivot": [36, 8],
+  "flat": true,
+  "flat_reason": "a layer of a short film; it is placed by its rectangle, not by a point on the ground",
+  "clips": {
+    "idle_bow": {"loop": true},
+    "idle_wake": {"loop": true}
+  }
+}

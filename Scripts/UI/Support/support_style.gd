@@ -1,32 +1,39 @@
 extends RefCounted
 ## Shared native panel styling; no content, input or persistence authority.
-## PX-15 step 2b (15 December 2026): panels, rows and buttons are the interface pixel kit at 2x (pixel_ui.gd), in
-## the blue ramp, so every window reads as one interface with the HUD. Light text on the dark panel; a chosen row
-## has a light rim and a lighter face, so the choice never rests on colour alone. High contrast keeps the light paper.
+## PX-22 (23 December 2026): every window is a piece of the explorer's field kit (pixel_ui.gd, kit_* sheets): windows are
+## paper, the Journal and Guides are a leather book, buttons are teal cards and luggage tags, rows are lines in a
+## notebook. Dark ink on paper. A chosen row has a highlighter's swash and a rust bar, so the choice never rests on colour
+## alone. High contrast keeps its plain light frames. Theme type variations a button can ask for:
+##   Tag (an action: Close, Back to game), MainTag (the one gold action of a window), PageTab (a cloth tab)
 const FONT=preload("res://assets/fonts/InterfaceSans.tres")
 const FRAME=preload("res://Scripts/UI/quest_frame.gd")
 const PIXEL=preload("res://Scripts/UI/pixel_ui.gd")
-## Text on panels. The names are kept from the paper style: INK is the main text, MUTED the quiet text, AMBER the
-## headings and the chosen row (now the lightest blue: only the active device mode carries a meaning colour).
-const INK=Color("dcefff")
-const PAPER=Color("0d2f57")
-const MUTED=Color("84b8ee")
-const BORDER=Color("4f85c9")
-const AMBER=Color("dcefff")
-const GLASS=Color("1d3d82")
-## Warnings and errors on a panel (red4, 5.8:1 on the panel).
-const WARN=Color("f08a7c")
+## Ink on paper. INK is the main text, MUTED the quiet text, AMBER the headings and the chosen row (rust ink).
+const INK=Color("08183f")
+const PAPER=Color("e9e7db")
+const MUTED=Color("1b5c7a")
+const BORDER=Color("6cc6cf")
+const AMBER=Color("9c3f16")
+## Text on leather: a book's cover, the HUD's canvas strip.
+const CREAM=Color("e9e7db")
+const LEATHER=Color("1b5c7a")
+## Warnings and errors on paper.
+const WARN=Color("942036")
 const OUTLINE=Color("08183f")
+const OFF=Color("574b62")
+const STATES=["normal","hover","pressed","disabled","focus"]
 static func theme_for(large:=false,contrast:=false) -> Theme:
 	var theme:=Theme.new();theme.default_font=FONT;theme.default_font_size=19 if large else 16
 	var text:=Color("17251d") if contrast else INK
 	for type in ["Label","Button","CheckButton","LineEdit"]:
-		theme.set_color("font_color",type,text)
-		for state in ["font_pressed_color","font_hover_color","font_hover_pressed_color","font_focus_color"]:theme.set_color(state,type,Color("17251d") if contrast else INK)
-		theme.set_color("font_disabled_color",type,Color("5c6359") if contrast else Color("a3abbd"))
+		theme.set_color("font_color",type,text);theme.set_constant("outline_size",type,0)
+		for state in ["font_pressed_color","font_hover_color","font_hover_pressed_color","font_focus_color"]:theme.set_color(state,type,text)
+		theme.set_color("font_disabled_color",type,Color("5c6359") if contrast else Color("454b57"))
 		theme.set_color("font_outline_color",type,Color("101a14") if contrast else OUTLINE)
 	theme.set_color("font_placeholder_color","LineEdit",Color("546255") if contrast else MUTED)
-	for state in ["normal","hover","pressed","disabled","focus"]:
+	theme.set_color("caret_color","LineEdit",text);theme.set_color("default_color","RichTextLabel",text)
+	for name in ["Tag","MainTag","PageTab"]:theme.set_type_variation(name,"Button")
+	for state in STATES:
 		if contrast:
 			var style:=StyleBoxFlat.new()
 			style.bg_color=Color("e4d4aa") if state=="pressed" else Color("fff8e8");style.border_color=Color("273f2e")
@@ -34,38 +41,61 @@ static func theme_for(large:=false,contrast:=false) -> Theme:
 			style.content_margin_left=12;style.content_margin_right=12;style.content_margin_top=8;style.content_margin_bottom=8
 			for type in ["Button","LineEdit","CheckButton"]:theme.set_stylebox(state,type,style)
 			continue
-		# Buttons: the square button frame. Hover shows as focus (a light inner ring); pressed reverses the light.
-		var tag: String={"normal":"normal","hover":"focus","pressed":"pressed","disabled":"disabled","focus":"focus"}[state]
-		theme.set_stylebox(state,"Button",PIXEL.style("ui_square",tag,Vector4(14,9,14,9)))
-		theme.set_stylebox(state,"LineEdit",PIXEL.style("ui_inset",{"focus":"focus","disabled":"disabled"}.get(state,"normal"),Vector4(12,8,12,8)))
-		# A switch's row stays quiet; its knob and mark show on or off.
-		theme.set_stylebox(state,"CheckButton",PIXEL.style("ui_inset",{"focus":"focus","hover":"focus","disabled":"disabled"}.get(state,"normal"),Vector4(12,8,12,8)))
+		# Hover shows as focus (a white line inside the edge); pressed reverses the light.
+		var tag: String={"hover":"focus"}.get(state,state)
+		theme.set_stylebox(state,"Button",PIXEL.style("kit_plate",tag,Vector4(16,9,16,9)))
+		theme.set_stylebox(state,"Tag",PIXEL.tag(tag))
+		# The gold tag keeps its colour under focus: only a press or a stop changes it.
+		theme.set_stylebox(state,"MainTag",PIXEL.tag(tag if tag in ["pressed","disabled"] else "main"))
+		theme.set_stylebox(state,"PageTab",PIXEL.style("kit_tab",{"focus":"focus","pressed":"on"}.get(tag,"off"),Vector4(14,9,14,9)))
+		theme.set_stylebox(state,"LineEdit",PIXEL.style("kit_field",{"focus":"focus","disabled":"disabled"}.get(state,"normal"),Vector4(12,8,12,8)))
+		# A switch's row stays quiet; its lever and mark show on or off.
+		theme.set_stylebox(state,"CheckButton",PIXEL.style("kit_row",{"focus":"focus","hover":"focus","disabled":"disabled"}.get(state,"normal"),Vector4(12,8,12,8)))
 	if not contrast:
-		for name in ["checked","checked_mirrored"]:theme.set_icon(name,"CheckButton",PIXEL.big("ui_switch","on"))
-		for name in ["unchecked","unchecked_mirrored"]:theme.set_icon(name,"CheckButton",PIXEL.big("ui_switch","off"))
-		for name in ["checked_disabled","unchecked_disabled","checked_disabled_mirrored","unchecked_disabled_mirrored"]:theme.set_icon(name,"CheckButton",PIXEL.big("ui_switch","disabled"))
-		for state in ["font_pressed_color","font_hover_pressed_color"]:theme.set_color(state,"CheckButton",INK)
+		theme.set_stylebox("hover_pressed","PageTab",PIXEL.style("kit_tab","on",Vector4(14,9,14,9)))
+		theme.set_stylebox("focus","PageTab",StyleBoxEmpty.new());theme.set_stylebox("focus","MainTag",_ring())
+		for state in ["font_pressed_color","font_hover_pressed_color"]:theme.set_color(state,"PageTab",CREAM)
+		for name in ["checked","checked_mirrored"]:theme.set_icon(name,"CheckButton",PIXEL.big("kit_switch","on"))
+		for name in ["unchecked","unchecked_mirrored"]:theme.set_icon(name,"CheckButton",PIXEL.big("kit_switch","off"))
+		for name in ["checked_disabled","unchecked_disabled","checked_disabled_mirrored","unchecked_disabled_mirrored"]:theme.set_icon(name,"CheckButton",PIXEL.big("kit_switch","disabled"))
 		_scrollbars(theme)
-		# Dividers: a 2-unit line (one art pixel) in the lit edge's blue.
+		# Dividers: a 2-unit line (one art pixel), drawn in pale teal.
 		for vertical in [false,true]:
 			var line:=StyleBoxLine.new();line.color=BORDER;line.thickness=2;line.vertical=vertical
 			theme.set_stylebox("separator","VSeparator" if vertical else "HSeparator",line)
 	return theme
 
-## Thin pixel scroll bars: a dark track and a light grip.
+## The focus mark of a gold tag: a rust line under its words, inside the tag.
+static func _ring() -> StyleBox:
+	var line:=StyleBoxFlat.new();line.draw_center=false;line.border_color=AMBER;line.border_width_bottom=4
+	line.expand_margin_left=-34;line.expand_margin_right=-14;line.expand_margin_bottom=-8
+	return line
+
+## Thin scroll bars: a pencil line and a leather grip.
 static func _scrollbars(theme: Theme) -> void:
 	for type in ["VScrollBar","HScrollBar"]:
-		theme.set_stylebox("scroll",type,PIXEL.style("ui_scroll","track",Vector4(6,6,6,6)))
-		theme.set_stylebox("scroll_focus",type,PIXEL.style("ui_scroll","track",Vector4(6,6,6,6)))
-		theme.set_stylebox("grabber",type,PIXEL.style("ui_scroll","grab",Vector4(6,6,6,6)))
-		for state in ["grabber_highlight","grabber_pressed"]:theme.set_stylebox(state,type,PIXEL.style("ui_scroll","focus",Vector4(6,6,6,6)))
+		theme.set_stylebox("scroll",type,PIXEL.style("kit_scroll","track",Vector4(6,6,6,6)))
+		theme.set_stylebox("scroll_focus",type,PIXEL.style("kit_scroll","track",Vector4(6,6,6,6)))
+		theme.set_stylebox("grabber",type,PIXEL.style("kit_scroll","grab",Vector4(6,6,6,6)))
+		for state in ["grabber_highlight","grabber_pressed"]:theme.set_stylebox(state,type,PIXEL.style("kit_scroll","focus",Vector4(6,6,6,6)))
 
+## A window: a sheet of paper taped up at its top corners.
 static func paper(contrast:=false) -> StyleBox:
 	if contrast:
 		var high:=StyleBoxFlat.new();high.bg_color=Color("fff9e9");high.border_color=Color("17251d");high.set_border_width_all(3);high.set_corner_radius_all(10);high.content_margin_left=14;high.content_margin_right=14;high.content_margin_top=12;high.content_margin_bottom=12
 		return high
-	return PIXEL.style("ui_panel","idle",Vector4(18,16,18,16))
+	return PIXEL.style("kit_sheet","taped",Vector4(30,26,32,24))
 
-## A row or a section inside a panel: the inset frame; chosen, it has a light rim and a lighter face.
-static func inset(selected:=false) -> StyleBox:
-	return PIXEL.style("ui_inset","selected" if selected else "normal",Vector4(12,8,12,8))
+## A plain card without tape: the postcard, a small question.
+static func card() -> StyleBox:return PIXEL.style("kit_sheet","plain",Vector4(22,18,26,20))
+
+## The open book: its leather cover, and a page ("left" or "right"; the fold is on the inner side).
+static func book() -> StyleBox:return PIXEL.style("kit_book","idle",Vector4(22,16,22,20))
+static func page(side: String) -> StyleBox:return PIXEL.style("kit_page",side,Vector4(18,14,28,16) if side=="left" else Vector4(32,14,14,16))
+
+## A strip of leather for text on the dark: the HUD's canvas.
+static func leather() -> StyleBox:return PIXEL.style("kit_canvas","idle",Vector4(16,12,16,12))
+
+## A line of the notebook: dotted under it; chosen, a highlighter's swash and a rust bar.
+static func inset(selected:=false,focus:=false) -> StyleBox:
+	return PIXEL.style("kit_row","selected" if selected else ("focus" if focus else "normal"),Vector4(14,8,12,8))

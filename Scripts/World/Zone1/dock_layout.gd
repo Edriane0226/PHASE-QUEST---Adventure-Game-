@@ -12,9 +12,9 @@ extends RefCounted
 const BASIN := [504, 509, 108, 110]
 const MOUTH := [510, 512, 108, 110]
 const PATCH := [510, 515, 105, 113]
-## The rest of the harbour's ice, drawn until Finn is satisfied, and the warm light that shows over the water after.
+## The rest of the harbour's ice, drawn until Finn is satisfied. (The warm light on the horizon was taken away on
+## 27 December 2026: seen from above it was a yellow bar lying on the river.)
 const HARBOUR_ICE := Rect2(8040, 6040, 220, 320)
-const HORIZON := Vector2(8120, 6130)
 
 static func at(i: float, j: float) -> Vector2:
 	return Vector2((i - j) * 20.0, (i + j) * 10.0)

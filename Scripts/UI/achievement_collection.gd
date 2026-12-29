@@ -91,7 +91,7 @@ func _process(_delta: float) -> void:
 func refresh() -> void:
 	var store := get_node("/root/PlayerSave")
 	var state: Dictionary = store.achievement_state()
-	summary.text = "%d / 32 achievements earned" % state.unlocks.size()
+	summary.text = "%d / %d achievements earned" % [state.unlocks.size(),Registry.DEFINITIONS.size()]
 	for item: Dictionary in Registry.DEFINITIONS:
 		var views: Dictionary = cards[item.id]
 		var earned: bool = state.unlocks.has(item.id)

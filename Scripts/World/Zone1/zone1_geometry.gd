@@ -9,6 +9,10 @@ var blockers: Array=[]
 var floor_bins: Dictionary={}
 var blocker_bins: Dictionary={}
 var bridges: Array=[]
+## The land bridges over the rivers (river_course.gd): {at, dir, built, starts, ends, outline, shores}.
+var arches: Array=[]
+## Ground levelled at a bridge that a step of the hills would cross: cell -> height.
+var flats: Dictionary={}
 var prefix:=0
 var science_open:=false
 var region_polygons: Array=[]
@@ -115,12 +119,18 @@ func permitted(point: Vector2) -> bool:
 	var id:=region_at(point)
 	return not id.is_empty() and int(id.right(1))<=prefix
 func height_mainland(point: Vector2) -> float:
+	if not flats.is_empty():
+		var level: Variant=flats.get(preload("res://Scripts/World/terrain_relief.gd").cell_at(point))
+		if level!=null:return level
 	if relief!=null:
 		var stacked: float=relief.height_at(point)
 		if is_finite(stacked):return stacked
 	return base_height_mainland(point)
 func base_height_mainland(point: Vector2) -> float:
 	var grid=preload("res://Scripts/World/terrain_relief.gd")
+	if not flats.is_empty():
+		var level: Variant=flats.get(grid.cell_at(point))
+		if level!=null:return level
 	var at: Vector2=grid.block_center(grid.block_of(grid.cell_at(point)))
 	# The whole block belongs to the region of its centre, so a border never splits it.
 	var owner_point:=at if not region_at(at).is_empty() and not region_at(point).is_empty() else point

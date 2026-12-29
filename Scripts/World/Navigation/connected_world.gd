@@ -8,7 +8,6 @@ const MAP=preload("res://Scripts/World/Navigation/world_map.gd")
 const TRAVEL=preload("res://Scripts/World/Navigation/travel_provider.gd")
 const DOCK=preload("res://Scripts/World/Zone1/frozen_dock_world.gd")
 const SKYBRIDGE=preload("res://Scripts/World/Zone2/skybridge_engine_world.gd")
-const OPTIONAL_ACTIVITY=preload("res://Scripts/World/Learning/optional_activity.gd")
 const ZONE1_PROVIDERS := {
 	"Z1L1":["melting_garden_world","bind_garden"],
 	"Z1L2":["frozen_mill_world","bind_mill"],
@@ -38,6 +37,10 @@ var last_ground:=Vector2.ZERO
 var _transit: Dictionary={}
 var _composing:=false
 var _carry_region:=""
+## The level just left on foot, while the crossing is being saved; else null.
+var _left_chunk: Node
+## A crossing on foot still to be saved, one tick after it: {from, chunk}. The arrival and the save would make one long frame.
+var _crossed: Dictionary={}
 func _ready() -> void:
 	development_preview=true;initialize_common_world()
 	var profile:=get_node("/root/PlayerSave")
@@ -253,25 +256,25 @@ func _mount_learning_provider(chunk: Node2D) -> void:
 		push_error(last_error)
 		provider.queue_free()
 		return
-	if OPTIONAL_ACTIVITY.LAYOUT.DISPLAYS.has(chunk.subregion_id):
-		var station:=OPTIONAL_ACTIVITY.new()
-		station.name="OptionalActivity"
-		chunk.add_child(station)
-		if station.bind(self,chunk):chunk.optional_activity=station
-		else:
-			push_error(chunk.subregion_id+": "+station.last_error)
-			station.queue_free()
-func world_target_allowed(target: Node) -> bool:
-	var chunk:=active_chunk()
-	return super.world_target_allowed(target) or (chunk!=null and is_instance_valid(chunk.optional_activity) and chunk.optional_activity.owns_target(target))
-func traversal_fall() -> void:
-	var chunk:=active_chunk()
-	if chunk and is_instance_valid(chunk.optional_activity):chunk.optional_activity.leave()
-	super.traversal_fall()
+	_clear_practice_pad(chunk.subregion_id)
+## The optional practice games were removed on 27 December 2026: every puzzle in the world is part of the story. Their
+## reserved places stay in the ground data, so their old pictures and blockers are put away here.
+func _clear_practice_pad(id: String) -> void:
+	var pad := id+".optional"
+	for prop in props:
+		if prop.get_meta("station_id","")==pad:prop.hide()
+	for record in geometry.region_models[id].blockers:
+		if record.get("station","")!=pad:continue
+		record.layer=0
+		if is_instance_valid(record.get("body")):record.body.collision_layer=0
 func sync_permissions() -> void:
 	if access==null:return
-	input_adapter.stop_all("permissions_changed",true);input_adapter.feedback="";access.refresh()
-	if not _transit.is_empty():_cancel_transit()
+	var opened: Array=access.refresh();input_adapter.feedback=""
+	# A save alone never lets go of the joystick; only a level that opened or closed does.
+	if _composing or not opened.is_empty():input_adapter.stop_all("permissions_changed",true)
+	else:input_adapter.stop_work("permissions_changed")
+	if _left_chunk!=null and opened.is_empty():_sync_crossing();return
+	if not _transit.is_empty() and not _film_plays():_cancel_transit()
 	_apply_boundaries()
 	models[0].science_open=access.completed("Z1L2")
 	for m in models:
@@ -300,6 +303,18 @@ func sync_permissions() -> void:
 	if map_provider:map_provider.refresh_masks()
 	if not _composing and not geometry.standable(player.position,false,true):_recover_allowed()
 	input_adapter.refresh()
+## Walking into the next level saves the place and nothing else, so only the level left and the level entered can look
+## different. The other levels, the gates, the map and the ground stay as they are, and the walk goes on without a wait.
+func _sync_crossing() -> void:
+	var before: Array=models.map(func(m):return [m.floors,m.floors.size()])
+	for chunk in [_left_chunk,active_chunk()]:
+		if is_instance_valid(chunk) and is_instance_valid(chunk.runtime_provider) and chunk.runtime_provider.has_method("sync_world_permissions"):chunk.runtime_provider.sync_world_permissions()
+	# A level that adds or takes away ground makes its list longer or puts a new one in its place.
+	for i in models.size():
+		if not is_same(before[i][0],models[i].floors) or before[i][1]!=models[i].floors.size():
+			for layer in art_layers:layer.queue_redraw()
+			break
+	if not geometry.standable(player.position,false,true):_recover_allowed()
 func _present_districts() -> void:
 	# A locked level keeps its bodies and shows no prop, label or station above the fog's edge.
 	for chunk in chunks.values():
@@ -313,10 +328,10 @@ func _apply_boundaries() -> void:
 			if is_instance_valid(body):body.collision_layer=8 if not access.allowed(id) or id==_carry_region else 0
 func activate(id: String,at: Vector2) -> bool:
 	if access==null or not access.allowed(id):return false
+	_crossed={}
 	var previous:=active_chunk()
 	var result:=super.activate(id,at)
 	if result:
-		if previous and is_instance_valid(previous.optional_activity):previous.optional_activity.leave()
 		last_ground=at;_move_professor(id)
 		if is_instance_valid(room_cutaway):room_cutaway.recompute()
 	return result
@@ -375,18 +390,25 @@ func map_state() -> Dictionary:
 func _physics_process(delta: float) -> void:
 	if geometry==null or not _transit.is_empty():return
 	if _carry_region!=(active_subregion_id if player.carrying else ""):_apply_boundaries()
+	if not _crossed.is_empty() and not _save_crossing():return
 	if not access.box_allowed(Rect2(player.position-Vector2(10,11),Vector2(20,22))):input_adapter.stop_all("invalid_locked_position",true);_recover_allowed();return
 	var id: String=access.region_at(player.position)
 	if player.carrying and not active_subregion_id.is_empty() and id!=active_subregion_id:
 		input_adapter.stop_all("local_cargo_return",true);player.position=last_ground;player.reset_physics_interpolation();input_adapter.feedback="Place carried cargo on its local return pad before crossing.";input_adapter.refresh();return
 	if not id.is_empty() and id!=active_subregion_id:
-		var previous_id:=active_subregion_id
+		var previous_id:=active_subregion_id;var left:=active_chunk()
 		active_subregion_id=id;_active_chunk_id=id+".shell";var row:=REGISTRY.definition(id);SAVE_ZONE=row.zone_id;SAVE_LEVEL=row.level;_move_professor(id);subregion_changed.emit(id);input_adapter.refresh()
-		var profile:=get_node("/root/PlayerSave")
-		if writes_navigation() and not profile.enter_world_subregion(self,id):
-			activate(previous_id,last_ground);input_adapter.feedback="Location could not be saved; try crossing again.";input_adapter.refresh();return
+		_crossed={"from":previous_id,"chunk":left,"at":last_ground}
 	# PERF-01: standing on last_ground, the write below would change nothing; valid_landing is costly on a phone.
 	if player.position!=last_ground and valid_landing(player.position):last_ground=player.position
+## Saves the level the explorer has just walked into. A failed save puts them back on the other side.
+func _save_crossing() -> bool:
+	var crossed:=_crossed;_crossed={}
+	_left_chunk=crossed.chunk
+	var saved: bool=not writes_navigation() or get_node("/root/PlayerSave").enter_world_subregion(self,active_subregion_id)
+	_left_chunk=null
+	if saved:return true
+	activate(crossed.from,crossed.at);input_adapter.feedback="Location could not be saved; try crossing again.";input_adapter.refresh();return false
 func _process(delta: float) -> void:
 	if geometry==null:return
 	if not _transit.is_empty():_advance_transit(delta)
@@ -421,6 +443,7 @@ func start_transit(id: String,reverse:=false) -> bool:
 	var c:=connection(id);var points: Array=c.polyline.duplicate(true)
 	if reverse:points.reverse()
 	input_adapter.stop_all("transit",true);player.set_physics_process(false)
+	if _film_ride(c,reverse,points):return true
 	var zone:=0 if c.kind=="crafted boat passage" else 2
 	var asset: String="boat_assembly_launched" if zone==0 else "permanent_step"
 	if id==SKYBRIDGE.CONNECTION and _skybridge_enabled():
@@ -434,9 +457,31 @@ func start_transit(id: String,reverse:=false) -> bool:
 	if boat:sprite.texture=boat;sprite.scale=Vector2.ONE;sprite.position=-DOCK.CROSSINGS.CARRIER_PIVOT
 	_transit={"id":id,"reverse":reverse,"points":points,"elapsed":0.0,"origin":player.position,"source":active_subregion_id,"destination":c.source if reverse else c.destination,"from_height":player._display_floor,"to_height":float(geometry.height_record(Vector2(points[-1][0],points[-1][1])).get("height",0)),"carrier":carrier}
 	return true
+## PX-28 and PX-29: the ride is a film. The explorer waits here until its last page is turned (land_crossing).
+func _film_ride(c: Dictionary,reverse: bool,points: Array) -> bool:
+	if not input_adapter.open_crossing(c.id,reverse):return false
+	_transit={"id":c.id,"reverse":reverse,"points":points,"elapsed":0.0,"origin":player.position,"source":active_subregion_id,"destination":c.source if reverse else c.destination,"film":true}
+	return true
+## The completion card's "Go on" takes the lift from wherever the explorer stands (level_handoff.gd has already asked
+## whether the far side is open). False when there is no film to play: the hand-off then fades as it does elsewhere.
+func ride_on(source: String,destination: String) -> bool:
+	if not _transit.is_empty() or active_subregion_id!=source:return false
+	for c in connections:
+		if c.source!=source or c.destination!=destination or c.kind=="walk":continue
+		var to: Array=c.destination_anchor
+		if not valid_landing(Vector2(to[0],to[1])) or access.region_at(Vector2(to[0],to[1]))!=destination:return false
+		input_adapter.stop_all("transit",true)
+		if not _film_ride(c,false,c.polyline.duplicate(true)):return false
+		player.set_physics_process(false)
+		return true
+	return false
 func _advance_transit(delta: float) -> void:
 	var c:=connection(_transit.id)
 	if not access.allowed(c.source) or not access.allowed(c.destination):_cancel_transit();return
+	# The film holds the world still, so getting here means that something else closed it.
+	if _transit.get("film",false):
+		if not _film_plays():_cancel_transit()
+		return
 	_transit.elapsed+=delta;var t:=clampf(_transit.elapsed/2.0,0,1);var points: Array=_transit.points
 	var lengths: Array=[];var total:=0.0
 	for i in range(1,points.size()):var length:=Vector2(points[i-1][0],points[i-1][1]).distance_to(Vector2(points[i][0],points[i][1]));lengths.append(length);total+=length
@@ -446,29 +491,45 @@ func _advance_transit(delta: float) -> void:
 		distance-=lengths[i]
 	player._display_floor=lerpf(_transit.from_height,_transit.to_height,t);player.animated_sprite.position=player._visual_home-Vector2(0,player._display_floor)
 	_transit.carrier.position=player.position;_transit.carrier.elevation=player._display_floor
-	if t>=1:
-		var journey:=_transit;var destination: String=journey.destination;var at:=Vector2(points[-1][0],points[-1][1]);journey.carrier.queue_free();_transit={};player.set_physics_process(true)
-		if not activate(destination,at):_recover_allowed()
-		elif journey.id==DOCK.CONNECTION:
-			var profile:=get_node("/root/PlayerSave")
-			if not _zone1_provider_spec(DOCK.REGION).is_empty() and not profile.enter_world_subregion(self,destination):
-				activate(journey.source,journey.origin)
-				input_adapter.feedback="Boat arrival could not be saved. Board again."
-				input_adapter.refresh()
-		elif journey.id==SKYBRIDGE.CONNECTION and _skybridge_enabled():
-			if not get_node("/root/PlayerSave").enter_world_subregion(self,destination):
-				activate(journey.source,journey.origin)
-				input_adapter.feedback="Lift arrival could not be saved. Board again."
-				input_adapter.refresh()
+	if t>=1:_arrive()
+## Puts the explorer ashore at the far end and saves it. A failed save puts them back where they boarded.
+func _arrive() -> void:
+	var points: Array=_transit.points
+	var journey:=_transit;var destination: String=journey.destination;var at:=Vector2(points[-1][0],points[-1][1]);_transit={};player.set_physics_process(true)
+	if is_instance_valid(journey.get("carrier")):journey.carrier.queue_free()
+	if not activate(destination,at):_recover_allowed()
+	elif journey.id==DOCK.CONNECTION:
+		var profile:=get_node("/root/PlayerSave")
+		if not _zone1_provider_spec(DOCK.REGION).is_empty() and not profile.enter_world_subregion(self,destination):
+			activate(journey.source,journey.origin)
+			input_adapter.feedback="Boat arrival could not be saved. Board again."
+			input_adapter.refresh()
+	elif journey.id==SKYBRIDGE.CONNECTION and _skybridge_enabled():
+		if not get_node("/root/PlayerSave").enter_world_subregion(self,destination):
+			activate(journey.source,journey.origin)
+			input_adapter.feedback="Lift arrival could not be saved. Board again."
+			input_adapter.refresh()
+## A save or the game going to the background ends a ride drawn in the world, but not the film: the explorer has not
+## moved yet, and land_crossing asks again whether the far side is open.
+func _film_plays() -> bool:
+	return _transit.get("film",false) and is_instance_valid(input_adapter) and input_adapter.modal=="story"
+## The last page of the crossing has been turned (world_input.gd _end_story).
+func land_crossing() -> void:
+	if not _transit.get("film",false):return
+	var c:=connection(_transit.id)
+	if not access.allowed(c.source) or not access.allowed(c.destination):_cancel_transit();return
+	_arrive()
 func _cancel_transit() -> void:
 	if _transit.is_empty():return
-	var origin: Vector2=_transit.origin;var id: String=_transit.source;_transit.carrier.queue_free();_transit={};player.set_physics_process(true)
+	var origin: Vector2=_transit.origin;var id: String=_transit.source
+	if is_instance_valid(_transit.get("carrier")):_transit.carrier.queue_free()
+	_transit={};player.set_physics_process(true)
 	if access.allowed(id) and valid_landing(origin):activate(id,origin)
 	else:_recover_allowed()
 func _notification(what: int) -> void:
 	super._notification(what)
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
-		if geometry!=null:_cancel_transit()
+		if geometry!=null and not _film_plays():_cancel_transit()
 		if geometry!=null and is_instance_valid(input_adapter):
 			var profile:=get_node("/root/PlayerSave")
 			if writes_navigation():profile.save_world_location(self)

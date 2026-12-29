@@ -10,7 +10,7 @@ extends "res://Scripts/World/Learning/subregion_adapter.gd"
 ## Saved: opened (C1), boards (0 to 3), predicted, solved, wrong (a burst was refused), deaths. Record
 ## vanishing_version 3. The board being played is never saved: after a load it starts again.
 ## The ground and its pictures are airlock_works.gd's. Aster talks from the speaker by the door; the Zone 3 professor
-## figure is hidden in this level until the Solve, then stands in the airlock's doorway.
+## figure is hidden in this level until the Solve, then stands beside the door.
 const PARTS = preload("res://Scripts/World/Zone3/airlock_assembly.gd")
 const WORKS = preload("res://Scripts/World/Zone3/airlock_works.gd")
 const LAYOUT = preload("res://Scripts/World/Zone3/airlock_layout.gd")
@@ -30,19 +30,19 @@ const LOOK_WIDTH := 24.0
 ## The explorer's thought at each stage: the next question, never the answer.
 const THOUGHTS := {
 	"lesson":"A speaker crackles by the airlock door. Someone is talking.",
-	"start":"Ice fills the lab door, with Pip frozen in it. No water may reach the floor.",
-	"melting":"The ice is smaller, and the floor is dry. There is more to melt.",
+	"start":"Ice fills the lab door, with Pip frozen in it. No water may reach the floor. I can look into it with the Lens.",
+	"melting":"The ice is smaller, and the floor is dry. There is more to melt, so I need the Lens again.",
 	"through":"The lab door is clear.",
 }
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"lesson":"Speak to Aster at the speaker by the door.",
-	"start":"What is the ice made of? Stand at the open door and look into it with the Lens.",
-	"melting":"Look into the ice again. Where should the heat go?",
+	"start":"What is the ice made of? Choose the Lens, stand at the open door and push the Fire stick toward the ice.",
+	"melting":"Look into the ice with the Lens again. Where should the heat go?",
 	"through":"Go on through to the Laboratory.",
 }
 const PRINCIPLE := "Heat makes particles move faster. When they move fast enough, they break out of their places: solid becomes liquid. That is melting."
-const TOO_MUCH := "Aster: \"Not like that! It would all melt at once. Look into the ice first.\""
+const TOO_MUCH := "Aster: \"Not like that! It would all melt at once. Look into the ice with the Lens first.\""
 const ICE_COLD := "It is frozen already. Which way should the heat go?"
 const PIP_SEEN := "Pip is in the ice!"
 const UNDERSTAND := {"title":"What happened?", "change":"melting",
@@ -250,35 +250,15 @@ func lens_look() -> bool:
 
 # ---------------------------------------------------------------- actions and help
 
-## Near enough to reach: the explorer stands by it and nothing is in between.
-func _near(id: String) -> bool:
-	if _state.is_empty() or not markers.has(id) or world.player.jump_elapsed >= 0 or world.player.action_elapsed >= 0: return false
-	var at: Vector2 = points[id]
-	if world.player.position.distance_to(at) >= 30 or not world.world_contact_allowed(world.player.position, at): return false
-	var query := PhysicsRayQueryParameters2D.create(world.player.position, at, 1 | 2 | 8, [world.player.get_rid()])
-	query.hit_from_inside = true
-	return world.get_world_2d().direct_space_state.intersect_ray(query).is_empty()
-
-func action_allowed(id: String) -> bool:
-	return id == "ice" and _can_write() and _near(id) and not world.player.carrying and _lesson_seen() and not _state.solved
+## The ice is opened with the Lens alone (lens_look): there is nothing here to tap, so nothing glows.
+func action_allowed(_id: String) -> bool:
+	return false
 
 func world_context() -> Dictionary:
-	if not active() or _state.is_empty(): return travel.world_context() if is_instance_valid(travel) else {}
-	var chosen := ""
-	var distance := INF
-	for id in markers:
-		if action_allowed(id) and world.player.position.distance_to(points[id]) < distance:
-			chosen = id
-			distance = world.player.position.distance_to(points[id])
-	if chosen.is_empty():
+	if active() and not _state.is_empty():
 		var help := _professor_context()
 		if not help.is_empty(): return help
-		return travel.world_context() if is_instance_valid(travel) else {}
-	return {"key":REGION + ":" + chosen, "caption":"Look into the ice", "target":markers[chosen], "enabled":true,
-		"allowed":Callable(self, "action_allowed").bind(chosen), "invoke":Callable(self, "commit_action").bind(chosen)}
-
-func commit_action(id: String) -> bool:
-	return action_allowed(id) and open_board()
+	return travel.world_context() if is_instance_valid(travel) else {}
 
 func _completion_ready(state: Dictionary) -> bool:
 	return not state.is_empty() and state.get("solved", false)
@@ -336,7 +316,7 @@ func sync_world_permissions() -> void:
 	_place_aster()
 
 ## The Zone 3 professor figure: hidden here until the doorway is clear (Aster is only a voice on the speaker), then
-## standing in the airlock's open doorway.
+## standing beside it.
 func _place_aster() -> void:
 	var cast: Variant = world.get("professors")
 	if not cast is Array or cast.size() < 3 or not is_instance_valid(cast[2]): return
@@ -355,9 +335,9 @@ func present() -> void:
 		works.present(_view())
 	_place_aster()
 	chunk.quests = [
-		{"text":"Ask Professor Aster", "state":"done" if _lesson_seen() else "active"},
-		{"text":"Look into the ice", "state":"done" if _state.opened else "active"},
-		{"text":"Melt all the ice (%d of %d)" % [_state.boards, BOARDS], "state":"done" if _state.solved else "active"},
+		{"at":points.professor, "text":"Ask Professor Aster", "state":"done" if _lesson_seen() else "active"},
+		{"at":points.ice, "text":"Aim the Lens at the ice", "state":"done" if _state.opened else "active"},
+		{"at":points.ice, "text":"Aim the Lens at the ice (%d of %d melted)" % [_state.boards, BOARDS], "state":"done" if _state.solved else "active"},
 	]
 	chunk.tutorial = THOUGHTS[_stage()]
 
@@ -418,6 +398,8 @@ func _off_beam(at: Vector2, reach: float) -> float:
 	var emitter: Node = world.input_adapter.emitter
 	var here: Vector2 = world.player.position
 	if here.distance_to(at) > reach: return INF
+	# Behind the explorer, or beside them, is not aimed at, however near.
+	if emitter.facing.normalized().dot(at - here) <= 0: return INF
 	var end: Vector2 = here + emitter.facing.normalized() * reach
 	var closest := Geometry2D.get_closest_point_to_segment(at, here, end)
 	return closest.distance_to(at)
@@ -488,4 +470,3 @@ func _exit_tree() -> void:
 	if is_instance_valid(board): board.queue_free()
 	super._exit_tree()
 
-func warm_points() -> Array: return []

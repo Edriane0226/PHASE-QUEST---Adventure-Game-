@@ -1,11 +1,12 @@
 extends RefCounted
 ## Z1L4 Two-State Canal (ADV-04, 6 December 2026, docs/plans/pixel-art/adv-04/z1l4/layout-plan.md): where the canal
-## lies. Every piece of water is a band of whole ground cells, so each bank runs in one straight line along an isometric
-## diagonal (D25). A cell (i, j) has its centre at ((i - j) * 20, (i + j) * 10): i runs down-right, j down-left.
+## lies. The lock is built: its basin, plug, fork and road channel are bands of whole ground cells, so their banks run
+## straight along the isometric diagonals. PX-26: the village channel, the pond and the island are natural water and land
+## with curved banks (tools/world/rivers/course.json). A cell (i, j) has its centre at ((i - j) * 20, (i + j) * 10): i runs down-right, j down-left.
 ##   basin    the lock basin at the end of the Stillwater river, crossed by the walkway
 ##   plug     the ice plug in the basin's south mouth
 ##   fork     where the canal splits; the sluice board sits in one of its two mouths
-##   village  the village channel: down-left from the fork, then down-right to the pond, past the waterwheel
+##   village  the village channel: down-left from the fork, round the island, then down-right to the pond, past the wheel
 ##   road     the road channel: down-right from the fork to a low wall by the pond. Frozen, it is the road to the island
 ## Read by canal_assembly.gd, canal_waterworks.gd, canal_world.gd and the tools.
 
@@ -13,32 +14,32 @@ extends RefCounted
 const BASIN := [386, 391, 29, 34]
 const PLUG := [386, 391, 35, 35]
 const FORK := [386, 391, 36, 41]
-const VILLAGE := [[386, 391, 42, 55], [392, 409, 50, 55]]
 const ROAD := [392, 401, 36, 41]
 ## The walkway over the basin, from the west bank to the east bank. Always ground.
 const WALKWAY := [384, 394, 32, 34]
 ## Six cells across: 107 units at the narrowest. A jump moves 104 and needs 22 more than the gap.
 const WIDTH := 6
-## The floor under frozen water: the channel and one cell under each low bank, so a foot that stands half on the
-## bank and half on the ice stands on one floor. The plateau bank of the village channel is higher and is left alone.
-const ICE_FLOORS := {"road":[[392, 401, 35, 42]], "village":[[386, 392, 42, 55], [392, 409, 49, 56]]}
-## The island: inside the village channel, the road channel and the pond. The canal lays its ground, so all four of
-## its edges run along the diagonals; the pond beyond its east edge is cut to match. Its north-east corner stands
-## 104 units from the east shore, which no jump crosses.
-const ISLAND := [392, 399, 42, 49]
-const POND := [400, 405, 42, 49]
-## Which way the water runs in each stretch (for the flow marks): +i is "se", +j is "sw".
-const RUNS := {"fork":"sw", "village0":"sw", "village1":"se", "road":"se"}
+## The floor under the frozen road: the channel and one cell under each bank, so a foot that stands half on the bank
+## and half on the ice stands on one floor. The village channel's ice reaches as far under its banks.
+const ROAD_ICE := [392, 401, 35, 42]
+const ICE_REACH := 22.0
+## The pond is the open water beyond these bands: it is never dry and never freezes.
+const POND := [[400, 440, 20, 49], [406, 440, 49, 80]]
+const RIVERS = preload("res://Scripts/World/river_course.gd")
+## Which way the water runs in each channel (for the flow marks): +i is "se", +j is "sw". The village channel turns.
+const RUNS := {"fork":"sw", "road":"se"}
 
 ## Places of the parts, the checkpoints, the exit and the story, in world units.
 const PLACES := {
 	"plug": Vector2(7070, 4235),
 	"walkway_plug": Vector2(7100, 4225),
-	"handle": Vector2(7160, 4280),
+	## Where the explorer stands to pull the handle: beside its post, so the lever stays in view.
+	"handle": Vector2(7198, 4284),
+	"handle_post": Vector2(7160, 4280),
 	"board_road": Vector2(7060, 4300),
 	"board_village": Vector2(6940, 4300),
 	"road": Vector2(7130, 4335),
-	"village": Vector2(6870, 4335),
+	"village": Vector2(6850, 4312),
 	"road_bank": Vector2(7200, 4300),
 	"wall": Vector2(7260, 4400),
 	"wheel": Vector2(6990, 4545),
@@ -46,12 +47,13 @@ const PLACES := {
 	"C1": Vector2(6930, 4215),
 	"C2": Vector2(6940, 4390),
 	"clue": Vector2(6930, 4180),
-	"drag_island": Vector2(7050, 4375),
 	"carter": Vector2(7000, 4460),
 	"explore1": Vector2(7300, 4230),
 	"explore2": Vector2(7060, 4410),
 	"explore3": Vector2(7300, 4470),
 }
+## The sluice board out of the water: on a rack along the road channel's east bank, as wide cells as the board is long.
+const REST := [396.95, 401.65, 34.95]
 ## The village by the pond, whose troughs the wheel fills: houses on the east shore.
 const HOUSES := [
 	{"at": Vector2(7330, 4560), "sheet": "res://assets/pixel_v1/zone_1/shelter", "cold": "cold", "warm": "warm"},
@@ -83,36 +85,53 @@ static func cells(band: Array) -> Array:
 		for j in range(band[2], band[3] + 1): result.append(Vector2i(i, j))
 	return result
 
-## The bands of each channel, by name.
+## The bands of each built channel, by name. The village channel is village().
 static func bands(id: String) -> Array:
 	match id:
 		"basin": return [BASIN]
 		"plug": return [PLUG]
 		"fork": return [FORK]
-		"village": return VILLAGE
 		"road": return [ROAD]
 	return []
 
+static var _village := PackedVector2Array()
+## The village channel: the curved water round the island, up to the pond.
+static func village() -> PackedVector2Array:
+	if _village.is_empty():
+		var c: Dictionary = RIVERS.course()
+		for piece in RIVERS.without([c.village], [c.island, poly(FORK), poly(ROAD), poly(POND[0]), poly(POND[1])] + c.water):
+			if _village.is_empty() or absf(area(piece)) > absf(area(_village)): _village = piece
+	return _village
+
+static func island() -> PackedVector2Array:
+	return RIVERS.course().island
+
+static func area(points: PackedVector2Array) -> float:
+	var total := 0.0
+	for i in points.size(): total += points[i].cross(points[(i + 1) % points.size()])
+	return total * 0.5
+
+## Which way the water runs at a place in a channel.
+static func run_at(id: String, point: Vector2) -> String:
+	if id != "village": return RUNS.get(id, "")
+	return "sw" if cell_of(point).x < 391.5 else "se"
+
 static func in_channel(id: String, point: Vector2) -> bool:
+	if id == "village": return Geometry2D.is_point_in_polygon(point, village())
 	for band in bands(id):
 		if inside(band, point): return true
 	return false
 
-## Every polygon of open water the canal adds.
+## Every polygon of open water the canal adds. The island lies inside the last.
 static func cuts() -> Array:
-	var result: Array = [poly(BASIN), poly(PLUG), poly(FORK), poly(ROAD), poly(POND)]
-	for band in VILLAGE: result.append(poly(band))
-	return result
+	return [poly(BASIN), poly(PLUG), poly(FORK), poly(ROAD), RIVERS.course().village]
+
+static func water_at(point: Vector2) -> bool:
+	if RIVERS.within(point, [poly(BASIN), poly(PLUG), poly(FORK), poly(ROAD)] + RIVERS.course().water): return true
+	return Geometry2D.is_point_in_polygon(point, RIVERS.course().village) and not Geometry2D.is_point_in_polygon(point, island())
 
 static func on_island(point: Vector2) -> bool:
-	return inside(ISLAND, point) and not in_channel("road", point) and not in_channel("village", point)
-
-## The line along the middle of a band, in the way its water runs.
-static func centre_line(band: Array, run: String) -> Array:
-	var mi: float = (band[0] + band[1]) * 0.5
-	var mj: float = (band[2] + band[3]) * 0.5
-	if run == "se": return [at(band[0] - 0.5, mj), at(band[1] + 0.5, mj)]
-	return [at(mi, band[2] - 0.5), at(mi, band[3] + 0.5)]
+	return Geometry2D.is_point_in_polygon(point, island()) and not in_channel("road", point) and not in_channel("village", point)
 
 static func rect_poly(box: Rect2) -> PackedVector2Array:
 	return PackedVector2Array([box.position, Vector2(box.end.x, box.position.y), box.end, Vector2(box.position.x, box.end.y)])

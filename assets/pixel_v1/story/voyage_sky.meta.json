@@ -1,0 +1,12 @@
+{
+  "group": "voyage_sky",
+  "class": "backdrop",
+  "palette": "master",
+  "cell": [800, 80],
+  "pivot": [400, 40],
+  "flat": true,
+  "flat_reason": "a layer of a short film; it is placed by its rectangle, not by a point on the ground",
+  "clips": {
+    "idle": {}
+  }
+}

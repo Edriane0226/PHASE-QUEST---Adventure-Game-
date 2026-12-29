@@ -6,11 +6,6 @@
 					"enabled": true,
 					"id": "recovery",
 					"label": "Recovery options"
-				},
-				{
-					"enabled": true,
-					"id": "menu_back",
-					"label": "Back"
 				}
 			],
 			"body": "This adventure could not be resumed. Your save has not been reset. Return and review recovery options.",
@@ -26,11 +21,12 @@
 				},
 				{
 					"enabled": true,
-					"id": "menu_back",
+					"id": "close",
 					"label": "Stay"
 				}
 			],
-			"body": "Leave the game? Your last successfully saved progress remains available.",
+			"body": "Leave the game? Your last saved progress stays.",
+			"question": true,
 			"rows": [],
 			"title": "Exit Phase Quest?"
 		},
@@ -56,45 +52,36 @@
 				},
 				{
 					"enabled": true,
-					"id": "menu_back",
+					"id": "close",
 					"label": "Keep current adventure"
 				}
 			],
-			"body": "Starting a new adventure replaces the current adventure's progress. Continue your existing adventure to keep it.",
+			"body": "A new adventure replaces the one you have now.",
+			"question": true,
 			"rows": [],
 			"title": "Start a new adventure?"
 		},
 		"options": {
-			"actions": [
+			"actions": [],
+			"body": "",
+			"roll": [
 				{
-					"enabled": true,
-					"id": "menu_back",
-					"label": "Back"
-				}
-			],
-			"body": "Take your time. Guides and learning help are free.",
-			"rows": [
-				{
-					"action": "guides",
-					"text": "Lessons and demonstrations",
+					"id": "guides",
+					"text": "What you have learned",
 					"title": "Guides"
 				},
 				{
-					"action": "journal",
-					"text": "Discoveries, ranks and achievements",
+					"id": "journal",
+					"text": "You, your trail, badges",
 					"title": "Journal"
 				},
 				{
-					"action": "settings",
-					"text": "Audio and accessibility",
+					"id": "settings",
+					"text": "Sound and controls",
 					"title": "Settings"
-				},
-				{
-					"action": "study",
-					"text": "Paper forms from your study coordinator",
-					"title": "Study Assessment"
 				}
 			],
+			"rows": [],
 			"title": "Options"
 		},
 		"save_error": {
@@ -106,22 +93,17 @@
 				},
 				{
 					"enabled": true,
-					"id": "menu_back",
+					"id": "close",
 					"label": "Stay here"
 				}
 			],
 			"body": "Saving could not finish. Retry before leaving; no replacement or new adventure is confirmed.",
+			"question": true,
 			"rows": [],
 			"title": "Progress not saved"
 		},
 		"unsupported_save": {
-			"actions": [
-				{
-					"enabled": true,
-					"id": "menu_back",
-					"label": "Back"
-				}
-			],
+			"actions": [],
 			"body": "Keep this save unchanged. Return safely rather than resetting the profile.",
 			"can_close": true,
 			"rows": [],

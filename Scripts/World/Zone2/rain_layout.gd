@@ -2,7 +2,8 @@ extends RefCounted
 ## Z2L6 Skybridge Engine (ADV-05, 8 December 2026, docs/plans/pixel-art/adv-05/z2l6/layout-plan.md): where the rain
 ## tower stands, on the flat top of the hill (height 60) north of the beacon and Reed. World ground units. A lattice
 ## step along a is (20, 10), along b is (-20, 10).
-##   tower   a stone chimney, centre TOWER, a and b -HALF to HALF, TALL high. Its fire mouth, with the copper pan of
+##   tower   a stone chimney, centre TOWER, a and b -HALF to HALF, TALL high (PX-31, 28 December 2026: lower and wider, so the
+##           fire at its foot and the cap on its top are in one view). Its fire mouth, with the copper pan of
 ##           water over the wood, is on the front face along a (b = +HALF), facing south-west. The cold cap, a metal
 ##           dish on four legs, stands on its open top.
 ##   hoist   a pulley at the top of the tower's other front face (a = +HALF), a rope and a hook down to the ground.
@@ -12,9 +13,9 @@ extends RefCounted
 ## Read by rain_assembly.gd, rain_works.gd, skybridge_engine_world.gd, the art builder (as numbers) and the tools.
 
 const TOWER := Vector2(13650, 5330)
-const HALF := 1.0
+const HALF := 1.25
 ## The tower's height in art pixels (world units) above its ground, and the cap's dish on top of it.
-const TALL := 140.0
+const TALL := 92.0
 const CAP := 12.0
 const ROCKS := Vector2(13485, 5100)
 const SNOW := Vector2(13480, 5150)
@@ -26,9 +27,9 @@ static func lat(a: float, b: float) -> Vector2:
 static var PLACES := {
 	"tower": TOWER,
 	"mouth": TOWER + lat(0.0, HALF + 0.05),
-	"hoist": TOWER + lat(HALF + 0.05, 0.0),
+	"hoist": TOWER + lat(HALF + 0.35, -0.6),
 	"finn": TOWER + lat(2.4, 2.4),
-	"board": TOWER + lat(-1.6, 2.0),
+	"board": TOWER + lat(-2.9, 1.2),
 	"snow": SNOW,
 	"rocks": ROCKS,
 	"pool1": Vector2(13450, 5550),
@@ -39,12 +40,12 @@ static var PLACES := {
 	"exit": Vector2(14640, 5570),
 }
 
-## Where the explorer stands to use each thing: beside it, in front, never inside it.
+## Where the explorer stands to use each thing: beside it, so that the explorer never hides it.
 static var STANDS := {
-	"fire": TOWER + lat(0.0, 2.0),
-	"hoist": TOWER + lat(2.0, 0.0),
-	"snow": SNOW + Vector2(0, 26),
-	"finn": TOWER + lat(1.7, 3.1),
+	"fire": TOWER + lat(-0.45, 2.65),
+	"hoist": TOWER + lat(2.7, 0.3),
+	"snow": SNOW + Vector2(36, 8),
+	"finn": TOWER + lat(3.5, 2.3),
 }
 
 ## Seconds: the pan steams this long after the fire catches; the vapour then takes this long to reach the top; the

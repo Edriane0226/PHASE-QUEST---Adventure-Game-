@@ -1,0 +1,33 @@
+{ "frames": [
+   {
+    "filename": "end_cloud 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 176, "h": 70 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 70 },
+    "sourceSize": { "w": 176, "h": 70 },
+    "duration": 1000
+   },
+   {
+    "filename": "end_cloud 1.aseprite",
+    "frame": { "x": 176, "y": 0, "w": 176, "h": 70 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 176, "h": 70 },
+    "sourceSize": { "w": 176, "h": 70 },
+    "duration": 1000
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "end_cloud.png",
+  "format": "I8",
+  "size": { "w": 352, "h": 70 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_white", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_heavy", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

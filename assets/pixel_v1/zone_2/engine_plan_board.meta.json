@@ -1,2 +1,24 @@
-{"group": "engine_plan_board", "class": "prop", "palette": "vale", "cell": [48, 64], "pivot": [24, 56], "footprint": [-14, -4, 28, 8],
- "clips": {"idle": {"loop": true}}}
+{
+ "group": "engine_plan_board",
+ "class": "machine",
+ "palette": "vale",
+ "cell": [
+  88,
+  104
+ ],
+ "pivot": [
+  44,
+  88
+ ],
+ "footprint": [
+  -26,
+  -13,
+  52,
+  26
+ ],
+ "clips": {
+  "idle": {
+   "loop": true
+  }
+ }
+}

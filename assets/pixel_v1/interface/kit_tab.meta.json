@@ -1,0 +1,14 @@
+{
+  "group": "kit_tab",
+  "class": "interface",
+  "palette": "master",
+  "cell": [32, 24],
+  "pivot": [16, 12],
+  "flat": true,
+  "flat_reason": "interface art is placed by its rectangle on screen, not by a point on the ground",
+  "clips": {
+    "idle_off": {},
+    "idle_on": {},
+    "idle_focus": {}
+  }
+}

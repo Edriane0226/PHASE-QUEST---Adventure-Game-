@@ -10,7 +10,7 @@ const DISSOLVE=preload("res://assets/shaders/ui/dissolve_text.gdshader")
 const ARRIVALS:={
 	"Z1L1":["The Melting Garden","Open the sanctuary gate"],"Z1L2":["The Frozen Mill","Wake the mill wheel"],
 	"Z1L3":["Stillwater Crossing","Build a way across"],"Z1L4":["The Two-State Canal","Give the village water and a path"],
-	"Z1L5":["The Snowbound Workshop","Find the boat plan"],"Z1L6":["The Frozen Dock","Launch Finn's boat"],
+	"Z1L5":["The Snowbound Workshop","Stop the water and mend the tap"],"Z1L6":["The Frozen Dock","Launch Finn's boat"],
 	"Z2L1":["The Sunlit Landing","Wake the keeper"],"Z2L2":["The Drying Orchard","Raise the harvest gate"],
 	"Z2L3":["The Dewglass Greenhouse","Water the greenhouse"],"Z2L4":["The Returning Stream","Bring the stream back"],
 	"Z2L5":["The Steamworks Garden","Find the engine plan"],"Z2L6":["The Skybridge Engine","Make it rain"],
@@ -161,6 +161,15 @@ func arrive(id: String) -> void:
 	_arrived_id=id
 	arrival_name.text=ARRIVALS[id][0];arrival_goal.text=ARRIVALS[id][1]
 	arrival.show();reflow();_arrival_time=0.0;_set_arrival(0.0)
+
+## The opening film goes before the arrival title: held, the title hides and starts again from the beginning after it.
+var _held_arrival:=false
+func hold_arrival() -> void:
+	if _arrival_time<0:return
+	_held_arrival=true;_arrival_time=-1.0;arrival.hide()
+func resume_arrival() -> void:
+	if not _held_arrival:return
+	_held_arrival=false;arrival.show();reflow();_arrival_time=0.0;_set_arrival(0.0)
 
 func _set_arrival(shown: float) -> void:
 	# shown 0 is gone, 1 is whole. Reduced Effects fades instead of dissolving.

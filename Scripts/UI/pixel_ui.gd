@@ -17,6 +17,17 @@ const INK:=Color("08183f")
 const FILLS:={"hp":[Color("942036"),Color("d1434a")],"warmth":[Color("9c3f16"),Color("d9741f")]}
 ## The art scale on the interface canvas: the world is shown at 2x and so is the interface.
 const SCALE:=2.0
+## PX-22 (23 December 2026): the field kit (kit_* sheets, built by tools/art/pixel_v1/build_kit.lua) for every window and
+## the HUD. The ui_* sheets and the ramp above stay for the title menu and Pause, which keep their look.
+## CREAM is text on leather, SEPIA is dark ink on paper, cards and gold (the name is from the first, brown version).
+const CREAM:=Color("e9e7db")
+const SEPIA:=Color("08183f")
+## The border of each nine-slice sheet, in art pixels: left, top, right, bottom. A sheet not listed has 3 all round.
+const MARGINS:={"kit_sheet":[16,16,16,16],"kit_note":[8,8,8,12],"kit_tape":[4,4,4,4],"kit_book":[12,12,12,12],"kit_page":[16,16,16,16],
+	"kit_tag":[12,10,6,10],"kit_plate":[6,6,6,6],"kit_row":[4,4,4,4],"kit_field":[4,4,4,4],"kit_tab":[4,4,4,4],"kit_canvas":[6,6,6,6],"kit_tube":[4,4,4,4],"kit_bubble":[6,6,6,6]}
+## Sheets whose edges repeat (stitches, dashes, a torn edge) instead of stretching.
+const TILED:=["kit_note","kit_tape","kit_book","kit_page","kit_row","kit_tab","kit_canvas"]
+const TAG_BOX=preload("res://Scripts/UI/tag_box.gd")
 
 ## The caches live on the scene tree's root window, not in static variables: static ones outlive the rendering
 ## server at exit, and freeing a CanvasTexture after it crashes the game on quit.
@@ -67,36 +78,68 @@ static func fit(cell: Vector2,box: Vector2) -> float:
 	var whole:=maxf(1.0,roundf(k))
 	return whole if absf(k-whole)<=whole*.15 else k
 
-## Draws one frame centred in a box.
-static func frame(ci: CanvasItem,group: String,tag: String,box: Rect2,tint:=Color.WHITE) -> void:
+## Draws one frame centred in a box. A given scale is used as it is.
+static func frame(ci: CanvasItem,group: String,tag: String,box: Rect2,tint:=Color.WHITE,scale:=0.0) -> void:
 	var s:=sheet(group)
 	if s.texture==null:return
-	var k:=fit(s.cell,box.size);var extent: Vector2=s.cell*k
+	var k:=scale if scale>0.0 else fit(s.cell,box.size);var extent: Vector2=s.cell*k
 	ci.draw_texture_rect_region(s.texture,Rect2((box.get_center()-extent/2).round(),extent),region(group,tag),tint)
 
-## Draws a frame as a nine-slice box at the art scale; the 3-pixel border keeps its size, the middle stretches.
-static func nine(ci: CanvasItem,group: String,tag: String,box: Rect2,scale:=SCALE) -> void:
+## The border and the way the edges fill, for one nine-slice sheet. "times" is the size of its pixels in the texture.
+static func _slice(style: StyleBoxTexture,group: String,times: float) -> void:
+	var margin: Array=MARGINS.get(group,[3,3,3,3])
+	for side in 4:style.set_texture_margin(side,margin[side]*times)
+	if group in TILED:
+		style.axis_stretch_horizontal=StyleBoxTexture.AXIS_STRETCH_MODE_TILE;style.axis_stretch_vertical=StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+
+## The sizes a round piece is drawn in, in art pixels (build_kit.lua): the one that is nearest a box at 2x. A bigger
+## control therefore has more pixels, not bigger ones.
+const SIZES:={"kit_dial":[22,24,27,30,34,37,42,46,50,56,62,68,75,82,90,100,110,124],"kit_knob":[16,20,24,28,35,42,50,60,70],
+	"kit_grip":[22,26,30,34,38,44,50,58,66],"kit_pad":[62,71,82,93,105,120,136,155,178],"kit_compass":[60,68,78,90,104,119,136,156,180]}
+static func sized(kind: String,width: float) -> int:
+	var best: int=SIZES[kind][0]
+	for n: int in SIZES[kind]:
+		if absf(n*SCALE-width)<absf(best*SCALE-width):best=n
+	return best
+
+## The scale of a small picture inside a control: a whole number from 2x up, an exact fit below that.
+static func icon_scale(cell: float,width: float) -> float:
+	var k:=width/cell
+	return floorf(k+.15) if k>=1.85 else k
+
+## Draws a frame as a nine-slice box at the art scale; the border keeps its size, the middle stretches or repeats.
+## "base" is the transform the caller draws with (a turned card); it is set again afterwards.
+static func nine(ci: CanvasItem,group: String,tag: String,box: Rect2,scale:=SCALE,base:=Transform2D.IDENTITY) -> void:
 	var key:=group+"/"+tag;var _boxes:=_cache("boxes")
 	if not _boxes.has(key):
 		var s:=sheet(group)
 		if s.texture==null:return
 		var style:=StyleBoxTexture.new();style.texture=s.texture;style.region_rect=region(group,tag)
-		style.texture_margin_left=3;style.texture_margin_top=3;style.texture_margin_right=3;style.texture_margin_bottom=3
+		_slice(style,group,1.0)
 		_boxes[key]=style
 	var origin:=box.position.round()
-	ci.draw_set_transform(origin,0,Vector2.ONE*scale)
+	ci.draw_set_transform_matrix(base*Transform2D(0,Vector2.ONE*scale,0,origin))
 	ci.draw_style_box(_boxes[key],Rect2(Vector2.ZERO,(box.size/scale).round()))
-	ci.draw_set_transform(Vector2.ZERO)
+	ci.draw_set_transform_matrix(base)
 
 ## An icon as its own texture, for code that keeps a Texture2D (button glyphs).
 static func icon(name: String) -> Texture2D:
 	var _icons:=_cache("icons")
 	if _icons.has(name):return _icons[name]
 	var group:="ui_icons_mode" if sheet("ui_icons_mode").tags.has(name) else "ui_icons"
+	return _atlas(_icons,name,group,name)
+
+## An icon of the field kit (24x24): thermal, cryo, lens, run, jump, use, lock.
+static func kit_icon(name: String) -> Texture2D:
+	var _icons:=_cache("icons")
+	if _icons.has("kit/"+name):return _icons["kit/"+name]
+	return _atlas(_icons,"kit/"+name,"kit_icons",name)
+
+static func _atlas(store: Dictionary,key: String,group: String,name: String) -> Texture2D:
 	var s:=sheet(group)
 	if s.texture==null or not s.tags.has(name):return null
 	var atlas:=AtlasTexture.new();atlas.atlas=s.texture;atlas.region=region(group,name)
-	_icons[name]=atlas
+	store[key]=atlas
 	return atlas
 
 ## A bar's fill: a dark body with a lighter top line, in art pixels.
@@ -110,7 +153,7 @@ static func fill(ci: CanvasItem,kind: String,box: Rect2,fraction: float,scale:=S
 	ci.draw_rect(Rect2(at,Vector2(width,scale)),colours[1])
 
 ## PX-15 step 2b: a frame as a theme StyleBox, drawn at 2x. The frame is enlarged by whole pixels once, so the
-## stylebox's 6-unit border is the art's 3-pixel border; the middle stretches. content: left, top, right, bottom.
+## stylebox's border is the art's border at 2x (MARGINS); the middle stretches or repeats. content: left, top, right, bottom.
 static func style(group: String,tag: String,content:=Vector4(14,10,14,10)) -> StyleBoxTexture:
 	var key:="%s/%s/%s"%[group,tag,content];var made:=_cache("styles")
 	if made.has(key):return made[key]
@@ -118,7 +161,16 @@ static func style(group: String,tag: String,content:=Vector4(14,10,14,10)) -> St
 	var box:=StyleBoxTexture.new()
 	if texture:
 		box.texture=texture
-		for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:box.set_texture_margin(side,3*SCALE)
+		_slice(box,group,SCALE)
+	box.content_margin_left=content.x;box.content_margin_top=content.y;box.content_margin_right=content.z;box.content_margin_bottom=content.w
+	made[key]=box
+	return box
+
+## A luggage tag for a button: kit_tag with its brass eyelet. state: normal, focus, pressed, disabled, main.
+static func tag(state: String,content:=Vector4(36,9,18,9)) -> StyleBox:
+	var key:="tag/%s/%s"%[state,content];var made:=_cache("styles")
+	if made.has(key):return made[key]
+	var box: StyleBox=TAG_BOX.new();box.tag=style("kit_tag",state,content);box.eyelet=big("kit_eyelet","idle")
 	box.content_margin_left=content.x;box.content_margin_top=content.y;box.content_margin_right=content.z;box.content_margin_bottom=content.w
 	made[key]=box
 	return box
