@@ -4,7 +4,8 @@ extends "res://Scripts/World/Learning/subregion_adapter.gd"
 ## the Core stopped. Aster stands by the bench and gives the lesson. At the bench the player sorts the cards (the action
 ## button, or the Lens on them) and the swipe sorter opens on its own screen (Scripts/UI/Puzzles/heat_sorter.gd): three
 ## rounds, finished rounds are kept, the player may leave at any time. After each round there are fewer loose cards on
-## the bench and more on the two shelves, "Heat in" and "Heat out". After the third both lamps light, the story's Solve
+## the bench and more on the two shelves, "Heat in" and "Heat out". After the third both lamps and the room's own lamps
+## light, the story's Solve
 ## plays, and the level completes by itself. Wrong tries in the world: Thermal and Cryo on the cards do nothing, and the
 ## game says why. The sorter has its own. Saved: opened (C1), rounds (0 to 3), predicted, solved, wrong (a card went to
 ## the wrong shelf), deaths. Record sorting_version 3. The round being played is never saved: after a load it starts
@@ -13,6 +14,7 @@ extends "res://Scripts/World/Learning/subregion_adapter.gd"
 const PARTS = preload("res://Scripts/World/Zone3/HeatLedger/sorting_assembly.gd")
 const WORKS = preload("res://Scripts/World/Zone3/HeatLedger/sorting_works.gd")
 const LAYOUT = preload("res://Scripts/World/Zone3/HeatLedger/sorting_layout.gd")
+const SORTING_ROOM = preload("res://Scripts/World/Zone3/Rooms/lab_rooms.gd")
 const BOARD = preload("res://Scripts/UI/Puzzles/heat_sorter.gd")
 
 const REGION := "Z3L2"
@@ -100,7 +102,8 @@ func bind_sorting_room(host: Node2D) -> bool:
 	return true
 
 func _retired(station: String) -> bool:
-	return station.begins_with(REGION + ".court") or station == REGION + ".optional"
+	return station.begins_with(REGION + ".court") or station == REGION + ".optional" \
+			or station.begins_with(REGION) and SORTING_ROOM.yard_leftover(station)
 
 func _marker(id: String, at: Vector2) -> void:
 	var marker := Marker2D.new()
@@ -157,6 +160,7 @@ func _migrate() -> void:
 		return
 	if int(run.state.get(RECORD, 1)) == VERSION and run.state.has(STATE_KEY):
 		return
+	var first_visit: bool = run.state.is_empty()
 	run.state[RECORD] = VERSION
 	# A finished level loads solved: every card on its shelf, both lamps lit.
 	if store.is_level_complete(ZONE, LEVEL):
@@ -171,7 +175,8 @@ func _migrate() -> void:
 	run.state.checkpoint_progress = store.normalize_checkpoint_progress({}, CHECKPOINTS, ["C0"])
 	run.state.checkpoint = "C0"
 	run.state.erase("position")
-	_migrated = true
+	# An old record starts again at the entry. On a first visit the explorer has just walked in, and stays there.
+	_migrated = not first_visit
 
 ## The level's state after its puzzle is solved, for showing a finished level.
 func solved_state() -> Dictionary:
@@ -370,7 +375,7 @@ func sync_world_permissions() -> void:
 	works.present(view)
 	_place_aster()
 
-## The Zone 3 professor figure stands in the room's front, by the bench.
+## The Zone 3 professor figure stands in the room, by the bench's left end.
 func _place_aster() -> void:
 	var cast: Variant = world.get("professors")
 	if not cast is Array or cast.size() < 3 or not is_instance_valid(cast[2]):

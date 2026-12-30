@@ -1,0 +1,12 @@
+{
+  "group": "aster_room_far_w",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [196, 197],
+  "pivot": [100, 193],
+  "flat": true,
+  "flat_reason": "a part of a room is anchored at the room's pivot, where its parts join; lab_room.gd places and sorts it",
+  "clips": {
+    "idle": {}
+  }
+}

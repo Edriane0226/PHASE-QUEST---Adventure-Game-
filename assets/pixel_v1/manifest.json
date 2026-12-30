@@ -5803,6 +5803,396 @@
       "source_sha256": "b6ea7ada6ade8975d930b0aeb54978c1209cc524a0b5f1e3f5249b0457087965",
       "sheet_sha256": "801b06da13425d8f02f8948e84e91d5b00ade64daa53a25f8c7f00cc5718430e",
       "audit": "ok"
+    },
+    "zone_2/orchard_fence_a_shadow": {
+      "source": "art_src/pixel_v1/zone_2/orchard_fence_a_shadow.aseprite",
+      "source_sha256": "c2cb5910d91f37a02af4fd7c6762d785ca80a9a4b12de97d25cce197ab3edf30",
+      "sheet_sha256": "bd7bdd073fdeab393b3fb6b4d718c09e52345763866f6cca7085dab88dbf4cf1",
+      "audit": "ok"
+    },
+    "zone_2/orchard_fence_a": {
+      "source": "art_src/pixel_v1/zone_2/orchard_fence_a.aseprite",
+      "source_sha256": "f79b8756560ac678331dfdd86ec98fae5dc1333b5889c835a17c09c868db2ea4",
+      "sheet_sha256": "10a7b0ae2a4fc3a1a252579a01200cf229be74ec156f8c85c13bb25c4348e164",
+      "audit": "ok"
+    },
+    "zone_2/orchard_fence_b_shadow": {
+      "source": "art_src/pixel_v1/zone_2/orchard_fence_b_shadow.aseprite",
+      "source_sha256": "5b5126c2bf4d0fdbcb09b869c7dd635691b05edf019fc2fbed033258ea0b68b0",
+      "sheet_sha256": "62f42033c2540485016f4c70992fa7442466c75bdddd4a70c6750b5d696602b1",
+      "audit": "ok"
+    },
+    "zone_2/orchard_fence_b": {
+      "source": "art_src/pixel_v1/zone_2/orchard_fence_b.aseprite",
+      "source_sha256": "3d1b2a9c664f4bae46ec76dd7d34a3e75ce2d22ca6cb17660e64ed38902d67d7",
+      "sheet_sha256": "273943e2d1118819e4effe57e1f4f5e1938d10c6fa09782ebbba1a13f2fb08c6",
+      "audit": "ok"
+    },
+    "zone_2/fruit_crates_shadow": {
+      "source": "art_src/pixel_v1/zone_2/fruit_crates_shadow.aseprite",
+      "source_sha256": "7d4de2a4240287d8484a48740c07b626d10598c5c4e8ffb1c4f678a5ee543d80",
+      "sheet_sha256": "b9101310820fedc46ce13724f9d04120b73589a9684f9226c067aae2936ac5a8",
+      "audit": "ok"
+    },
+    "zone_2/fruit_crates": {
+      "source": "art_src/pixel_v1/zone_2/fruit_crates.aseprite",
+      "source_sha256": "b1634897438e7d122d8c22cdbe5cd0f4eda3da26d1a4e65fd370b86791b43f68",
+      "sheet_sha256": "5c52536efe5e59d9f7600308cc025d4d99b294a0ab97f34ab9f7600659881ff2",
+      "audit": "ok"
+    },
+    "zone_2/fruit_tree_shadow": {
+      "source": "art_src/pixel_v1/zone_2/fruit_tree_shadow.aseprite",
+      "source_sha256": "e8859cee98029b9537a3a03d9503f8869cc7aed7cca4070c0a1cc3c31e98bd95",
+      "sheet_sha256": "2f3eb4f5ff1c1e09993f6991f441f19d59e23054e82d5fb5bc19f472e0258003",
+      "audit": "ok"
+    },
+    "zone_2/fruit_tree": {
+      "source": "art_src/pixel_v1/zone_2/fruit_tree.aseprite",
+      "source_sha256": "211127b66146bfb2b222678c5a47edfa4d68e3fe229d9119c8c57be7545447ac",
+      "sheet_sha256": "56fbc7b1dc7f1748f2ae65ef1e92da52834a6bf618b7161dcb7afa1fa145c95b",
+      "audit": "ok"
+    },
+    "zone_3/aster_bed": {
+      "source": "art_src/pixel_v1/zone_3/aster_bed.aseprite",
+      "source_sha256": "0ca1fe6439d4466f25384c749e7d626b2da87361b9cce58a59e6261c03556d14",
+      "sheet_sha256": "6a59b08574e76a91e1436dc49826a91723aaee13b9077062a81f574062981a3f",
+      "audit": "ok"
+    },
+    "zone_3/aster_bench_l": {
+      "source": "art_src/pixel_v1/zone_3/aster_bench_l.aseprite",
+      "source_sha256": "98789f8354ee0a6a803dd72ca547ce0d634a431d1fd9a6665c7ea5b1bab4bccc",
+      "sheet_sha256": "84979a404fce3f42330aa5d7240e3a600c1f5543ec80570f4adc02ff4bf21d83",
+      "audit": "ok"
+    },
+    "zone_3/aster_bench_r": {
+      "source": "art_src/pixel_v1/zone_3/aster_bench_r.aseprite",
+      "source_sha256": "57f756c8c4f33e5f366217188d159cafa3aa1acc9a974eb828a1f22587289bc3",
+      "sheet_sha256": "51ecaed5e816b38192b9f705c140d29395ea1aa73af2e18326196f09ef358310",
+      "audit": "ok"
+    },
+    "zone_3/aster_board": {
+      "source": "art_src/pixel_v1/zone_3/aster_board.aseprite",
+      "source_sha256": "82c37e537911bfe187a76556e9bf1c4a5bcaec20430661c54d4220bfcb31ee13",
+      "sheet_sha256": "7643d3afbfbbe92813c495aa471a4f009a4f2570d418fe303aa3032b019168a1",
+      "audit": "ok"
+    },
+    "zone_3/aster_desk": {
+      "source": "art_src/pixel_v1/zone_3/aster_desk.aseprite",
+      "source_sha256": "22d3facd19c394dfbe82c7e4beb388128fd4f08f594c8f889baefb7ac60b55a8",
+      "sheet_sha256": "f06342e3c464f654c0c2a42412eb3c78657da5881eccd5cc72c8193518a558df",
+      "audit": "ok"
+    },
+    "zone_3/aster_room_far_e": {
+      "source": "art_src/pixel_v1/zone_3/aster_room_far_e.aseprite",
+      "source_sha256": "3d36727bd4cbcfa60a42507c0ad07334aa6aab24562a7522a007ae3fdb8c8c0a",
+      "sheet_sha256": "c597bba830d68d6c19d35056d6f237a668c7c4064f0747259a7964d4c6fb4d6a",
+      "audit": "ok"
+    },
+    "zone_3/aster_room_far_w": {
+      "source": "art_src/pixel_v1/zone_3/aster_room_far_w.aseprite",
+      "source_sha256": "22529fa8b9251e40262effd0ad9efc6410881e2ff28991b8fdb0000b2e2d445a",
+      "sheet_sha256": "58197e6e7db97d6b585b0b76721904eea568456b052b4def11603434703c213e",
+      "audit": "ok"
+    },
+    "zone_3/aster_room_floor_e": {
+      "source": "art_src/pixel_v1/zone_3/aster_room_floor_e.aseprite",
+      "source_sha256": "636fa4ca01da6728510e3d694c4fc13fb06a99a38205846ee41ad991e5043f93",
+      "sheet_sha256": "9af02c3942bb00b4c0a27d2acf15875180a85f73664d6859c685a89059640139",
+      "audit": "ok"
+    },
+    "zone_3/aster_room_floor_w": {
+      "source": "art_src/pixel_v1/zone_3/aster_room_floor_w.aseprite",
+      "source_sha256": "c6b122d6cc42c41ab42cfc2843a4831917643895f50acc27722d8b712fe8bf26",
+      "sheet_sha256": "1b1d5e5895cc20378142c09be34c3f5248fc24e7a8b8e62fcf04406d532e17b2",
+      "audit": "ok"
+    },
+    "zone_3/aster_room_near_e": {
+      "source": "art_src/pixel_v1/zone_3/aster_room_near_e.aseprite",
+      "source_sha256": "a795fb099983e40a6079078d8a1c720f68ab5a656151004d2e8b0a743a1a8f74",
+      "sheet_sha256": "e1ac68590db1db01db712b6463e31aa8617d081fc2955e5bf0075769a947295a",
+      "audit": "ok"
+    },
+    "zone_3/aster_room_near_w": {
+      "source": "art_src/pixel_v1/zone_3/aster_room_near_w.aseprite",
+      "source_sha256": "e69132bd71e93b4fc33a8e354040513ba05edf34064999b7933c6d3930379eee",
+      "sheet_sha256": "a4bd80fdfde950aca9e7ceee76bab4cffa8bfacb817363a44e3d10a971e3319a",
+      "audit": "ok"
+    },
+    "zone_3/aster_room_rim_e": {
+      "source": "art_src/pixel_v1/zone_3/aster_room_rim_e.aseprite",
+      "source_sha256": "b3364bfec3e2474d26e08850e8c4b300ef6ba1a4e75ab431e468e39dc674fdb4",
+      "sheet_sha256": "4b7bd592b174140c066c15ecc17de5d9fcb605aedeb874b47f6dfc08cbeff348",
+      "audit": "ok"
+    },
+    "zone_3/aster_room_rim_w": {
+      "source": "art_src/pixel_v1/zone_3/aster_room_rim_w.aseprite",
+      "source_sha256": "fc0cb757f9bee4289ab837c06f7b1b131512741e1e5563cfff32ac3730a61af8",
+      "sheet_sha256": "1fbbcc9ab58297fdff8ba50f8da625ea7e9ffbb7a2fa6dd4d29c31a5a15e633c",
+      "audit": "ok"
+    },
+    "zone_3/aster_room_shade": {
+      "source": "art_src/pixel_v1/zone_3/aster_room_shade.aseprite",
+      "source_sha256": "6b40153bfe1c1df49437c6f5b6b805358a38f033281f05ee280adfaea9d6c6f2",
+      "sheet_sha256": "41f1c46c9f09c7e6d3aa306b7d9e4aa36c142a8f5943595ac1e9f321ec50d4f0",
+      "audit": "ok"
+    },
+    "zone_3/aster_shelf": {
+      "source": "art_src/pixel_v1/zone_3/aster_shelf.aseprite",
+      "source_sha256": "c40612b008f0159ff0eda42dc53473fe3398b059cd05c1d8eceed1a633cd9c79",
+      "sheet_sha256": "85e41998dc730f603cf17e51babf71cd620544a4d0cd7aab66b33b05ba733f79",
+      "audit": "ok"
+    },
+    "zone_3/aster_tins": {
+      "source": "art_src/pixel_v1/zone_3/aster_tins.aseprite",
+      "source_sha256": "0e4ffeb7aa5d16faeea72a667b8a4dea3c0aa35017c7bb147c1fafabe059ce96",
+      "sheet_sha256": "0acd396a5867d8d9ebf6460d2556798f6abb4e763174761451176d1ad197113d",
+      "audit": "ok"
+    },
+    "zone_3/aster_way": {
+      "source": "art_src/pixel_v1/zone_3/aster_way.aseprite",
+      "source_sha256": "310ff6860ecc01004c0f371e91ce60459200fc252cdc38e38ee089a01b46296f",
+      "sheet_sha256": "fd10d905d43a5c966ea688844edbb786b52f7728138804472e8c1c6102f104da",
+      "audit": "ok"
+    },
+    "zone_3/ledger_case": {
+      "source": "art_src/pixel_v1/zone_3/ledger_case.aseprite",
+      "source_sha256": "71833db36190ebf1b50645070fcb54e79445d43b51207e3cbff1d7626c408cf0",
+      "sheet_sha256": "1c3f72a1b8826fddd847e0c7a88d1ce3f1929c707b79cc22160f21267285b327",
+      "audit": "ok"
+    },
+    "zone_3/ledger_console": {
+      "source": "art_src/pixel_v1/zone_3/ledger_console.aseprite",
+      "source_sha256": "193cb648df8c272e1b50608a084f35543f7754bf423729addb9ef7f67e7dacf6",
+      "sheet_sha256": "7d3242c89572883a70bcdac017535240652f5851481ff4fe08d89d1b492b8bed",
+      "audit": "ok"
+    },
+    "zone_3/ledger_fallen_l": {
+      "source": "art_src/pixel_v1/zone_3/ledger_fallen_l.aseprite",
+      "source_sha256": "53a9a6d677d5dd92b096e0c064a45aaaed1af770839c2f1cffb7d98982d817b4",
+      "sheet_sha256": "d09a7afc63682c861b23d4bd55ad24847c7917f8c7d4164b50043eee3b8c7e8c",
+      "audit": "ok"
+    },
+    "zone_3/ledger_fallen_r": {
+      "source": "art_src/pixel_v1/zone_3/ledger_fallen_r.aseprite",
+      "source_sha256": "268e6b3b9314da9d64b29f10dde3d9dce4bb5768424d2b8e9f1f32878ff0e7ae",
+      "sheet_sha256": "31d3ede4cecf404f5381a308f99da4c3ba455d2c349619dead17dcde568a0b06",
+      "audit": "ok"
+    },
+    "zone_3/ledger_frame": {
+      "source": "art_src/pixel_v1/zone_3/ledger_frame.aseprite",
+      "source_sha256": "896a6932394b7256266b6de297297dc5edb9fcfb9abc540f21b2192f935a6e05",
+      "sheet_sha256": "e3d4a5f93b54b25ff3f0ea381762ae5fa03220bb231ef743dca9ac2a17544fd7",
+      "audit": "ok"
+    },
+    "zone_3/ledger_room_far_e": {
+      "source": "art_src/pixel_v1/zone_3/ledger_room_far_e.aseprite",
+      "source_sha256": "51eba25b1d17938e729b4730990d6ddd12288c707c2eb02d513cf466cb90cd9c",
+      "sheet_sha256": "5275c231cd662d265e13be7cde8539aa3164ce0ad68e72a44cb809197cbb9bc6",
+      "audit": "ok"
+    },
+    "zone_3/ledger_room_far_w": {
+      "source": "art_src/pixel_v1/zone_3/ledger_room_far_w.aseprite",
+      "source_sha256": "2a50b84041c7d4332b4629e16598fb0afed601069cd0426ac5fa2b2f3423283c",
+      "sheet_sha256": "58bdcdc536213c78f61781fc6e7d3eacc41c53a48a09c24979ff6280c6d193ae",
+      "audit": "ok"
+    },
+    "zone_3/ledger_room_floor_e": {
+      "source": "art_src/pixel_v1/zone_3/ledger_room_floor_e.aseprite",
+      "source_sha256": "1f6913b45d95f7fc839acbc18c59d239691de117acd7a6ef68fb460a83f7a706",
+      "sheet_sha256": "a45756d02312a0fdb7993e4559d32500fb94ec1eea65f519da9601333cb9208d",
+      "audit": "ok"
+    },
+    "zone_3/ledger_room_floor_w": {
+      "source": "art_src/pixel_v1/zone_3/ledger_room_floor_w.aseprite",
+      "source_sha256": "1bc34c0cb6762349f087b7612d609e33a1d3f3bf26a45db165ea5e88fbabb5f6",
+      "sheet_sha256": "45759c196c7f31c7e4a7a7feb4442165faaccb8e8a03f79fe2ddf92c9812b067",
+      "audit": "ok"
+    },
+    "zone_3/ledger_room_near_e": {
+      "source": "art_src/pixel_v1/zone_3/ledger_room_near_e.aseprite",
+      "source_sha256": "49f50eae841ab9df795ece6d5b79f86b7ee8b5d2d6f9efc3266adc50ae6d44af",
+      "sheet_sha256": "13473456b99aaaf6ac54502313956b066f7fcc5e6d06ba40385670260be7a3ff",
+      "audit": "ok"
+    },
+    "zone_3/ledger_room_near_w": {
+      "source": "art_src/pixel_v1/zone_3/ledger_room_near_w.aseprite",
+      "source_sha256": "e257f67db12a19f59df15df23b42c20b70581d2f2272a168cc251904668c7204",
+      "sheet_sha256": "6413f07e35241fb7cd095273a8e6b470eb57a4f3d09ef80b08fe5ca44b353e4a",
+      "audit": "ok"
+    },
+    "zone_3/ledger_room_rim_e": {
+      "source": "art_src/pixel_v1/zone_3/ledger_room_rim_e.aseprite",
+      "source_sha256": "19e72709d01f6db44049ec5df9a3b2b49a264c389d905f2a70c0ec87b210f765",
+      "sheet_sha256": "4139fa32b5963f715356b5f4614ef1ce719ebbf59b2835a669d40ab98fa169e8",
+      "audit": "ok"
+    },
+    "zone_3/ledger_room_rim_w": {
+      "source": "art_src/pixel_v1/zone_3/ledger_room_rim_w.aseprite",
+      "source_sha256": "9d14c0b2dd6641e487ae0038d571919945c9623f060833d3e221fc625f581a19",
+      "sheet_sha256": "6983f86a71c68539b4840cbdbcbb3c5a30d190e7f81c72f0a6e72a7c72e5d3d9",
+      "audit": "ok"
+    },
+    "zone_3/ledger_room_shade": {
+      "source": "art_src/pixel_v1/zone_3/ledger_room_shade.aseprite",
+      "source_sha256": "d62cf31a11fc6c162165d6bf0fd5e29dbfb3dd37504255c95cdcb9a0c73f4acc",
+      "sheet_sha256": "79a37848c0b841f4eb88d854845e125d1e308492d0460f7388e2977a128b8bab",
+      "audit": "ok"
+    },
+    "zone_3/cold_passage_far_e": {
+      "source": "art_src/pixel_v1/zone_3/cold_passage_far_e.aseprite",
+      "source_sha256": "2c79061c380436ccfedd2b8fefa04343beec28137d6b630c742252120d6e051e",
+      "sheet_sha256": "b5b9703e8e379644b3f522cd589b681fd98060c48dd61bcf500b7efa4cfa54f1",
+      "audit": "ok"
+    },
+    "zone_3/cold_passage_far_w": {
+      "source": "art_src/pixel_v1/zone_3/cold_passage_far_w.aseprite",
+      "source_sha256": "bb76147b9cb548956365dc92d4c41b6fd32a788fa02d1a19643b07ed5595512e",
+      "sheet_sha256": "ad600da59a5021f3e2e654bc0b619236e5b6ee96004e4030fc8fd28e9cab7a02",
+      "audit": "ok"
+    },
+    "zone_3/cold_passage_floor_e": {
+      "source": "art_src/pixel_v1/zone_3/cold_passage_floor_e.aseprite",
+      "source_sha256": "b6f6aa1cc06e6a8efbf5eff6570555c1148def83ffbc71ce7c2ddcf0afb58d90",
+      "sheet_sha256": "e07e481dea4bc77b7b0f8425f50dc46e6afb82e640187c818e37aa21fd9a63e5",
+      "audit": "ok"
+    },
+    "zone_3/cold_passage_floor_w": {
+      "source": "art_src/pixel_v1/zone_3/cold_passage_floor_w.aseprite",
+      "source_sha256": "5d27faa3af308fa213bbbf7f365490a9246d6a63ccad2465de32dfc669b5a6f1",
+      "sheet_sha256": "9ec4b56785d1e10e350bf0042c604548daa9f6b4be910962846a95ccfeb1c623",
+      "audit": "ok"
+    },
+    "zone_3/cold_passage_near_e": {
+      "source": "art_src/pixel_v1/zone_3/cold_passage_near_e.aseprite",
+      "source_sha256": "3897898abd7a5d76918e60aae772958869b700635a2ed65d3160bdb1573768d8",
+      "sheet_sha256": "b33e10e7081472abf0f78f155739f24f86cb4e985e8cd9d273651d6a7269812b",
+      "audit": "ok"
+    },
+    "zone_3/cold_passage_near_w": {
+      "source": "art_src/pixel_v1/zone_3/cold_passage_near_w.aseprite",
+      "source_sha256": "ef8e61c228321bcdc0d0d090c5c569083f8aa96306d4251f2c40c9c8abc85e95",
+      "sheet_sha256": "ccb1cd0f26f692617ad1cb7372ae62285afe0ebd5a5466a4254aa5c8fcace95c",
+      "audit": "ok"
+    },
+    "zone_3/cold_passage_rim_e": {
+      "source": "art_src/pixel_v1/zone_3/cold_passage_rim_e.aseprite",
+      "source_sha256": "0c0cd9868bfb87459681e76d4d24b2b5b2b64ef60b730f8badf50b94cde2a168",
+      "sheet_sha256": "454a804d0b69247e16ccd274138442056f5cdca235092a74165b1b0827b067a3",
+      "audit": "ok"
+    },
+    "zone_3/cold_passage_rim_w": {
+      "source": "art_src/pixel_v1/zone_3/cold_passage_rim_w.aseprite",
+      "source_sha256": "bc55930f654cedb7c4c94d0da2b29eacf9ff6907b8f6ff71ad6ef2da803c4e06",
+      "sheet_sha256": "a26db0f1c3b4eaa4b830b0e20402f1eac1aba40d8f9b3505ec32d92287e79e7f",
+      "audit": "ok"
+    },
+    "zone_3/cold_passage_shade": {
+      "source": "art_src/pixel_v1/zone_3/cold_passage_shade.aseprite",
+      "source_sha256": "31665f88836ad70ca644e91adf24c11a27d12e400fb2f63730742dc517db82ab",
+      "sheet_sha256": "c73204297bba8ad099a393bc1746605f1535f2ebde27721b60f2d5bd0785d689",
+      "audit": "ok"
+    },
+    "zone_3/passage_coats": {
+      "source": "art_src/pixel_v1/zone_3/passage_coats.aseprite",
+      "source_sha256": "44c1d7b48535d285f3279ccf038b6c97a01cc0b9f7227468a4bab4aabb779e44",
+      "sheet_sha256": "8cc2775a69d3dd944803a9be8e54174960e94005954bd5188e663987dc60040e",
+      "audit": "ok"
+    },
+    "zone_3/passage_crates": {
+      "source": "art_src/pixel_v1/zone_3/passage_crates.aseprite",
+      "source_sha256": "cc6672f0dcfe06505f24b2854a0b04e8a9f1f87be82cf9606e50f9f851e7c874",
+      "sheet_sha256": "df9cee2f006b05c0a69dc9e913f66ceedbea3497e7560ed775985dc37c59c814",
+      "audit": "ok"
+    },
+    "zone_3/passage_door": {
+      "source": "art_src/pixel_v1/zone_3/passage_door.aseprite",
+      "source_sha256": "36124eda21930a1dc67e23f3a387232bf89d956a79091267a588ec46a655f76c",
+      "sheet_sha256": "94ca5c67965ceb15505884ac9b3b3a1b9c0ebdb06e0eb0847e2eb69ff289bff2",
+      "audit": "ok"
+    },
+    "zone_3/cold_store_far_e": {
+      "source": "art_src/pixel_v1/zone_3/cold_store_far_e.aseprite",
+      "source_sha256": "17318afadb9177e9ac517bd967b159d05f4072e5f64a2be724732e6227985b2a",
+      "sheet_sha256": "609c8f846787937ce9727021543cd03fc1d1fb167ad51f2e37e8f84775632a43",
+      "audit": "ok"
+    },
+    "zone_3/cold_store_far_w": {
+      "source": "art_src/pixel_v1/zone_3/cold_store_far_w.aseprite",
+      "source_sha256": "8cb951224dfe3639f969416c46f70e27e701441982022065a5bbfac20bda1636",
+      "sheet_sha256": "bc8e82d859b58e9f77ff84ac0b895ad200c777c5097c2d03291292f78730be71",
+      "audit": "ok"
+    },
+    "zone_3/cold_store_floor_e": {
+      "source": "art_src/pixel_v1/zone_3/cold_store_floor_e.aseprite",
+      "source_sha256": "55ff216a0aca04d79638f7a184c91f1c7ba7af6661c845052ab63a79d39ef56e",
+      "sheet_sha256": "0d9b5404ccc01e567414bd88faee6b95cffac817af4fd2a1be6f6e86f4cd80f8",
+      "audit": "ok"
+    },
+    "zone_3/cold_store_floor_w": {
+      "source": "art_src/pixel_v1/zone_3/cold_store_floor_w.aseprite",
+      "source_sha256": "8c93e2f4bffe5d1fadfac07568b36685f0c0eb85d1b70aa87f2a70c51cdf0675",
+      "sheet_sha256": "86e8dfeb1a2dfd1cfb98f244fd0bed8e4d57f506173ccdd84226e8d4e747bfd5",
+      "audit": "ok"
+    },
+    "zone_3/cold_store_near_e": {
+      "source": "art_src/pixel_v1/zone_3/cold_store_near_e.aseprite",
+      "source_sha256": "577a88195c1fa381532ee928f4eccaea098ffa0d4769d651d498d81c7602c2b8",
+      "sheet_sha256": "ee9f2ec2ee54c7884e2d404a27bc9cf58fe48fbe7a8bf826a7f214e66baf2680",
+      "audit": "ok"
+    },
+    "zone_3/cold_store_near_w": {
+      "source": "art_src/pixel_v1/zone_3/cold_store_near_w.aseprite",
+      "source_sha256": "36cfe84938b14e049fc706412cfda3e0bf473860f0e8e156814b905371bab95c",
+      "sheet_sha256": "494f447417fb88b15f118ffca7e78bf210d9cee9d5b974b007ffb8c3532a7c5c",
+      "audit": "ok"
+    },
+    "zone_3/cold_store_rim_e": {
+      "source": "art_src/pixel_v1/zone_3/cold_store_rim_e.aseprite",
+      "source_sha256": "84d70053d927d4a6f708f346a02aed59769eed1c0fb495cf58043720ffe58803",
+      "sheet_sha256": "29209a973fd2728a289a5827b34db4fe5767289f7d1bb9c98dfe204e7f05434d",
+      "audit": "ok"
+    },
+    "zone_3/cold_store_rim_w": {
+      "source": "art_src/pixel_v1/zone_3/cold_store_rim_w.aseprite",
+      "source_sha256": "9495bbbd55553d5da5bb8a5dfe6cb31fa9eab0212f1ffc4d2f163919e51644e7",
+      "sheet_sha256": "4197aa228e9c6f64199d4a0b78020390a16729cf14c0e4290e9cd85ce467132a",
+      "audit": "ok"
+    },
+    "zone_3/store_shelf_b": {
+      "source": "art_src/pixel_v1/zone_3/store_shelf_b.aseprite",
+      "source_sha256": "cf37bfd5989be6098a9b102208d1dd10d73d764fe844b139e5464b1347b72abe",
+      "sheet_sha256": "f5a3a6034ef4c7efde49aeac18e7e706852c5af95e37336cf584380241d03cae",
+      "audit": "ok"
+    },
+    "zone_3/store_shelf_l": {
+      "source": "art_src/pixel_v1/zone_3/store_shelf_l.aseprite",
+      "source_sha256": "f4ff5dd39ceb73cfac05b214997dea67d7928529fb9746be4aca282732e5bfeb",
+      "sheet_sha256": "fa6bd6ca1740ac88007f82b065e656c75a760a57d7676df80e340283b0920272",
+      "audit": "ok"
+    },
+    "zone_3/store_stand": {
+      "source": "art_src/pixel_v1/zone_3/store_stand.aseprite",
+      "source_sha256": "77bfb1723e05a73e4f4da4ad816e90706923beaf9712562521b2c6c48a129c3e",
+      "sheet_sha256": "683b56b45e2bf29f61563fd6967030fded423aa0446bd996c06ee9e7f997e685",
+      "audit": "ok"
+    },
+    "zone_3/ledger_lamp_l": {
+      "source": "art_src/pixel_v1/zone_3/ledger_lamp_l.aseprite",
+      "source_sha256": "2a2739b73801cab606c955b0ee03e2d2cd2c63c747181c928296b0741a0b7110",
+      "sheet_sha256": "a07a78785198d4321fda8e6fcc2c3f7627c135bac93c4f58751dae53cc275957",
+      "audit": "ok"
+    },
+    "zone_3/ledger_lamp_r": {
+      "source": "art_src/pixel_v1/zone_3/ledger_lamp_r.aseprite",
+      "source_sha256": "2a2739b73801cab606c955b0ee03e2d2cd2c63c747181c928296b0741a0b7110",
+      "sheet_sha256": "a07a78785198d4321fda8e6fcc2c3f7627c135bac93c4f58751dae53cc275957",
+      "audit": "ok"
+    },
+    "zone_3/ledger_lamp_side": {
+      "source": "art_src/pixel_v1/zone_3/ledger_lamp_side.aseprite",
+      "source_sha256": "53f2dce02f0928363a7d1fdd584db9535e3324ca03fea44704abf377fa28c35a",
+      "sheet_sha256": "024a952e3b8f5c4e6a47476b3286351b9eb83152f44b9dca0b64b6ee687b0c31",
+      "audit": "ok"
     }
   }
 }

@@ -1,0 +1,11 @@
+{
+  "group": "aster_tins",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [48, 48],
+  "pivot": [24, 32],
+  "footprint": [-12, -8, 24, 16],
+  "clips": {
+    "idle": {}
+  }
+}

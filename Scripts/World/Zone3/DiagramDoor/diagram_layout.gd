@@ -4,9 +4,9 @@ extends RefCounted
 ## units.  The art's iso units: u runs up-right, v up-left; a step of u or v is one unit across and half a unit up the
 ## screen. iso(u, v) turns them into a world offset. Every long edge here runs along u or v. The set is large, so the
 ## player sees the diagram and what each room changed.
-##   wall      the lab wall, middle DOOR, u -4 to 4, v -66 to 66, TALL high; its lit face (u = -4) faces down-left,
-##             toward the player, and the exit lies behind it. Four pieces of 18, each drawn and sorted on its own, and
-##             the gate between them (posts at v 26 to 31 either side).
+##   wall      the front wall of the cold passage (Rooms/lab_rooms.gd), middle DOOR; it faces down-left, toward the
+##             player. The gate is in it (posts at v 26 to 31 either side), and the exit lies in the passage behind.
+##   way       the passage's second door, in its right wall: shut until the light door opens, then the way on.
 ##   door      two halves in the gate, held by three bolts, one for each room; the diagram is a board over the gate.
 ##   lamp      the ice lamp, past the wall's right end; its beam goes to the eye on the gate's right post.
 ##   diagrams  Finn's crossed-out diagrams: three pinned on the wall left of the door (v +32 to +64), and three on the
@@ -21,11 +21,20 @@ const TALL := 100.0
 
 ## Where the door is looked at and tapped.
 const GLASS_H := 24.0
-const PIECE := 9.0
 const POST := 31.0
+const ROOM := "Z3L3"
 
-## The middles of the wall's four pieces, along v.
-const PIECES := [57.0, 39.0, -39.0, -57.0]
+## What stands in the passage and is walked round, as u0, u1, v0, v1 in the room's own steps: u down right, v down
+## left. The second door's two posts, the bench under the coats, and the crates.
+const FURNITURE := {
+	"way_post_far": [79.0, 90.0, -89.0, -83.0],
+	"way_post_near": [79.0, 90.0, -37.0, -31.0],
+	"coats": [-76.0, -66.0, -78.0, -34.0],
+	"crates": [-49.0, -9.0, -106.0, -87.0],
+}
+
+## The second door, while it is shut.
+const WAY := [80.0, 88.0, -84.0, -36.0]
 
 ## Places of the things, the checkpoint and the story, in world units.
 static var PLACES := {
@@ -45,9 +54,6 @@ static var STANDS := {"door": DOOR + iso(-52, 0)}
 
 static func iso(u: float, v: float) -> Vector2:
 	return Vector2(u - v, -(u + v) * 0.5)
-
-static func piece_poly(v: float) -> PackedVector2Array:
-	return box(DOOR, -4.0, 4.0, v - PIECE, v + PIECE)
 
 static func door_poly() -> PackedVector2Array:
 	return box(DOOR, -4.0, 4.0, -26.0, 26.0)

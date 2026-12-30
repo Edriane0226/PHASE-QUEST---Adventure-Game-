@@ -4,6 +4,8 @@ extends Node2D
 ## marks, on the Laboratory's frosted paving (Zone 3) faint slate marks. Each print is a small boot shape in three hard
 ## pixel rows, a little to the left or right of the walking line, one every STEP world units. Presentation only. None
 ## while jumping, in water, indoors, or with Reduced Effects.
+const ROOMS = preload("res://Scripts/World/Zone3/Rooms/lab_rooms.gd")
+
 const STEP := 12.0 # world units walked between prints
 const LIFE := 8.0 # seconds a print lasts; it fades over the last FADE seconds
 const FADE := 3.0
@@ -49,6 +51,8 @@ func _can_print(zone: String, at: Vector2) -> bool:
 		return false
 	var light: Node = world.get("light_pass")
 	if light != null and light.indoors:
+		return false
+	if ROOMS.inside(str(world.get("active_subregion_id")), player.position, 4.0):
 		return false
 	return not world.geometry.height_record(player.position).is_empty()
 

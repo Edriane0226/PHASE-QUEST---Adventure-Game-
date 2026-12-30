@@ -1,0 +1,11 @@
+{
+  "group": "aster_bench_r",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [96, 88],
+  "pivot": [48, 52],
+  "footprint": [-24, -8, 48, 16],
+  "clips": {
+    "idle": {}
+  }
+}

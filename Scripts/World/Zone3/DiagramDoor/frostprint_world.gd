@@ -15,6 +15,7 @@ extends "res://Scripts/World/Learning/subregion_adapter.gd"
 const PARTS = preload("res://Scripts/World/Zone3/DiagramDoor/diagram_assembly.gd")
 const WORKS = preload("res://Scripts/World/Zone3/DiagramDoor/diagram_works.gd")
 const LAYOUT = preload("res://Scripts/World/Zone3/DiagramDoor/diagram_layout.gd")
+const PASSAGE = preload("res://Scripts/World/Zone3/Rooms/lab_rooms.gd")
 const BOARD = preload("res://Scripts/UI/Puzzles/light_maze.gd")
 
 const REGION := "Z3L3"
@@ -94,7 +95,7 @@ func bind_frostprint(host: Node2D) -> bool:
 	chunk.checkpoint_provider = self
 	points.door = LAYOUT.STANDS.door
 	_marker("door", LAYOUT.DOOR)
-	# The baked ground still holds three courts this level does not use. Their machines and footprints are removed, and
+	# The baked ground still holds three courts and yard furniture this level does not use. Their machines and footprints are removed, and
 	# their gate does not block.
 	for record in model.blockers:
 		if _retired(str(record.get("station", ""))):
@@ -110,7 +111,7 @@ func bind_frostprint(host: Node2D) -> bool:
 	return true
 
 func _retired(station: String) -> bool:
-	return station.begins_with(REGION + ".court")
+	return station.begins_with(REGION + ".court") or station.begins_with(REGION) and PASSAGE.yard_leftover(station)
 
 func _marker(id: String, at: Vector2) -> void:
 	var marker := Marker2D.new()
@@ -160,6 +161,7 @@ func _migrate() -> void:
 		return
 	if int(run.state.get(RECORD, 1)) == VERSION and run.state.has(STATE_KEY):
 		return
+	var first_visit: bool = run.state.is_empty()
 	run.state[RECORD] = VERSION
 	# A finished level loads solved: the whole diagram lit, the door open.
 	if store.is_level_complete(ZONE, LEVEL):
@@ -174,7 +176,8 @@ func _migrate() -> void:
 	run.state.checkpoint_progress = store.normalize_checkpoint_progress({}, CHECKPOINTS, ["C0"])
 	run.state.checkpoint = "C0"
 	run.state.erase("position")
-	_migrated = true
+	# An old record starts again at the entry. On a first visit the explorer has just walked in, and stays there.
+	_migrated = not first_visit
 
 ## The level's state after its puzzle is solved, for showing a finished level.
 func solved_state() -> Dictionary:
@@ -370,6 +373,21 @@ func sync_world_permissions() -> void:
 	works.present(view)
 	_place_aster()
 
+## The scripted walk to the next level: through the light door and the passage, and out at its second door. Places from
+## where the explorer stands, or none when they are past it already.
+func way_out(here: Vector2) -> PackedVector2Array:
+	var plan: Dictionary = PASSAGE.ROOMS[REGION]
+	var from: Vector2 = PASSAGE.local(plan, here)
+	var way := PackedVector2Array()
+	if from.x > plan.u1 or from.y < plan.v0:
+		return way
+	if from.y > plan.v1 - 6.0:
+		way.append(plan.at + PASSAGE.uv(0, 24))
+	if from.x < 40.0:
+		way.append(plan.at + PASSAGE.uv(0, -58))
+	way.append(plan.at + PASSAGE.uv(118, -60))
+	return way
+
 ## The Zone 3 professor figure stands in front of the light door.
 func _place_aster() -> void:
 	var cast: Variant = world.get("professors")
@@ -424,6 +442,9 @@ func _process(delta: float) -> void:
 		_migrated = false
 		if world.player.position.distance_to(world.checkpoint_anchor(REGION, "C0")) > 48:
 			world.activate(REGION, world.checkpoint_anchor(REGION, "C0"))
+	# Saved inside the shut room, from before it had walls: the explorer starts again outside.
+	if not _state.solved and PASSAGE.inside(REGION, world.player.position):
+		world.activate(REGION, world.checkpoint_anchor(REGION, "C1" if _state.opened else "C0"))
 	if _state.death_pending:
 		var next := _state.duplicate(true)
 		next.death_pending = false

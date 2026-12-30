@@ -1,0 +1,11 @@
+{
+  "group": "passage_crates",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [80, 80],
+  "pivot": [40, 56],
+  "footprint": [-20, -8, 40, 16],
+  "clips": {
+    "idle": {}
+  }
+}

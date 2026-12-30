@@ -29,6 +29,18 @@ const PANE := 9.5
 const PANES := [-38.0, -19.0, 0.0, 19.0, 38.0]
 const GLASS_V := 63.0
 
+## The cold store is joined to the far glass (Rooms/lab_rooms.gd). Two far panes are left out: the way into it.
+const ROOM := "Z3L4"
+const DOORWAY := [-19.0, 0.0]
+
+## What stands in the cold store and is walked round, as u0, u1, v0, v1 in the room's own steps: u down right, v down
+## left. The two ice shelves and the empty stand of the cartridge.
+const FURNITURE := {
+	"shelf_l": [-46.0, -34.0, -30.0, 18.0],
+	"shelf_b": [-12.0, 40.0, -48.0, -36.0],
+	"stand": [1.0, 15.0, -5.0, 9.0],
+}
+
 ## The two end walls' middles on the ground.
 static var WALL_A := g(-HALF_U, 0)
 static var WALL_B := g(HALF_U, 0)
@@ -99,3 +111,7 @@ static func inside(poly: PackedVector2Array, at: Vector2) -> bool:
 ## Inside the gallery's glass and walls.
 static func in_gallery(at: Vector2) -> bool:
 	return inside(box(GALLERY, -47.0, 47.0, -61.0, 61.0), at)
+
+## Whether a far or near pane is there: side is GLASS_V (far) or -GLASS_V (near).
+static func has_pane(side: float, u: float) -> bool:
+	return side < 0 or not DOORWAY.has(u)

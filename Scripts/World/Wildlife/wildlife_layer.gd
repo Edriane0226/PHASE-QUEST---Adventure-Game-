@@ -17,6 +17,7 @@ const SHEET = preload("res://Scripts/World/Art/prop_sheet.gd")
 const SURFACE = preload("res://Scripts/World/Terrain/cube_surface.gd")
 const WORKSHOP = preload("res://Scripts/World/Zone1/Workshop/workshop_layout.gd")
 const CORE = preload("res://Scripts/World/Zone3/PhaseworksCore/core_layout.gd")
+const ROOMS = preload("res://Scripts/World/Zone3/Rooms/lab_rooms.gd")
 const PIXEL_FILE = preload("res://Scripts/World/Art/picture_pixels.gd")
 
 const FOLDER := "res://assets/pixel_v1/wildlife/"
@@ -240,6 +241,8 @@ func walkable(at: Vector2, level := INF) -> bool:
 	if _level_id() == "Z1L5" and WORKSHOP.inside_room(at):
 		return false
 	if _level_id() == "Z3L6" and CORE.inside_hall(at):
+		return false
+	if ROOMS.inside(_level_id(), at, 6.0):
 		return false
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = at

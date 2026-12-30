@@ -2,7 +2,8 @@ class_name CircuitWorks
 extends Node
 ## Z3L4 The Reversible Circuit: the glass gallery's ground and its things. Blockers (layer 8): both end walls, the
 ## doors' posts, the glass panes, the jar's stand and its rack, Finn, and each door while it is shut. Nothing is raised.
-## Drawn here: the end walls with windows A and B, the doors, the glass sides, the jar of ice, the glass pipe as far as
+## The cold store on the gallery's far side has walls and shelves of its own; two panes are left out as the way in.
+## Drawn here: the cold store (Rooms/lab_room.gd), the end walls with windows A and B, the doors, the glass sides, the jar of ice, the glass pipe as far as
 ## the finished rooms have laid it, Finn's three notes, Finn himself and the windows' words. It shows what
 ## reversible_frost_world.gd gives it and decides nothing. 
 
@@ -11,6 +12,8 @@ const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
 const CAST = preload("res://Actors/Characters/CastActor.tscn")
 const LAYOUT = preload("res://Scripts/World/Zone3/ReversibleCircuit/circuit_layout.gd")
 const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
+const ROOMS = preload("res://Scripts/World/Zone3/Rooms/lab_rooms.gd")
+const ROOM = preload("res://Scripts/World/Zone3/Rooms/lab_room.gd")
 
 const ART := "res://assets/pixel_v1/zone_3/"
 const PATH := "Circuit:"
@@ -24,9 +27,19 @@ const JAR_BOX := Rect2(-28, -56, 56, 72)
 const WINDOW_BOX := Rect2(-24, -68, 54, 88)
 const DOOR_BOX := Rect2(-34, -86, 68, 104)
 
+## The grating in the gallery's floor that Finn's melted ice ran into, u and v of the layout.
+const DRAIN := Vector2(42, -9)
+
 ## The jar after each finished room: less ice, then none.
 const JARS := ["start", "one", "two", "loop"]
 const WINDOW_WORDS := {"clear": "", "ice": "Ice"}
+
+## What stands in the cold store: its sheet and its place, u and v.
+const FURNITURE := {
+	"shelf_l": ["store_shelf_l", -40.0, -6.0],
+	"shelf_b": ["store_shelf_b", 14.0, -42.0],
+	"stand": ["store_stand", 8.0, 2.0],
+}
 var world: Node2D
 var chunk: Node2D
 var model: RefCounted
@@ -41,6 +54,7 @@ var still := false
 var ground := 140.0
 var finn: Node2D
 var door_records: Dictionary = {}
+var room: Node
 var _door_bodies: Dictionary = {}
 var _added_blockers: Array = []
 var _anchors: Array[Node2D] = []
@@ -65,12 +79,30 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 		door_records[side] = _wall_shape(_door_bodies[side], LAYOUT.door_poly(wall), "door_" + side)
 		_door_bodies[side].collision_layer = 8
 	for side in [-LAYOUT.GLASS_V, LAYOUT.GLASS_V]:
-		for u in LAYOUT.PANES:
+		for u in LAYOUT.PANES.filter(func(place): return LAYOUT.has_pane(side, place)):
 			_wall_shape(things, LAYOUT.pane_poly(side, u), "glass_%d_%d" % [int(side), int(u)])
 	_wall_shape(things, LAYOUT.box(at.jar, -13, 13, -13, 13), "jar")
 	_wall_shape(things, LAYOUT.rack_poly(), "rack")
 	_wall_shape(things, LAYOUT.box(at.finn, -4, 4, -4, 4), "finn")
+	var plan: Dictionary = ROOMS.ROOMS[LAYOUT.ROOM]
+	var walls: Dictionary = ROOMS.walls(plan)
+	for id: String in walls:
+		_wall_shape(things, walls[id], "room_" + id)
+	for id: String in LAYOUT.FURNITURE:
+		var foot: Array = LAYOUT.FURNITURE[id]
+		_wall_shape(things, ROOMS.box(plan, foot[0], foot[1], foot[2], foot[3]), id)
 	things.collision_layer = 8
+	room = ROOM.new()
+	add_child(room)
+	room.install(self, plan)
+	for id: String in FURNITURE:
+		art[id] = room.stand(id, FURNITURE[id][0], FURNITURE[id][1], FURNITURE[id][2])
+	art.drain = PROP.attach(
+		world.prop_art,
+		_anchor("drain", LAYOUT.g(DRAIN.x, DRAIN.y), ground, -1),
+		ART + "lab_drain",
+		"dry"
+	)
 	for side in ["a", "b"]:
 		var wall: Vector2 = LAYOUT.WALL_A if side == "a" else LAYOUT.WALL_B
 		for v in LAYOUT.PIECES:
@@ -104,7 +136,7 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 		var words := _anchor("window_words_" + side, wall + LAYOUT.iso(-16, LAYOUT.WINDOW_V), ground, 3)
 		labels["window_" + side] = _label(words.visuals, Vector2(46, 26) if side == "a" else Vector2(36, 24))
 	for side in [-LAYOUT.GLASS_V, LAYOUT.GLASS_V]:
-		for u in LAYOUT.PANES:
+		for u in LAYOUT.PANES.filter(func(place): return LAYOUT.has_pane(side, place)):
 			var id := "glass_%d_%d" % [int(side), int(u)]
 			art[id] = PROP.attach(
 				world.prop_art,

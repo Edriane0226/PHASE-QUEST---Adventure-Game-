@@ -3,9 +3,11 @@ extends "res://Scripts/World/Learning/subregion_adapter.gd"
 ## Z2L2 Drying Orchard. The harvest gate is stuck: the windmill turns, but its belt lies soaking in the trough, and a
 ## wet belt slips. Finn tried to dry the spare belt on a fire and burned it ("Faster is better?"). Hang the wet belt on
 ## a clothes line: on the sunny, windy crest it dries in 6 s, in the still, sunny hollow in 20 s, in the windy shade in
-## 30 s. All three work. Fit the dry belt to the windmill's pulley: it grips, the gate opens, the exit is just past it.
+## 30 s. It has 10 s on the lines (orchard_layout.gd TIME_LIMIT). A belt still damp after that goes stiff: it must be
+## soaked soft in the trough, which starts the time again. Moving it to another line does not. Fit the dry belt to the
+## windmill's pulley: it grips, the gate opens, the exit is just past it.
 ## Saved: orchard/belt (wet, damp, dry, and the item belt: where it is), orchard/windmill, orchard/gate, predicted,
-## solved, deaths. Record orchard_version 2. The ground and its pictures are orchard_works.gd's.
+## solved, hung (seconds on the lines since the last soak), stiff, deaths. Record orchard_version 2. The ground and its pictures are orchard_works.gd's.
 
 const PARTS = preload("res://Scripts/World/Zone2/DryingOrchard/orchard_assembly.gd")
 const WORKS = preload("res://Scripts/World/Zone2/DryingOrchard/orchard_works.gd")
@@ -29,7 +31,8 @@ const THOUGHTS := {
 	"drying": "Watch the belt. Is it drying quickly here?",
 	"fit": "The belt is dry. Fit it to the windmill's pulley.",
 	"slipping": "It slips. It is still wet.",
-	"through": "The gate is open. The way on is past it.",
+	"stiff": "The belt went stiff. It needs to soak in the trough again.",
+	"through": "The gate is open. Is Pip among the apple trees?",
 }
 
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
@@ -39,16 +42,25 @@ const NUDGES := {
 	"drying": "It is drying. Wait and watch, or try a place with both sun and wind.",
 	"fit": "A dry belt grips. Take it to the pulley at the windmill's foot.",
 	"slipping": "It's still wet. A wet belt slips. Hang it up to dry first.",
-	"through": "Walk through the harvest gate.",
+	"stiff": "The belt dried too slowly and went stiff. Soak it in the trough until it's soft, then try a different line.",
+	"through": "Go through the harvest gate and look for Pip among the apple trees.",
 }
 const PRINCIPLE := "Warmth gives the water in the belt enough heat to evaporate. Moving air carries the vapor away, so more water can follow. Look for a place with both sun and wind."
 const WET := "Reed: \"It's still wet. A wet belt slips.\""
-const SLOW := "Reed: \"That took a while. Was there somewhere faster?\""
+const JUST := "Reed: \"Just in time! The sun and wind together did most of the drying.\""
+
+## Time is up: why this line was too slow.
+const TOO_SLOW := {
+	"line_shade": "Reed: \"Time's up! Without sun, the water gets too little heat. The belt is stiff now, so soak it again.\"",
+	"line_still": "Reed: \"Time's up! Without wind, the vapor stays around the belt. The belt is stiff now, so soak it again.\"",
+	"line_crest": "Reed: \"Time's up! The slower line used most of the time. The belt is stiff now, so soak it again.\"",
+}
+const STIFF := "Reed: \"The belt is too stiff to bend. Soak it in the trough first.\""
 const FAST := "Reed: \"Dry already. Sun to warm it, wind to carry the vapor away.\""
 const SCORCH := "Reed: \"Too much heat burns cloth, like Finn's belt. Sun and wind are enough.\""
 const FROZEN := "Reed: \"Now the water in it is ice. A frozen belt won't grip either.\""
 const NOTHING_TO_FREEZE := "The belt is dry. There is no water in it to freeze."
-const PREDICTION := "Where will the belt dry fastest: in the shade with wind, in the sun with no wind, or in the sun with wind?"
+const PREDICTION := "Where will the belt dry fastest: in the shade with wind, in the sun with no wind, or in the sun with wind? It has 10 seconds on the lines before it goes stiff."
 const PREDICTIONS := {
 	"orchard_predict_shade": "Shade and wind. Hang it there, and watch how fast it dries.",
 	"orchard_predict_still": "Sun and no wind. Hang it there, and watch how fast it dries.",
@@ -84,6 +96,9 @@ var _wind_voice: AudioStreamPlayer2D
 
 ## Live effects, never saved.
 var _dry := 0.0
+
+## Seconds on the lines since the last soak. Saved with every change of the belt.
+var _hung := 0.0
 var _dry_attempt := ""
 var _frost := 0.0
 var _hung_on := ""
@@ -157,7 +172,7 @@ func _reduced() -> bool:
 ## The state of a level nobody has touched yet: every part and item at its start.
 func default_state() -> Dictionary:
 	var state := super.default_state()
-	state.merge({"predicted": false, "solved": false, "deaths": 0, "death_pending": false})
+	state.merge({"predicted": false, "solved": false, "hung": 0.0, "stiff": false, "deaths": 0, "death_pending": false})
 	return state
 
 static func _spot(state: Dictionary) -> String:
@@ -178,6 +193,13 @@ func _supported_state(raw: Variant) -> bool:
 	if not raw.items.get(ITEM) in PARTS.OWNERS:
 		return false
 	var belt := _phase(raw, "belt")
+	# Records from before the time limit have neither of these.
+	var hung: Variant = raw.get("hung", 0.0)
+	if not (hung is float or hung is int) or hung < 0 or not raw.get("stiff", false) is bool:
+		return false
+	# A stiff belt is still damp, and hangs on its line or is carried back to the trough.
+	if raw.get("stiff", false) and (belt == "dry" or not (_spot(raw) in LAYOUT.LINES or _spot(raw) == "player")):
+		return false
 	# A belt in the trough is soaking wet.
 	if _spot(raw) == "trough" and belt != "wet":
 		return false
@@ -208,6 +230,7 @@ func _migrate() -> void:
 		return
 	if assemblies.is_empty():
 		return
+	var first_visit: bool = run.state.is_empty()
 	run.state[RECORD] = VERSION
 	# A finished level loads solved: the dry belt on the pulley, the windmill driving, the gate open.
 	if store.is_level_complete(ZONE, 2):
@@ -221,7 +244,8 @@ func _migrate() -> void:
 	run.state.checkpoint_progress = store.normalize_checkpoint_progress({}, CHECKPOINTS, ["C0"])
 	run.state.checkpoint = "C0"
 	run.state.erase("position")
-	_migrated = true
+	# An old record starts again at the entry. On a first visit the explorer has just walked in, and stays there.
+	_migrated = not first_visit
 
 ## The level's state after its puzzle is solved, for showing a finished level.
 func solved_state() -> Dictionary:
@@ -261,6 +285,8 @@ func _stage() -> String:
 		return "through"
 	var spot := _spot(_state)
 	var belt := _phase(_state, "belt")
+	if _stiff():
+		return "stiff"
 	if spot == "trough":
 		return "take"
 	if spot == "pulley":
@@ -293,7 +319,20 @@ func _solve(next: Dictionary) -> bool:
 func _dry_to(phase: String) -> bool:
 	var next := _state.duplicate(true)
 	next.components["orchard/belt"].phase = phase
+	next.hung = _hung
 	return _commit(next)
+
+## Whether the belt dried too slowly and must be soaked again.
+func _stiff() -> bool:
+	return _state.get("stiff", false)
+
+## Time is up on this line: the belt goes stiff and the try has failed.
+func _fail(spot: String) -> void:
+	var next := _state.duplicate(true)
+	next.stiff = true
+	next.hung = _hung
+	if _commit(next):
+		_think(TOO_SLOW[spot])
 
 func _failed() -> void:
 	last_error = store.last_error
@@ -346,6 +385,8 @@ func _caption(id: String) -> String:
 	var carrying := _carrying()
 	match id:
 		"trough":
+			if _stiff():
+				return "Soak the belt again"
 			return "Drop the belt in the trough" if carrying else "Take the wet belt"
 		"line_crest", "line_still", "line_shade":
 			return "Hang the belt on the line" if carrying else "Take the belt down"
@@ -405,7 +446,11 @@ func commit_action(id: String) -> bool:
 ## The belt up, or down where the explorer stands. In the trough it soaks again; on the pulley it grips only if dry.
 func _use(id: String) -> bool:
 	var next := _state.duplicate(true)
+	next.hung = _hung
 	var lifting: bool = next.items[ITEM] != "player"
+	if not lifting and _stiff() and id != "trough":
+		_think(STIFF)
+		return false
 	if lifting:
 		next.items[ITEM] = "player"
 		var was := _spot(_state)
@@ -417,9 +462,12 @@ func _use(id: String) -> bool:
 	next.items[ITEM] = SPOT_OWNER[id]
 	if id == "trough":
 		next.components["orchard/belt"].phase = "wet"
+		next.stiff = false
+		next.hung = 0.0
 		if not _commit(next):
 			return false
 		_dry = 0.0
+		_hung = 0.0
 		return true
 	if id == "pulley":
 		if _phase(next, "belt") == "dry":
@@ -495,6 +543,8 @@ func _view(source: Variant = null) -> Dictionary:
 		"belt": "frost" if _frost > 0 and source == null else belt,
 		"belt_at": spot,
 		"drying": drying,
+		"stiff": state.get("stiff", false),
+		"left": LAYOUT.TIME_LIMIT - _hung if source == null and spot in LAYOUT.LINES and belt != "dry" and not _stiff() else -1.0,
 		"windmill": mill,
 		"gate": _phase(state, "gate")
 	}
@@ -529,6 +579,14 @@ func present() -> void:
 		works.still = _reduced()
 		works.present(_view())
 	var spot := _spot(_state)
+	if _stiff():
+		var down := spot == "player"
+		chunk.quests = [
+			{"at": points.get(spot, points.trough), "text": "Take the belt down", "state": "done" if down else "active"},
+			{"at": points.trough, "text": "Soak the belt again", "state": "active"},
+		]
+		chunk.tutorial = THOUGHTS.stiff
+		return
 	chunk.quests = [
 		{
 			"at": points.trough,
@@ -599,6 +657,9 @@ func _process(delta: float) -> void:
 		_migrated = false
 		if world.player.position.distance_to(world.checkpoint_anchor(REGION, "C0")) > 48:
 			world.activate(REGION, world.checkpoint_anchor(REGION, "C0"))
+	# Nobody can be left behind the shut gate, for example by a save from before the fence stood there.
+	if works.gate_shut() and LAYOUT.in_field(world.player.position):
+		world.activate(REGION, world.checkpoint_anchor(REGION, "C2"))
 	if _state.death_pending:
 		var next := _state.duplicate(true)
 		next.death_pending = false
@@ -620,6 +681,7 @@ func _tick(delta: float) -> void:
 	if _dry_attempt != _attempt:
 		_dry_attempt = _attempt
 		_dry = STAGE_DRY.get(belt, 0.0)
+		_hung = float(_state.get("hung", 0.0))
 		_frost = 0.0
 		_hung_on = ""
 	_dry = maxf(_dry, STAGE_DRY.get(belt, 0.0))
@@ -627,20 +689,25 @@ func _tick(delta: float) -> void:
 		_frost -= delta
 		if _frost <= 0:
 			_frost = 0.0
+			# All its water is back, so the time starts again. A stiff belt stays stiff.
+			_hung = 0.0
 			if belt != "wet":
 				_dry_to("wet")
 			_dry = 0.0
 			present()
 		return
 	var spot := _spot(_state)
-	if _state.solved or not spot in LAYOUT.LINES or belt == "dry":
+	if _state.solved or not spot in LAYOUT.LINES or belt == "dry" or _stiff():
 		return
+	_hung += delta
 	_dry = minf(1.0, _dry + delta / float(LAYOUT.DRY_SECONDS[spot]))
 	if belt == "wet" and _dry >= LAYOUT.DAMP:
 		_dry_to("damp")
 	elif _dry >= 1.0 and _dry_to("dry"):
-		# Dry: on the crest Reed says why it was so quick; anywhere else, that there was a faster place.
-		_think(FAST if spot == "line_crest" else SLOW)
+		# Dry: on the crest Reed says why it was so quick. Elsewhere the crest had already done most of it.
+		_think(FAST if spot == "line_crest" else JUST)
+	elif _hung >= LAYOUT.TIME_LIMIT and _phase(_state, "belt") != "dry":
+		_fail(spot)
 
 ## Is the beam, from where the explorer stands, on this place?
 func _aimed_at(at: Vector2, reach: float, width: float) -> bool:

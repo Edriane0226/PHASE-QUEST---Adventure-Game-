@@ -16,6 +16,7 @@ extends "res://Scripts/World/Learning/subregion_adapter.gd"
 const PARTS = preload("res://Scripts/World/Zone3/ReversibleCircuit/circuit_assembly.gd")
 const WORKS = preload("res://Scripts/World/Zone3/ReversibleCircuit/circuit_works.gd")
 const LAYOUT = preload("res://Scripts/World/Zone3/ReversibleCircuit/circuit_layout.gd")
+const STORE = preload("res://Scripts/World/Zone3/Rooms/lab_rooms.gd")
 const BOARD = preload("res://Scripts/UI/Puzzles/pipe_builder.gd")
 
 const REGION := "Z3L4"
@@ -116,7 +117,7 @@ func bind_reversible_frost(host: Node2D) -> bool:
 	return true
 
 func _retired(station: String) -> bool:
-	return station.begins_with(REGION + ".court")
+	return station.begins_with(REGION + ".court") or station.begins_with(REGION) and STORE.yard_leftover(station)
 
 func _marker(id: String, at: Vector2) -> void:
 	var marker := Marker2D.new()
@@ -163,6 +164,7 @@ func _migrate() -> void:
 		return
 	if int(run.state.get(RECORD, 1)) == VERSION and run.state.has(STATE_KEY):
 		return
+	var first_visit: bool = run.state.is_empty()
 	run.state[RECORD] = VERSION
 	# A finished level loads solved: both doors open, Finn gone.
 	if store.is_level_complete(ZONE, LEVEL):
@@ -177,7 +179,8 @@ func _migrate() -> void:
 	run.state.checkpoint_progress = store.normalize_checkpoint_progress({}, CHECKPOINTS, ["C0"])
 	run.state.checkpoint = "C0"
 	run.state.erase("position")
-	_migrated = true
+	# An old record starts again at the entry. On a first visit the explorer has just walked in, and stays there.
+	_migrated = not first_visit
 
 ## The level's state after its puzzle is solved, for showing a finished level.
 func solved_state() -> Dictionary:
@@ -447,11 +450,13 @@ func _place_aster() -> void:
 	cast[2].global_position = LAYOUT.PLACES.aster
 	cast[2].elevation = float(world.raised_surface(LAYOUT.PLACES.aster).get("height", 140))
 
-## A save made inside the gallery can come back with door A shut (an older save, or a record started again at C0).
+## A save made inside the gallery or the cold store can come back with door A shut (an older save, or a record started again at C0).
 ## The explorer is not left shut in: they wait at the newest checkpoint outside, C1 if it is lit, else C0.
 func restore_world_attempt(record: Dictionary) -> void:
 	super.restore_world_attempt(record)
-	if not active() or _state.is_empty() or _state.rooms >= 1 or not LAYOUT.in_gallery(world.player.position):
+	if not active() or _state.is_empty() or _state.rooms >= 1:
+		return
+	if not LAYOUT.in_gallery(world.player.position) and not STORE.inside(REGION, world.player.position):
 		return
 	var outside := "C1" if "C1" in snapshot().checkpoint_progress.unlock_sequence else "C0"
 	world.player.position = world.checkpoint_anchor(REGION, outside)

@@ -1,0 +1,13 @@
+{
+  "group": "passage_door",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [96, 112],
+  "pivot": [48, 84],
+  "footprint": [-24, -8, 48, 16],
+  "clips": {
+    "idle_shut": {},
+    "to_open_from_shut": {"reverse": true},
+    "idle_open": {}
+  }
+}

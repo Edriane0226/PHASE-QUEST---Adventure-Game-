@@ -1,7 +1,7 @@
 class_name VanishingIceLabWorld
 extends "res://Scripts/World/Learning/subregion_adapter.gd"
-## Z3L1 The Particle Lab: melting, seen as particles. Ice fills the lab door, and its water must not reach the
-## instruments below. Pip went ahead to look and is frozen in the block. Aster's lesson on the speaker gives the Lens.
+## Z3L1 The Particle Lab: melting, seen as particles. Ice fills the door of Aster's room, and its water must not
+## reach the instruments beside it. Pip went ahead to look and is frozen in the block. Aster's lesson on the speaker gives the Lens.
 ## At the airlock's open door the player looks into the ice (the Lens, or the action button) and the particle board
 ## opens on its own screen (Scripts/UI/Puzzles/ particle_board.gd): three boards, finished boards are kept, the player
 ## may leave at any time. The block in the door shrinks after each board. After the third the doorway is clear: a card
@@ -9,12 +9,13 @@ extends "res://Scripts/World/Learning/subregion_adapter.gd"
 ## and Cryo on the block do nothing, and Aster says why. The board has its own. Saved: opened (C1), boards (0 to 3),
 ## predicted, solved, wrong (a burst was refused), deaths. Record vanishing_version 3. The board being played is never
 ## saved: after a load it starts again. The ground and its pictures are airlock_works.gd's. Aster talks from the speaker
-## by the door; the Zone 3 professor figure is hidden in this level until the Solve, then stands beside the door.
+## by the door and is seen inside the room, shut in until the ice is gone.
 
 const PARTS = preload("res://Scripts/World/Zone3/ParticleLab/airlock_assembly.gd")
 const WORKS = preload("res://Scripts/World/Zone3/ParticleLab/airlock_works.gd")
 const LAYOUT = preload("res://Scripts/World/Zone3/ParticleLab/airlock_layout.gd")
 const BOARD = preload("res://Scripts/UI/Puzzles/particle_board.gd")
+const ROOMS = preload("res://Scripts/World/Zone3/Rooms/lab_rooms.gd")
 
 const REGION := "Z3L1"
 const ZONE := "heat_and_particles"
@@ -98,17 +99,20 @@ func bind_vanishing_lab(host: Node2D) -> bool:
 	# The old lab's three courts (the chamber, the boiler, the condenser) are hidden reservations now: their machines
 	# and their footprints go.
 	for record in model.blockers:
-		if str(record.get("station", "")).begins_with(REGION + ".court"):
+		if _retired(str(record.get("station", ""))):
 			_reservation_footprints.append(record)
 			record.layer = 0
 			if is_instance_valid(record.get("body")):
 				record.body.collision_layer = 0
 	for art in world.props:
-		if str(art.get_meta("station_id", "")).begins_with(REGION + ".court"):
+		if _retired(str(art.get_meta("station_id", ""))):
 			_reservation_art.append(art)
 			art.hide()
 	sync_world_permissions()
 	return true
+
+func _retired(station: String) -> bool:
+	return station.begins_with(REGION + ".court") or station.begins_with(REGION) and ROOMS.yard_leftover(station)
 
 func _marker(id: String, at: Vector2) -> void:
 	var marker := Marker2D.new()
@@ -165,6 +169,7 @@ func _migrate() -> void:
 		return
 	if int(run.state.get(RECORD, 1)) == VERSION and run.state.has(STATE_KEY):
 		return
+	var first_visit: bool = run.state.is_empty()
 	run.state[RECORD] = VERSION
 	run.state.erase("utility_return")
 	# A finished level loads solved: the doorway clear.
@@ -180,7 +185,8 @@ func _migrate() -> void:
 	run.state.checkpoint_progress = store.normalize_checkpoint_progress({}, CHECKPOINTS, ["C0"])
 	run.state.checkpoint = "C0"
 	run.state.erase("position")
-	_migrated = true
+	# An old record starts again at the entry. On a first visit the explorer has just walked in, and stays there.
+	_migrated = not first_visit
 
 ## The level's state after its puzzle is solved, for showing a finished level.
 func solved_state() -> Dictionary:
@@ -382,19 +388,16 @@ func sync_world_permissions() -> void:
 	works.present(view)
 	_place_aster()
 
-## The Zone 3 professor figure: hidden here until the doorway is clear (Aster is only a voice on the speaker), then
-## standing beside it.
+## The Zone 3 professor figure stands in Aster's room, before the ice is gone and after.
 func _place_aster() -> void:
 	var cast: Variant = world.get("professors")
 	if not cast is Array or cast.size() < 3 or not is_instance_valid(cast[2]):
 		return
 	if world.get("active_subregion_id") != REGION:
 		return
-	var out: bool = store.is_level_complete(ZONE, 1) or (not _state.is_empty() and _state.solved)
-	cast[2].visible = out
-	if out:
-		cast[2].global_position = LAYOUT.PLACES.aster
-		cast[2].elevation = float(world.raised_surface(LAYOUT.PLACES.aster).get("height", 120))
+	cast[2].visible = true
+	cast[2].global_position = LAYOUT.PLACES.aster
+	cast[2].elevation = float(world.raised_surface(LAYOUT.PLACES.aster).get("height", 120))
 
 ## Draws the level as its saved state says: things, ground and words. It changes no progress.
 func present() -> void:
@@ -451,6 +454,9 @@ func _process(delta: float) -> void:
 		_migrated = false
 		if world.player.position.distance_to(world.checkpoint_anchor(REGION, "C0")) > 48:
 			world.activate(REGION, world.checkpoint_anchor(REGION, "C0"))
+	# Saved inside the shut room, from before it had walls: the explorer starts again in front of the ice.
+	if not _state.solved and ROOMS.inside(REGION, world.player.position):
+		world.activate(REGION, world.checkpoint_anchor(REGION, "C1" if _state.opened else "C0"))
 	if _state.death_pending:
 		var next := _state.duplicate(true)
 		next.death_pending = false

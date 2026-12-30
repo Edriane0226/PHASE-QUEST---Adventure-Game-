@@ -1,0 +1,27 @@
+{
+ "group": "fruit_tree",
+ "class": "prop",
+ "palette": "vale",
+ "cell": [
+  112,
+  112
+ ],
+ "pivot": [
+  56,
+  92
+ ],
+ "footprint": [
+  -8,
+  -4,
+  16,
+  8
+ ],
+ "clips": {
+  "idle_a": {
+   "loop": true
+  },
+  "idle_b": {
+   "loop": true
+  }
+ }
+}

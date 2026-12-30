@@ -5,6 +5,7 @@ extends RefCounted
 ##   crest   a low grassy mound of whole cells, raised 20: sun and wind. The crest line stands on it.
 ##   hollow  a small yard with hedges on its north-west, north-east and south-west sides: sun, no wind.
 ##   shade   under two orchard trees, where the wind blows between them: wind, no sun.
+##   field   the fruit trees west of the gate, fenced in all round. The gate is the only way in.
 ## Read by orchard_assembly.gd, orchard_works.gd, drying_orchard_world.gd and the tools.
 
 ## Bands as [i0, i1, j0, j1], whole cells, ends included.
@@ -32,6 +33,16 @@ static var PLACES := {
 	"explore3": Vector2(10200, 3580),
 }
 
+## The fence round the fruit field, from the gate's right post round to its left post: [sections, diagonal, way along it]. A section is
+## two steps long.
+const FENCE := [[3, "a", -1], [4, "b", -1], [4, "a", -1], [6, "b", 1], [7, "a", 1], [1, "b", -1]]
+const GATE_POST := Vector2(21, -10.5)
+
+## Apple trees in rows, clear of the way in, and the crates that wait by the road for the harvest cart.
+const FRUIT_TREES := [Vector2(9440, 4662), Vector2(9374, 4695), Vector2(9308, 4728), Vector2(9376, 4629),
+	Vector2(9310, 4662), Vector2(9244, 4695), Vector2(9180, 4662), Vector2(9246, 4629)]
+const CRATES := Vector2(9400, 4858)
+
 ## From a line's middle to the explorer who uses it: past its right-hand post, so that the belt stays in sight.
 const LINE_STAND := Vector2(42, 14)
 
@@ -48,6 +59,9 @@ static var STANDS := {
 ## Seconds a wet belt takes to dry on each line; it turns damp at DAMP of the way.
 const DRY_SECONDS := {"line_crest": 6.0, "line_still": 20.0, "line_shade": 30.0}
 const DAMP := 0.4
+
+## Seconds a soaked belt may hang before it goes stiff. Only the sunny, windy crest dries it in time.
+const TIME_LIMIT := 10.0
 
 ## Which lines are in the sun and which in the wind.
 const SUN := {"line_crest": true, "line_still": true, "line_shade": false}
@@ -74,6 +88,25 @@ static func hedges() -> Array:
 		[at((i0 + i1) / 2, j0), "a", [i0 - t, i1 + t, j0 - t, j0 + t]],
 		[at((i0 + i1) / 2, j1), "a", [i0 - t, i1 + t, j1 - t, j1 + t]],
 	]
+
+## The fence's sections: [middle, "a" or "b", its two ends].
+static func fence() -> Array:
+	var result: Array = []
+	var from: Vector2 = PLACES.gate + GATE_POST
+	for run in FENCE:
+		var step: Vector2 = (Vector2(40, 20) if run[1] == "a" else Vector2(-40, 20)) * run[2]
+		for k in run[0]:
+			result.append([from + step / 2.0, run[1], from, from + step])
+			from += step
+	return result
+
+## True inside the fence.
+static func in_field(point: Vector2) -> bool:
+	var line := PackedVector2Array()
+	for section in fence():
+		line.append(section[2])
+	line.append(PLACES.gate - GATE_POST)
+	return Geometry2D.is_point_in_polygon(point, line)
 
 ## The polygon of a band of whole cells: a parallelogram along the two diagonals.
 static func poly(band: Array) -> PackedVector2Array:

@@ -1,0 +1,12 @@
+{
+  "group": "ledger_lamp_side",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [32, 72],
+  "pivot": [16, 64],
+  "footprint": [-8, -8, 16, 16],
+  "clips": {
+    "idle_dark": {},
+    "idle_lit": {}
+  }
+}

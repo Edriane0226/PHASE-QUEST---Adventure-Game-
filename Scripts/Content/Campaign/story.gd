@@ -213,9 +213,11 @@ const SCENES := {
 	"Z2L2.waypoint": {"title": "The Drying Orchard", "lines": [
 		["professor_z2", "This is my orchard. The trees haven't had a drop of rain for weeks, and half the leaves have fallen.", "concerned"]]},
 	"Z2L2.start": {"title": "The Drying Orchard", "lines": [
-		["professor_z2", "The road goes through the harvest gate. The windmill lifts it with a canvas belt, but the belt has come off.", "concerned"],
+		["professor_z2", "The wind that carried Pip off blows through my apple trees, so that's where we'll look first. They stand behind the harvest gate.", "concerned"],
+		["professor_z2", "The fence keeps the deer away from the apples, and at harvest time we bring the full crates out through the gate. The windmill opens it with a canvas belt, but the belt has come off.", "explaining"],
 		["professor_z2", "It fell into the horses' water trough, and it's soaked. A wet belt slips on the wheel, so the gate won't move.", "concerned"],
-		["professor_z2", "We need it dry, and soon. You've seen what the sun did to Pip. The water in that belt can leave in the same way.", "explaining"]]},
+		["professor_z2", "We need it dry, and soon. You've seen what the sun did to Pip. The water in that belt can leave in the same way.", "explaining"],
+		["professor_z2", "You'll have to be quick. Canvas that stays damp too long goes stiff, and then it won't bend round the wheel. If that happens, soak it in the trough until it's soft and try again.", "concerned"]]},
 	"Z2L2.clue": {"title": "A scorched belt", "lines": [
 		["", "A burnt canvas belt lies on the ashes of a small fire. The note beside it says: \"I tried to dry the spare belt faster. Now it is ruined. F.\""],
 		["professor_z2", "So Finn tried to open the gate for us. He used far too much heat, but he was trying to help.", "concerned"]]},
@@ -224,6 +226,7 @@ const SCENES := {
 		["professor_z2", "The sun warmed the water in the belt until it turned to vapor. The wind carried the vapor away and made room for more.", "explaining"],
 		["professor_z2", "That's twice today I've watched water go into the air. Now I'd like to see some of it come back.", "neutral"]]},
 	"Z2L2.hook": {"title": "The Drying Orchard", "lines": [
+		["professor_z2", "Pip isn't among the apple trees, so the wind must have carried your friend farther.", "concerned"],
 		["professor_z2", "I've been thinking about Pip. On cold mornings I find water on my windows, and I never put it there. Let's go to my greenhouse. The air in there is full of vapor.", "explaining"]]},
 	# ------------------------------------------------------------------ Act 2, Z2L3 Dewglass Greenhouse
 	"Z2L3.waypoint": {"title": "The Dewglass Greenhouse", "lines": [
@@ -318,11 +321,11 @@ const SCENES := {
 	"Z3L1.waypoint": {"title": "The Particle Lab", "lines": [
 		["professor_z3", "Hello? Is somebody out there? This is Professor Aster. I'm speaking through the loudspeaker. I've been locked in since the Core stopped!", "concerned"]]},
 	"Z3L1.start": {"title": "The Particle Lab", "lines": [
-		["professor_z3", "The door between us is full of ice. You could melt it, but please be careful! My instruments are right below it.", "concerned"],
+		["professor_z3", "The door between us is full of ice. You could melt it, but please be careful! My instruments are right beside it.", "concerned"],
 		["professor_z3", "If all that water comes down at once, it will ruin them, and we can't start the Core without them.", "concerned"],
 		["pip", "I'm good with ice. I'll go and take a look!", "happy"],
 		["", "Pip zooms up the slope to the door. It is so cold there that Pip freezes, and gets stuck in the ice."]]},
-	# Aster's log, open on a lectern by the worktop below the slope (airlock_layout.gd PLACES.log).
+	# Aster's log, open on a lectern below the slope (airlock_layout.gd PLACES.log).
 	"Z3L1.clue": {"title": "Aster's log", "lines": [
 		["", "Professor Aster's log lies open. The last line says: \"Finn came in during the night, very upset. He put something in the cold store and ran off.\""]]},
 	# After the third board: the block has melted into the tray and the drain, and Pip, frozen in it, is free at the
@@ -336,7 +339,7 @@ const SCENES := {
 	# ------------------------------------------------------------------ Act 3, Z3L2 The Heat Ledger Aster in person,
 	# by the bench (sorting_layout.gd PLACES.aster).
 	"Z3L2.waypoint": {"title": "The Heat Ledger", "lines": [
-		["professor_z3", "There you are. It's good to see a face again! I'm sorry about the floor. Everything fell off the shelves when the Core stopped.", "concerned"]]},
+		["professor_z3", "There you are. I'm in the sorting room, just up ahead. Please mind the floor when you come in. Everything fell off the shelves when the Core stopped.", "concerned"]]},
 	"Z3L2.start": {"title": "The Heat Ledger", "lines": [
 		["professor_z3", "These cards are my heat ledger. Each one shows water changing, and tells the Core whether heat has to go in or come out.", "explaining"],
 		["professor_z3", "They're all mixed up, and I can't set the Core until they're sorted. It takes me hours by myself.", "concerned"],
@@ -356,7 +359,7 @@ const SCENES := {
 	# ------------------------------------------------------------------ Act 3, Z3L3 The Diagram Door Aster in front of
 	# the light door (diagram_layout.gd PLACES.aster). Finn's diagrams lead from the beacon to it.
 	"Z3L3.waypoint": {"title": "The Diagram Door", "lines": [
-		["professor_z3", "The cold store is behind this door, and the door won't open. It works by light, and the light has lost its way.", "concerned"]]},
+		["professor_z3", "The way to the cold store is behind this door, and the door won't open. It works by light, and the light has lost its way.", "concerned"]]},
 	"Z3L3.start": {"title": "The Diagram Door", "lines": [
 		["professor_z3", "The light has to travel right round the diagram: from ice to water, from water to vapor, and all the way back to ice.", "explaining"],
 		["pip", "That's my whole trip! I was ice in the Gardens and vapor in the Vale.", "happy"],
@@ -367,7 +370,7 @@ const SCENES := {
 		["", "Three of Finn's old drawings are pinned to the wall. On each one, an arrow goes from \"water\" to \"ice\", and beside the ice he has written \"broken\"."],
 		["pip", "There it is again. Why does Finn think that ice is broken water? Who told him that?", "worried"]]},
 	"Z3L3.solve": {"title": "All the way round", "lines": [
-		["", "The light runs all the way round the diagram and back to where it started. With a deep hum, the door unlocks."],
+		["", "The light runs all the way round the diagram and back to where it started. With a deep hum, the door opens, and so does the blue door at the end of the passage."],
 		["pip", "Solid, liquid, gas, and back to solid! It goes round, and I'm the same water the whole way.", "happy"],
 		["professor_z3", "If ice were broken, the circle would stop there. It doesn't. I wish I had shown this to Finn long ago.", "concerned"]]},
 	"Z3L3.hook": {"title": "The Diagram Door", "lines": [

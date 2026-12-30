@@ -1,0 +1,11 @@
+{
+  "group": "store_stand",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [48, 64],
+  "pivot": [24, 48],
+  "footprint": [-12, -8, 24, 16],
+  "clips": {
+    "idle": {}
+  }
+}

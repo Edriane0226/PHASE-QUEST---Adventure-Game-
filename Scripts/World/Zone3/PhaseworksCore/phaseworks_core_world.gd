@@ -226,6 +226,7 @@ func _migrate() -> void:
 		return
 	if assemblies.is_empty():
 		return
+	var first_visit: bool = run.state.is_empty()
 	run.state[RECORD] = VERSION
 	# A finished level loads solved: the cartridge locked in, the lamp lit, the Core running.
 	if store.is_level_complete(ZONE, LEVEL):
@@ -240,7 +241,8 @@ func _migrate() -> void:
 	run.state.checkpoint_progress = store.normalize_checkpoint_progress({}, CHECKPOINTS, ["C0"])
 	run.state.checkpoint = "C0"
 	run.state.erase("position")
-	_migrated = true
+	# An old record starts again at the entry. On a first visit the explorer has just walked in, and stays there.
+	_migrated = not first_visit
 
 static func _locked_in(state: Dictionary) -> void:
 	_put_part(state, "cartridge", "frozen")

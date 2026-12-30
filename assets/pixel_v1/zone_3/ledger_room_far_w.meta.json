@@ -1,0 +1,12 @@
+{
+  "group": "ledger_room_far_w",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [230, 181],
+  "pivot": [210, 153],
+  "flat": true,
+  "flat_reason": "a part of a room is anchored at the room's pivot, where its parts join; lab_room.gd places and sorts it",
+  "clips": {
+    "idle": {}
+  }
+}

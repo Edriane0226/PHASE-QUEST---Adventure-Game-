@@ -11,6 +11,7 @@ const PIXELS = preload("res://Scripts/World/Weather/weather_pixels.gd")
 const SURFACE = preload("res://Scripts/World/Terrain/cube_surface.gd")
 const WORKSHOP = preload("res://Scripts/World/Zone1/Workshop/workshop_layout.gd")
 const CORE = preload("res://Scripts/World/Zone3/PhaseworksCore/core_layout.gd")
+const ROOMS = preload("res://Scripts/World/Zone3/Rooms/lab_rooms.gd")
 
 const DENSITY := 3.0
 const REDUCED_DENSITY := 1.0
@@ -79,6 +80,7 @@ const LEARN_AHEAD := 1200
 const LEARN_NOW := 2000
 const LEARN_LOADING := 10000 # behind the loading screen, so the weather is there when it opens
 const KEPT_CELLS := 30000 # with more than this the map starts again
+const ON_SCREEN_FALL := 108 # snow seen on screen can land this far below it
 const SPARE := 32 # painted beyond the view, so a moving camera needs no new picture until the next weather frame
 const NEEDS_WATER := ["rain", "frost", "snow", "dust"] # also learns the ground's biome (GROUND_OF)
 
@@ -107,7 +109,9 @@ var _vent_clock := 0.0
 
 ## Which ground cells are water, filled on this thread (the ground is read only here) and read by the worker. It is
 ## changed only while no picture is being painted. When the ground refreshes (it can freeze or thaw) the answers are
-## learned again beside the old ones, which stay in use until the new ones are complete.
+## learned again beside the old ones. Each new answer goes over the old one at the next picture, and the old ones left
+## are dropped when the new ones are complete. The weather never waits for answers: it leaves out what would fall on
+## ground not looked up yet.
 var _wet := {}
 var _wet_generation := -2 # the ground's refresh count the answers belong to (-1 with no ground)
 var _wet_area := Rect2() # the area whose cells are all in _wet
@@ -115,12 +119,15 @@ var _biome := {} # the ground's biome of each cell in _wet, or "" when unknown
 var _high := {} # how high the ground of each cell in _wet is drawn, so snow lands on top of raised ground
 
 ## What is being learned: answers not yet in the maps above, the area they will complete (_goal), the block of cells
-## round it and the next cell to look at. The block is empty when there is nothing to learn.
+## round it and the next cell to look at. The block is empty when there is nothing to learn. The ground on screen
+## (_first) is learned before the rest of the area.
 var _new := {"wet": {}, "biome": {}, "high": {}}
+var _late := {"wet": {}, "biome": {}, "high": {}} # while _fresh: the answers in _new the maps above do not have yet
 var _low := Vector2i.ZERO
 var _top := Vector2i(-1, -1)
 var _next := Vector2i.ZERO
 var _goal := Rect2()
+var _first := Rect2() # empty once it is learned
 var _fresh := false # the maps above are out of date, and what is being learned will replace them
 var _last_need := Rect2()
 var _heading := Vector2.ZERO
@@ -138,6 +145,10 @@ func bind(host: Node) -> void:
 	z_index = 5 # over the ground, props and people; under the HUD
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+
+## The Laboratory's rooms have no roof drawn, but nothing falls into them.
+func id_is_lab() -> bool:
+	return str(world.get("active_subregion_id")).begins_with("Z3")
 
 ## The weather where the explorer stands, or none (indoors in the Workshop). The Core's hall has its own.
 func wanted() -> Array:
@@ -220,22 +231,34 @@ func _learn_ground(view: Rect2i) -> void:
 	while _next.y <= _top.y:
 		if Time.get_ticks_usec() >= until:
 			return
+		var part := _first if _first.has_area() else _goal
 		var cell := _next
 		_next = Vector2i(_low.x, cell.y + 1) if cell.x >= _top.x else cell + Vector2i(1, 0)
-		if _new.wet.has(cell) or (not _fresh and _wet.has(cell)) or not _goal.has_point(SURFACE.GRID.center(cell)):
+		if _next.y > _top.y and _first.has_area():
+			_first = Rect2()
+			_block(_goal)
+		if _new.wet.has(cell) or (not _fresh and _wet.has(cell)) or not part.has_point(SURFACE.GRID.center(cell)):
 			continue
 		var data: Dictionary = surface.info(cell) if surface != null else {}
 		_new.wet[cell] = surface != null and data.k == SURFACE.EMPTY
 		_new.high[cell] = int(data.get("h", 0))
 		_new.biome[cell] = _ground_biome(surface, cell)
+		if _fresh:
+			for key: String in _late:
+				_late[key][cell] = _new[key][cell]
 
 func _loading() -> bool:
 	var transition := get_node_or_null("/root/SceneTransition")
 	return transition != null and transition.busy
 
-## Starts on the cells of an area. Those already known are passed over.
+## Starts on the cells of an area, those on screen first. Those already known are passed over.
 func _plan(area: Rect2) -> void:
 	_goal = area
+	_first = Rect2(_view_rect()).grow_side(SIDE_BOTTOM, ON_SCREEN_FALL).grow(40).intersection(area)
+	_block(_first if _first.has_area() else area)
+
+## The block of cells round an area, from its first cell.
+func _block(area: Rect2) -> void:
 	var corners: Array[Vector2i] = [
 		SURFACE.GRID.cell_at(area.position),
 		SURFACE.GRID.cell_at(area.end),
@@ -249,17 +272,22 @@ func _plan(area: Rect2) -> void:
 		_top = _top.max(c)
 	_next = _low
 
-## Between two pictures: puts what was learned into the maps the worker reads. True when they hold all this view needs.
-func _take_learned(view: Rect2i) -> bool:
+## Between two pictures: puts what was learned into the maps the worker reads.
+func _take_learned() -> void:
 	var done := _next.y > _top.y and _goal.has_area()
 	if _fresh:
-		# the old answers serve until then
+		# the old answers serve until then, where there is no new one
 		if not done:
-			return _wet_area.encloses(_needed_ground(view))
+			_wet.merge(_late.wet, true)
+			_biome.merge(_late.biome, true)
+			_high.merge(_late.high, true)
+			_late = {"wet": {}, "biome": {}, "high": {}}
+			return
 		_wet = _new.wet
 		_biome = _new.biome
 		_high = _new.high
 		_new = {"wet": {}, "biome": {}, "high": {}}
+		_late = {"wet": {}, "biome": {}, "high": {}}
 		_fresh = false
 	elif not _new.wet.is_empty():
 		_wet.merge(_new.wet)
@@ -268,13 +296,14 @@ func _take_learned(view: Rect2i) -> bool:
 		_new = {"wet": {}, "biome": {}, "high": {}}
 	if done:
 		_wet_area = _goal
-	return _wet_area.encloses(_needed_ground(view))
 
 func _relearn() -> void:
 	_new = {"wet": {}, "biome": {}, "high": {}}
+	_late = {"wet": {}, "biome": {}, "high": {}}
 	_top = Vector2i(-1, -1)
 	_next = Vector2i.ZERO
 	_goal = Rect2()
+	_first = Rect2()
 	_fresh = true
 
 ## The biome painted on a cell. A cell with no ground (water, a gap) takes the biome of a side that has ground.
@@ -340,9 +369,8 @@ func _tick(delta: float) -> void:
 	if t == _frame and _view.encloses(needed) and next_reduced == reduced:
 		return
 	var view := _padded(needed)
-	# the rest of the ground in the next frames
-	if watered and not _take_learned(view):
-		return
+	if watered:
+		_take_learned()
 	_frame = t
 	reduced = next_reduced
 	_view = view
@@ -355,7 +383,8 @@ func _tick(delta: float) -> void:
 		"pots": _pots.duplicate(),
 		"wet": _wet,
 		"biome": _biome,
-		"high": _high
+		"high": _high,
+		"rooms": ROOMS.silhouettes() if id_is_lab() else ([] as Array[PackedVector2Array])
 	}
 	_task = WorkerThreadPool.add_task(_paint.bind(_job), false, "Weather")
 
@@ -384,7 +413,9 @@ static func _paint(job: Dictionary) -> void:
 	var high: Dictionary = job.high
 	var lands := func(at: Vector2i) -> Vector2i:
 		var cell := SURFACE.GRID.cell_at(Vector2(at))
-		var here: String = biomes.get(cell, "")
+		if not biomes.has(cell):
+			return Vector2i.ZERO # not looked up yet
+		var here: String = biomes[cell]
 		if here != "" and here != GROUND_OF.snow:
 			return Vector2i.ZERO
 		return Vector2i(2 if wet.get(cell, false) else 1, high.get(cell, 0))
@@ -413,8 +444,8 @@ static func _paint(job: Dictionary) -> void:
 		var biome: Dictionary = job.biome
 		var own: String = GROUND_OF[kind]
 		for at: Vector2i in part:
-			var under: String = biome.get(SURFACE.GRID.cell_at(Vector2(at)), "")
-			if under == "" or under == own:
+			var under: String = biome.get(SURFACE.GRID.cell_at(Vector2(at)), "unknown")
+			if (under == "" or under == own) and not _under_roof(at, job.rooms):
 				out[at] = part[at]
 	var image := Image.create_empty(view.size.x, view.size.y, false, Image.FORMAT_RGBA8)
 	for at: Vector2i in out:
@@ -424,6 +455,14 @@ static func _paint(job: Dictionary) -> void:
 	job.image = image
 	job.particles = count
 	job.usec = Time.get_ticks_usec() - begin
+
+static func _under_roof(at: Vector2i, rooms: Array[PackedVector2Array]) -> bool:
+	for room in rooms:
+		# The left, back, right and near corners bound the room.
+		if at.x >= room[0].x and at.x <= room[3].x and at.y >= room[2].y and at.y <= room[5].y \
+				and Geometry2D.is_point_in_polygon(Vector2(at), room):
+			return true
+	return false
 
 ## Back on the game's thread: shows a finished picture.
 func _show(job: Dictionary) -> void:

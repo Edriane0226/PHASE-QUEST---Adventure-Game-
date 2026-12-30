@@ -1,8 +1,8 @@
 class_name LevelHandoff
 extends Node
 ## Moves the player on when a level is finished. After a level's final outcome is saved (PlayerSave.level_finished)
-## and everything it set off has played (its scene, "What changed?", the achievement toast, the boat or the lift), the
-## completion card shows. "Go on" (or its countdown) moves the explorer to the next level's entry: a short walk along
+## and everything it set off has played (its scene, "What changed?", the achievement toast, the boat or the lift, the
+## last spoken line), and after a short quiet moment, the completion card shows. "Go on" (or its countdown) moves the explorer to the next level's entry: a short walk along
 ## the trail when the trail is short and the explorer stands at its start, the film of the lift, or a fade and a cut.
 ## "Stay here" keeps them in the level; the trail and fast travel still work later.
 ##
@@ -27,6 +27,13 @@ const WALK_LIMIT := 1000.0
 const WALK_REACH := 120.0
 const FADE_SECONDS := 0.4
 
+## Nothing may play for this long before the card opens, so it never comes in the gap between two scenes.
+const QUIET_SECONDS := 0.8
+
+## The longest wait for a line on the HUD or an achievement slip. Lines last 4 seconds, but some messages stay up until
+## the next one, and a slip waits until the explorer stands still.
+const LINE_LIMIT := 9.0
+
 var input: Node
 var world: Node
 var profile: Node
@@ -49,6 +56,8 @@ var _target := Vector2.INF
 ## Length of the last trail walk_path measured (INF when the explorer is not beside a trail).
 var trail_left := INF
 var _tween: Tween
+var _quiet := 0.0
+var _line_wait := 0.0
 
 ## Connects this object to the parts of the game it works with. Call it once, before use.
 func bind(owner_input: Node, host: Node, store: Node, layer_parent: Node) -> void:
@@ -96,12 +105,22 @@ func _level_finished(zone: String, level: int) -> void:
 		return
 	state = "waiting"
 	outcome = ""
+	_quiet = 0.0
+	_line_wait = 0.0
 
 func _process(delta: float) -> void:
 	match state:
 		"waiting":
-			if scene_over():
-				_show_card()
+			if not scene_over():
+				_quiet = 0.0
+				_line_wait = 0.0
+			elif line_showing() and _line_wait < LINE_LIMIT:
+				_quiet = 0.0
+				_line_wait += delta
+			else:
+				_quiet += delta
+				if _quiet >= QUIET_SECONDS:
+					_show_card()
 		"walk":
 			_advance_walk(delta)
 		"ride":
@@ -126,6 +145,16 @@ func scene_over() -> bool:
 	if is_instance_valid(input.story) and input.story.holds_card(finished_id):
 		return false
 	return input.demonstration_ready()
+
+## Something is still being said without holding the game: a line on the HUD, a line of the level that waits for its
+## turn, or an achievement slip that is up or about to come.
+func line_showing() -> bool:
+	if not input.feedback.is_empty() or not profile.achievement_toasts().is_empty():
+		return true
+	var chunk: Node = world.chunks.get(finished_id + ".shell")
+	var provider: Node = chunk.runtime_provider if is_instance_valid(chunk) else null
+	var later: Variant = provider.get("_later") if is_instance_valid(provider) else null
+	return later is String and not later.is_empty()
 
 ## The same rule the trail and fast travel use: world_access.gd allows the level, the save has it unlocked, and the
 ## explorer is free to go.
@@ -250,7 +279,16 @@ func walk_path() -> PackedVector2Array:
 		var line: Array = c.get("polyline", [])
 		if line.size() < 2:
 			continue
-		var here: Vector2 = world.player.position
+		# A level whose way out leads through a room gives the walk its own first points.
+		var points := PackedVector2Array([world.player.position])
+		var chunk: Node = world.chunks.get(finished_id + ".shell")
+		var provider: Node = chunk.runtime_provider if is_instance_valid(chunk) else null
+		if is_instance_valid(provider) and provider.has_method("way_out"):
+			points.append_array(provider.way_out(world.player.position))
+		if points.size() > 1 and points[0].distance_to(points[1]) > WALK_REACH:
+			continue
+		var here: Vector2 = points[-1]
+		var outdoors := points.size() # the walk through a room does not count toward the limit
 		var join := Vector2.INF
 		var after := 0
 		for i in range(1, line.size()):
@@ -264,7 +302,7 @@ func walk_path() -> PackedVector2Array:
 				after = i
 		if here.distance_to(join) > WALK_REACH:
 			continue
-		var points := PackedVector2Array([here, join])
+		points.append(join)
 		for i in range(after, line.size()):
 			points.append(Vector2(line[i][0], line[i][1]))
 		var end: Vector2 = points[-1]
@@ -273,7 +311,7 @@ func walk_path() -> PackedVector2Array:
 		elif points[-1].distance_to(_target) > 1.0:
 			points.append(_target)
 		var length := 0.0
-		for i in range(1, points.size()):
+		for i in range(outdoors, points.size()):
 			length += points[i - 1].distance_to(points[i])
 		trail_left = length
 		if length > WALK_LIMIT:

@@ -1,0 +1,24 @@
+{
+ "group": "fruit_crates",
+ "class": "prop",
+ "palette": "vale",
+ "cell": [
+  72,
+  64
+ ],
+ "pivot": [
+  36,
+  40
+ ],
+ "footprint": [
+  -24,
+  -12,
+  48,
+  24
+ ],
+ "clips": {
+  "idle": {
+   "loop": true
+  }
+ }
+}

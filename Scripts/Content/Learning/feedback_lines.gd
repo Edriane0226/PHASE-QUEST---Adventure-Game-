@@ -42,6 +42,11 @@ const LINES := {
 	},
 	"Z2L2": {
 		"Reed: \"Dry already. Sun to warm it, wind to carry the vapor away.\"": "right",
+		"Reed: \"Just in time! The sun and wind together did most of the drying.\"": "right",
+		"Reed: \"Time's up! Without sun, the water gets too little heat. The belt is stiff now, so soak it again.\"": "wrong",
+		"Reed: \"Time's up! Without wind, the vapor stays around the belt. The belt is stiff now, so soak it again.\"": "wrong",
+		"Reed: \"Time's up! The slower line used most of the time. The belt is stiff now, so soak it again.\"": "wrong",
+		"Reed: \"The belt is too stiff to bend. Soak it in the trough first.\"": "wrong",
 		"Reed: \"It's still wet. A wet belt slips.\"": "wrong",
 		"Reed: \"Too much heat burns cloth, like Finn's belt. Sun and wind are enough.\"": "wrong",
 		"Reed: \"Now the water in it is ice. A frozen belt won't grip either.\"": "wrong",

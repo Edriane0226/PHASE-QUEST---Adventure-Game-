@@ -19,7 +19,7 @@ const ARRIVALS := {
 	"Z1L5": ["The Snowbound Workshop", "Stop the water and mend the tap"],
 	"Z1L6": ["The Frozen Dock", "Launch Finn's boat"],
 	"Z2L1": ["The Sunlit Landing", "Wake the keeper"],
-	"Z2L2": ["The Drying Orchard", "Raise the harvest gate"],
+	"Z2L2": ["The Drying Orchard", "Open the harvest gate"],
 	"Z2L3": ["The Dewglass Greenhouse", "Water the greenhouse"],
 	"Z2L4": ["The Returning Stream", "Bring the stream back"],
 	"Z2L5": ["The Steamworks Garden", "Find the engine plan"],

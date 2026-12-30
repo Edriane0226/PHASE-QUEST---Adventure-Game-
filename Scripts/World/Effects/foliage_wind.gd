@@ -7,7 +7,7 @@ extends Node
 
 const SHADER := preload("res://assets/shaders/world/foliage_wind.gdshader")
 
-const SHEETS := ["zone_2/tree_orchard", "zone_2/tree_ripe", "zone_2/tree_young", "zone_2/reeds", "zone_2/flowers"]
+const SHEETS := ["zone_2/tree_orchard", "zone_2/tree_ripe", "zone_2/tree_young", "zone_2/fruit_tree", "zone_2/reeds", "zone_2/flowers"]
 const REDUCED_EFFECTS := "level1_reduced_effects"
 var world: Node
 var profile: Node

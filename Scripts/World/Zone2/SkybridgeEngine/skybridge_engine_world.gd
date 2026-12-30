@@ -268,6 +268,7 @@ func _migrate() -> void:
 		return
 	if assemblies.is_empty():
 		return
+	var first_visit: bool = run.state.is_empty()
 	run.state[RECORD] = VERSION
 	# A finished level loads solved: the fire burning, the basket in the cap, the questions answered.
 	if store.is_level_complete(ZONE, 6):
@@ -282,7 +283,8 @@ func _migrate() -> void:
 	run.state.checkpoint_progress = store.normalize_checkpoint_progress({}, CHECKPOINTS, ["C0"])
 	run.state.checkpoint = "C0"
 	run.state.erase("position")
-	_migrated = true
+	# An old record starts again at the entry. On a first visit the explorer has just walked in, and stays there.
+	_migrated = not first_visit
 
 func passed_finn() -> Dictionary:
 	var record: Dictionary = finn.initial_state()

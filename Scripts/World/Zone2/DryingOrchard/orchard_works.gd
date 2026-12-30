@@ -3,7 +3,7 @@ extends Node
 ## Z2L2 Drying Orchard: the orchard's ground and its things. Adds the crest, a low mound of whole cells raised 20
 ## (orchard_layout.gd), to the floors, so the terrain painter draws it as raised grass; it is walked up from any side.
 ## Blockers: the hedges round the sunny hollow, the trough, the clue's fire ring, the windmill, the line posts, the two
-## shade trees, and the harvest gate while it is shut. Drawn here: the trough (with the belt soaking in it), the three
+## shade trees, the fence and trees of the fruit field, the crates, and the harvest gate while it is shut. Drawn here: the trough (with the belt soaking in it), the three
 ## clothes lines (with the belt on one of them, swinging where the wind blows), the windmill and its wheel stand
 ## (turning, slipping, driving: all from build_zone2_bigbelt.lua, with the belt), the gate, Finn's scorched belt and
 ## note, the hedges, the shade trees and their shade, the grass on the crest and in the hollow, and the words on them.
@@ -27,6 +27,9 @@ const TROUGH_BOX := Rect2(-32, -46, 64, 60)
 const LINE_BOX := Rect2(-30, -76, 60, 76)
 const WHEELS_BOX := Rect2(-28, -42, 58, 54)
 
+## The dial stands beside the left post: the sign for the action covers the place above the line.
+const DIAL_AT := Vector2(-46, -44)
+
 ## Half of the wheel stand's fall along its frame: how far its sorting place moves (see _process).
 const WHEELS_FALL := 12.0
 var world: Node2D
@@ -38,6 +41,7 @@ var region := ""
 var shown: Dictionary = {}
 var art: Dictionary = {}
 var labels: Dictionary = {}
+var dials: Dictionary = {}
 var anchors: Dictionary = {}
 var still := false
 var _gate: Dictionary = {}
@@ -48,9 +52,66 @@ var _anchors: Array[Node2D] = []
 var _bodies: Array[StaticBody2D] = []
 var _front := 0
 
+## How far the fence's solid part stays off the gate's posts. Less than the explorer's feet, so there is no way round.
+const GATE_EASE := 16.0
+
 ## Where the belt sits on its picture (orchard_loop.meta.json), and the part the belt itself fills.
 const BELT_PIVOT := Vector2(28, 38)
 const HELD := Rect2(2, 2, 52, 36)
+
+## The time a belt has left, beside its line: a pixel dial whose ring runs out clockwise round the seconds. The last three
+## seconds are rust red.
+class Dial extends Node2D:
+	const RADIUS := 11
+	const RING := 8.0
+	const LAST := 3.0
+	const FACE := Color("e9e7db")
+	const EDGE := Color("223c43")
+	const SPENT := Color("a9b3ad")
+	const TEAL := Color("2f8f8a")
+	const RUST := Color("b5532f")
+	var limit := 1.0
+	var _step := -1
+	var _color := TEAL
+	var _words: Label
+	func _ready() -> void:
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_words = Label.new()
+		_words.position = Vector2(-RADIUS, -RADIUS)
+		_words.size = Vector2.ONE * (RADIUS * 2 + 1)
+		_words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_words.add_theme_font_size_override("font_size", 10)
+		_words.add_theme_color_override("font_color", EDGE)
+		add_child(_words)
+		hide()
+	## Seconds left, or below 0 to put the dial away.
+	func show_time(left: float) -> void:
+		visible = left >= 0.0
+		if not visible:
+			return
+		_words.text = str(ceili(left))
+		var step := ceili(clampf(left / limit, 0.0, 1.0) * 40.0)
+		var color := RUST if left <= LAST else TEAL
+		if step != _step or color != _color:
+			_step = step
+			_color = color
+			queue_redraw()
+	func _draw() -> void:
+		var full := _step / 40.0
+		for y in range(-RADIUS - 1, RADIUS + 2):
+			for x in range(-RADIUS - 1, RADIUS + 2):
+				var far := Vector2(x, y).length()
+				if far > RADIUS + 1.2:
+					continue
+				var color := FACE
+				if far > RADIUS + 0.2:
+					color = EDGE
+				elif far > RING:
+					# Turns from the top, clockwise. What is spent goes first.
+					var turn := fposmod(atan2(x, -y) / TAU, 1.0)
+					color = _color if turn >= 1.0 - full else SPENT
+				draw_rect(Rect2(x, y, 1, 1), color)
 
 func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	world = host
@@ -71,6 +132,19 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	for id in LAYOUT.LINES:
 		for side in [-1.3, 1.3]:
 			_wall_shape(things, _diamond(at[id] + Vector2(20, 10) * side, Vector2(4, 2)), id + ":post")
+	var sections: Array = LAYOUT.fence()
+	for k in sections.size():
+		# Beside the gate the solid part starts a little past the post, so that the open gate is easy to walk through.
+		var from: Vector2 = sections[k][2]
+		var to: Vector2 = sections[k][3]
+		if k == 0:
+			from += (to - from).normalized() * GATE_EASE
+		elif k == sections.size() - 1:
+			to -= (to - from).normalized() * GATE_EASE
+		_wall_shape(things, CANAL._strip(from, to, 5.0), "fence")
+	for spot in LAYOUT.FRUIT_TREES:
+		_wall_shape(things, _diamond(spot, Vector2(8, 4)), "fruit_tree")
+	_wall_shape(things, _diamond(LAYOUT.CRATES, Vector2(24, 12)), "crates")
 	things.collision_layer = 8
 	var gate_body := _body("gate")
 	_gate = _wall_shape(gate_body, CANAL._strip(at.gate + Vector2(-24, 12), at.gate + Vector2(24, -12), 6.0), "gate")
@@ -104,7 +178,13 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 		anchors[piece[0]].set_meta(COVER.SOLID, true)
 	art.gate = PROP.attach(world.prop_art, _anchor("gate", at.gate, 0.0), ART + "orchard_gate", "closed")
 	for id in ["tree1", "tree2"]:
-		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], 0.0), ART + "tree_orchard", "idle")
+		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], 0.0), ART + "fruit_tree", "a" if id == "tree1" else "b")
+	var fence: Array = LAYOUT.fence()
+	for k in fence.size():
+		PROP.attach(world.prop_art, _anchor("fence%d" % k, fence[k][0], 0.0), ART + "orchard_fence_" + fence[k][1], "idle")
+	for k in LAYOUT.FRUIT_TREES.size():
+		PROP.attach(world.prop_art, _anchor("fruit%d" % k, LAYOUT.FRUIT_TREES[k], 0.0), ART + "fruit_tree", "ab"[k % 2])
+	PROP.attach(world.prop_art, _anchor("crates", LAYOUT.CRATES, 0.0), ART + "fruit_crates", "idle")
 	var hedges: Array = LAYOUT.hedges()
 	for k in hedges.size():
 		PROP.attach(world.prop_art, _anchor("hedge%d" % k, hedges[k][0], 0.0), ART + "orchard_hedge", hedges[k][1])
@@ -119,6 +199,12 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	for id in LAYOUT.LINES:
 		var height: float = LAYOUT.CREST_HEIGHT if id == "line_crest" else 0.0
 		labels[id] = _label(_anchor(id + "_words", at[id] + Vector2(0, 26), height, 3).visuals, Vector2.ZERO)
+		var dial := Dial.new()
+		dial.name = "Dial"
+		dial.limit = LAYOUT.TIME_LIMIT
+		dial.position = DIAL_AT
+		_anchor(id + "_dial", at[id], height, 3).visuals.add_child(dial)
+		dials[id] = dial
 	labels.windmill = _label(_anchor("windmill_words", at.wheels + Vector2(14, 28), 0.0, 3).visuals, Vector2.ZERO)
 	labels.gate = _label(_anchor("gate_words", at.gate + Vector2(0, 20), 0.0, 3).visuals, Vector2.ZERO)
 	_repaint.call_deferred()
@@ -204,7 +290,7 @@ func _label(parent: Node2D, offset: Vector2) -> Label:
 # ---------------------------------------------------------------- states
 
 ## view: belt ("wet", "damp", "dry", "frost"), belt_at ("trough", "line_crest", "line_still", "line_shade", "pulley",
-## "player"), drying (0 to 1, while on a line), windmill ("turning", "slipping", "driving"), gate ("closed", "open"),
+## "player"), drying (0 to 1, while on a line), left (seconds before it goes stiff, below 0 for no dial), stiff, windmill ("turning", "slipping", "driving"), gate ("closed", "open"),
 ## instant (no motion).
 func present(view: Dictionary) -> void:
 	shown = view.duplicate()
@@ -216,15 +302,20 @@ func present(view: Dictionary) -> void:
 		var look := "empty"
 		if where == id:
 			look = _drying_look(belt, view.get("drying", 0.0))
-		if LAYOUT.WIND[id] and look != "frost":
+		# A stiff belt no longer swings in the wind.
+		var stiff: bool = where == id and view.get("stiff", false)
+		if LAYOUT.WIND[id] and look != "frost" and not stiff:
 			look += "_wind"
 		_show(art[id], look, instant)
 		var words: String = LINE_WORDS[id]
 		if where == id:
 			words = BELT_WORDS.get(belt, "")
-			if belt != "dry" and belt != "frost":
+			if stiff and belt != "frost":
+				words = "Failed: the belt is stiff"
+			elif belt != "dry" and belt != "frost":
 				words += "  %d%%" % int(round(clampf(view.get("drying", 0.0), 0.0, 1.0) * 100.0))
 		labels[id].text = words
+		dials[id].show_time(view.get("left", -1.0) if where == id else -1.0)
 	labels.trough.text = "Belt: wet" if where == "trough" else ""
 	var mill: String = view.get("windmill", "turning")
 	_show(art.windmill, mill, instant)

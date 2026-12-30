@@ -11,6 +11,7 @@ extends Node
 const SHEET_PROP := preload("res://Scripts/World/Art/sheet_prop.gd")
 const ANCHOR := preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const CORE := preload("res://Scripts/World/Zone3/PhaseworksCore/core_layout.gd")
+const ROOMS := preload("res://Scripts/World/Zone3/Rooms/lab_rooms.gd")
 
 const SHEETS := [
 	"res://assets/pixel_v1/world/lantern",
@@ -108,6 +109,8 @@ func _fits(id: String, at: Vector2, lines: Array, places: Array, chosen: Array, 
 		return false
 	# A trail lamp stands outdoors, never in the Core's hall (core_hall.gd) or against its walls.
 	if id == "Z3L6" and CORE.inside_hall(at, 24.0):
+		return false
+	if ROOMS.inside(id, at, 28.0):
 		return false
 	if surface != null:
 		var h: int = surface.height_at(floori(at.x), floori(at.y))

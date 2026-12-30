@@ -1,0 +1,11 @@
+{
+  "group": "ledger_fallen_l",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [96, 64],
+  "pivot": [48, 32],
+  "footprint": [-24, -8, 48, 16],
+  "clips": {
+    "idle": {}
+  }
+}

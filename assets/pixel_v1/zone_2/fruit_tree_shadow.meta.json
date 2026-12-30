@@ -1,0 +1,27 @@
+{
+ "group": "fruit_tree_shadow",
+ "class": "shadow",
+ "palette": "master",
+ "cell": [
+  132,
+  116
+ ],
+ "pivot": [
+  56,
+  92
+ ],
+ "footprint": [
+  -8,
+  -4,
+  16,
+  8
+ ],
+ "clips": {
+  "idle_contact": {
+   "loop": true
+  },
+  "idle_cast": {
+   "loop": true
+  }
+ }
+}

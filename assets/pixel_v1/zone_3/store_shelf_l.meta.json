@@ -1,0 +1,11 @@
+{
+  "group": "store_shelf_l",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [80, 96],
+  "pivot": [40, 68],
+  "footprint": [-20, -8, 40, 16],
+  "clips": {
+    "idle": {}
+  }
+}

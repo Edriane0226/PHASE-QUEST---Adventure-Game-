@@ -1,0 +1,27 @@
+{
+ "group": "fruit_crates_shadow",
+ "class": "shadow",
+ "palette": "master",
+ "cell": [
+  80,
+  68
+ ],
+ "pivot": [
+  36,
+  40
+ ],
+ "footprint": [
+  -24,
+  -12,
+  48,
+  24
+ ],
+ "clips": {
+  "idle_contact": {
+   "loop": true
+  },
+  "idle_cast": {
+   "loop": true
+  }
+ }
+}

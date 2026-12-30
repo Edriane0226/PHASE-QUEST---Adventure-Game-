@@ -136,6 +136,7 @@ func _migrate() -> void:
 		return
 	if assemblies.is_empty():
 		return
+	var first_visit: bool = run.state.is_empty()
 	run.state[RECORD] = VERSION
 	# A finished level loads made: the gate down, the pool ice, the islet open. The player stays where they are.
 	if store.is_level_complete("melting_and_freezing", 3):
@@ -157,7 +158,8 @@ func _migrate() -> void:
 	run.state[STATE_KEY] = default_state()
 	run.state.checkpoint_progress = store.normalize_checkpoint_progress({}, ["C0", "C1", "C2"], ["C0"])
 	run.state.checkpoint = "C0"
-	_migrated = true
+	# An old record starts again at the entry. On a first visit the explorer has just walked in, and stays there.
+	_migrated = not first_visit
 
 ## The run's saved state with this level's part replaced by next (or by the current one). It is a copy.
 func snapshot(next: Dictionary = {}) -> Dictionary:

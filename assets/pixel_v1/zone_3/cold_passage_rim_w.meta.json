@@ -1,0 +1,12 @@
+{
+  "group": "cold_passage_rim_w",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [150, 108],
+  "pivot": [90, 58],
+  "flat": true,
+  "flat_reason": "a part of a room is anchored at the room's pivot, where its parts join; lab_room.gd places and sorts it",
+  "clips": {
+    "idle": {}
+  }
+}

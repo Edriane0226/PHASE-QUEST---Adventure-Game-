@@ -1,14 +1,17 @@
 class_name DiagramWorks
 extends Node
-## Z3L3 The Diagram Door: the light door's ground and its things. Blockers (layer 8): the wall's four pieces, the gate's
-## posts, the ice lamp's stand, and the door while it is shut. Nothing is raised. Drawn here: the wall in four pieces
-## and the gate, the door with its three bolts, the diagram over it, the ice lamp and its beam, and Finn's diagrams
+## Z3L3 The Diagram Door: the light door's ground and its things. Blockers (layer 8): the walls of the cold passage
+## behind the door and what stands in it, the gate's posts, the ice lamp's stand, and the light door and the passage's
+## second door while they are shut. Nothing is raised. Drawn here: the passage (Rooms/lab_room.gd), its coats, crates and
+## second door, the gate, the light door with its three bolts, the diagram over it, the ice lamp and its beam, and Finn's diagrams
 ## (three on the ground and three pinned on the wall). It shows what frostprint_world.gd gives it and decides nothing.
 
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
 const LAYOUT = preload("res://Scripts/World/Zone3/DiagramDoor/diagram_layout.gd")
 const GLOW = preload("res://Scripts/World/Runtime/interaction_glow.gd")
+const ROOMS = preload("res://Scripts/World/Zone3/Rooms/lab_rooms.gd")
+const ROOM = preload("res://Scripts/World/Zone3/Rooms/lab_room.gd")
 
 const ART := "res://assets/pixel_v1/zone_3/"
 const PATH := "Diagram:"
@@ -24,6 +27,10 @@ const LAMP_BOX := Rect2(-46, -52, 66, 60)
 
 ## The door's and the diagram's clips after each finished room.
 const LIT := ["start", "one", "two", "loop"]
+
+## What stands in the passage: its sheet and its place, u and v.
+const FURNITURE := {"coats": ["passage_coats", -72.0, -56.0], "crates": ["passage_crates", -28.0, -96.0]}
+const WAY := ["passage_door", 84.0, -60.0]
 var world: Node2D
 var chunk: Node2D
 var model: RefCounted
@@ -37,7 +44,10 @@ var anchors: Dictionary = {}
 var still := false
 var ground := 140.0
 var door_record: Dictionary = {}
+var way_record: Dictionary = {}
+var room: Node
 var _door_body: StaticBody2D
+var _way_body: StaticBody2D
 var _added_blockers: Array = []
 var _anchors: Array[Node2D] = []
 var _bodies: Array[StaticBody2D] = []
@@ -50,8 +60,13 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	var at: Dictionary = LAYOUT.PLACES
 	ground = float(model.height_record(LAYOUT.DOOR).get("height", 140.0))
 	var things := _body("things")
-	for v in LAYOUT.PIECES:
-		_wall_shape(things, LAYOUT.piece_poly(v), "wall_%d" % int(v))
+	var plan: Dictionary = ROOMS.ROOMS[LAYOUT.ROOM]
+	var walls: Dictionary = ROOMS.walls(plan)
+	for id: String in walls:
+		_wall_shape(things, walls[id], "room_" + id)
+	for id: String in LAYOUT.FURNITURE:
+		var foot: Array = LAYOUT.FURNITURE[id]
+		_wall_shape(things, ROOMS.box(plan, foot[0], foot[1], foot[2], foot[3]), id)
 	for side in [-1, 1]:
 		_wall_shape(things, LAYOUT.post_poly(side), "post_%d" % side)
 	_wall_shape(things, LAYOUT.lamp_poly(), "lamp")
@@ -59,14 +74,19 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	_door_body = _body("door")
 	door_record = _wall_shape(_door_body, LAYOUT.door_poly(), "door")
 	_door_body.collision_layer = 8
-	for v in LAYOUT.PIECES:
-		var id := "wall_%d" % int(v)
-		art[id] = PROP.attach(
-			world.prop_art,
-			_anchor(id, LAYOUT.DOOR + LAYOUT.iso(0, v), ground),
-			ART + "light_wall",
-			"wall"
-		)
+	_way_body = _body("way")
+	way_record = _wall_shape(
+		_way_body,
+		ROOMS.box(plan, LAYOUT.WAY[0], LAYOUT.WAY[1], LAYOUT.WAY[2], LAYOUT.WAY[3]),
+		"way"
+	)
+	_way_body.collision_layer = 8
+	room = ROOM.new()
+	add_child(room)
+	room.install(self, plan)
+	for id: String in FURNITURE:
+		art[id] = room.stand(id, FURNITURE[id][0], FURNITURE[id][1], FURNITURE[id][2])
+	art.way = room.stand("way", WAY[0], WAY[1], WAY[2], "shut")
 	art.door = PROP.attach(
 		world.prop_art,
 		_anchor("door", LAYOUT.DOOR, ground, 0, BACK.door),
@@ -91,6 +111,7 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 		ART + "finn_papers",
 		"pinned"
 	)
+	room.hang_outside(anchors.diagrams)
 	art.lamp = PROP.attach(world.prop_art, _anchor("lamp", at.lamp, ground), ART + "light_lamp", "on")
 	for piece in [["door", DOOR_BOX], ["lamp", LAMP_BOX]]:
 		anchors[piece[0]].set_meta(GLOW.BOX, piece[1])
@@ -128,13 +149,13 @@ func _wall_shape(body: StaticBody2D, polygon: PackedVector2Array, id: String, la
 	body.add_child(shape)
 	return record
 
-## The door is solid while it is shut and opens a way through the wall once it is open.
-func _door_solid(solid: bool) -> void:
+## A door is solid while it is shut and opens a way through its wall once it is open.
+func _set_solid(record: Dictionary, body: StaticBody2D, solid: bool) -> void:
 	var layer := 8 if solid else 0
-	if door_record.get("layer") != layer:
-		door_record.layer = layer
-	if is_instance_valid(_door_body) and _door_body.collision_layer != layer:
-		_door_body.set_deferred("collision_layer", layer)
+	if record.get("layer") != layer:
+		record.layer = layer
+	if is_instance_valid(body) and body.collision_layer != layer:
+		body.set_deferred("collision_layer", layer)
 
 # ---------------------------------------------------------------- art
 
@@ -173,7 +194,9 @@ func present(view: Dictionary) -> void:
 	shown = view.duplicate()
 	var instant: bool = view.get("instant", false) or still
 	var door: String = view.get("door", "shut")
-	_door_solid(door == "shut")
+	_set_solid(door_record, _door_body, door == "shut")
+	_set_solid(way_record, _way_body, door == "shut")
+	_show(art.way, "shut" if door == "shut" else "open", instant)
 	# Each finished room draws back a bolt and lights the next part of the diagram, which stays lit over the open door.
 	_show(art.door, LIT[view.get("rooms", 0)] if door == "shut" else door, instant)
 	_show(art.board, LIT[view.get("rooms", 0)] if door == "shut" else "loop", instant)

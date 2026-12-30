@@ -1,0 +1,11 @@
+{
+  "group": "aster_bed",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [96, 80],
+  "pivot": [48, 48],
+  "footprint": [-24, -8, 48, 16],
+  "clips": {
+    "idle": {}
+  }
+}

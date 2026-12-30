@@ -41,7 +41,7 @@ const CLUES := {
 	# The engine plan on its board beside the rain tower (rain_layout.gd PLACES.board). The board's sheet draws it, so
 	# there is no art here; it plays when the explorer comes near it.
 	"Z2L6": {"at": Vector2(13578, 5334), "reach": 60.0, "art": "", "after": "Z2L6.start"},
-	# Aster's log, open on a lectern by the worktop below the lab's slope (airlock_layout.gd PLACES.log). The aster_log
+	# Aster's log, open on a lectern below the lab's slope (airlock_layout.gd PLACES.log). The aster_log
 	# sheet draws it, so there is no art here; it plays when the explorer comes near it.
 	"Z3L1": {"at": Vector2(14532, 3905), "reach": 60.0, "art": "", "after": "Z3L1.start"},
 	# The old label on the lid of the sample box at the bench's left end (Z3L2, sorting_layout.gd PLACES.box). The

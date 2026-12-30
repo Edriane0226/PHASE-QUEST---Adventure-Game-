@@ -1,0 +1,11 @@
+{
+  "group": "ledger_case",
+  "class": "machine",
+  "palette": "laboratory",
+  "cell": [80, 96],
+  "pivot": [40, 64],
+  "footprint": [-20, -8, 40, 16],
+  "clips": {
+    "idle": {}
+  }
+}

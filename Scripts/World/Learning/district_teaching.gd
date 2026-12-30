@@ -109,7 +109,7 @@ const LESSONS := {
 			"title": "Drying Orchard · what speeds up drying",
 			"paragraphs": [
 				"A wet thing dries when the water in it evaporates. The water leaves as water vapor, a gas you can't see, long before it could boil. The sun's warmth gives the water heat to leave. Moving air carries the vapor away, so more water can follow.",
-				"1. Take the wet belt out of the trough.\n2. Hang it on one of the three clothes lines: in the shade with wind, in the sunny hollow with no wind, or on the sunny, windy hilltop. It dries on all three, but at different speeds. Which do you think is fastest?",
+				"1. Take the wet belt out of the trough.\n2. Hang it on one of the three clothes lines: in the shade with wind, in the sunny hollow with no wind, or on the sunny, windy hilltop. It has 10 seconds on the lines before it goes stiff, so pick the place where it dries fastest. If it goes stiff, soak it in the trough until it's soft and try another line.",
 				"3. When the belt is light and dry, fit it to the pulley at the bottom of the windmill. A dry belt grips, the windmill winds the gate's rope, and the harvest gate opens.",
 			]
 		},
@@ -160,7 +160,7 @@ const LESSONS := {
 		"particles": {
 			"title": "The Particle Lab · Melting",
 			"paragraphs": [
-				"Ice fills the lab door. It has to melt, but the water must not spill onto the instruments below.",
+				"Ice fills the lab door. It has to melt, but the water must not spill onto the instruments beside it.",
 				"Everything is made of tiny particles, much too small to see. The Lens shows you a model of them. In ice, the particles sit close together and shake in place. That is why ice is a solid and keeps its shape.",
 				"When heat goes in, the particles shake faster. With enough heat, they break out of their places and slide past each other. Now the ice is liquid water. It is the same water, made of the same particles.",
 				"Choose the Lens, stand at the open door and push the Fire stick toward the ice. Then:\n1. Drag Heat onto a piece of ice. Its particles shake faster.\n2. Drag Heat onto the same piece again. It melts.\n3. The water runs into the tray. When the tray is nearly full, tap the drain wheel to empty it.",
