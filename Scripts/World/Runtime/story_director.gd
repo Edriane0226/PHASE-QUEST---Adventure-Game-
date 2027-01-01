@@ -70,8 +70,8 @@ const TRAILS := [
 	{"level": "Z1L4", "path": [Vector2(7130, 4366), Vector2(7050, 4392), Vector2(6970, 4414), Vector2(6884, 4418)], "sled": true, "scenes": ["Z1L4.solve", "Z1L4.hook"]},
 	# Along the path to the harbor.
 	{"level": "Z1L6", "path": [Vector2(7300, 6030), Vector2(7480, 6086), Vector2(7600, 6126), Vector2(7720, 6180)], "scenes": ["Z1L6.clue"]},
-	# From the boat, up toward the orchard.
-	{"level": "Z2L1", "path": [Vector2(8344, 6148), Vector2(8396, 6094), Vector2(8420, 6020), Vector2(8480, 5960), Vector2(8580, 5930)], "ground": "earth", "scenes": ["Z2L1.clue"]},
+	# From the boat to the foot of the ramp, on the way to the orchard.
+	{"level": "Z2L1", "path": [Vector2(8344, 6148), Vector2(8396, 6094), Vector2(8420, 6020), Vector2(8480, 5960), Vector2(8580, 5930), Vector2(8676, 5932)], "ground": "earth", "scenes": ["Z2L1.clue"]},
 	# Away from the burnt-out fire.
 	{"level": "Z2L2", "path": [Vector2(9972, 4872), Vector2(10060, 4896), Vector2(10190, 4940)], "ground": "earth", "scenes": ["Z2L2.clue"]},
 ]

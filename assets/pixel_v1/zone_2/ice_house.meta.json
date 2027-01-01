@@ -1,0 +1,26 @@
+{
+ "group": "ice_house",
+ "class": "prop",
+ "palette": "vale",
+ "cell": [
+  176,
+  160
+ ],
+ "pivot": [
+  88,
+  84
+ ],
+ "footprint": [
+  -56,
+  -28,
+  112,
+  56
+ ],
+ "flat": true,
+ "flat_reason": "The straw lies flat on the ground in front of the house; the pivot is the middle of the house, so the explorer on the straw draws in front of it.",
+ "clips": {
+  "idle": {
+   "loop": true
+  }
+ }
+}

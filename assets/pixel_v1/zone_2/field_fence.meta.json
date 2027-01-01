@@ -1,0 +1,42 @@
+{
+ "group": "field_fence",
+ "class": "machine",
+ "palette": "vale",
+ "cell": [
+  48,
+  56
+ ],
+ "pivot": [
+  24,
+  40
+ ],
+ "footprint": [
+  -10,
+  -5,
+  20,
+  10
+ ],
+ "clips": {
+  "idle_u1": {
+   "loop": true
+  },
+  "idle_u2": {
+   "loop": true
+  },
+  "idle_u3": {
+   "loop": true
+  },
+  "idle_v1": {
+   "loop": true
+  },
+  "idle_v2": {
+   "loop": true
+  },
+  "idle_v3": {
+   "loop": true
+  },
+  "idle_post": {
+   "loop": true
+  }
+ }
+}

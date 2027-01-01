@@ -10,10 +10,10 @@ extends Node
 ## off a moving lift. The rails are bodies only, never records in the shared ground: the ground's checks use the whole
 ## 20 by 22 foot, which is wider than the platform's middle, so a rider standing still between shut rails would count as
 ## standing in a wall (and every save checks where the explorer stands). The bodies stop the walk and the jump all the
-## same. Blockers (layer 8): the boiler, the tap, the valve, the coil's tub, Finn's coat post, and Finn. The desk on the
-## gantry has none: between it and the gantry's rail a jump could wedge the explorer in a gap one body wide, where no
+## same. Blockers (layer 8): the boiler, the tap, the valve, the coil's tub, Finn's coat post, the ruin's two
+## walls and its flywheel, and Finn. The desk on the gantry has none: between it and the gantry's rail a jump could wedge the explorer in a gap one body wide, where no
 ## landing is clear. Drawn here: the boiler and its fire, the tap, the lift's pit and piston, its platform, the gantry
-## and its gate chain, the desk and its plan, the valve and its plume, the coil, the pipes, the coat, Finn, and the
+## and its gate chain, the desk and its plan, the valve and its plume, the coil, the pipes, the coat, the ruin, Finn, and the
 ## words on them. It shows what steamworks_garden_world.gd gives it and decides nothing.
 
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
@@ -35,6 +35,9 @@ const PIT_BACK := 19.0
 const PLATFORM_BACK := 18.0
 const GANTRY_BACK := 54.0
 const PIPES_BACK := 200.0
+
+## The ruin's worn floor lies under everything else, the pipes too.
+const RUIN_FLOOR_BACK := 200.0
 
 ## The pipes' sheet hangs from a point 12 right of the boiler's middle, where they start.
 const PIPES_AT := Vector2(12, 0)
@@ -91,6 +94,9 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	_wall_shape(things, LAYOUT.diamond(at.tap, 0.35, 0.35), "tap")
 	_wall_shape(things, LAYOUT.diamond(at.valve, 0.25, 0.25), "valve")
 	_wall_shape(things, LAYOUT.diamond(at.coat, 0.25, 0.25), "coat")
+	_wall_shape(things, LAYOUT.ruin_long_wall_poly(), "ruin_long_wall")
+	_wall_shape(things, LAYOUT.ruin_end_wall_poly(), "ruin_end_wall")
+	_wall_shape(things, LAYOUT.ruin_wheel_poly(), "ruin_wheel")
 	things.collision_layer = 8
 	_finn_body = _body("finn")
 	_wall_shape(_finn_body, LAYOUT.diamond(at.finn, 0.3, 0.3), "finn")
@@ -98,6 +104,7 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	gantry_floor = _deck(LAYOUT.gantry_poly(), LAYOUT.RISE, "gantry")
 	platform_floor = _deck(LAYOUT.platform_poly(), 0.0, "platform")
 	_build_rails()
+	_build_ruin()
 	art.pipes = PROP.attach(
 		world.prop_art,
 		_anchor("pipes", LAYOUT.BOILER + PIPES_AT, ground, 0, PIPES_BACK),
@@ -221,6 +228,28 @@ func _build_rails() -> void:
 		"shut": false
 	}
 	_shut(rails.gate, true)
+
+## The ruin of the old engine hall. It never changes, so present() leaves it alone.
+func _build_ruin() -> void:
+	for half in [["left", -84.0], ["right", 84.0]]:
+		var name_of: String = "ruin_floor_" + half[0]
+		var middle: Vector2 = LAYOUT.RUIN_FLOOR + Vector2(half[1], 0)
+		art[name_of] = PROP.attach(
+			world.prop_art,
+			_anchor(name_of, middle, ground, 0, RUIN_FLOOR_BACK),
+			ART + "ruin_floor",
+			half[0]
+		)
+	for piece in LAYOUT.RUIN_WALLS:
+		var id: String = "ruin_" + piece[1]
+		var at: Vector2 = LAYOUT.BOILER + LAYOUT.lat(piece[2], piece[3])
+		art[id] = PROP.attach(world.prop_art, _anchor(id, at, ground), ART + piece[0], piece[1])
+	art.ruin_wheel = PROP.attach(
+		world.prop_art,
+		_anchor("ruin_wheel", LAYOUT.RUIN_WHEEL, ground),
+		ART + "ruin_wheel",
+		"idle"
+	)
 
 ## A rail: a polygon in physics only. Its polygon is kept (in world units) for the checks.
 func _rail_shape(body: StaticBody2D, polygon: PackedVector2Array) -> PackedVector2Array:

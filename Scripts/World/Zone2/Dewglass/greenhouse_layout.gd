@@ -9,6 +9,8 @@ extends RefCounted
 ##               watering can under the gutter's spout (east), the plant bed along the south-east side.
 ##   shed        the old workroom (modular room "dewglass-workroom", origin (11160, 6260), 6 x 6): a stove and a fan
 ##               blowing hot dry air at its window.
+##   field       Reed's corn field, dried out, on the meadow north of the greenhouse: fenced, solid as a whole, with the
+##               level's landmark (the scarecrow) standing in it.
 ## Read by greenhouse_assembly.gd, greenhouse_works.gd, dewglass_world.gd and the tools.
 
 ## The greenhouse as [i0, i1, j0, j1], whole cells, ends included.
@@ -28,6 +30,21 @@ const BED := [598.6, 599.3, 24.9, 28.0]
 const SHED_ORIGIN := Vector2(11160, 6260)
 const SHED_SIZE := 6.0
 const SHED_ROOM := "dewglass-workroom"
+
+## The scarecrow's place: the level's landmark (assets/world/fog_v1, tools/world/fog/move_landmark.gd). The field is laid
+## out from it, u up-right and v up-left, 20 to a cell (see field_at).
+const FIELD := Vector2(11640, 5640)
+
+## The fence, as edges from the scarecrow [u0, u1, v0, v1].
+const FIELD_FENCE := [-100, 100, -160, 100]
+
+## The corn: blocks of 3 by 3 cells [u, v, look]. The scarecrow stands in the block left out.
+const FIELD_CORN := [
+	[-60, 60, "a"], [0, 60, "d"], [60, 60, "b"],
+	[-60, 0, "e"], [60, 0, "c"],
+	[-60, -60, "f"], [0, -60, "b"], [60, -60, "d"],
+	[-60, -120, "c"], [0, -120, "a"], [60, -120, "e"],
+]
 
 ## Places of the parts, the checkpoints, the exit and the story, in world units.
 static var PLACES := {
@@ -68,6 +85,16 @@ const HALF := 0.5
 
 static func at(i: float, j: float) -> Vector2:
 	return Vector2((i - j) * 20.0, (i + j) * 10.0)
+
+## A point of the field, from the scarecrow: u up-right, v up-left.
+static func field_at(u: float, v: float) -> Vector2:
+	return FIELD + Vector2(u - v, -(u + v) * 0.5)
+
+## The solid ground of the field: the fence and a little more, so that nobody stands in its rails.
+static func field_solid() -> PackedVector2Array:
+	var f: Array = FIELD_FENCE
+	return PackedVector2Array([field_at(f[0] - 5, f[2] - 5), field_at(f[1] + 5, f[2] - 5),
+		field_at(f[1] + 5, f[3] + 5), field_at(f[0] - 5, f[3] + 5)])
 
 ## The ground cell (i, j) that holds a world point, as fractions.
 static func cell_of(point: Vector2) -> Vector2:

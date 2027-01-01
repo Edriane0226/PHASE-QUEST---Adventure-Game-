@@ -1,10 +1,10 @@
 class_name RainWorks
 extends Node
-## Z2L6 Skybridge Engine: the rain tower's ground and its things. Blockers (layer 8): the tower, the north rocks, the
+## Z2L6 Skybridge Engine: the rain tower's ground and its things. Blockers (layer 8): the tower, the ice house and its door, the
 ## engine plan's board, and Finn. Nothing is raised: the cap is reached by the rope hoist, never by the explorer, and
 ## the pools are flat and stay walkable. Drawn here: the tower with its fire and pan, the cold cap, the hoist and its
-## rope, the snow basket (on the snow, or in the cap; hidden while carried or riding the hoist, which draws it), the
-## rocks and the old snow, the cloud, the three pools, the board, Finn, the rain while it falls, and the words on the
+## rope, the snow basket (on the straw, or in the cap; hidden while carried or riding the hoist, which draws it), the
+## ice house, the cloud, the three pools, the board, Finn, the rain while it falls, and the words on the
 ## fire and the cap. It shows what skybridge_engine_world.gd gives it and decides nothing.
 
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
@@ -60,7 +60,8 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	ground = float(model.height_record(LAYOUT.TOWER).get("height", 60.0))
 	var things := _body("things")
 	_wall_shape(things, LAYOUT.tower_poly(), "tower")
-	_wall_shape(things, LAYOUT.rocks_poly(), "rocks")
+	_wall_shape(things, LAYOUT.house_poly(), "house")
+	_wall_shape(things, LAYOUT.door_poly(), "house_door")
 	_wall_shape(things, LAYOUT.diamond(at.hoist, 0.25, 0.25), "hoist")
 	_wall_shape(things, LAYOUT.diamond(at.board, 1.3, 0.25), "board")
 	things.collision_layer = 8
@@ -70,7 +71,7 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	for id in ["pool1", "pool2", "pool3"]:
 		var height := float(model.height_record(at[id]).get("height", ground))
 		art[id] = PROP.attach(world.prop_art, _anchor(id, at[id], height, 0, POOL_BACK), ART + "dry_pool", "dry")
-	art.rocks = PROP.attach(world.prop_art, _anchor("rocks", at.rocks, ground), ART + "snow_rocks", "idle")
+	art.house = PROP.attach(world.prop_art, _anchor("house", at.house, ground), ART + "ice_house", "idle")
 	art.basket = PROP.attach(world.prop_art, _anchor("basket", at.snow, ground), ART + "snow_basket", "full")
 	art.tower = PROP.attach(world.prop_art, _anchor("tower", at.tower, ground), ART + "rain_tower", "cold")
 	art.cap = PROP.attach(

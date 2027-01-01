@@ -3,7 +3,7 @@ extends Node
 ## Z3L6 Phaseworks Core: the Core's ground and its things. Blockers (layer 8): the Core's plinth, its cradle, the
 ## cartridge's cold stand, Finn and the hall's walls. Nothing is raised. The hall round it all is core_hall.gd. Drawn
 ## here: the Core, its sun lamp and its water wheel with the cradle in the middle (one place, sorted lamp and wheel in
-## front of the drum), the frost cartridge on its stand, the stand, the cable from C0 to the Core (lit a part at a time,
+## front of the drum), the frost cartridge on its stand, the stand, the cable from the cabinet by C0 to the Core (lit a part at a time,
 ## from the Core outward), Finn himself, the words, the air dimming (unused), the tour's caption with its heat arrow,
 ## and the rain cloud over the Skybridge in the ending tour. It shows what phaseworks_core_world.gd gives it and decides
 ## nothing.
@@ -110,10 +110,23 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	)
 	_keep_clear("cartridge", CARTRIDGE_BOX)
 	var k := 0
-	for piece: Vector2 in LAYOUT.cable_pieces():
+	# The cable starts in the cabinet's side and runs round it. The plug stands in front of the cabinet's wall.
+	var foot := _height(LAYOUT.CABINET + Vector2(0, 30))
+	cables.append(
+		PROP.attach(
+			world.prop_art,
+			_anchor("cable_plug", LAYOUT.CABINET + Vector2(0, 1), foot + 1),
+			ART + "core_cord_plug",
+			"dark"
+		)
+	)
+	cables.append(
+		PROP.attach(world.prop_art, _anchor("cable_lead", LAYOUT.CABINET, foot, -1), ART + "core_cord_lead", "dark")
+	)
+	for piece: Dictionary in LAYOUT.cable_pieces(_height):
 		var id := "cable_%d" % k
 		cables.append(
-			PROP.attach(world.prop_art, _anchor(id, piece, _height(piece), -1, 40), ART + "core_cord", "dark")
+			PROP.attach(world.prop_art, _anchor(id, piece.at, piece.height, -1, 40), ART + "core_cord", "dark")
 		)
 		k += 1
 	var place := _anchor("finn", at.finn, _height(at.finn))

@@ -1,0 +1,27 @@
+{
+ "group": "ice_house_shadow",
+ "class": "shadow",
+ "palette": "master",
+ "cell": [
+  176,
+  160
+ ],
+ "pivot": [
+  88,
+  84
+ ],
+ "footprint": [
+  -56,
+  -28,
+  112,
+  56
+ ],
+ "clips": {
+  "idle_contact": {
+   "loop": true
+  },
+  "idle_cast": {
+   "loop": true
+  }
+ }
+}

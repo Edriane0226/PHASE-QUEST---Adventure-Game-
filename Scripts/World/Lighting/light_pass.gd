@@ -61,6 +61,7 @@ const SHEETS := {
 	"zone_1/heater": {"states": {"active": 1.0}, "radius": 70.0, "colour": FIRE, "offset": Vector2.ZERO},
 	"zone_1/receiver": {"states": {"on": 0.8}, "radius": 40.0, "colour": LAMP, "offset": Vector2.ZERO},
 	"zone_1/shelter": {"states": {"warm": 1.0}, "radius": 44.0, "colour": WINDOW, "offset": Vector2.ZERO},
+	"zone_1/camp_tent": {"states": {"idle": 0.7}, "radius": 40.0, "colour": WINDOW, "offset": Vector2(-44, 12)},
 	"zone_1/stove": {"states": {"lit": 1.0}, "radius": 60.0, "colour": FIRE, "offset": Vector2.ZERO},
 	"zone_2/fire_pit": {"states": {"burning": 1.0}, "radius": 70.0, "colour": FIRE, "offset": Vector2.ZERO},
 	"zone_2/landing_fire": {"states": {"burning": 1.0}, "radius": 84.0, "colour": FIRE, "offset": Vector2.ZERO},

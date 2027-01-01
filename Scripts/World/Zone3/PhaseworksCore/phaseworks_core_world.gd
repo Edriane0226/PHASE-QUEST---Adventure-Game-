@@ -71,6 +71,14 @@ const FINN_LINES := {
 	"after": "Finn: \"It was never broken. It was only cold.\"",
 }
 
+## Aster says it when the explorer first comes near the radio mast (the level's landmark) and the Core is still dark:
+## how Finn's radio and Scaldwell's call at the end reach each other. Two lines, in turn.
+const MAST := [
+	"Aster: \"That's our radio mast. It can reach all three lands.\"",
+	"Aster: \"Professor Scaldwell is listening at the other end.\"",
+]
+const MAST_REACH := 170.0
+
 var points: Dictionary = {}
 var markers: Dictionary = {}
 var works: Node
@@ -87,6 +95,9 @@ var _fall_recovery := false
 var _death_saved := false
 var _device_said := ""
 var _migrated := false
+
+## How many of the MAST lines are said.
+var _mast_said := 0
 var _offered := ""
 var _tour: Node
 
@@ -768,6 +779,7 @@ func _process(delta: float) -> void:
 		_circle_tour()
 	_watch_device()
 	_offer_lesson()
+	_tell_mast()
 	if _finish_due():
 		_finish_game()
 	present()
@@ -790,6 +802,17 @@ func _offer_lesson() -> void:
 		return
 	if input.open_lesson(TOPIC):
 		_offered = _attempt
+
+## What the mast is for. Never over another line.
+func _tell_mast() -> void:
+	if _mast_said >= MAST.size() or _state.solved or _note > 0 or not world.input_adapter.feedback.is_empty() \
+			or not world.landmarks.sites.has(subregion_id):
+		return
+	var near: bool = world.player.position.distance_to(world.landmarks.sites[subregion_id].ground) < MAST_REACH
+	# The second line follows the first, also if the explorer walks on.
+	if near or _mast_said > 0:
+		_think(MAST[_mast_said])
+		_mast_said += 1
 
 ## The beam's ray from where the explorer stands: how far from it the place lies, or INF if it is behind or too far.
 func _off_beam(at: Vector2, reach: float) -> float:

@@ -1,0 +1,26 @@
+{
+  "group": "camp_tent",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [
+    192,
+    160
+  ],
+  "pivot": [
+    96,
+    108
+  ],
+  "footprint": [
+    -64,
+    -32,
+    128,
+    64
+  ],
+  "flat": true,
+  "flat_reason": "The trodden snow, the ropes and the firewood lie in front of the tent; the pivot is the middle of the tent.",
+  "clips": {
+    "idle": {
+      "loop": true
+    }
+  }
+}

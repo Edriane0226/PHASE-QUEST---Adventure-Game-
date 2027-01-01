@@ -1,0 +1,29 @@
+{
+  "group": "core_cord_lead",
+  "class": "prop",
+  "palette": "laboratory",
+  "cell": [
+    96,
+    176
+  ],
+  "pivot": [
+    24,
+    152
+  ],
+  "footprint": [
+    0,
+    -132,
+    64,
+    136
+  ],
+  "flat": true,
+  "flat_reason": "A cable lying on the ground; it is walked over and has no footprint of its own.",
+  "clips": {
+    "idle_dark": {
+      "loop": true
+    },
+    "idle_lit": {
+      "loop": true
+    }
+  }
+}

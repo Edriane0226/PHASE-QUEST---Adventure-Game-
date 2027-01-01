@@ -1,0 +1,83 @@
+{ "frames": [
+   {
+    "filename": "field_fence 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 48, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 56 },
+    "sourceSize": { "w": 48, "h": 56 },
+    "duration": 1000
+   },
+   {
+    "filename": "field_fence 1.aseprite",
+    "frame": { "x": 48, "y": 0, "w": 48, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 56 },
+    "sourceSize": { "w": 48, "h": 56 },
+    "duration": 1000
+   },
+   {
+    "filename": "field_fence 2.aseprite",
+    "frame": { "x": 96, "y": 0, "w": 48, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 56 },
+    "sourceSize": { "w": 48, "h": 56 },
+    "duration": 1000
+   },
+   {
+    "filename": "field_fence 3.aseprite",
+    "frame": { "x": 144, "y": 0, "w": 48, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 56 },
+    "sourceSize": { "w": 48, "h": 56 },
+    "duration": 1000
+   },
+   {
+    "filename": "field_fence 4.aseprite",
+    "frame": { "x": 192, "y": 0, "w": 48, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 56 },
+    "sourceSize": { "w": 48, "h": 56 },
+    "duration": 1000
+   },
+   {
+    "filename": "field_fence 5.aseprite",
+    "frame": { "x": 240, "y": 0, "w": 48, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 56 },
+    "sourceSize": { "w": 48, "h": 56 },
+    "duration": 1000
+   },
+   {
+    "filename": "field_fence 6.aseprite",
+    "frame": { "x": 288, "y": 0, "w": 48, "h": 56 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 56 },
+    "sourceSize": { "w": 48, "h": 56 },
+    "duration": 1000
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-dev",
+  "image": "field_fence.png",
+  "format": "I8",
+  "size": { "w": 336, "h": 56 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_u1", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_u2", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_u3", "from": 2, "to": 2, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_v1", "from": 3, "to": 3, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_v2", "from": 4, "to": 4, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_v3", "from": 5, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_post", "from": 6, "to": 6, "direction": "forward", "color": "#000000ff" }
+  ]
+ }
+}

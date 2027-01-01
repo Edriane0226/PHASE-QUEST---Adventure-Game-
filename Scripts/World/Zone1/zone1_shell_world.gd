@@ -107,7 +107,6 @@ func build_art() -> void:
 			continue
 		var at: Vector2 = geometry.v(s.ground_xy)
 		if s.kind == "checkpoint":
-			sprite_asset("shelter", at + Vector2(-80, -35), s.id + "_Shelter")
 			continue
 		if s.kind == "assessor":
 			var anchor = ANCHOR.new()
@@ -182,11 +181,9 @@ func build_art() -> void:
 				and (barrier.source_path.begins_with("SolidBarriers/") or barrier.source_path == "SourcePortalSeal"):
 			sprite_asset("maintenance_gate", barrier.bounds.get_center(), barrier.region + "_ClosedSeal")
 	for stop in geometry.data.exploration_stops:
-		sprite_asset(
-			"workshop_bench" if stop.kind == "free practice" else "snow_rocks",
-			geometry.v(stop.ground_xy) + Vector2(-65, -30),
-			stop.id + "_Scenery"
-		)
+		# The free practice stops stay empty: the practice they were for is no longer in the game.
+		if stop.kind != "free practice":
+			sprite_asset("snow_rocks", geometry.v(stop.ground_xy) + Vector2(-65, -30), stop.id + "_Scenery")
 	professor = ANCHOR.new()
 	professor.name = "SharedProfessorZ1"
 	$GroundSort.add_child(professor)

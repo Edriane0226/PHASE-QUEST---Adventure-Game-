@@ -16,7 +16,11 @@ const PATCH := [510, 515, 105, 113]
 
 ## The rest of the harbour's ice, drawn until Finn is satisfied. (The warm light on the horizon was taken away: seen
 ## from above it was a yellow bar lying on the river.)
-const HARBOUR_ICE := Rect2(8040, 6040, 220, 320)
+const HARBOUR_ICE := Vector2(8000, 6020)
+
+## The ice that melts by the gate: its sheet's corner, and its looks, from whole to gone.
+const MELTING_ICE := Vector2(7950, 6100)
+const MELT_LOOKS := 8
 
 ## Places of the parts, the checkpoints, the exit and the story, in world units.
 static var PLACES := {

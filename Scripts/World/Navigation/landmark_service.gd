@@ -14,7 +14,10 @@ const FIELD := "res://assets/world/fog_v1/field.res"
 const SHEETS := "res://assets/pixel_v1/world/landmark_%s"
 var world: Node
 
-## id -> {"ground", "height", "anchor", "solid"}
+## The ground round a landmark sorts this far behind it, so whoever walks there is drawn in front.
+const AROUND_BACK := 64.0
+
+## id -> {"ground", "height", "anchor", "solid", "art", "around"}
 var sites: Dictionary = {}
 
 ## Connects this object to the parts of the game it works with. Call it once, before use.
@@ -26,6 +29,17 @@ func bind(host: Node) -> void:
 		var id: String = chunk.subregion_id
 		if places.has(id):
 			_build(chunk, id, places[id])
+			# A landmark that changes with its level (the dry waterfall) starts as the level stands now.
+			var provider: Node = chunk.get("runtime_provider")
+			if is_instance_valid(provider) and provider.has_method("landmark_state"):
+				show_state(id, provider.landmark_state())
+
+## Shows another clip of a level's landmark: idle_<state> of its sheet.
+func show_state(id: String, state: String) -> void:
+	if sites.has(id) and is_instance_valid(sites[id].art):
+		sites[id].art.set_state(state)
+		if is_instance_valid(sites[id].around):
+			sites[id].around.set_state(state)
 
 func _build(chunk: Node2D, id: String, place: Array) -> void:
 	var base := SHEETS % id.to_lower()
@@ -43,7 +57,16 @@ func _build(chunk: Node2D, id: String, place: Array) -> void:
 	anchor.position = ground
 	anchor.elevation = height
 	world.district_art_parent(chunk).add_child(anchor)
-	SHEET_PROP.attach(world.prop_art, anchor, base, "standing")
+	# A landmark that is a piece of the hillside has a flat sheet of its own for the ground round it.
+	var around: Node2D = null
+	if meta.get("around", false):
+		var under: Node2D = ANCHOR.new()
+		under.name = "LandmarkGround"
+		under.position = ground - Vector2(0, AROUND_BACK)
+		under.elevation = height - AROUND_BACK
+		world.district_art_parent(chunk).add_child(under)
+		around = SHEET_PROP.attach(world.prop_art, under, base + "_around", "standing")
+	var art: Node2D = SHEET_PROP.attach(world.prop_art, anchor, base, "standing")
 	var half := Vector2(foot[2], foot[3]) * 0.5
 	var solid := PackedVector2Array(
 		[
@@ -53,5 +76,10 @@ func _build(chunk: Node2D, id: String, place: Array) -> void:
 			ground + Vector2(0, half.y)
 		]
 	)
-	world.geometry.room_solids.append({"owner": anchor, "polygon": solid})
-	sites[id] = {"ground": ground, "height": height, "anchor": anchor, "solid": solid}
+	if meta.get("solid") is Array:
+		solid = PackedVector2Array()
+		for corner: Array in meta.solid:
+			solid.append(ground + Vector2(corner[0], corner[1]))
+	world.add_solid_shape(anchor, solid)
+	sites[id] = {"ground": ground, "height": height, "anchor": anchor, "solid": solid, "art": art,
+		"around": around}

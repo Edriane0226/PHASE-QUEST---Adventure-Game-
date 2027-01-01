@@ -1,7 +1,7 @@
 class_name GreenhouseWorks
 extends Node
 ## Z2L3 Dewglass Greenhouse: the greenhouse's ground and its things. Blockers: the glass walls (the back sides whole,
-## the front sides with the door gap), the warm pond, the plant bed and the shed's stove. The ground is not changed: the
+## the front sides with the door gap), the warm pond, the plant bed, the shed's stove and the dried-out corn field. The ground is not changed: the
 ## greenhouse stands on the flat grass. Drawn here: the glass walls (tall at the back, low at the front), the window
 ## with its thermometer (warm, misting, drops, running, and the drop that blinks), its gutter and spout, the watering
 ## can (under the spout, or by the bed once poured; hidden while carried), the plant bed (all from
@@ -102,7 +102,31 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	# The shed's sign by its door, seen from outside.
 	labels.stove = _label(_anchor("stove_words", LAYOUT.shed(6.0, 3.5) + Vector2(4, 16), 0.0, 3).visuals, Vector2.ZERO)
 	labels.stove.text = "Drying shed: hot, dry air"
+	_wall_shape(things, LAYOUT.field_solid(), "field")
+	_build_field()
 	return true
+
+## Reed's dried-out corn field: the soil under everything, the corn in blocks, and the fence one cell at a time, so that
+## each piece sorts by its own place. The scarecrow is the landmark (landmark_service.gd).
+func _build_field() -> void:
+	for half in [["left", -98.0], ["right", 158.0]]:
+		PROP.attach(world.prop_art, _anchor("field_" + half[0], LAYOUT.FIELD + Vector2(half[1], 15), 0.0, -1), ART + "field_soil", half[0])
+	for k in LAYOUT.FIELD_CORN.size():
+		var block: Array = LAYOUT.FIELD_CORN[k]
+		PROP.attach(world.prop_art, _anchor("corn%d" % k, LAYOUT.field_at(block[0], block[1]), 0.0), ART + "field_corn", block[2])
+	var f: Array = LAYOUT.FIELD_FENCE
+	for k in (f[1] - f[0]) / 20:
+		_fence(f[0] + 10 + k * 20, f[3], "u", k)
+		_fence(f[0] + 10 + k * 20, f[2], "u", k + 4)
+	for k in (f[3] - f[2]) / 20:
+		_fence(f[1], f[2] + 10 + k * 20, "v", k)
+		_fence(f[0], f[2] + 10 + k * 20, "v", k + 5)
+	PROP.attach(world.prop_art, _anchor("fence_post", LAYOUT.field_at(f[1], f[3]), 0.0), ART + "field_fence", "post")
+
+## One cell of fence. Now and then a rail is down or broken, never both rails.
+func _fence(u: float, v: float, along: String, k: int) -> void:
+	var look: String = along + ("2" if k % 7 == 3 else "3" if k % 9 == 6 else "1")
+	PROP.attach(world.prop_art, _anchor("fence_%d_%d" % [u, v], LAYOUT.field_at(u, v), 0.0), ART + "field_fence", look)
 
 # ---------------------------------------------------------------- ground
 

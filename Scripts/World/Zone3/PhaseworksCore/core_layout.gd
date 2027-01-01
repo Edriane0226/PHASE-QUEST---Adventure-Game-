@@ -6,8 +6,8 @@ extends RefCounted
 ## middle. c(u, v) is a place from CORE, the Core's middle (D's (40, 40)). the Core      a brass drum of radius 36 on
 ## a stone plinth of radius 44 (core_drum), the sun lamp on its cap (core_lamp), and on its front, toward the viewer,
 ## the water wheel with the cradle in its middle (core_wheel). the cartridge on its cold stand at the plinth's front
-## left (ice_cartridge, cold_stand), a pipe joining the two. the cable     from C0 straight up the screen to the
-## plinth's front (core_cord, a piece every 64). Read by core_assembly.gd, core_works.gd, phaseworks_core_world.gd,
+## left (ice_cartridge, cold_stand), a pipe joining the two. the cable     from the white cabinet by C0, round
+## its side (core_cord_plug, core_cord_lead) and straight up the screen to the plinth's front (core_cord). Read by core_assembly.gd, core_works.gd, phaseworks_core_world.gd,
 ## the tools and the art (as numbers).
 
 const D := Vector2(16700, 4000)
@@ -136,14 +136,25 @@ static func hall_walls() -> Array:
 		)
 	return result
 
-## The cable's pieces, 64 long, from C0 up to the plinth's front.
-static func cable_pieces() -> Array:
+## The front corner of the white cabinet that feeds the cable, and how far up the screen the piece round it reaches.
+const CABINET := Vector2(16700, 4827)
+const LEAD := 133.0
+
+## The cable's straight pieces, 64 long, from the piece round the cabinet up to the plinth's front. They are laid end to
+## end as they are drawn: where the ground steps up a terrace, the cable hangs down the step and no gap opens.
+## height gives the ground's height at a place.
+static func cable_pieces(height: Callable) -> Array:
 	var result: Array = []
-	var y := 4950.0
-	var end: float = front(PLINTH + 4).y
-	while y - 32 > end:
-		result.append(Vector2(16700, y - 32))
-		y -= 64
+	var end: float = front(PLINTH + 4).y - height.call(front(PLINTH + 4))
+	var drawn: float = CABINET.y - height.call(CABINET + Vector2(0, 30)) - LEAD
+	while drawn > end:
+		var middle := drawn - 32
+		# The ground place whose drawn height is the middle of the piece.
+		var place := Vector2(16700, middle)
+		for k in 4:
+			place.y = middle + height.call(place)
+		result.append({"at": Vector2(16700, place.y), "height": place.y - middle})
+		drawn -= 64
 	return result
 
 ## The Core's foot, as a ground polygon (the plinth), and the other blockers.

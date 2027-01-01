@@ -12,7 +12,7 @@ signal pause_chosen(id: String)
 
 ## Level names and story goals.
 const ARRIVALS := {
-	"Z1L1": ["The Melting Garden", "Open the sanctuary gate"],
+	"Z1L1": ["The Melting Garden", "Open the garden gate"],
 	"Z1L2": ["The Frozen Mill", "Wake the mill wheel"],
 	"Z1L3": ["Stillwater Crossing", "Build a way across"],
 	"Z1L4": ["The Two-State Canal", "Give the village water and a path"],

@@ -64,16 +64,36 @@ const PLACES := {
 ## The sluice board out of the water: on a rack along the road channel's east bank, as wide cells as the board is long.
 const REST := [396.95, 401.65, 34.95]
 
+## What is left of the footbridge to the island, on both banks of the road channel: the state of its picture, the place
+## on the channel's edge, and the band that is solid. The ice road stays free on both sides of it.
+const LOST_BRIDGE := [
+	{"state": "far", "at": [395.95, 35.5], "solid": [395.8, 396.1, 34.9, 35.7]},
+	{"state": "near", "at": [395.95, 41.5], "solid": [395.8, 396.1, 41.3, 42.1]},
+]
+
 ## The village by the pond, whose troughs the wheel fills: houses on the east shore.
 const HOUSES := [
-	{"at": Vector2(7330, 4560), "sheet": "res://assets/pixel_v1/zone_1/shelter", "cold": "cold", "warm": "warm"},
+	{
+		"at": Vector2(7330, 4560),
+		"half": Vector2(50, 25),
+		"sheet": "res://assets/pixel_v1/zone_1/shelter",
+		"cold": "cold",
+		"warm": "warm"
+	},
 	{
 		"at": Vector2(7395, 4650),
+		"half": Vector2(60, 40),
 		"sheet": "res://assets/pixel_v1/world/mill_wheelhouse",
 		"cold": "cold",
 		"warm": "working"
 	},
-	{"at": Vector2(7300, 4700), "sheet": "res://assets/pixel_v1/zone_1/shelter", "cold": "cold", "warm": "warm"},
+	{
+		"at": Vector2(7300, 4700),
+		"half": Vector2(50, 25),
+		"sheet": "res://assets/pixel_v1/zone_1/shelter",
+		"cold": "cold",
+		"warm": "warm"
+	},
 ]
 
 static var _village := PackedVector2Array()

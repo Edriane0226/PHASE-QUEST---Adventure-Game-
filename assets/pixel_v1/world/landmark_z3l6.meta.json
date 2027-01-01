@@ -16,6 +16,7 @@
     120,
     60
   ],
+  "around": true,
   "clips": {
     "idle_standing": {
       "loop": true

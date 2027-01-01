@@ -55,6 +55,9 @@ const ONE_PART := "Reed: \"One part must be warm and one part cool. Which is whi
 const POND_SUN := "Reed: \"Don't cool the pond. The sun has to warm it so the water can rise as vapor.\""
 const WARM_GLASS := "Reed: \"Warm glass can't turn vapor back into water.\""
 const WHILE_HELD := "Reed: \"That works while you hold it. What could keep the glass cool all the time?\""
+## Reed says it once, when the explorer comes near the spring and its tap is still off.
+const LITTLE_SPRING := "Reed: \"That little spring is ice cold, but it only drips. It can't fill a stream.\""
+const SPRING_REACH := 60.0
 const SUN_ALREADY := "The sun is doing that already."
 const FINN_SILENT := "Finn turns away and says nothing."
 const PREDICTION := "Which should be warm, the pond or the glass roof? Which should be cool?"
@@ -101,6 +104,7 @@ var _run := 0.0
 var _held_cryo := 0.0
 var _wrong := 0.0
 var _wrong_said := ""
+var _spring_said := false
 var _beam_cryo_roof := false
 var _beam_heat_roof := false
 var _after := INF
@@ -522,6 +526,10 @@ func _view(source: Variant = null) -> Dictionary:
 		view.finn = "gone" if solved else "there"
 	return view
 
+## The clip of the level's landmark now (landmark_service.gd).
+func landmark_state() -> String:
+	return works.landmark_state() if is_instance_valid(works) else "dry"
+
 ## Called when levels open or close: binds the save if the explorer is here, else shows the level from afar.
 func sync_world_permissions() -> void:
 	if world.active_chunk() == chunk:
@@ -632,12 +640,17 @@ func _tick(delta: float) -> void:
 		_held_cryo = 0.0
 		_wrong = 0.0
 		_wrong_said = ""
+		_spring_said = false
 		_after = INF
 		_drop_due = false
 	if _state.solved:
 		if _after < INF:
 			_after += delta
 		return
+	if not _spring_said and not _spring_on() and _note <= 0 \
+			and world.player.position.distance_to(points.tap) < SPRING_REACH:
+		_spring_said = true
+		_think(LITTLE_SPRING)
 	_pond_cold = maxf(0.0, _pond_cold - delta)
 	if _shade_open() and _pond_cold <= 0:
 		_sun += delta

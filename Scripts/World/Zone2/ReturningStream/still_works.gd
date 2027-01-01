@@ -341,6 +341,8 @@ func present(view: Dictionary) -> void:
 	if changed:
 		_repaint()
 		ground_changed = true
+	if world.get("landmarks") != null:
+		world.landmarks.show_state(region, landmark_state())
 	var who: String = view.get("finn", "there")
 	var t: float = clampf(float(view.get("finn_t", 0.0)), 0.0, 1.0)
 	anchors.finn.visible = who != "gone"
@@ -352,6 +354,10 @@ func present(view: Dictionary) -> void:
 	for record in _added_blockers:
 		if str(record.get("source_path", record.get("path", ""))) == PATH + "finn":
 			record.layer = 8 if who == "there" else 0
+
+## The waterfall on the level's landmark is dry until the stream has filled its bed again.
+func landmark_state() -> String:
+	return "standing" if int(shown.get("filled", 0)) >= LAYOUT.SLICES else "dry"
 
 func _show(prop: Node2D, state: String, instant: bool) -> void:
 	prop.set_state(state)

@@ -1,7 +1,16 @@
 { "frames": [
    {
-    "filename": "landmark_z2l4_shadow.aseprite",
+    "filename": "landmark_z2l4_shadow 0.aseprite",
     "frame": { "x": 0, "y": 0, "w": 192, "h": 192 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 192 },
+    "sourceSize": { "w": 192, "h": 192 },
+    "duration": 1000
+   },
+   {
+    "filename": "landmark_z2l4_shadow 1.aseprite",
+    "frame": { "x": 192, "y": 0, "w": 192, "h": 192 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 192 },
@@ -14,10 +23,11 @@
   "version": "1.3.18.6-dev",
   "image": "landmark_z2l4_shadow.png",
   "format": "I8",
-  "size": { "w": 192, "h": 192 },
+  "size": { "w": 384, "h": 192 },
   "scale": "1",
   "frameTags": [
-   { "name": "idle_standing", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+   { "name": "idle_standing", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle_dry", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" }
   ]
  }
 }

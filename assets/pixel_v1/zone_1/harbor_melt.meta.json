@@ -1,0 +1,47 @@
+{
+  "group": "harbor_melt",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [
+    304,
+    208
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "footprint": [
+    0,
+    0,
+    304,
+    208
+  ],
+  "flat": true,
+  "flat_reason": "Ice lying on the water; nobody walks on it.",
+  "clips": {
+    "idle_s0": {
+      "loop": true
+    },
+    "idle_s1": {
+      "loop": true
+    },
+    "idle_s2": {
+      "loop": true
+    },
+    "idle_s3": {
+      "loop": true
+    },
+    "idle_s4": {
+      "loop": true
+    },
+    "idle_s5": {
+      "loop": true
+    },
+    "idle_s6": {
+      "loop": true
+    },
+    "idle_s7": {
+      "loop": true
+    }
+  }
+}

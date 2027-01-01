@@ -1,0 +1,27 @@
+{
+  "group": "camp_tent_shadow",
+  "class": "shadow",
+  "palette": "master",
+  "cell": [
+    192,
+    160
+  ],
+  "pivot": [
+    96,
+    108
+  ],
+  "footprint": [
+    -64,
+    -32,
+    128,
+    64
+  ],
+  "clips": {
+    "idle_contact": {
+      "loop": true
+    },
+    "idle_cast": {
+      "loop": true
+    }
+  }
+}

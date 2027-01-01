@@ -23,6 +23,14 @@ const CRANK := "CrankSocket"
 const RECORD := "mill_thermal_world"
 const ART := "res://assets/pixel_v1/world/mill_"
 
+## Scaldwell says it when the explorer first comes near the wheat stacks (the level's landmark) and the mill still
+## stands: two lines in turn, since the feedback line holds only one row of text.
+const WHEAT := [
+	"Scaldwell: \"That's the valley's whole harvest, waiting to be ground.\"",
+	"Scaldwell: \"There's no bread until the mill runs.\"",
+]
+const WHEAT_REACH := 170.0
+
 ## Seconds a refreezing lump shows its pool before it sets again, then the length of its freezing clip.
 const POOL_TIME := 0.8
 const SET_TIME := 1.2
@@ -84,6 +92,9 @@ var _at_contact := false
 var _death_seen := false
 var _fall_recovery := false
 var _note := 0.0
+
+## How many of the WHEAT lines are said.
+var _wheat_said := 0
 
 func bind_mill(host: Node2D) -> bool:
 	var owner = host.chunks.get("Z1L2.shell")
@@ -850,6 +861,7 @@ func _process(delta: float) -> void:
 				[{"puzzle": "resonance_bells", "type": "ice_resonance", "topic": "resonance", "object": "bells"}]
 			):
 				_bell_time = 0
+	_tell_wheat()
 	for target in targets.values():
 		if is_instance_valid(target) and not target.is_committed() and _retry == 0 \
 				and not target.verified_outcome(store, world).is_empty():
@@ -860,6 +872,17 @@ func _process(delta: float) -> void:
 	if not s.sluice_open and world.player.jump_elapsed < 0 and TERRACE.has_point(world.player.position) \
 			and world.recover_world_checkpoint(world.access):
 		_think("The terrace is closed until the mill runs.")
+
+## Why the wheat stands there. Never over another line.
+func _tell_wheat() -> void:
+	if _wheat_said >= WHEAT.size() or _state.legacy.sluice_open or _note > 0 \
+			or not world.input_adapter.feedback.is_empty() or not world.landmarks.sites.has(subregion_id):
+		return
+	var near: bool = world.player.position.distance_to(world.landmarks.sites[subregion_id].ground) < WHEAT_REACH
+	# The second line follows the first, also if the explorer walks on.
+	if near or _wheat_said > 0:
+		_think(WHEAT[_wheat_said])
+		_wheat_said += 1
 
 ## Starts the return to a checkpoint after a fall in this level. False when the level is not active.
 func recover_world_fall() -> bool:

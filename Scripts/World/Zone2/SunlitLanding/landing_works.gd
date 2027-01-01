@@ -2,8 +2,9 @@ class_name LandingWorks
 extends Node
 ## Z2L1 Sunlit Landing: the landing's ground and its things. Adds the keeper's landing stage (a platform of whole cells
 ## raised 60, landing_layout.gd) and its two stone steps (40 and 20) to the floors, so the terrain painter draws them as
-## raised stone. Walking does not read heights, so rails along the stage's edges keep people off it; the rail at the top
-## of the steps opens once the keeper has lowered the ramp. Drawn here: the hand pump, the whistle kettle (under the
+## raised stone. The stage stands in the only gap of a grassy bank that runs from the lake to the sea, so the road inland
+## leads over the ramp. Walking does not read heights, so the bank is solid and rails along the stage's edges keep people
+## off it; the rails at the top of the steps and of the back steps open once the keeper has lowered the ramp. Drawn here: the hand pump, the whistle kettle (under the
 ## spout, on the fire, on the sunny rock; hidden while carried), the fire pit, the sunny basin, the ramp, the keeper's
 ## hut, Finn's boat pulled up on the shore, and the words on them. It shows the states sunlit_landing_world.gd gives it
 ## and decides nothing.
@@ -73,8 +74,9 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	region = chunk.subregion_id
 	model = world.geometry.region_models[region]
 	_floor(LAYOUT.poly(LAYOUT.STAGE), LAYOUT.STAGE_HEIGHT, "stage")
-	for step in LAYOUT.STEPS:
+	for step in LAYOUT.STEPS + LAYOUT.BACK_STEPS:
 		_floor(LAYOUT.poly(step[0]), step[1], "step%d" % int(step[1]))
+	_bank()
 	var body := _body("rails")
 	for edge in LAYOUT.edges():
 		_rails[edge[2]] = {
@@ -125,6 +127,38 @@ func _floor(polygon: PackedVector2Array, height: float, id: String) -> void:
 	model.add_floor(polygon, region, "platform", height, false, "")
 	model.floors[-1]["landing"] = PATH + id
 	_added_floors.append(model.floors[-1])
+
+## The bank: solid over its whole length, and raised wherever a row of its cells lies on land.
+func _bank() -> void:
+	var body := _body("bank")
+	var land: Array = []
+	for band: Array in LAYOUT.bank():
+		_wall_shape(body, LAYOUT.poly(band), "bank")
+		land.append_array(_on_land(band))
+	body.collision_layer = 8
+	for band: Array in land:
+		_floor(LAYOUT.poly(band), LAYOUT.STAGE_HEIGHT, "bank")
+	for hump: Array in LAYOUT.HUMPS:
+		_floor(LAYOUT.poly(hump[0]), hump[1], "bank")
+
+## The part of a band whose rows across it lie on land from side to side, as a band again. Empty when none does.
+func _on_land(band: Array) -> Array:
+	var along_i: bool = band[1] - band[0] > band[3] - band[2]
+	var first := 0 if along_i else 2
+	var other := 2 - first
+	var from := 0
+	var to := -1
+	for row in range(band[first], band[first + 1] + 1):
+		var whole := true
+		for k in range(band[other], band[other + 1] + 1):
+			var cell := Vector2(row, k) if along_i else Vector2(k, row)
+			whole = whole and not model.height_record(LAYOUT.at(cell.x, cell.y)).is_empty()
+		if whole:
+			from = row if to < from else from
+			to = row
+	if to < from:
+		return []
+	return [[from, to, band[2], band[3]] if along_i else [band[0], band[1], from, to]]
 
 func _body(id: String) -> StaticBody2D:
 	var body := StaticBody2D.new()
@@ -198,6 +232,7 @@ func present(view: Dictionary) -> void:
 	var instant: bool = view.get("instant", false) or still or was.is_empty()
 	var ramp: String = view.get("ramp", "up")
 	_shut("steps", ramp != "down")
+	_shut("back", ramp != "down")
 	# Lowered, the ramp lies on the steps and sorts under the explorer; raised, it stands up beside the stage.
 	anchors.ramp.z_index = -1 if ramp == "down" else 0
 	_show(art.ramp, ramp, instant)
@@ -238,7 +273,7 @@ func _repaint() -> void:
 		if is_instance_valid(layer) and layer.has_method("queue_refresh"):
 			layer.queue_refresh()
 
-## Every look of the landing's ground, for the terrain bake: the stage and its steps never change.
+## Every look of the landing's ground, for the terrain bake: the stage, its steps and the bank never change.
 func bake_views() -> Array:
 	return [{"instant": true}]
 

@@ -144,6 +144,7 @@ func install(_host: Node2D = null, _owner_chunk: Node2D = null, _points: Diction
 	_build_fork()
 	_build_wall()
 	_build_wheel()
+	_build_lost_bridge()
 	_build_village()
 	labels.plug = _label(LAYOUT.PLACES.plug + Vector2(0, -22), _surface(LAYOUT.PLACES.walkway_plug))
 	labels.board = _label(LAYOUT.PLACES.handle_post + Vector2(52, -62), _surface(LAYOUT.PLACES.handle_post))
@@ -597,12 +598,21 @@ func _build_wall() -> void:
 func _build_wheel() -> void:
 	wheel = PROP.attach(world.prop_art, _anchor(LAYOUT.PLACES.wheel, 0.0), ART + "canal_wheel", "stopped")
 
+## The broken posts and planks where the bridge to the island stood.
+func _build_lost_bridge() -> void:
+	var body := _body("lost_bridge")
+	body.collision_layer = 8
+	for part: Dictionary in LAYOUT.LOST_BRIDGE:
+		var foot := LAYOUT.at(part.at[0], part.at[1])
+		PROP.attach(world.prop_art, _anchor(foot, 0.0), ART + "lost_bridge", part.state)
+		_wall_shape(body, LAYOUT.poly(part.solid), "lost_bridge").layer = 8
+
 func _build_village() -> void:
 	for house in LAYOUT.HOUSES:
 		var height := float(world.raised_surface(house.at).get("height", 0.0))
-		houses.append(
-			{"prop": PROP.attach(world.prop_art, _anchor(house.at, height), house.sheet, house.cold), "house": house}
-		)
+		var anchor := _anchor(house.at, height)
+		world.add_solid(anchor, house.at, house.half)
+		houses.append({"prop": PROP.attach(world.prop_art, anchor, house.sheet, house.cold), "house": house})
 
 # ---------------------------------------------------------------- states
 

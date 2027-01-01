@@ -11,6 +11,9 @@ extends RefCounted
 ##           engine plan on a desk at its far end. Nothing else reaches it.
 ##   valve   the red wheel valve on the lift's exhaust pipe, with the vent stack above it.
 ##   coil    the cold coil in its tub of spring water, with the bucket and the return pipe back to the boiler.
+##   ruin    what is left of the old engine hall round the yard: a long broken wall behind the boiler and the lift (a -4,
+##           b -10.5 to 2), its end wall behind the gantry (b -10.25, a -4.25 to 0), a sunken flywheel, and the worn
+##           floor, which is only a picture on the ground.
 ## Read by steam_assembly.gd, steam_works.gd, steamworks_garden_world.gd, the art builder (as numbers) and the tools.
 
 const BOILER := Vector2(12960, 7290)
@@ -21,6 +24,18 @@ const HALF_RISE := 30.0
 const GANTRY_A := 1.4
 const GANTRY_B := [-3.9, -0.9]
 
+## The ruin's pieces: the sheet, its state, and its place in lattice steps from BOILER.
+const RUIN_WALLS := [
+	["ruin_wall", "a1", -4.0, 0.5],
+	["ruin_wall", "a2", -4.0, -2.5],
+	["ruin_wall", "a3", -4.0, -5.5],
+	["ruin_wall", "a4", -4.0, -8.5],
+	["ruin_wall", "b1", -3.0, -10.25],
+	["ruin_wall", "b2", -1.0, -10.25],
+]
+
+static var RUIN_FLOOR := BOILER + lat(-2.0, -4.0)
+static var RUIN_WHEEL := BOILER + lat(-3.2, 4.2)
 static var LIFT := BOILER + lat(0.6, -4.4)
 static var TAP := BOILER + lat(0, 3.2)
 static var VALVE := LIFT + lat(2.4, 0.6)
@@ -87,6 +102,15 @@ static func boiler_poly() -> PackedVector2Array:
 static func coil_poly() -> PackedVector2Array:
 	var h := 0.75
 	return PackedVector2Array([COIL + lat(-h, -h), COIL + lat(h, -h), COIL + lat(h, h), COIL + lat(-h, h)])
+
+static func ruin_long_wall_poly() -> PackedVector2Array:
+	return diamond(BOILER + lat(-4.0, -4.25), 0.25, 6.25)
+
+static func ruin_end_wall_poly() -> PackedVector2Array:
+	return diamond(BOILER + lat(-2.125, -10.25), 2.125, 0.25)
+
+static func ruin_wheel_poly() -> PackedVector2Array:
+	return diamond(RUIN_WHEEL, 1.35, 0.25)
 
 ## A diamond footprint about a place, half sizes in lattice units.
 static func diamond(at: Vector2, ha: float, hb: float) -> PackedVector2Array:

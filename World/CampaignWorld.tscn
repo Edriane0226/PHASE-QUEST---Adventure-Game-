@@ -176,12 +176,6 @@ region = Rect2(1682, 951, 147, 115)
 margin = Rect2(64, 110, 109, 141)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="tile244"]
-atlas = ExtResource("7_76slp")
-region = Rect2(4, 542, 154, 153)
-margin = Rect2(61, 87, 102, 103)
-filter_clip = true
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ygcsd"]
 shader = ExtResource("8_fgjob")
 
@@ -7313,14 +7307,6 @@ metadata/permission_edge = true
 [node name="_CollisionPolygon2D_2734" type="CollisionPolygon2D" parent="GroundSort/Zone1/Garden/Collision/PermissionEdge06" unique_id=1707670159]
 polygon = PackedVector2Array(0, 0, 400, -1200, 409.48682, -1196.8379, 9.486816, 3.1621094)
 
-[node name="Actors_Camp_CollisionBody" type="StaticBody2D" parent="GroundSort/Zone1/Garden/Collision" unique_id=692240588]
-position = Vector2(0, 0)
-metadata/source_path = "Actors/Camp/CollisionBody"
-metadata/science_gate = false
-
-[node name="_CollisionPolygon2D_12" type="CollisionPolygon2D" parent="GroundSort/Zone1/Garden/Collision/Actors_Camp_CollisionBody" unique_id=615788184]
-polygon = PackedVector2Array(-870, -336.7879, -870.3939, -335.60608, -871.9697, -336, -872.75757, -331.27274, -874.3333, -331.6667, -875.9091, -329.30304, -881.8182, -330.0909, -884.9697, -328.12122, -886.5455, -324.18182, -890.48486, -324.57578, -892.8485, -323.39395, -894.8182, -320.63638, -894.42426, -314.33334, -895.6061, -312.36365, -894.8182, -306.8485, -891.2727, -304.48486, -887.3333, -304.48486, -886.9394, -301.7273, -882.6061, -298.9697, -878.2727, -299.36365, -873.9394, -302.90912, -873.1515, -300.54547, -870, -298.57578, -865.2727, -298.57578, -861.3333, -301.33334, -860.5455, -304.87878, -856.6061, -303.30304, -852.2727, -303.697, -848.7273, -306.8485, -848.3333, -311.18182, -845.57574, -312.36365, -843.6061, -315.51517, -843.6061, -319.0606, -844.7879, -321.81818, -848.3333, -323.7879, -848.3333, -325.36365, -850.69696, -328.90912, -855.42426, -330.0909, -860.1515, -327.7273, -862.1212, -331.27274, -864.48486, -331.6667, -864.8788, -333.24243, -866.8485, -333.24243, -868.8182, -336.7879)
-
 [node name="Actors_waypoint0_CollisionBody" type="StaticBody2D" parent="GroundSort/Zone1/Garden/Collision" unique_id=1731410921]
 position = Vector2(919.813, 172.654)
 metadata/source_path = "Actors/waypoint0/CollisionBody"
@@ -13411,25 +13397,6 @@ scale = Vector2(0.5, 0.5)
 texture = SubResource("tile1")
 centered = false
 
-[node name="Z1L1_legacy_Camp_0" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery" unique_id=206392172]
-position = Vector2(1330, 1490)
-script = ExtResource("5_k13yg")
-elevation = 40.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(1330, 1490)
-metadata/fixture_gate_art = false
-metadata/station_id = "Z1L1.legacy_Camp"
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery/Z1L1_legacy_Camp_0" unique_id=404397932]
-position = Vector2(0, -40)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Garden/Scenery/Z1L1_legacy_Camp_0/Visuals" unique_id=755487984]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
 [node name="Z1L1_legacy_crystal0_0" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery" unique_id=1175393268]
 position = Vector2(2000, 1300)
 script = ExtResource("5_k13yg")
@@ -13770,96 +13737,6 @@ texture_filter = 1
 position = Vector2(-64, -104)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("tile27")
-centered = false
-
-[node name="Z1L1_C0_Shelter" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery" unique_id=276313953]
-position = Vector2(2935, 1215)
-script = ExtResource("5_k13yg")
-elevation = 60.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(2935, 1215)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery/Z1L1_C0_Shelter" unique_id=448508960]
-position = Vector2(0, -60)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Garden/Scenery/Z1L1_C0_Shelter/Visuals" unique_id=1261155353]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
-[node name="Z1L1_C1_Shelter" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery" unique_id=1620714602]
-position = Vector2(2416.89, 1233.45)
-script = ExtResource("5_k13yg")
-elevation = 120.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(2416.89, 1233.45)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery/Z1L1_C1_Shelter" unique_id=1583848410]
-position = Vector2(0, -120)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Garden/Scenery/Z1L1_C1_Shelter/Visuals" unique_id=398011429]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
-[node name="Z1L1_C2_Shelter" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery" unique_id=1781337718]
-position = Vector2(2703.11, 2153.45)
-script = ExtResource("5_k13yg")
-elevation = 100.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(2703.11, 2153.45)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery/Z1L1_C2_Shelter" unique_id=718733606]
-position = Vector2(0, -100)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Garden/Scenery/Z1L1_C2_Shelter/Visuals" unique_id=703353689]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
-[node name="Z1L1_C3_Shelter" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery" unique_id=1604484464]
-position = Vector2(1380, 1990)
-script = ExtResource("5_k13yg")
-elevation = 40.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(1380, 1990)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery/Z1L1_C3_Shelter" unique_id=653624278]
-position = Vector2(0, -40)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Garden/Scenery/Z1L1_C3_Shelter/Visuals" unique_id=969592454]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
-[node name="Z1L1_explore1_Scenery" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery" unique_id=35620829]
-position = Vector2(1375.0, 2210.0)
-script = ExtResource("5_k13yg")
-elevation = 40.0
-metadata/asset_id = "workshop_bench"
-metadata/ground_xy = Vector2(1375.0, 2210.0)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery/Z1L1_explore1_Scenery" unique_id=2030757706]
-position = Vector2(0, -40)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Garden/Scenery/Z1L1_explore1_Scenery/Visuals" unique_id=836943168]
-texture_filter = 1
-position = Vector2(-64, -104)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile244")
 centered = false
 
 [node name="Z1L1_explore2_Scenery" type="Node2D" parent="GroundSort/Zone1/Garden/Scenery" unique_id=1599185103]
@@ -24985,60 +24862,6 @@ scale = Vector2(0.5, 0.5)
 texture = SubResource("tile127")
 centered = false
 
-[node name="Z1L2_C0_Shelter" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery" unique_id=1064168238]
-position = Vector2(3590, 2105)
-script = ExtResource("5_k13yg")
-elevation = 80.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(3590, 2105)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery/Z1L2_C0_Shelter" unique_id=1548944551]
-position = Vector2(0, -80)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/FrozenMill/Scenery/Z1L2_C0_Shelter/Visuals" unique_id=436286285]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
-[node name="Z1L2_C1_Shelter" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery" unique_id=103352097]
-position = Vector2(5160, 2150)
-script = ExtResource("5_k13yg")
-elevation = 40.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(5160, 2150)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery/Z1L2_C1_Shelter" unique_id=1244161447]
-position = Vector2(0, -40)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/FrozenMill/Scenery/Z1L2_C1_Shelter/Visuals" unique_id=1949688550]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
-[node name="Z1L2_C2_Shelter" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery" unique_id=1691619700]
-position = Vector2(5460, 1960)
-script = ExtResource("5_k13yg")
-elevation = 40.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(5460, 1960)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery/Z1L2_C2_Shelter" unique_id=1821177426]
-position = Vector2(0, -40)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/FrozenMill/Scenery/Z1L2_C2_Shelter/Visuals" unique_id=1981043888]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
 [node name="Mill_bell_sequence" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery" unique_id=1592808361]
 position = Vector2(4150, 2210)
 script = ExtResource("5_k13yg")
@@ -25129,22 +24952,6 @@ scale = Vector2(0.5, 0.5)
 texture = SubResource("tile107")
 centered = false
 
-[node name="Z1L2_explore1_Scenery" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery" unique_id=1821198417]
-position = Vector2(4895, 3010)
-script = ExtResource("5_k13yg")
-metadata/asset_id = "workshop_bench"
-metadata/ground_xy = Vector2(4895, 3010)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery/Z1L2_explore1_Scenery" unique_id=1654193241]
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/FrozenMill/Scenery/Z1L2_explore1_Scenery/Visuals" unique_id=538278902]
-texture_filter = 1
-position = Vector2(-64, -104)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile244")
-centered = false
-
 [node name="Z1L2_explore2_Scenery" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery" unique_id=1121134850]
 position = Vector2(6679.13, 2079.15)
 script = ExtResource("5_k13yg")
@@ -25195,24 +25002,6 @@ texture_filter = 1
 position = Vector2(-64, -104)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("tile3")
-centered = false
-
-[node name="Z1L2_explore5_Scenery" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery" unique_id=1894351959]
-position = Vector2(6395.0, 1760.0)
-script = ExtResource("5_k13yg")
-elevation = 60.0
-metadata/asset_id = "workshop_bench"
-metadata/ground_xy = Vector2(6395.0, 1760.0)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery/Z1L2_explore5_Scenery" unique_id=1678885694]
-position = Vector2(0, -60)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/FrozenMill/Scenery/Z1L2_explore5_Scenery/Visuals" unique_id=2096082019]
-texture_filter = 1
-position = Vector2(-64, -104)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile244")
 centered = false
 
 [node name="Z1L2_explore6_Scenery" type="Node2D" parent="GroundSort/Zone1/FrozenMill/Scenery" unique_id=725810143]
@@ -29766,28 +29555,13 @@ scale = Vector2(0.5, 0.5)
 texture = SubResource("tile130")
 centered = false
 
-[node name="Z1L3_C0_Shelter" type="Node2D" parent="GroundSort/Zone1/Stillwater/Scenery" unique_id=1615445332]
-position = Vector2(7003.65, 2606.93)
-script = ExtResource("5_k13yg")
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(7003.65, 2606.93)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Stillwater/Scenery/Z1L3_C0_Shelter" unique_id=249343286]
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Stillwater/Scenery/Z1L3_C0_Shelter/Visuals" unique_id=743976754]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
 [node name="Z1L3_C1_Shelter" type="Node2D" parent="GroundSort/Zone1/Stillwater/Scenery" unique_id=166373285]
-position = Vector2(7690, 2785)
+position = Vector2(7680, 3275)
 script = ExtResource("5_k13yg")
 elevation = 20.0
 metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(7690, 2785)
+metadata/ground_xy = Vector2(7680, 3275)
+metadata/solid_half = Vector2(50, 25)
 metadata/fixture_gate_art = false
 
 [node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Stillwater/Scenery/Z1L3_C1_Shelter" unique_id=2032992562]
@@ -29798,42 +29572,6 @@ texture_filter = 1
 position = Vector2(-96, -132)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("tile8")
-centered = false
-
-[node name="Z1L3_C2_Shelter" type="Node2D" parent="GroundSort/Zone1/Stillwater/Scenery" unique_id=112791552]
-position = Vector2(7830, 2830)
-script = ExtResource("5_k13yg")
-elevation = 20.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(7830, 2830)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Stillwater/Scenery/Z1L3_C2_Shelter" unique_id=549600798]
-position = Vector2(0, -20)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Stillwater/Scenery/Z1L3_C2_Shelter/Visuals" unique_id=175540102]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
-[node name="Z1L3_explore1_Scenery" type="Node2D" parent="GroundSort/Zone1/Stillwater/Scenery" unique_id=516276540]
-position = Vector2(7590, 3400)
-script = ExtResource("5_k13yg")
-elevation = 20.0
-metadata/asset_id = "workshop_bench"
-metadata/ground_xy = Vector2(7590, 3400)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Stillwater/Scenery/Z1L3_explore1_Scenery" unique_id=1590963226]
-position = Vector2(0, -20)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Stillwater/Scenery/Z1L3_explore1_Scenery/Visuals" unique_id=637150878]
-texture_filter = 1
-position = Vector2(-64, -104)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile244")
 centered = false
 
 [node name="Z1L3_explore2_Scenery" type="Node2D" parent="GroundSort/Zone1/Stillwater/Scenery" unique_id=1263684209]
@@ -31463,54 +31201,19 @@ scale = Vector2(0.5, 0.5)
 texture = SubResource("tile4")
 centered = false
 
-[node name="Z1L4_C0_Shelter" type="Node2D" parent="GroundSort/Zone1/Canal/Scenery" unique_id=388653682]
-position = Vector2(6657.34, 3843.33)
-script = ExtResource("5_k13yg")
-elevation = 20.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(6657.34, 3843.33)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Canal/Scenery/Z1L4_C0_Shelter" unique_id=174667156]
-position = Vector2(0, -20)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Canal/Scenery/Z1L4_C0_Shelter/Visuals" unique_id=1280940837]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
 [node name="Z1L4_C1_Shelter" type="Node2D" parent="GroundSort/Zone1/Canal/Scenery" unique_id=1359051909]
 position = Vector2(6850, 4180)
 script = ExtResource("5_k13yg")
 elevation = 20.0
 metadata/asset_id = "shelter_cold"
 metadata/ground_xy = Vector2(6850, 4180)
+metadata/solid_half = Vector2(50, 25)
 metadata/fixture_gate_art = false
 
 [node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Canal/Scenery/Z1L4_C1_Shelter" unique_id=1123604986]
 position = Vector2(0, -20)
 
 [node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Canal/Scenery/Z1L4_C1_Shelter/Visuals" unique_id=1243033272]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
-[node name="Z1L4_C2_Shelter" type="Node2D" parent="GroundSort/Zone1/Canal/Scenery" unique_id=1410768971]
-position = Vector2(6990, 4370)
-script = ExtResource("5_k13yg")
-elevation = 0.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(6990, 4370)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Canal/Scenery/Z1L4_C2_Shelter" unique_id=953546395]
-position = Vector2(0, -20)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Canal/Scenery/Z1L4_C2_Shelter/Visuals" unique_id=558195384]
 texture_filter = 1
 position = Vector2(-96, -132)
 scale = Vector2(0.5, 0.5)
@@ -31686,22 +31389,6 @@ texture_filter = 1
 position = Vector2(-64, -104)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("tile240")
-centered = false
-
-[node name="Z1L4_explore1_Scenery" type="Node2D" parent="GroundSort/Zone1/Canal/Scenery" unique_id=361345639]
-position = Vector2(7365, 4200)
-script = ExtResource("5_k13yg")
-metadata/asset_id = "workshop_bench"
-metadata/ground_xy = Vector2(7365, 4200)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/Canal/Scenery/Z1L4_explore1_Scenery" unique_id=992126697]
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/Canal/Scenery/Z1L4_explore1_Scenery/Visuals" unique_id=304748718]
-texture_filter = 1
-position = Vector2(-64, -104)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile244")
 centered = false
 
 [node name="Z1L4_explore2_Scenery" type="Node2D" parent="GroundSort/Zone1/Canal/Scenery" unique_id=1462067009]
@@ -34980,42 +34667,6 @@ scale = Vector2(0.5, 0.5)
 texture = SubResource("tile4")
 centered = false
 
-[node name="Z1L5_C0_Shelter" type="Node2D" parent="GroundSort/Zone1/SnowboundWorkshop/Scenery" unique_id=1028227179]
-position = Vector2(4646.57, 4645.32)
-script = ExtResource("5_k13yg")
-elevation = 20.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(4646.57, 4645.32)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/SnowboundWorkshop/Scenery/Z1L5_C0_Shelter" unique_id=1889013873]
-position = Vector2(0, -20)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/SnowboundWorkshop/Scenery/Z1L5_C0_Shelter/Visuals" unique_id=1943076402]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
-[node name="Z1L5_C2_Shelter" type="Node2D" parent="GroundSort/Zone1/SnowboundWorkshop/Scenery" unique_id=1627393712]
-position = Vector2(4410, 5150)
-script = ExtResource("5_k13yg")
-elevation = 40.0
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(4410, 5150)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/SnowboundWorkshop/Scenery/Z1L5_C2_Shelter" unique_id=1669650845]
-position = Vector2(0, -40)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/SnowboundWorkshop/Scenery/Z1L5_C2_Shelter/Visuals" unique_id=1758036550]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
 [node name="Z1L5_optional_0" type="Node2D" parent="GroundSort/Zone1/SnowboundWorkshop/Scenery" unique_id=1427674196]
 position = Vector2(4062.0, 5466.7998046875)
 script = ExtResource("5_k13yg")
@@ -35185,24 +34836,6 @@ texture_filter = 1
 position = Vector2(-64, -104)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("tile240")
-centered = false
-
-[node name="Z1L5_explore1_Scenery" type="Node2D" parent="GroundSort/Zone1/SnowboundWorkshop/Scenery" unique_id=1572419034]
-position = Vector2(3995.0, 4870.0)
-script = ExtResource("5_k13yg")
-elevation = 40.0
-metadata/asset_id = "workshop_bench"
-metadata/ground_xy = Vector2(3995.0, 4870.0)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/SnowboundWorkshop/Scenery/Z1L5_explore1_Scenery" unique_id=812386606]
-position = Vector2(0, -40)
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/SnowboundWorkshop/Scenery/Z1L5_explore1_Scenery/Visuals" unique_id=1859133698]
-texture_filter = 1
-position = Vector2(-64, -104)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile244")
 centered = false
 
 [node name="Z1L5_explore2_Scenery" type="Node2D" parent="GroundSort/Zone1/SnowboundWorkshop/Scenery" unique_id=1364140513]
@@ -38726,7 +38359,7 @@ metadata/kind = "mainland"
 
 [node name="Mainland82" type="Polygon2D" parent="GroundSort/Zone1/FrozenDock/Layout/Floors" unique_id=775068998]
 color = Color(0.29, 0.48, 0.53, 0.55)
-polygon = PackedVector2Array(994.13, 389.32, 924.65, 1246.25, 918.38, 1242.24, 911.66, 1237.7, 887.17, 1223.56, 861.74, 1211.19, 852.63, 1207.27, 841.54, 1202.68, 835.12, 1199.75, 833.37, 1198.63, 831.06, 1196.95, 740.09, 1127.15, 740.09, 198.82, 740.11, 198.81)
+polygon = PackedVector2Array(994.13, 389.32, 1030, 416.23, 1030, 620, 975.4264, 620, 924.65, 1246.25, 918.38, 1242.24, 911.66, 1237.7, 887.17, 1223.56, 861.74, 1211.19, 852.63, 1207.27, 841.54, 1202.68, 835.12, 1199.75, 833.37, 1198.63, 831.06, 1196.95, 740.09, 1127.15, 740.09, 198.82, 740.11, 198.81)
 metadata/kind = "mainland"
 
 [node name="Mainland83" type="Polygon2D" parent="GroundSort/Zone1/FrozenDock/Layout/Floors" unique_id=1656573018]
@@ -41086,28 +40719,13 @@ scale = Vector2(0.5, 0.5)
 texture = SubResource("tile4")
 centered = false
 
-[node name="Z1L6_C0_Shelter" type="Node2D" parent="GroundSort/Zone1/FrozenDock/Scenery" unique_id=1570509507]
-position = Vector2(6515.1, 5673.49)
-script = ExtResource("5_k13yg")
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(6515.1, 5673.49)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/FrozenDock/Scenery/Z1L6_C0_Shelter" unique_id=1608118987]
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/FrozenDock/Scenery/Z1L6_C0_Shelter/Visuals" unique_id=1149110121]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
 [node name="Z1L6_C1_Shelter" type="Node2D" parent="GroundSort/Zone1/FrozenDock/Scenery" unique_id=1066324747]
 elevation = 0.0
 position = Vector2(7860, 6260)
 script = ExtResource("5_k13yg")
 metadata/asset_id = "shelter_cold"
 metadata/ground_xy = Vector2(7860, 6260)
+metadata/solid_half = Vector2(50, 25)
 metadata/fixture_gate_art = false
 
 [node name="Visuals" type="Node2D" parent="GroundSort/Zone1/FrozenDock/Scenery/Z1L6_C1_Shelter" unique_id=1946404637]
@@ -41117,39 +40735,6 @@ texture_filter = 1
 position = Vector2(-96, -132)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("tile8")
-centered = false
-
-[node name="Z1L6_C2_Shelter" type="Node2D" parent="GroundSort/Zone1/FrozenDock/Scenery" unique_id=757056680]
-elevation = 0.0
-position = Vector2(7770, 6215)
-script = ExtResource("5_k13yg")
-metadata/asset_id = "shelter_cold"
-metadata/ground_xy = Vector2(7770, 6215)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/FrozenDock/Scenery/Z1L6_C2_Shelter" unique_id=450642597]
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/FrozenDock/Scenery/Z1L6_C2_Shelter/Visuals" unique_id=1237005541]
-texture_filter = 1
-position = Vector2(-96, -132)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile8")
-centered = false
-
-[node name="Z1L6_explore1_Scenery" type="Node2D" parent="GroundSort/Zone1/FrozenDock/Scenery" unique_id=559899429]
-position = Vector2(6885, 5410)
-script = ExtResource("5_k13yg")
-metadata/asset_id = "workshop_bench"
-metadata/ground_xy = Vector2(6885, 5410)
-metadata/fixture_gate_art = false
-
-[node name="Visuals" type="Node2D" parent="GroundSort/Zone1/FrozenDock/Scenery/Z1L6_explore1_Scenery" unique_id=422691752]
-
-[node name="Artwork" type="Sprite2D" parent="GroundSort/Zone1/FrozenDock/Scenery/Z1L6_explore1_Scenery/Visuals" unique_id=1621943012]
-texture_filter = 1
-position = Vector2(-64, -104)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("tile244")
 centered = false
 
 [node name="Z1L6_explore2_Scenery" type="Node2D" parent="GroundSort/Zone1/FrozenDock/Scenery" unique_id=1567711258]
@@ -41232,7 +40817,7 @@ metadata/elevation = 0.0
 
 [node name="Mainland" type="Polygon2D" parent="GroundSort/Zone2/SunlitLanding/Layout/Floors" unique_id=62071955]
 color = Color(0.44, 0.61, 0.28, 0.55)
-polygon = PackedVector2Array(-649.97, 393.74, -649.97, 1173.69, -777.93, 1156.84, -784.88, 1155.68, -786.86, 1155.04, -789.52, 1154.02, -913.47, 1102.68, -919.88, 1099.75, -925.39, 1096.22, -855.92, 239.31, -855.89, 239.3)
+polygon = PackedVector2Array(-649.97, 393.74, -649.97, 1173.69, -777.93, 1156.84, -784.88, 1155.68, -786.86, 1155.04, -789.52, 1154.02, -913.47, 1102.68, -919.88, 1099.75, -925.39, 1096.22, -874.5736, 470, -820, 470, -820, 266.23)
 metadata/kind = "mainland"
 
 [node name="Mainland2" type="Polygon2D" parent="GroundSort/Zone2/SunlitLanding/Layout/Floors" unique_id=1943771503]
@@ -42006,7 +41591,7 @@ width = 5.0
 default_color = Color(1, 0.8, 0.35, 0.75)
 
 [node name="Z2L1_branch5" type="Line2D" parent="GroundSort/Zone2/SunlitLanding/Layout/Routes/Trails" unique_id=1851548167]
-points = PackedVector2Array(-260, -105, -50, -75, 150, -250, 356.46, -405.63)
+points = PackedVector2Array(-260, -105, -264, -123, -210, -150, -200, -195, -150, -222, 110, -260, 356.46, -405.63)
 width = 5.0
 default_color = Color(1, 0.8, 0.35, 0.75)
 
@@ -47000,11 +46585,11 @@ texture = SubResource("AtlasTexture_eklyh")
 centered = false
 
 [node name="_Node2D_857" type="Node2D" parent="GroundSort/Zone2/Dewglass/Scenery" unique_id=1300734080]
-position = Vector2(11612.505, 5489.825)
+position = Vector2(11560, 5490)
 script = ExtResource("5_k13yg")
 elevation = 20.0
 metadata/asset_id = "reeds"
-metadata/ground_xy = Vector2(11612.505, 5489.825)
+metadata/ground_xy = Vector2(11560, 5490)
 
 [node name="Visuals" type="Node2D" parent="GroundSort/Zone2/Dewglass/Scenery/_Node2D_857" unique_id=812430689]
 position = Vector2(0, -20)
@@ -47340,11 +46925,11 @@ texture = SubResource("tile86")
 centered = false
 
 [node name="Z2L3_explore1_Scenery" type="Node2D" parent="GroundSort/Zone2/Dewglass/Scenery" unique_id=564593930]
-position = Vector2(11783.33, 5669.91)
+position = Vector2(11600, 5790)
 script = ExtResource("5_k13yg")
 elevation = 20.0
 metadata/asset_id = "flowers"
-metadata/ground_xy = Vector2(11783.33, 5669.91)
+metadata/ground_xy = Vector2(11600, 5790)
 
 [node name="Visuals" type="Node2D" parent="GroundSort/Zone2/Dewglass/Scenery/Z2L3_explore1_Scenery" unique_id=383874730]
 position = Vector2(0, -20)

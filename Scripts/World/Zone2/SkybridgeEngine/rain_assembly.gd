@@ -2,10 +2,10 @@ class_name RainAssembly
 extends "res://Scripts/World/Zone1/Stillwater/stillwater_assembly.gd"
 ## Z2L6 Skybridge Engine: the rain tower's saved parts.
 ##   tower/fire    cold, burning     the fire under the copper pan: Thermal lights it, Cryo puts it out
-##   tower/snow    idle              the old snow in the shade of the north rocks, where the basket starts
+##   tower/snow    idle              the straw in front of the ice house, where the basket starts
 ##   tower/cap     warm              the cold cap on the tower's top; the basket set in it makes it cold
 ##   tower/basket  full              the snow basket (the item "basket" says where it is)
-## The basket (item "basket") stands on the snow, is in the explorer's hands, or is in the cap. The steaming, the vapour
+## The basket (item "basket") stands on that straw, is in the explorer's hands, or is in the cap. The steaming, the vapour
 ## rising, the cloud, the rain and the pools are not saved: they follow from these and from "solved", and start again
 ## from the start of their timings after a load. Their pictures are pixel sheets drawn by rain_works.gd; the kit sprites
 ## here only hold the places. A part needs ground under it: the four are held on the open hilltop beside C1, clear of

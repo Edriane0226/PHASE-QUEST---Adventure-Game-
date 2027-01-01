@@ -1,0 +1,29 @@
+{
+ "group": "ruin_floor",
+ "class": "machine",
+ "palette": "vale",
+ "cell": [
+  168,
+  200
+ ],
+ "pivot": [
+  84,
+  100
+ ],
+ "footprint": [
+  -84,
+  -50,
+  168,
+  100
+ ],
+ "flat": true,
+ "flat_reason": "The worn stone floor of the old engine hall lies flat under the yard.",
+ "clips": {
+  "idle_left": {
+   "loop": true
+  },
+  "idle_right": {
+   "loop": true
+  }
+ }
+}

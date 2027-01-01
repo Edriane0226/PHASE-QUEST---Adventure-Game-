@@ -7,7 +7,9 @@ extends RefCounted
 ##           water over the wood, is on the front face along a (b = +HALF), facing south-west. The cold cap, a metal
 ##           dish on four legs, stands on its open top.
 ##   hoist   a pulley at the top of the tower's other front face (a = +HALF), a rope and a hook down to the ground.
-##   snow    old snow in the shade of a rock outcrop at the hill's north end, the snow basket standing on it.
+##   house   the ice house at the hill's north end: a small stone store with a straw roof, where the Vale keeps the
+##           winter's snow. Its doorway is on its left front face, and its plank door stands open to the left.
+##   snow    the straw in front of the ice house, the basket of snow standing on it.
 ##   board   the engine plan, pinned on a board beside the tower (the clue).
 ##   pools   three dry pools with cracked mud on the way to the exit. They fill in the rain and stay walkable.
 ## Read by rain_assembly.gd, rain_works.gd, skybridge_engine_world.gd, the art builder (as numbers) and the tools.
@@ -18,7 +20,7 @@ const HALF := 1.25
 ## The tower's height in art pixels (world units) above its ground, and the cap's dish on top of it.
 const TALL := 92.0
 const CAP := 12.0
-const ROCKS := Vector2(13485, 5100)
+const HOUSE := Vector2(13485, 5100)
 const SNOW := Vector2(13480, 5150)
 
 ## Places of the things, the checkpoints and the story, in world units.
@@ -29,7 +31,7 @@ static var PLACES := {
 	"finn": TOWER + lat(2.4, 2.4),
 	"board": TOWER + lat(-2.9, 1.2),
 	"snow": SNOW,
-	"rocks": ROCKS,
+	"house": HOUSE,
 	"pool1": Vector2(13450, 5550),
 	"pool2": Vector2(13900, 5600),
 	"pool3": Vector2(14300, 5750),
@@ -65,8 +67,14 @@ static func lat(a: float, b: float) -> Vector2:
 static func tower_poly() -> PackedVector2Array:
 	return diamond(TOWER, HALF + 0.05, HALF + 0.05)
 
-static func rocks_poly() -> PackedVector2Array:
-	return diamond(ROCKS, 1.4, 1.3)
+static func house_poly() -> PackedVector2Array:
+	return diamond(HOUSE, 1.4, 1.3)
+
+## The ice house's open door, standing out from the wall.
+static func door_poly() -> PackedVector2Array:
+	return PackedVector2Array([
+		HOUSE + lat(-0.8, 1.35), HOUSE + lat(-0.75, 1.5), HOUSE + lat(-1.65, 2.15), HOUSE + lat(-1.75, 2.0)
+	])
 
 ## A diamond footprint about a place, half sizes in lattice units.
 static func diamond(at: Vector2, ha: float, hb: float) -> PackedVector2Array:

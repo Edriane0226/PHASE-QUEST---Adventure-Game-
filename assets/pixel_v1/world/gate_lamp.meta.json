@@ -1,0 +1,32 @@
+{
+  "group": "gate_lamp",
+  "class": "machine",
+  "palette": "gardens",
+  "cell": [
+    32,
+    48
+  ],
+  "pivot": [
+    16,
+    40
+  ],
+  "footprint": [
+    -6,
+    -3,
+    12,
+    6
+  ],
+  "clips": {
+    "idle_empty": {
+      "loop": true
+    },
+    "to_lit_from_empty": {
+      "loop": false,
+      "next": "idle_lit",
+      "reverse": true
+    },
+    "idle_lit": {
+      "loop": true
+    }
+  }
+}

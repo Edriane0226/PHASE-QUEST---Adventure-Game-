@@ -11,13 +11,16 @@
     154
   ],
   "footprint": [
-    -60,
-    -30,
-    120,
-    60
+    -80,
+    -40,
+    160,
+    80
   ],
   "clips": {
     "idle_standing": {
+      "loop": true
+    },
+    "idle_dry": {
       "loop": true
     }
   }

@@ -195,6 +195,9 @@ func _bind_authored_map(profile: Node) -> bool:
 			room_cutaway.add_room(room)
 			for polygon in room.walls:
 				geometry.room_solids.append({"owner": room, "polygon": polygon})
+		for prop in district.get_node("Scenery").get_children():
+			if prop.has_meta("solid_half"):
+				add_solid(prop, prop.global_position, prop.get_meta("solid_half"))
 		_bind_chunk_travel(district)
 		_mount_learning_provider(district)
 		if not is_instance_valid(district.runtime_provider):
@@ -216,6 +219,18 @@ static func _close_seams(polygons: Dictionary) -> void:
 			if not shared:
 				corners.append(polygon[i])
 		polygons[id] = polygon
+
+## Makes a house solid: nobody walks through its footprint, a diamond this far from the middle to each corner.
+func add_solid(house: Node2D, at: Vector2, half: Vector2) -> void:
+	var footprint := PackedVector2Array(
+		[at - Vector2(half.x, 0), at - Vector2(0, half.y), at + Vector2(half.x, 0), at + Vector2(0, half.y)]
+	)
+	add_solid_shape(house, footprint)
+
+## Makes an outline solid, both for the ground rules and for the explorer's body. One without the other lets a walker in.
+func add_solid_shape(thing: Node2D, outline: PackedVector2Array) -> void:
+	geometry.room_solids.append({"owner": thing, "polygon": outline})
+	_body(outline, 1, "Solid_" + thing.name)
 
 ## The node of a level that holds its live artwork.
 func district_art_parent(district: Node) -> Node2D:

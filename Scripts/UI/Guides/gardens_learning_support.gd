@@ -792,7 +792,7 @@ func _next_action() -> Dictionary:
 				level.professor_hint(),
 				level_topics()[0]
 			)
-	return _goal("exit", "EXIT READY", "Open the sanctuary gate.", level_topics()[0])
+	return _goal("exit", "EXIT READY", "Open the garden gate.", level_topics()[0])
 
 func level_questions() -> Array:
 	var configured: Array = preload("res://Scripts/Content/Campaign/level_registry.gd").questions(

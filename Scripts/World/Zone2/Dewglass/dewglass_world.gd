@@ -58,6 +58,14 @@ const THERMOMETER := {
 	"drops": "The thermometer is down in the blue band: cool, but above freezing."
 }
 const FULL := "The can is full."
+
+## Reed says it when the explorer first comes near the fence of the dried-out corn field and the plants are still dry: why nothing grows outside, and where the last seedlings went. Two lines, in turn.
+const FIELD := [
+	"Reed: \"This was my corn field. It dried out, because we've had no rain and the river is salt water.\"",
+	"Reed: \"I dug up the last live seedlings and moved them into the greenhouse.\"",
+]
+const FIELD_REACH := 70.0
+const FIELD_SECONDS := 6.0
 const PREDICTION := "Where will the drops on the cold glass come from: from inside the glass, from the air, or from the Cryo beam?"
 const PREDICTIONS := {
 	"dew_predict_glass": "From inside the glass. Keep the beam on the window, and watch.",
@@ -86,6 +94,9 @@ var _device_said := ""
 var _heard: Dictionary = {}
 var _heard_attempt := ""
 var _migrated := false
+
+## How many of the FIELD lines are said.
+var _field_said := 0
 
 ## Live effects, never saved.
 var _live_attempt := ""
@@ -607,8 +618,25 @@ func _process(delta: float) -> void:
 	_retry = maxf(0, _retry - delta)
 	_watch_device(delta)
 	_tick(delta)
+	_tell_field()
 	auto_finish(_completion_ready(_state), delta)
 	present()
+
+## Why the field stands there, dead. Never over another line.
+func _tell_field() -> void:
+	if _field_said >= FIELD.size() or _state.solved or _note > 0 or not _later.is_empty() \
+			or not world.input_adapter.feedback.is_empty():
+		return
+	var near := false
+	var fence: PackedVector2Array = LAYOUT.field_solid()
+	for k in fence.size():
+		var side := Geometry2D.get_closest_point_to_segment(world.player.position, fence[k], fence[(k + 1) % fence.size()])
+		near = near or world.player.position.distance_to(side) < FIELD_REACH
+	# The second line follows the first, also if the explorer walks on.
+	if near or _field_said > 0:
+		_think(FIELD[_field_said])
+		_note = FIELD_SECONDS
+		_field_said += 1
 
 ## The things that happen by themselves: the window cooling and warming again, the mist turning to drops, the drops
 ## filling the can, the shed's window warming, the drop that blinks.

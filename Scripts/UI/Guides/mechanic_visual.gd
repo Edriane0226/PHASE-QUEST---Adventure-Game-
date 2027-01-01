@@ -6,7 +6,7 @@ const PUZZLE_EXPLANATIONS := {
 	"melt_heat_routing": "Selected pipes carry heat to ice. The ice gains heat and melts into the same water as a liquid.",
 	"melt_direct": "The ice gained heat and became liquid water. This change is melting. It is still water.",
 	"melt_fueled_airflow": "The wood is fuel for the fire, and the fan gives it air. The fire's heat went into the ice, and it melted into liquid water.",
-	"melt_solar_relay": "The mirrors sent the sunlight to the receiver, and the receiver got hot. Its heat went into the ice, and it melted into liquid water."
+	"melt_solar_relay": "The mirrors sent the lamp's light to the receiver, and the receiver got hot. Its heat went into the ice, and it melted into liquid water."
 }
 
 ## Lesson text shared by the current Level 1 guides.
@@ -38,9 +38,9 @@ const LESSONS := {
 	"crystals": [
 		"Collecting crystals",
 		[
-			"Crystals are rewards for exploring.",
+			"Crystals are the lamps of the garden gate.",
 			"DO: walk up to a crystal and interact. If frost covers it, stay close while it warms up, then interact again to collect it.",
-			"The crystals you collect count toward opening the exit."
+			"RESULT: bring all six to the gate. They light its six lamps, and the gate opens."
 		]
 	],
 	"fuel": [
@@ -158,7 +158,7 @@ const LESSONS := {
 	"reflection": [
 		"Mirror relay",
 		[
-			"BEFORE: the beam of sunlight misses the receiver.",
+			"BEFORE: the lamp's beam misses the receiver.",
 			"DO: turn each mirror until the beam hits the next mirror, and the last mirror hits the receiver.",
 			"RESULT: the light heats the receiver, and that heat melts the ice on the gate."
 		]

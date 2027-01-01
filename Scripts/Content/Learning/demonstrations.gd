@@ -56,7 +56,7 @@ const CATALOG := {
 	"fan": {"kind": "object", "title": "Fan", "line": "With its blades fitted, the fan pushes air along. Air from a fire carries its heat.", "introduced": ["Z1L1"],
 		"clip": {"size": [176, 112], "length": 5.0, "still": 3.5,
 			"layers": [{"sheet": "zone_1/fan", "at": [88, 104], "steps": [["idle_off", 1.4], ["to_turn_from_off", 0], ["idle_turn", 5.0]]}]}},
-	"mirror": {"kind": "object", "title": "Mirror", "line": "Turn the mirror to send sunlight where you point it.", "introduced": ["Z1L1"],
+	"mirror": {"kind": "object", "title": "Mirror", "line": "Turn the mirror to send the lamp's light where you point it.", "introduced": ["Z1L1"],
 		"clip": {"size": [176, 112], "length": 5.0, "still": 2.0,
 			"layers": [{"sheet": "zone_1/mirror", "at": [88, 104], "steps": [["idle_orientation_0", 1.0], ["to_orientation_1_from_orientation_0", 0], ["idle_orientation_1", 1.0], ["to_orientation_2_from_orientation_1", 0], ["idle_orientation_2", 5.0]]}]}},
 	"crystal": {"kind": "object", "title": "Frost crystal", "line": "Warm the frost off a crystal, then pick it up.", "introduced": ["Z1L1"],

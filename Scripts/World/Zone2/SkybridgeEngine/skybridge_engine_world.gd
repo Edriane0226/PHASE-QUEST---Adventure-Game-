@@ -2,15 +2,15 @@ class_name SkybridgeEngineWorld
 extends "res://Scripts/World/Learning/subregion_adapter.gd"
 ## Z2L6 Skybridge Engine: the rain tower, the water circle. Finn built a rain tower from the engine plan, and it will
 ## not rain. Thermal on the fire under its copper pan: the water evaporates and the vapour rises inside the tower. With
-## the top warm it only leaves as a wisp. Carry the snow basket from the shade of the north rocks and hang it on the
+## the top warm it only leaves as a wisp. Carry the snow basket from the ice house and hang it on the
 ## rope hoist: it goes up and tips into the cold cap. The vapour that reaches the cold top condenses into a cloud, which
 ## grows, darkens and rains (the Solve, set piece 5). Then Finn asks four questions; the last right answer completes the
 ## level, and the hand-off takes the explorer on to the Laboratory (the gorge lift at the exit stays open for later
 ## trips). Wrong tries: the fire with the top warm (the wisp; "More fire?"), the basket in with the fire cold (nothing
 ## rises), Cryo on the fire (it goes out), Cryo on the cap (a small cloud only while it is held), Thermal on the tower
-## or cap. Saved: tower/fire (cold, burning), the item basket (on the snow, carried, in the cap), predicted, solved,
+## or cap. Saved: tower/fire (cold, burning), the item basket (at the ice house, carried, in the cap), predicted, solved,
 ## finn, deaths. Record skybridge_version 2. The steaming, the vapour, the cloud, the rain and the pools follow from
-## these and are never saved; a basket saved in the explorer's hands is back on the snow after a load. The ground and
+## these and are never saved; a basket saved in the explorer's hands is back at the ice house after a load. The ground and
 ## its pictures are rain_works.gd's.
 
 const PARTS = preload("res://Scripts/World/Zone2/SkybridgeEngine/rain_assembly.gd")
@@ -59,6 +59,14 @@ const BURNING := "The fire is burning well already."
 const NOT_HOT := "The top has to be cold, not hot."
 const FIRE_CATCHES := "The wood catches under the pan."
 const FIRE_OUT := "The fire goes out."
+## Reed says it when the explorer first comes near the ice house: two lines in turn, since the feedback line holds only
+## one row of text.
+const ICE_HOUSE := [
+	"Reed: \"That's our ice house. Every winter we bring snow down from the gorge and keep it under straw.\"",
+	"Reed: \"There isn't much left.\"",
+]
+const ICE_HOUSE_SECONDS := 6.0
+const ICE_HOUSE_REACH := 130.0
 const SNOW_LIFTED := "The snow basket. It is cold to hold."
 const FINN_LINES := {
 	"before": "Finn: \"I built it just as the plan shows, but it won't rain.\"",
@@ -474,7 +482,7 @@ func action_allowed(id: String) -> bool:
 func _caption(id: String) -> String:
 	match id:
 		"snow":
-			return "Set the basket back on the snow" if _carrying() else "Pick up the snow basket"
+			return "Set the basket back on the straw" if _carrying() else "Pick up the snow basket"
 		"hoist":
 			return "Hang the basket on the hoist"
 		"finn":
@@ -520,7 +528,7 @@ func commit_action(id: String) -> bool:
 		_at_contact = false
 	return world.player.perform_action("operate", contact, .5)
 
-## The basket up from the snow or back down on it; hung on the hoist, it rides up and tips into the cap.
+## The basket up from the straw or back down on it; hung on the hoist, it rides up and tips into the cap.
 func _use(id: String) -> bool:
 	var next := _state.duplicate(true)
 	match id:
@@ -530,7 +538,9 @@ func _use(id: String) -> bool:
 			if not _commit(next):
 				return false
 			if lifting:
-				_think(SNOW_LIFTED)
+				# Reed's lines about the ice house are not cut short.
+				if not _said in ICE_HOUSE or _note <= 0:
+					_think(SNOW_LIFTED)
 				# Asked at the first lifting if the vapour has not yet reached the top.
 				if not _state.predicted and not rising() and _question_attempt != _attempt:
 					_open_prediction_later(PREDICTION_EARLY)
@@ -859,7 +869,7 @@ func _tick(delta: float) -> void:
 		_cold_wait = 0.0
 		_fire_live = ""
 		_said_once = {}
-		# A load never starts with the basket in the explorer's hands: it is back on the snow.
+		# A load never starts with the basket in the explorer's hands: it is back at the ice house.
 		if _carrying():
 			var next := _state.duplicate(true)
 			next.items[ITEM] = PARTS.ON_SNOW
@@ -875,6 +885,13 @@ func _tick(delta: float) -> void:
 		_rain = maxf(0.0, _rain - delta)
 		_fill += delta
 		return
+	# The ice house is explained as the explorer comes up to it, never over another line.
+	if _note <= 0 and _basket(_state) == PARTS.ON_SNOW and world.player.position.distance_to(points.snow) < ICE_HOUSE_REACH \
+			and not _said_once.get("ice_house", false):
+		_say_once("ice_house", ICE_HOUSE[0])
+		_note = ICE_HOUSE_SECONDS
+	elif _note <= 0 and _said == ICE_HOUSE[0]:
+		_say_once("ice_house_left", ICE_HOUSE[1])
 	# Heat and no cold: the vapour leaves the top. Once, a little after it does, Finn and Reed speak.
 	if rising() and not cap_cold():
 		_wisp += delta
@@ -984,7 +1001,7 @@ func _save_death() -> void:
 		var next := _state.duplicate(true)
 		next.deaths += 1
 		next.death_pending = true
-		# A fall drops the basket: it is back on the snow.
+		# A fall drops the basket: it is back at the ice house.
 		if _basket(next) == "player":
 			next.items[ITEM] = PARTS.ON_SNOW
 		_death_saved = _commit(next)

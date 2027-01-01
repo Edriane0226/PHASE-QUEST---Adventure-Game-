@@ -1,0 +1,29 @@
+{
+  "group": "landmark_z2l4_around",
+  "class": "machine",
+  "palette": "vale",
+  "cell": [
+    256,
+    128
+  ],
+  "pivot": [
+    128,
+    64
+  ],
+  "footprint": [
+    -80,
+    -40,
+    160,
+    80
+  ],
+  "flat": true,
+  "flat_reason": "Plants, stones and bare earth on the ground round the landmark.",
+  "clips": {
+    "idle_standing": {
+      "loop": true
+    },
+    "idle_dry": {
+      "loop": true
+    }
+  }
+}

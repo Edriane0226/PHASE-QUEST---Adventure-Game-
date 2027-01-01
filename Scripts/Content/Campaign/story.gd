@@ -77,7 +77,9 @@ const SCENES := {
 		["professor_z1", "Since that night nothing here melts. The streams are ice, and the fog we call the Hush comes closer to my camp every evening.", "cold"],
 		["professor_z1", "Whoever gets caught in it falls asleep and can't be woken. The miller, the ferryman, the whole canal village are asleep already.", "cold"],
 		["professor_z1", "But the Hush only settles where water has stopped moving. Get the water moving again and the fog has to go.", "explaining"],
-		["professor_z1", "Three walls of ice block the way to the sanctuary gate. Could you start with those?", "explaining"]]},
+		["professor_z1", "Three walls of ice block the way to the garden gate. Could you start with those?", "explaining"],
+		["professor_z1", "The heater, the fan and the mirrors are my own tools for keeping this path clear. The fan has come apart and the mirrors have been knocked crooked, so you'll have to set them right.", "explaining"],
+		["professor_z1", "The gate opens when its six lamps are lit, but their crystals are frozen into the snow. Warm them loose and bring them along.", "explaining"]]},
 	"Z1L1.solve": {"title": "A drop wakes up", "lines": [
 		["pip", "Whoa! I can move! I can really move!", "happy", "drop"],
 		["pip", "I was part of that ice wall. I've been stuck in it for weeks. Then you put heat into it, and I melted out.", "neutral"],
@@ -93,7 +95,8 @@ const SCENES := {
 		["pip", "The beacon's lit! I can feel the river down there, under all that ice. It wants to move.", "happy"]]},
 	"Z1L2.start": {"title": "The Frozen Mill", "lines": [
 		["professor_z1", "This mill grinds the flour for the whole valley. The river turns its wheel, but the river is frozen, so the wheel has stopped.", "cold"],
-		["professor_z1", "The miller is asleep inside, and the Hush is sitting right on top of the roof.", "cold"],
+		["professor_z1", "The miller fell asleep at his own front door, and the Hush is sitting right on top of the roof.", "cold"],
+		["professor_z1", "Those bells belong to the mill. Every winter the miller rings them in order, and the shaking cracks the ice on the crossing.", "explaining"],
 		["pip", "So if we melt the ice, the river turns the wheel, and moving water pushes the fog away?", "neutral"],
 		["professor_z1", "That's right. You learn quickly for a drop of water.", "happy"]]},
 	"Z1L2.clue": {"title": "A note on the door", "lines": [
@@ -110,6 +113,7 @@ const SCENES := {
 		["pip", "That's Stillwater Crossing. The river's wide here, and I can't see a bridge anywhere.", "neutral"]]},
 	"Z1L3.start": {"title": "Stillwater Crossing", "lines": [
 		["professor_z1", "People used to cross on the ferry. It's on the far side, and the ferryman is asleep beside it.", "cold"],
+		["professor_z1", "The ferryman built that dam gate to hold the water still, so his ferry could cross safely.", "explaining"],
 		["professor_z1", "Until today you could have walked over on the ice. But you woke the mill, so the river is running again and its ice has broken up.", "neutral"],
 		["pip", "Oops. So we fixed the river and lost the bridge?", "worried"],
 		["professor_z1", "Yes, and you can make a new one out of the river itself. You have a Phase Device that takes heat out of things.", "explaining"]]},
@@ -195,7 +199,8 @@ const SCENES := {
 		["professor_z2", "The road inland is over that ramp, but the keeper pulled it up and then the Hush put her to sleep. Her steam whistle is loud enough to wake her.", "explaining"]]},
 	"Z2L1.clue": {"title": "Finn's boat", "lines": [
 		["", "Finn's boat lies empty on the shore. Grey bootprints lead away from it, up toward the orchard."],
-		["professor_z2", "A boy ran past me this morning. He said he was sorry about the rain, and that he was going to bring it back by himself.", "concerned"]]},
+		["professor_z2", "A boy ran past me this morning. He said he was sorry about the rain, and that he was going to bring it back by himself.", "concerned"],
+		["professor_z2", "He ran over the ramp this morning. The keeper pulled it up behind him, and then the Hush put her to sleep.", "explaining"]]},
 	# Set piece 3: in the sun Pip gets lighter, shimmers, and is gone mid-sentence. Pip stays away until Z2L3's Solve.
 	"Z2L1.vanish": {"title": "Pip?", "lines": [
 		["", "The water in the kettle grows hot and begins to steam. Over in the sunny pool, Pip is steaming too."],
@@ -230,7 +235,8 @@ const SCENES := {
 		["professor_z2", "I've been thinking about Pip. On cold mornings I find water on my windows, and I never put it there. Let's go to my greenhouse. The air in there is full of vapor.", "explaining"]]},
 	# ------------------------------------------------------------------ Act 2, Z2L3 Dewglass Greenhouse
 	"Z2L3.waypoint": {"title": "The Dewglass Greenhouse", "lines": [
-		["professor_z2", "This is my greenhouse. A warm spring fills the pond, so the air in here is always damp.", "neutral"]]},
+		["professor_z2", "This is my greenhouse. The air in here is always damp.", "neutral"],
+		["professor_z2", "A warm spring fills the pond. It's only a trickle, just enough for this one greenhouse.", "explaining"]]},
 	"Z2L3.start": {"title": "The Dewglass Greenhouse", "lines": [
 		["professor_z2", "The last seedlings in the valley are in here. The air is full of water, and still they're drying out.", "concerned"],
 		["professor_z2", "That's because the water in the air is vapor. The plants can't drink it until it turns back into drops.", "explaining"],
@@ -305,7 +311,8 @@ const SCENES := {
 		["pip", "And now you know how to fix it.", "happy"]]},
 	"Z2L6.hook": {"title": "The Skybridge Engine", "lines": [
 		["finn", "This rain will last only as long as our snow does. To bring it back for good, the Core needs its cartridge, and I hid that in the Laboratory's cold store.", "concerned"],
-		["finn", "It's been melting ever since. I know a path up the cliff, so I'll run ahead. Take the lift, and meet me there!", "neutral"]]},
+		["finn", "It's been melting ever since. I know a path up the cliff, so I'll run ahead.", "neutral"],
+		["finn", "The skybridge used to cross the gorge. Only the lift still runs. Take the lift, and meet me there!", "neutral"]]},
 	# The lift ride to the Laboratory as a short film (lift_film.gd), one line for each shot. Finn is not on it: he is
 	# next seen inside the Laboratory (Z3L4).
 	"Z2L6.ride": {"title": "Over the gorge", "lines": [

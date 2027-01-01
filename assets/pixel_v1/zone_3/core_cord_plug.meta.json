@@ -1,0 +1,29 @@
+{
+  "group": "core_cord_plug",
+  "class": "prop",
+  "palette": "laboratory",
+  "cell": [
+    64,
+    64
+  ],
+  "pivot": [
+    8,
+    44
+  ],
+  "footprint": [
+    12,
+    -16,
+    32,
+    20
+  ],
+  "flat": true,
+  "flat_reason": "A socket on the wall of the cabinet and the cable that falls from it; the cabinet is the solid thing.",
+  "clips": {
+    "idle_dark": {
+      "loop": true
+    },
+    "idle_lit": {
+      "loop": true
+    }
+  }
+}

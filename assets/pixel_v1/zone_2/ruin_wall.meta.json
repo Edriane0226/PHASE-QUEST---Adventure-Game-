@@ -1,0 +1,39 @@
+{
+ "group": "ruin_wall",
+ "class": "machine",
+ "palette": "vale",
+ "cell": [
+  128,
+  136
+ ],
+ "pivot": [
+  64,
+  104
+ ],
+ "footprint": [
+  -34,
+  -18,
+  68,
+  36
+ ],
+ "clips": {
+  "idle_a1": {
+   "loop": true
+  },
+  "idle_a2": {
+   "loop": true
+  },
+  "idle_a3": {
+   "loop": true
+  },
+  "idle_a4": {
+   "loop": true
+  },
+  "idle_b1": {
+   "loop": true
+  },
+  "idle_b2": {
+   "loop": true
+  }
+ }
+}

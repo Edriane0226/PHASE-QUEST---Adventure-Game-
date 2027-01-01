@@ -1,0 +1,39 @@
+{
+ "group": "field_corn",
+ "class": "machine",
+ "palette": "vale",
+ "cell": [
+  160,
+  112
+ ],
+ "pivot": [
+  80,
+  80
+ ],
+ "footprint": [
+  -60,
+  -30,
+  120,
+  60
+ ],
+ "clips": {
+  "idle_a": {
+   "loop": true
+  },
+  "idle_b": {
+   "loop": true
+  },
+  "idle_c": {
+   "loop": true
+  },
+  "idle_d": {
+   "loop": true
+  },
+  "idle_e": {
+   "loop": true
+  },
+  "idle_f": {
+   "loop": true
+  }
+ }
+}

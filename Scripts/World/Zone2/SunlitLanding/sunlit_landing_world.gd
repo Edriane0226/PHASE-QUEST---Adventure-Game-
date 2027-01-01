@@ -701,8 +701,11 @@ func _process(delta: float) -> void:
 		if world.player.position.distance_to(world.checkpoint_anchor(REGION, "C0")) > 48:
 			world.activate(REGION, world.checkpoint_anchor(REGION, "C0"))
 	# Nobody stands on the stage before the ramp is down (a save from elsewhere could put them there): the newest
-	# lit checkpoint instead, or the explorer would be shut in by its walls.
-	if not _state.solved and LAYOUT.on_stage(world.player.position):
+	# lit checkpoint instead, or the explorer would be shut in by its walls. The same goes for the valley behind the bank,
+	# as long as the ramp has never been down.
+	if not _state.solved and (LAYOUT.on_stage(world.player.position) or (
+		not store.is_level_complete(ZONE, 1) and LAYOUT.inland(world.player.position)
+	)):
 		world.activate(REGION, world.checkpoint_anchor(REGION, snapshot().checkpoint))
 		return
 	if _state.death_pending:

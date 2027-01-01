@@ -35,6 +35,9 @@ const MAX_LAMPS := 10 ## In one level.
 ## included.
 const VIEW := Vector2(320, 180)
 const PER_VIEW := 1
+
+## Places where a lamp would hide something: in front of the sunny rock, and behind the keeper's hut.
+const KEEP_FREE := {"Z2L1": [Vector2(8594, 6100), Vector2(8875, 5790)]}
 var world: Node
 var surface: RefCounted
 
@@ -57,7 +60,7 @@ func bind(host: Node) -> void:
 func plan(id: String) -> Array:
 	var lines := trails(id)
 	var goals := goals_of(id)
-	var places: Array = []
+	var places: Array = KEEP_FREE.get(id, []).duplicate()
 	for goal: Vector2 in goals:
 		places.append(goal)
 	var model: RefCounted = world.geometry.region_models[id]

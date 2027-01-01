@@ -1,0 +1,29 @@
+{
+ "group": "field_soil",
+ "class": "machine",
+ "palette": "vale",
+ "cell": [
+  256,
+  256
+ ],
+ "pivot": [
+  128,
+  128
+ ],
+ "footprint": [
+  -128,
+  -64,
+  256,
+  128
+ ],
+ "flat": true,
+ "flat_reason": "The dry soil of the corn field lies flat on the ground.",
+ "clips": {
+  "idle_left": {
+   "loop": true
+  },
+  "idle_right": {
+   "loop": true
+  }
+ }
+}

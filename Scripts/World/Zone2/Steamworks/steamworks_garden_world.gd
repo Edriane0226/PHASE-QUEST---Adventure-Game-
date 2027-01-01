@@ -68,6 +68,10 @@ const COLD_ALREADY := "It's cold already. Cold spring water."
 const WARM_COIL := "Reed: \"A warm coil can't take heat from the steam. No drops.\""
 const BLEW_AWAY := "Reed: \"The steam just blew away. Could you catch it?\""
 const NO_PRESSURE := "Nothing moves. The steam gauge reads zero: there is no steam yet."
+## Reed says it once, when the explorer first comes near the lift and the plan is still up there.
+const PLANS_KEPT := "Reed: \"The plans were kept up on that platform, where floods and steam couldn't reach them.\""
+const PLANS_SECONDS := 6.0
+const PLANS_REACH := 120.0
 const FIRE_CATCHES := "The fire catches under the boiler."
 const FIRE_OUT := "The fire goes out."
 const FINN_LINES := {
@@ -89,6 +93,7 @@ var _reservation_art: Array = []
 var _reservation_footprints: Array = []
 var _note := 0.0
 var _later := ""
+var _plans_said := false
 var _said := ""
 var _help_stage := ""
 var _help_step := 0
@@ -676,9 +681,19 @@ func _process(delta: float) -> void:
 	_retry = maxf(0, _retry - delta)
 	_watch_device(delta)
 	_tick(delta)
+	_tell_plans()
 	_save_due()
 	auto_finish(_completion_ready(_state), delta)
 	present()
+
+## Why the plan lies so high. Never over another line.
+func _tell_plans() -> void:
+	if _plans_said or _state.solved or _note > 0 or not _later.is_empty():
+		return
+	if world.player.position.distance_to(LAYOUT.LIFT) < PLANS_REACH:
+		_plans_said = true
+		_think(PLANS_KEPT)
+		_note = PLANS_SECONDS
 
 ## The things that happen by themselves: the water boiling, the drops in the coil, the tub cooling, and the lift.
 func _tick(delta: float) -> void:

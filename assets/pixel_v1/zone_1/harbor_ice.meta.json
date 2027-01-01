@@ -1,0 +1,26 @@
+{
+  "group": "harbor_ice",
+  "class": "prop",
+  "palette": "gardens",
+  "cell": [
+    320,
+    400
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "footprint": [
+    0,
+    0,
+    320,
+    400
+  ],
+  "flat": true,
+  "flat_reason": "Ice lying on the water; nobody walks on it.",
+  "clips": {
+    "idle": {
+      "loop": true
+    }
+  }
+}

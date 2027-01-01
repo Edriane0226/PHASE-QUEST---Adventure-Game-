@@ -32,7 +32,22 @@ const DETAILS := {
 	"ObservationSign": ["sign", "idle"]
 }
 var _gate_art: Node2D
+
+## The gate's six lamp holders, along the rail over it: each one's distance from the middle, and the rail's height.
+## The crystals go into them when the explorer brings them within GATE_REACH, one after another.
+const LAMP_SLOTS := [-40, -24, -8, 8, 24, 40]
+const RAIL_HEIGHT := 86.0
+const GATE_REACH := 96.0
+const LAMP_PAUSE := 0.3
+var _gate_lamps: Array = []
+var _lamps_lit := -1
+var _lamp_wait := 0.0
 const LAMP_OFFSET := Vector2(-55, -65)
+
+## The Professor's tent: its place, and the outline nobody walks through (the tent, its box and its firewood).
+const TENT := Vector2(1295, 1425)
+const TENT_SHEET := "res://assets/pixel_v1/zone_1/camp_tent"
+const TENT_OUTLINE := [Vector2(0, -33), Vector2(66, 0), Vector2(-17, 42), Vector2(-83, 9)]
 var _effects: Node2D
 var _heard: Dictionary = {}
 var _heard_attempt := ""
@@ -76,6 +91,7 @@ func bind_garden(host: Node2D) -> bool:
 		chunk.checkpoint_provider = self
 		_bind_sanctuary()
 		_bind_details()
+		_pitch_tent()
 		_bind_heat_lamp()
 		_bind_rotor()
 		_bind_idle()
@@ -107,6 +123,13 @@ func _bind_sanctuary() -> void:
 	world.district_art_parent(chunk).add_child(anchor)
 	pieces.exit = anchor
 	_gate_art = SHEET_PROP.cover(world.prop_art, sprite, PIXEL + "sanctuary_gate", "closed")
+	for x: int in LAMP_SLOTS:
+		var spot := Node2D.new()
+		spot.position = Vector2(x, -x * 0.5 - RAIL_HEIGHT)
+		anchor.visuals.add_child(spot)
+		var holder := Sprite2D.new()
+		spot.add_child(holder)
+		_gate_lamps.append(SHEET_PROP.cover(world.prop_art, holder, PIXEL + "gate_lamp", "empty"))
 	_present_sanctuary_gate()
 
 ## Draws the Garden's lanterns, notes and checkpoint stones from pixel sheets on the same spots. The old pictures stay
@@ -134,6 +157,19 @@ func _bind_details() -> void:
 		for child in old.get_children():
 			if child is Sprite2D:
 				child.hide()
+
+func _pitch_tent() -> void:
+	var tent: Node2D = ANCHOR.new()
+	tent.name = "ScaldwellTent"
+	tent.position = TENT
+	tent.elevation = float(world.raised_surface(TENT).get("height", 0))
+	world.district_art_parent(chunk).add_child(tent)
+	_details.append(tent)
+	SHEET_PROP.attach(world.prop_art, tent, TENT_SHEET, "idle")
+	var outline := PackedVector2Array()
+	for corner: Vector2 in TENT_OUTLINE:
+		outline.append(TENT + corner)
+	world.add_solid_shape(tent, outline)
 
 ## The fan blades lie on a crate as a rotor. Their old picture was the fan itself, so they looked like a second fan.
 func _bind_rotor() -> void:
@@ -202,6 +238,39 @@ func _present_sanctuary_gate() -> void:
 		_gate_art.set_state("open" if opened else "closed")
 	sprite.position.y = -197.77576 if opened else -184.76196
 	sprite.scale = Vector2.ONE * (1.0194625 if opened else .95238096)
+
+## How many crystals are in the gate's lamp holders. A finished level has them all.
+func _placed(s: Dictionary) -> int:
+	if store.is_level_complete("melting_and_freezing", 1):
+		return LAMP_SLOTS.size()
+	return (s.get("placed", {}) as Dictionary).size()
+
+func _near_gate() -> bool:
+	return world.player.position.distance_to(pieces.exit.global_position) <= GATE_REACH
+
+## Shows the lamps of a state. Those that are lit in front of the explorer wait for _light_lamps.
+func _present_gate_lamps(s: Dictionary) -> void:
+	var count := _placed(s)
+	if _lamps_lit < 0 or count < _lamps_lit or not active() or not _near_gate():
+		_lamps_lit = count
+	for i in _gate_lamps.size():
+		_gate_lamps[i].set_state("lit" if i < _lamps_lit else "empty")
+
+## Puts the crystals the explorer has brought into the holders, saves that, and lights them one by one.
+func _light_lamps(delta: float) -> void:
+	var s: Dictionary = _state.legacy
+	if s.collected.size() > _placed(s) and _near_gate() and not world.player.carrying:
+		var next := _state.duplicate(true)
+		next.legacy.placed = s.collected.duplicate()
+		if not store.update_run_with_events(snapshot(next), [], [], world):
+			return
+	_lamp_wait = maxf(0.0, _lamp_wait - delta)
+	if _lamp_wait > 0.0 or _lamps_lit >= _placed(_state.legacy):
+		return
+	_lamps_lit += 1
+	_lamp_wait = LAMP_PAUSE
+	_gate_lamps[_lamps_lit - 1].set_state("lit")
+	_sound("ignite")
 
 ## The state of a level nobody has touched yet: every part and item at its start.
 func default_state() -> Dictionary:
@@ -505,8 +574,10 @@ func present() -> void:
 		},
 		{
 			"at": _task_place(3),
-			"text": "Crystals %d/6" % s.collected.size(),
-			"state": "done" if s.collected.size() == 6 else "active"
+			"text": "Carry the crystals to the garden gate" if s.collected.size() == 6 else (
+				"Crystals %d/6" % s.collected.size()
+			),
+			"state": "done" if _placed(s) == 6 else "active"
 		}
 	]
 	# The explorer's thoughts, one per step: a nudge, never the full steps (those are in Guides).
@@ -515,13 +586,15 @@ func present() -> void:
 	elif s.melted[1] < 1:
 		chunk.tutorial = "That heater is cold and its fan is broken. Maybe I should find fuel and the fan blades."
 	elif s.melted[2] < 1:
-		chunk.tutorial = "Those mirrors could carry the sunlight here, if they all faced the right way."
-	else:
+		chunk.tutorial = "Those mirrors could pass the lamp's light along, if they all faced the right way."
+	elif s.collected.size() < 6:
 		chunk.tutorial = "The paths are clear. What else is frozen here?"
+	else:
+		chunk.tutorial = "I have all six crystals. They belong in the lamp holders on the garden gate."
 	if store.is_level_complete("melting_and_freezing", 1):
 		chunk.tutorial = "The trail goes on to the Mill. I can hear the brook again."
 	elif _solved(s):
-		chunk.tutorial = "Everything's thawed. The sanctuary gate should open now."
+		chunk.tutorial = "All six lamps are lit. The gate can open now."
 
 ## Called when levels open or close: binds the save if the explorer is here, else shows the level from afar.
 func sync_world_permissions() -> void:
@@ -538,6 +611,7 @@ func sync_world_permissions() -> void:
 
 func _present_apparatus(s: Dictionary) -> void:
 	_present_sanctuary_gate()
+	_present_gate_lamps(s)
 	for i in range(3):
 		var open: bool = s.melted[i] >= 1
 		bodies[i].collision_layer = 0 if open else 1
@@ -666,7 +740,8 @@ func action_allowed(id: String) -> bool:
 	if world.player.carrying:
 		return false
 	if id == "exit":
-		return _solved(s) and not store.is_level_complete(world.SAVE_ZONE, world.SAVE_LEVEL)
+		return _solved(s) and _lamps_lit == LAMP_SLOTS.size() \
+				and not store.is_level_complete(world.SAVE_ZONE, world.SAVE_LEVEL)
 	if id in ["mirror", "mirror2", "mirror3"]:
 		return not s.receiver_lit
 	if id.begins_with("crystal"):
@@ -691,7 +766,7 @@ func world_context() -> Dictionary:
 		"blades": "Carry fan blades",
 		"brazier1": "Place fuel",
 		"vent": "Install fan blades",
-		"exit": "Open sanctuary gate"
+		"exit": "Open garden gate"
 	}.get(chosen, "Rotate mirror")
 	if chosen.begins_with("crystal"):
 		caption = "Collect crystal" if _state.legacy.crystals[
@@ -787,7 +862,7 @@ func _sound(cue: String) -> void:
 	if audio:
 		audio.play(cue)
 
-## Where the energy goes: sunlight into the first mirror, each lit mirror's beam, the fan's airflow and heater heat.
+## Where the energy goes: the lamp's light into the first mirror, each lit mirror's beam, the fan's airflow and heater heat.
 ## Read from the same state and the same aim test as the puzzle, so the picture never disagrees with the rules.
 func _present_effects() -> void:
 	if not is_instance_valid(_effects):
@@ -1021,7 +1096,8 @@ func _process(delta: float) -> void:
 	if targets.has(FIRST_ID) and _retry == 0 and not targets[FIRST_ID].verified_outcome(store, world).is_empty():
 		commit_target(targets[FIRST_ID])
 	_environmental(delta)
-	auto_finish(not _state.is_empty() and _solved(_state.legacy), delta)
+	_light_lamps(delta)
+	auto_finish(not _state.is_empty() and _solved(_state.legacy) and _lamps_lit == LAMP_SLOTS.size(), delta)
 
 func _solved(state: Dictionary) -> bool:
 	if not state.melted.all(func(amount): return amount >= 1) or not state.wood or not state.fan_installed:
@@ -1029,7 +1105,7 @@ func _solved(state: Dictionary) -> bool:
 	for index in range(6):
 		if state.collected.get(index) != true:
 			return false
-	return true
+	return _placed(state) == LAMP_SLOTS.size()
 
 func finish() -> bool:
 	var okay := super.finish()

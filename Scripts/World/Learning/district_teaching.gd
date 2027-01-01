@@ -9,7 +9,7 @@ const LESSONS := {
 			"paragraphs": [
 				"Ice is water in its solid state. When ice gains heat, it melts and becomes liquid water. It is still water, only in a different state.",
 				"1. Tap Thermal in the device slot at the lower left.\n2. Walk up to the first ice barrier until its target ring appears.\n3. Push the Fire stick toward the ice, past the ring, and hold it. Heat goes into the ice and it melts into a puddle. Let go to stop.",
-				"Thermal can't do every job here. You will also jump the marked low log, fuel and fix the fan heater, and turn three mirrors to aim the sunlight. The Guides and their demonstrations are free to use.",
+				"Thermal can't do every job here. You will also jump the marked low log, fuel and fix the fan heater, and turn three mirrors to aim the lamp's light. The Guides and their demonstrations are free to use.",
 			]
 		},
 	},
