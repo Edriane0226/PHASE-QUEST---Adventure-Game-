@@ -55,6 +55,7 @@ var dialogue: Control
 var dialogue_portrait: TextureRect
 var dialogue_box: PanelContainer
 var dialogue_body: VBoxContainer
+var _dialogue_least := 0.0 # the box is never lower than this
 var dialogue_actions: HBoxContainer
 var dialogue_plate: PanelContainer
 var dialogue_name: Label
@@ -273,9 +274,13 @@ func _build_dialogue() -> void:
 	dialogue_plate.add_child(dialogue_name)
 	dialogue.hide()
 
-## Wrapped words know their height only once they are laid out. The box must then grow upwards, not off the screen.
+## Wrapped words know their height only once they are laid out. The box must then grow upwards, not off the screen, or
+## shrink again when it was made too tall.
 func _place_dialogue_again() -> void:
-	if dialogue.is_visible_in_tree() and not is_equal_approx(dialogue_box.get_rect().end.y, safe.end.y):
+	if not dialogue.is_visible_in_tree():
+		return
+	var need := maxf(_dialogue_least, dialogue_box.get_combined_minimum_size().y)
+	if not is_equal_approx(dialogue_box.size.y, need) or not is_equal_approx(dialogue_box.get_rect().end.y, safe.end.y):
 		reflow.call_deferred()
 
 ## Fills the dialogue presentation from the model. Buttons are the same intents as on the card.
@@ -1002,9 +1007,18 @@ func reflow() -> void:
 			.02 if dialogue_portrait.texture == null else .24 if compact else .2
 		)
 		# Grow upward if the words need more room, so the buttons always stay on screen.
-		# The words wrap at the box's inner width; giving it first makes their height right on the first pass.
-		if is_instance_valid(dialogue_words):
-			dialogue_words.custom_minimum_size.x = safe.end.x - box_x - 64
+		# The words wrap at the box's inner width; giving it first makes their height right on the first pass. A label
+		# wraps at its size, so the size is set too: without it each letter counts as a line, and the box covers the
+		# whole screen.
+		var paper := dialogue_box.get_theme_stylebox("panel")
+		var inner := safe.end.x - box_x - paper.get_margin(SIDE_LEFT) - paper.get_margin(SIDE_RIGHT)
+		for view: Node in dialogue_body.get_children():
+			if view is Label:
+				view.custom_minimum_size.x = inner
+				view.size.x = view.custom_minimum_size.x
+				view.get_line_count() # Wraps the words now, not at the next frame.
+				view.update_minimum_size()
+		_dialogue_least = box_h
 		dialogue_box.size = Vector2(safe.end.x - box_x, box_h)
 		var need := maxf(box_h, dialogue_box.get_combined_minimum_size().y)
 		dialogue_box.size = Vector2(safe.end.x - box_x, need)
