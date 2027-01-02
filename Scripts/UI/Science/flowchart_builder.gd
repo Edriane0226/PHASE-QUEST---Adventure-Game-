@@ -9,11 +9,15 @@ extends Control
 
 const STYLE := preload("res://Scripts/UI/Support/support_style.gd")
 const CONTENT := preload("res://Scripts/Content/Learning/heat_particles.gd")
-const DIAGRAM := preload("res://Scripts/UI/Science/diagram_board.gd")
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
 
 signal checked(result: Dictionary, placed: Array)
 signal closed
 const TARGET := 48.0
+
+## The card's width where the screen has room, and a box wide enough for the longest change with its mark.
+const WIDE := 1120.0
+const BOX_WIDE := 188.0
 var chart_id := ""
 var boxes: Array = []
 var placed: Array = []
@@ -26,7 +30,7 @@ var card: PanelContainer
 var title: Label
 var row: HFlowContainer
 var status: Label
-var tray: HFlowContainer
+var tray: VBoxContainer
 var check_button: Button
 var close_button: Button
 var box_buttons: Array = [] # per box: {"token":Button, "heat":Button or null}
@@ -53,52 +57,60 @@ func _ready() -> void:
 	card.add_child(column)
 	title = Label.new()
 	title.name = "Title"
-	title.add_theme_font_size_override("font_size", 22)
+	TEXT.apply(title, TEXT.HEADING)
 	title.add_theme_color_override("font_color", STYLE.AMBER)
 	column.add_child(title)
 	row = HFlowContainer.new()
 	row.name = "Boxes"
 	row.alignment = FlowContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("h_separation", 4)
+	row.add_theme_constant_override("h_separation", 2)
 	row.add_theme_constant_override("v_separation", 10)
 	column.add_child(row)
-	status = Label.new()
-	status.name = "Status"
-	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status.add_theme_font_size_override("font_size", 17)
-	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(status)
-	tray = HFlowContainer.new()
+	# The states and the changes on one line, the two heat tags on the next.
+	tray = VBoxContainer.new()
 	tray.name = "Tray"
-	tray.alignment = FlowContainer.ALIGNMENT_CENTER
-	tray.add_theme_constant_override("h_separation", 8)
-	tray.add_theme_constant_override("v_separation", 8)
+	tray.add_theme_constant_override("separation", 8)
 	column.add_child(tray)
+	var lines: Array[HBoxContainer] = []
+	for i in 2:
+		var line := HBoxContainer.new()
+		line.alignment = BoxContainer.ALIGNMENT_CENTER
+		line.add_theme_constant_override("separation", 8)
+		tray.add_child(line)
+		lines.append(line)
 	for token: String in CONTENT.STATES + CONTENT.CHANGES + CONTENT.HEATS:
 		var tile := Button.new()
 		tile.name = "Tile_" + token
 		tile.text = CONTENT.short_name(token)
 		tile.toggle_mode = true
 		tile.custom_minimum_size = Vector2(96, TARGET)
-		tile.add_theme_font_size_override("font_size", 16)
+		TEXT.apply(tile, TEXT.SMALL)
 		tile.pressed.connect(_tile_pressed.bind(token))
-		tray.add_child(tile)
+		lines[1 if token in CONTENT.HEATS else 0].add_child(tile)
 		tile_buttons[token] = tile
 	var buttons := HBoxContainer.new()
-	buttons.alignment = BoxContainer.ALIGNMENT_END
 	buttons.add_theme_constant_override("separation", 10)
 	column.add_child(buttons)
+	status = Label.new()
+	status.name = "Status"
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	TEXT.apply(status, TEXT.BODY)
+	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	buttons.add_child(status)
 	check_button = Button.new()
 	check_button.name = "Check"
 	check_button.text = "Check"
 	check_button.theme_type_variation = &"MainTag"
 	check_button.custom_minimum_size = Vector2(150, TARGET)
+	check_button.size_flags_vertical = Control.SIZE_SHRINK_END
 	buttons.add_child(check_button)
 	close_button = Button.new()
 	close_button.name = "Close"
 	close_button.text = "Close"
 	close_button.theme_type_variation = &"Tag"
 	close_button.custom_minimum_size = Vector2(150, TARGET)
+	close_button.size_flags_vertical = Control.SIZE_SHRINK_END
 	buttons.add_child(close_button)
 	check_button.pressed.connect(check)
 	close_button.pressed.connect(func(): if visible: closed.emit())
@@ -154,26 +166,27 @@ func _build_boxes() -> void:
 		if i > 0:
 			var arrow := Label.new()
 			arrow.text = "→"
-			arrow.add_theme_font_size_override("font_size", 22)
+			TEXT.apply(arrow, TEXT.BODY)
 			arrow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			arrow.custom_minimum_size = Vector2(18, TARGET)
+			arrow.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 			row.add_child(arrow)
 		var cell := VBoxContainer.new()
 		cell.add_theme_constant_override("separation", 4)
 		row.add_child(cell)
 		var token := Button.new()
 		token.name = "Box%d" % i
-		token.custom_minimum_size = Vector2(136, TARGET)
+		token.custom_minimum_size = Vector2(BOX_WIDE * TEXT.grow(), TARGET)
 		token.clip_text = true
-		token.add_theme_font_size_override("font_size", 16)
+		TEXT.apply(token, TEXT.SMALL)
 		token.pressed.connect(_box_pressed.bind(i, "token"))
 		cell.add_child(token)
 		var tag: Button = null
 		if CONTENT.token_kind(str(boxes[i])) == "change":
 			tag = Button.new()
 			tag.name = "Heat%d" % i
-			tag.custom_minimum_size = Vector2(136, TARGET)
-			tag.add_theme_font_size_override("font_size", 16)
+			tag.custom_minimum_size = Vector2(BOX_WIDE * TEXT.grow(), TARGET)
+			TEXT.apply(tag, TEXT.SMALL)
 			tag.pressed.connect(_box_pressed.bind(i, "heat"))
 			cell.add_child(tag)
 		box_buttons.append({"token": token, "heat": tag})
@@ -224,14 +237,10 @@ func _refresh() -> void:
 		var outcome := str(result.get("boxes", [])[i].result) if result.has("boxes") else ""
 		var mark := "✓ " if outcome == "right" else ("? " if outcome == "wrong" else "")
 		var kind := CONTENT.token_kind(str(boxes[i]))
-		DIAGRAM.fit_text(
-			box_buttons[i].token,
-			mark + (
-				CONTENT.short_name(placed[i]) if not str(placed[i]).is_empty() else (
-					"state" if kind == "state" else "change"
-				)
-			),
-			box_buttons[i].token.custom_minimum_size.x
+		box_buttons[i].token.text = mark + (
+			CONTENT.short_name(placed[i]) if not str(placed[i]).is_empty() else (
+				"state" if kind == "state" else "change"
+			)
 		)
 		box_buttons[i].token.modulate = Color(1, 1, 1, 1) if not str(placed[i]).is_empty() else Color(1, 1, 1, .7)
 		if box_buttons[i].heat != null:
@@ -253,12 +262,11 @@ func reflow() -> void:
 				inverse * Vector2(display.end) - inverse * Vector2(display.position)
 			)
 		)
-	var width := minf(860.0, safe.size.x)
+	var width := minf(WIDE, safe.size.x)
 	var panel_style := card.get_theme_stylebox("panel")
 	var inner := width - (
 		panel_style.get_margin(SIDE_LEFT) + panel_style.get_margin(SIDE_RIGHT) if panel_style else 0.0
 	)
-	status.custom_minimum_size.x = inner
 	row.custom_minimum_size.x = inner
 	tray.custom_minimum_size.x = inner
 	card.size = Vector2(width, 0)

@@ -24,16 +24,6 @@ const BOARD_CAPTIONS := {
 	"village": "Lift the board out"
 }
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"plug": "The canal is dry. What is blocking the water?",
-	"board": "Both channels are moving. Which one must stand still?",
-	"freeze": "Still water in the road channel. Take the heat out of it.",
-	"wheel": "The road is ice, but the wheel has stopped. Where is its water?",
-	"cross": "The road is frozen. Walk over it to the island.",
-	"done": "The village has water and a road. The exit is on the island.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"plug": "Look at the basin. Something is stopping the water.",
@@ -628,7 +618,6 @@ func present() -> void:
 			"state": "done" if _state.crossed or c["road/water"].phase == "frozen" else "active"
 		},
 	]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 ## When the plug lets go in play: the water runs down both channels, and the camera looks down the village channel
 ## to the wheel for about two seconds. Never after a load; never with Reduced Effects.

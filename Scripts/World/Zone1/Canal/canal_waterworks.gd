@@ -423,10 +423,6 @@ func _label(point: Vector2, height: float) -> Label:
 	label.position = Vector2(-60, -4)
 	label.size = Vector2(120, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 10)
-	label.add_theme_color_override("font_color", Color("f2f5e4"))
-	label.add_theme_color_override("font_outline_color", Color("223c43"))
-	label.add_theme_constant_override("outline_size", 3)
 	_anchor(point, height, 3).visuals.add_child(label)
 	return label
 

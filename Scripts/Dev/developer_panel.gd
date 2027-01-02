@@ -84,7 +84,7 @@ func _fresh(title: String) -> HBoxContainer:
 	column.add_child(header)
 	_tag("Back", "back", header, go_back)
 	var words := _label(title, header)
-	words.add_theme_font_size_override("font_size", 22)
+	STYLE.TEXT.apply(words, STYLE.TEXT.HEADING)
 	words.add_theme_color_override("font_color", STYLE.AMBER)
 	words.size_flags_horizontal = SIZE_EXPAND_FILL
 	return header

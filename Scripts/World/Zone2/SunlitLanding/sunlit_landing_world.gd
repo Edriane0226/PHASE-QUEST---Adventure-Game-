@@ -41,16 +41,6 @@ const BASIN_TIMES := {"full": 0.0, "lower": 40.0, "low": 80.0}
 ## A full kettle on the sunny rock: this long before Reed says why nothing more happens.
 const SUN_SECONDS := 3.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"fill": "The whistle needs steam. The kettle is empty.",
-	"carry": "A full kettle. Where is the most heat here?",
-	"sun": "The sun is warming it, slowly. Is that fast enough?",
-	"light": "The kettle sits on cold wood. What would light it?",
-	"heat": "Listen. Something is happening in the kettle.",
-	"up": "The ramp is down. The keeper's door is open.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"fill": "The kettle is empty. Set it under the pump's spout and pump it full.",
@@ -70,6 +60,9 @@ const BEAM := "Reed: \"Your beam stops when you let go. A fire keeps the heat go
 const WIDE := "Reed: \"It's wide and shallow. The heat spreads out.\""
 const NO_STEAM := "Reed: \"Freezing it won't make steam.\""
 const BURNING := "The fire is already burning."
+## Reed, the first time the kettle is filled: why sea water will do. It is a long line, so it stays longer.
+const SALT := "Reed: \"The pump only brings up salt water, but that will do for the whistle. Salt water boils into steam too.\""
+const SALT_SECONDS := 8.0
 const SPLASHED := "The water splashes on the ground and soaks in."
 
 ## Reed, once the whistle has blown: the fog beacons make sense now.
@@ -114,6 +107,7 @@ var _light := 0.0
 var _sun := 0.0
 var _sun_said := false
 var _empty_said := false
+var _salt_said := false
 var _beam_on_kettle := false
 var _basin_clock := 0.0
 var _clock_attempt := ""
@@ -489,7 +483,10 @@ func _pumped() -> void:
 	if _spot(_state) == "pump" and _phase(_state, "kettle") == "empty":
 		var next := _state.duplicate(true)
 		next.components["landing/kettle"].phase = "full"
-		_commit(next)
+		if _commit(next) and not _salt_said:
+			_salt_said = true
+			_think(SALT)
+			_note = SALT_SECONDS
 		return
 	_splash = SPLASH_SECONDS
 	_think(SPLASHED if _spot(_state) != "pump" else FULL_ALREADY)
@@ -652,7 +649,6 @@ func present() -> void:
 	]
 	if _story() != null and _story().seen("Z2L1.vanish"):
 		chunk.quests.append({"text": "Find Pip", "state": "active"})
-	chunk.tutorial = THOUGHTS[_stage()]
 
 ## The kettle in the explorer's hands is its own pixel picture, not the kit sprite that holds its place.
 func _pixel_hands() -> void:

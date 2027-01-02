@@ -112,7 +112,7 @@ static func _trails(rows: Array) -> Dictionary:
 				"place": place,
 				"state": state,
 				"title": name,
-				"subtitle": "%s · Level %d of 6" % [LANDS[land][2], place + 1],
+				"subtitle": "%s · Level\u00a0%d\u00a0of\u00a06" % [LANDS[land][2], place + 1],
 				"photo": ""
 			}
 			if state == "done":

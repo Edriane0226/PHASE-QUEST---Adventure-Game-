@@ -2,11 +2,21 @@ extends Node
 ## Applies the shared look to the whole game at start, once the SceneTree exists. The shared style (support_style.gd,
 ## pixel_ui.gd) is merged over QuestTheme, so a control without its own style also gets the field kit. A window sets
 ## support_style.gd's paper theme on itself; a control with no window stands on the scene, so here a label keeps the
-## light text with the dark outline colour, and a bare panel is leather.
+## light text with the dark outline colour, and a bare panel is leather. It also keeps the Large text setting.
 
 const STYLE = preload("res://Scripts/UI/Support/support_style.gd")
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
+
+## Large text on or off, at once for everything on the screen. False when it could not be kept for the next time.
+func set_large_text(value: bool) -> bool:
+	TEXT.large = value
+	STYLE.resize_text(get_tree().root.theme)
+	for view: Control in get_tree().get_nodes_in_group(TEXT.GROUP):
+		TEXT.refresh(view)
+	return TEXT.write()
 
 func _ready() -> void:
+	TEXT.read()
 	var theme: Theme = (load("res://UI/Themes/QuestTheme.tres") as Theme).duplicate()
 	theme.merge_with(STYLE.theme_for())
 	theme.set_color("font_color", "Label", STYLE.PIXEL.TEXT)

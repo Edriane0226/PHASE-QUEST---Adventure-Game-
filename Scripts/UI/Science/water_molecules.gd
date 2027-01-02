@@ -8,10 +8,10 @@ extends Node2D
 ## show(from, to, progress, heat) draws one of the four changes part way; show_state(state) draws one state at rest.
 ## Beside the model: an arrow for heat (into the model for "Heat in", out of it for "Heat out": the direction carries
 ## the meaning, not the colour alone) and a speed bar that rises and falls with heat.
+## The model draws no words: particle_stage.gd puts them beside it. caption() says what the particles are doing.
 ## Reduced Effects (reduced = true) stops the motion: a still of the same arrangement.
 ## liquid_fraction and change_name are kept for the melting lesson in map_lesson_scenario.gd.
 
-const FONT = preload("res://assets/fonts/InterfaceSans.tres")
 const PIXEL = preload("res://Scripts/UI/Theme/pixel_ui.gd")
 
 ## The molecule is the puzzles' pixel sprite (pz_mol_l, 26 pixels, 8 turns 45 degrees apart), drawn at a whole number
@@ -21,6 +21,10 @@ const MOLECULE_CELL := 26.0
 const MOLECULE_WIDE := 30.0
 const MOLECULE_COUNT := 9
 const RADIUS := 83.0
+
+## The middle of the speed bar and of the heat arrow, left and right of the model, and half the bar's height.
+const SIDE := RADIUS + 34.0
+const BAR_HALF := 55.0
 
 ## The four changes of the Grade 6 competency: the state before, the state after, and where the heat goes.
 const CHANGES := {
@@ -116,13 +120,22 @@ static func state_position(state: String, index: int, time: float) -> Vector2:
 func molecule_position(index: int) -> Vector2:
 	return state_position(from_state, index, clock).lerp(state_position(to_state, index, clock), progress)
 
+## What the particles are doing now.
+func caption() -> String:
+	if from_state != to_state and progress > 0.05 and progress < 0.95:
+		return change_name + ": the arrangement changes"
+	return STATE_LINES.get(to_state if progress >= 0.95 else from_state, "")
+
+## Every line caption() can give, for the room it needs.
+static func every_caption() -> Array:
+	return STATE_LINES.values() + CHANGES.values().map(func(row): return row.name + ": the arrangement changes")
+
 func speed() -> float:
 	return lerpf(SPEED.get(from_state, 0.2), SPEED.get(to_state, 0.2), progress)
 
 func _draw() -> void:
 	draw_circle(Vector2.ZERO, RADIUS, Color(0.035, 0.09, 0.13, 0.85))
 	draw_arc(Vector2.ZERO, RADIUS, 0, TAU, 80, Color("b5e8f4"), 2, true)
-	_text("WATER MOLECULES · H₂O", -RADIUS - 27, 16)
 	var sheet := PIXEL.sheet(MOLECULE_SHEET)
 	var screen := maxf(0.01, get_global_transform_with_canvas().get_scale().x)
 	var extent := Vector2.ONE * MOLECULE_CELL * maxf(1.0, roundf(MOLECULE_WIDE * screen / MOLECULE_CELL)) / screen
@@ -144,24 +157,17 @@ func _draw() -> void:
 		draw_circle(at + Vector2(-2, -2), 2, Color("ffd3bf"))
 		draw_circle(hydrogen_a, 4, Color("f1f9fc"))
 		draw_circle(hydrogen_b, 4, Color("f1f9fc"))
-	_draw_speed(Vector2(-RADIUS - 34, 0))
+	_draw_speed(Vector2(-SIDE, 0))
 	if not heat.is_empty():
-		_draw_heat(Vector2(RADIUS + 34, 0))
-	var line: String = STATE_LINES.get(to_state if progress >= 0.95 else from_state, "")
-	if from_state != to_state and progress > 0.05 and progress < 0.95:
-		line = change_name + ": the arrangement changes"
-	_text(line, RADIUS + 24, 15)
-	_text("Red: oxygen · White: hydrogen", RADIUS + 46, 12)
-	_text("Same molecules · Model, not actual size", RADIUS + 65, 12)
+		_draw_heat(Vector2(SIDE, 0))
 
 ## The speed bar: an outlined column whose fill rises with the particles' speed.
 func _draw_speed(at: Vector2) -> void:
-	var box := Rect2(at + Vector2(-9, -55), Vector2(18, 110))
+	var box := Rect2(at + Vector2(-9, -BAR_HALF), Vector2(18, BAR_HALF * 2))
 	draw_rect(box, Color("172b3b"))
 	var fill := box.size.y * speed()
 	draw_rect(Rect2(box.position.x + 3, box.end.y - fill, box.size.x - 6, fill), Color("f0d27a"))
 	draw_rect(box, Color("d5e7ee"), false, 2)
-	_text("Speed", box.end.y + 18, 12, at.x)
 
 ## The heat arrow: pointing at the model for heat in, away from it for heat out.
 func _draw_heat(at: Vector2) -> void:
@@ -174,18 +180,3 @@ func _draw_heat(at: Vector2) -> void:
 		PackedVector2Array([tip, tip + back * 12 + Vector2(0, 10), tip + back * 12 - Vector2(0, 10)]),
 		colour
 	)
-	_text("Heat in" if heat == "in" else "Heat out", at.y + 30, 13, at.x)
-
-func _text(value: String, y: float, font_size: int, x := 0.0) -> void:
-	var width := FONT.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	draw_string_outline(
-		FONT,
-		Vector2(x - width / 2, y),
-		value,
-		HORIZONTAL_ALIGNMENT_LEFT,
-		-1,
-		font_size,
-		4,
-		Color("182b36")
-	)
-	draw_string(FONT, Vector2(x - width / 2, y), value, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.WHITE)

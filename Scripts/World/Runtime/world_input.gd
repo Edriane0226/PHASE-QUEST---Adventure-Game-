@@ -14,6 +14,7 @@ const DEVELOPER_PANEL = preload("res://Scripts/Dev/developer_panel.gd")
 const DEMO_PANEL = preload("res://Scripts/UI/Guides/demonstration_panel.gd")
 const TARGET_2D = preload("res://Scripts/World/Device/phase_device_target_2d.gd")
 const HEAT_PARTICLES = preload("res://Scripts/Content/Learning/heat_particles.gd")
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
 const DIAGRAM_BOARD = preload("res://Scripts/UI/Science/diagram_board.gd")
 const FLOWCHART_BUILDER = preload("res://Scripts/UI/Science/flowchart_builder.gd")
 const STORY_DIRECTOR = preload("res://Scripts/World/Runtime/story_director.gd")
@@ -141,6 +142,7 @@ func bind(host: Node, store: Node, hud: Control, support: Control) -> void:
 	overlays = OVERLAYS.new()
 	overlays.name = "WorldOverlays"
 	panels.get_parent().add_child(overlays)
+	view.arrival = overlays.arrival
 	panels.get_parent().move_child(overlays, panels.get_index())
 	overlays.bind(world)
 	overlays.pause_chosen.connect(_pause_choice)
@@ -388,12 +390,10 @@ func refresh() -> void:
 	var actor: Node2D = world.player
 	var enabled := allowed()
 	var quests: Array = chunk.quests if chunk else []
-	var tutorial: String = chunk.tutorial if chunk else ""
 	if chunk and not work_allowed():
 		quests = [{"text": "Wake the beacon", "state": "active"}] + quests.map(
 			func(quest): return {"text": quest.text, "state": "blocked"}
 		)
-		tutorial = "Follow the clear path through the fog to the old beacon."
 	# With every task done, the line names the way on. A finished level has no task of its own any more.
 	var way_on: String = world.guide.extra_task() if world.get("guide") != null else ""
 	var finished: bool = not way_on.is_empty() and world.guide.target.kind == "next"
@@ -403,7 +403,6 @@ func refresh() -> void:
 		quests = quests + [{"text": way_on, "state": "active"}]
 	var context_point: Vector2 = _context.target.get_global_transform_with_canvas().origin if not _context.is_empty() else view.size / 2
 	var context_gate: Callable = _context.get("allowed", Callable())
-	# The explorer's thoughts float over their head.
 	# The head: the drawn sprite's centre, less about 40% of its drawn height (frames have room around the figure).
 	var head: Vector2 = actor.get_global_transform_with_canvas().origin
 	var sprite = actor.get("animated_sprite")
@@ -411,7 +410,7 @@ func refresh() -> void:
 		var frame: Texture2D = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 		var drawn: Transform2D = sprite.get_global_transform_with_canvas()
 		head = drawn.origin - Vector2(0, (frame.get_height() if frame else 160.0) * drawn.get_scale().y * 0.4)
-	# A thought floats over the thing held overhead, not over the head behind it.
+	# The top of what the explorer holds overhead, or the head.
 	var crown := head
 	if actor.carrying:
 		for held in actor.get_node("CarriedModule").get_children():
@@ -431,14 +430,8 @@ func refresh() -> void:
 	var tracker: Dictionary = chunk.get_meta("tracker", {}) if chunk and work_allowed() and not finished else {}
 	var usable: bool = enabled and _context.get("enabled", false) and context_gate.is_valid() and context_gate.call()
 	var covered: bool = not modal.is_empty() or not _focused or _suspended or world.dead or world.hp <= 0
-	# The puzzle pieces the thought bubble must not cover, on the screen.
-	var pieces: Array[Rect2] = []
-	if is_instance_valid(glow) and not tutorial.is_empty():
-		for box: Rect2 in glow.kept_clear():
-			pieces.append(world.get_viewport().get_canvas_transform() * box)
 	view.present(
 		{
-			"keep_clear": pieces,
 			"device": profile.device_state(),
 			"quests": quests,
 			"quest_title": level_name if not level_name.is_empty() else "Current objective",
@@ -446,8 +439,6 @@ func refresh() -> void:
 			"tracker": tracker,
 			"player_head": head,
 			"player_crown": crown,
-			"moving": not actor.movement_input().is_zero_approx(),
-			"tutorial": tutorial,
 			"feedback": feedback,
 			"feedback_kind": (world.puzzle_feedback.kind_on_line() if world.get("puzzle_feedback") else ""),
 			"modal": covered,
@@ -1128,7 +1119,7 @@ func open_panel(kind: String) -> void:
 			panels.open_panel(
 				"settings.default",
 				{
-					"body": "Change the sound, the effects, and where the controls are.",
+					"body": "Change the sound, the effects, the text and the controls.",
 					"back": "return",
 					"settings": [
 						{"id": "music", "icon": "music", "label": "Music", "value": audio.music_enabled},
@@ -1139,6 +1130,7 @@ func open_panel(kind: String) -> void:
 							"label": "Reduced effects",
 							"value": profile.data.extras.get(REDUCED_EFFECTS, false)
 						},
+						{"id": "large_text", "icon": "text", "label": "Large text", "value": TEXT.large},
 						{
 							"id": "edit_controls",
 							"icon": "controls",
@@ -1149,6 +1141,15 @@ func open_panel(kind: String) -> void:
 					"actions": []
 				}
 			)
+
+## The window is made again, because every row needs another height.
+func _set_large_text(value: bool) -> void:
+	var kept: bool = get_node("/root/UITheme").set_large_text(value)
+	open_panel("settings")
+	panels.focus_setting("large_text")
+	if not kept:
+		panels.status.text = "Large text could not be saved. It lasts until you leave the game."
+		panels.status.show()
 
 func _set_reduced_effects(value: bool) -> void:
 	var extras: Dictionary = profile.data.extras
@@ -1363,6 +1364,8 @@ func _panel_intent(_panel: String, id: String, payload: Dictionary) -> void:
 				get_node("/root/GameAudio").set_enabled(setting, value)
 			elif setting == "reduced_effects" and modal == "settings":
 				_set_reduced_effects(value)
+			elif setting == "large_text" and modal == "settings":
+				_set_large_text(value)
 
 ## The phone's Back (the button, or the swipe from the side): it opens Pause, and closes whatever is open. It never quits
 ## the game (project.godot, quit_on_go_back).

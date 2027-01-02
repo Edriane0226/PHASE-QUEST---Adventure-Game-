@@ -7,6 +7,8 @@ extends Button
 
 const FONT := preload("res://assets/fonts/InterfaceSans.tres")
 
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
+
 const PALE := Color("fcfdf5")
 const GOLD := Color("f5b23c")
 const INK := Color("08183f")
@@ -20,7 +22,6 @@ const GUARD := 250
 const APPEAR := 0.5
 var on_paper := false
 var reduced := false
-var font_size := 17
 var _time := 0.0
 var _since := 0
 var _step := -1
@@ -62,6 +63,7 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var line := words()
+	var font_size := TEXT.of(TEXT.SMALL)
 	var shown := 1.0 if reduced else clampf(_time / APPEAR, 0.0, 1.0) * (0.78 + 0.22 * cos(_time * 2.6))
 	var ink := Color(INK if on_paper else PALE, shown)
 	var mark := Color(RUST if on_paper else GOLD, clampf(shown * 1.3, 0.0, 1.0))

@@ -35,14 +35,6 @@ const ACTIONS := ["jar", "note1", "note2", "note3"]
 const LOOK_REACH := 110.0
 const LOOK_WIDTH := 24.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"start": "Two doors, and one jar of ice. Finn is stuck behind them. I can look into the jar with the Lens.",
-	"rooms": "Door A is open. The pipe does not reach window B yet, so I need the Lens again.",
-	"question": "Window B holds ice. Is it the same water that left the jar?",
-	"solved": "Both doors are open.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"start": "Choose the Lens, stand near the jar of ice and push the Fire stick toward it.",
@@ -478,7 +470,6 @@ func present() -> void:
 	if _state.solved:
 		task = "Door B is open"
 	chunk.quests = [{"at": points.jar, "text": task, "state": "done" if _state.solved else "active"}]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
 	world.input_adapter.feedback = line

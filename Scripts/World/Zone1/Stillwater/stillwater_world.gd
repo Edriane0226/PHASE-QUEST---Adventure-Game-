@@ -488,16 +488,6 @@ func present() -> void:
 		},
 		{"at": points.exit, "text": "Cross to the islet", "state": "done" if _state.crossed else "active"}
 	]
-	var stage := _stage()
-	if stage == "guided":
-		chunk.tutorial = "Talk to the Professor about freezing."
-	else:
-		chunk.tutorial = {
-			"gate": "Moving water. Can you make the pool hold still?",
-			"freeze": "Still water. Take the heat out of it.",
-			"cross": "Ice. Walk across to the islet.",
-			"done": "The gates are open. The exit is on the islet."
-		}[stage]
 
 func _on_islet(at: Vector2) -> bool:
 	return crossing.on_islet(at)

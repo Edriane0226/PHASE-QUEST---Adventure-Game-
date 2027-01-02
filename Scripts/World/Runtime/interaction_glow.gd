@@ -27,11 +27,11 @@ const BYSTANDERS := [
 ## The way out of a level has no object of its own, so only one of these can stand for it.
 const WAYS_OUT := ["gate", "door", "carrier", "boat", "lift", "bridge"]
 
-## Puzzle pieces in this group show what the player changed, so the thought bubble and the guide arrow stay off them.
+## Puzzle pieces in this group show what the player changed, so the guide arrow stays off them.
 ## Each is a node with "visuals".
 const KEEP_CLEAR := &"keep_clear"
 
-## A piece whose water or steam moves names its still part: a Rect2 from its foot. Words and bubbles keep to that.
+## A piece whose water or steam moves names its still part: a Rect2 from its foot. The words on the object keep to that.
 const BOX := &"clear_box"
 const RING := 3.0
 

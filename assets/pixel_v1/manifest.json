@@ -898,8 +898,8 @@
     },
     "interface/kit_settings": {
       "source": "art_src/pixel_v1/interface/kit_settings.aseprite",
-      "source_sha256": "8db9dcc8c04734a06cf039c834092a811e53ce25aa4b7e79d4636f1afcdd4759",
-      "sheet_sha256": "06003d47b1373a4020b559c2796ddb456e69698d73c4b9e6e08b2d2968b857ed",
+      "source_sha256": "eb5af542fdbe9181dd20256c4519bc5fa298008b304f8317b8d67a3295e51ff8",
+      "sheet_sha256": "7510abf9887d025ab361e155603b1e22e7e4f587cd8da8045a07ce5f13c130fd",
       "audit": "ok"
     },
     "interface/kit_sheet": {

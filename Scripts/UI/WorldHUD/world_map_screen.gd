@@ -19,7 +19,7 @@ const PAPER := Color("e9e7db")
 const PIN := 44.0
 const BAR := 48.0
 const EDGE := 12.0
-const ASK_WIDTH := 340.0
+const ASK_WIDTH := 380.0
 var view: ColorRect
 var record: Dictionary = {}
 var zone := 0
@@ -36,6 +36,14 @@ var safe := Rect2()
 var _ask_text: Label
 var _corner := Vector2.ZERO
 var _pixel := 1.0
+
+## The size of every word on the map, and one line of the strip that says what the marks mean.
+var px: int:
+	get:
+		return STYLE.TEXT.of(STYLE.TEXT.SMALL)
+var key_line: float:
+	get:
+		return 32.0 * STYLE.TEXT.grow()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -166,35 +174,21 @@ func layout() -> void:
 			)
 		)
 	safe = safe.grow(-EDGE)
-	var side := 104.0
+	var side := 124.0
 	close.position = Vector2(safe.end.x - side, safe.position.y)
 	close.size = Vector2(side, BAR)
 	back.position = safe.position
 	back.size = Vector2(side, BAR)
 	var room := minf(860.0, safe.size.x - (side + EDGE) * 2.0)
 	# Each tab is as wide as its name needs, and the spare room is shared out. The Zone 3 name ("Heat and Particles
-	# Laboratory") is much longer than the others. On a narrow screen the names get a smaller font.
+	# Laboratory") is much longer than the others.
 	var gaps := 8.0 * (tabs.size() - 1)
 	var needs: Array[float] = []
 	var total := 0.0
-	for size_try in [0, 18, 16, 14]:
-		needs.clear()
-		total = 0.0
-		for tab: Button in tabs:
-			if size_try > 0:
-				tab.add_theme_font_size_override("font_size", size_try)
-			else:
-				tab.remove_theme_font_size_override("font_size")
-			var need: float = tab.get_theme_font("font").get_string_size(
-				tab.text,
-				HORIZONTAL_ALIGNMENT_LEFT,
-				-1,
-				tab.get_theme_font_size("font_size")
-			).x + 28.0
-			needs.append(need)
-			total += need
-		if total + gaps <= room:
-			break
+	for tab: Button in tabs:
+		var need := FONT.get_string_size(tab.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 28.0
+		needs.append(need)
+		total += need
 	var spare := maxf(0.0, room - gaps - total) / tabs.size()
 	var x := safe.get_center().x - room * 0.5
 	for i in tabs.size():
@@ -203,7 +197,8 @@ func layout() -> void:
 		tabs[i].size = Vector2(wide, BAR)
 		tabs[i].set_pressed_no_signal(i == zone)
 		x += wide + 8.0
-	var area := Rect2(safe.position.x, safe.position.y + BAR + 34.0, safe.size.x, safe.size.y - BAR - 34.0 - 40.0)
+	var below := _key_lines().size() * key_line + 8.0
+	var area := Rect2(safe.position.x, safe.position.y + BAR + 38.0, safe.size.x, safe.size.y - BAR - 38.0 - below)
 	var box := _bounds()
 	var scale := get_viewport().get_screen_transform().get_scale().x
 	# The whole land fits between the bars. Blocks of whole screen pixels keep the drawing even.
@@ -255,7 +250,7 @@ func _process(_delta: float) -> void:
 	if is_visible_in_tree() and not record.is_empty() and record.get("moving", true):
 		queue_redraw()
 
-func _words(text: String, at: Vector2, px: int, colour := PAPER) -> void:
+func _words(text: String, at: Vector2, colour := PAPER) -> void:
 	draw_string_outline(FONT, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 5, INK)
 	draw_string(FONT, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, colour)
 
@@ -282,28 +277,34 @@ func _draw() -> void:
 	if land.all(func(place: Dictionary) -> bool: return place.state == MAP.ZONE_LOCKED):
 		ICONS.stamp(self, "lock", spot(_bounds().get_center()), 2.0)
 		land = []
+	var named: Array[Rect2] = []
 	for place: Dictionary in land:
 		var at := spot(place.at)
 		var label: String = place.name.trim_prefix("The ")
-		var wide := FONT.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-		at += _quiet(at, wide)
+		var wide := FONT.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+		at += _quiet(at, wide, named)
+		named.append(_name_box(at, wide))
 		if place.state in [MAP.ZONE_LOCKED, MAP.LOCKED]:
-			ICONS.stamp(self, "lock", at - Vector2(0, 20), 1.0)
+			ICONS.stamp(self, "lock", at - Vector2(0, 27), 1.0)
 		elif place.done:
-			ICONS.stamp(self, "done", at - Vector2(0, 20), 1.0)
+			ICONS.stamp(self, "done", at - Vector2(0, 27), 1.0)
 		elif place.id == record.get("goal", "") and (goal.is_empty() or goal.level != place.id):
-			ICONS.stamp(self, "goal", at - Vector2(0, 22), 1.0)
-		_words(label, at - Vector2(wide / 2, 0), 14, Color("ffd95c") if place.id == record.get("here", "") else PAPER)
+			ICONS.stamp(self, "goal", at - Vector2(0, 29), 1.0)
+		_words(label, at - Vector2(wide / 2, 0), Color("ffd95c") if place.id == record.get("here", "") else PAPER)
 	var me := spot(record.player)
 	if not goal.is_empty() and goal.kind != "beacon":
 		ICONS.stamp(self, "goal", spot(goal.at) - Vector2(0, 3 if int(pulse * 2.0) % 2 == 1 else 0), 1.5)
 	ICONS.put(self, ICONS.me(float(record.get("heading", 0.0))), me, 1.0)
-	var long := FONT.get_string_size(status, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
-	_words(status, Vector2(safe.get_center().x - long / 2, safe.position.y + BAR + 24.0), 16)
+	var long := FONT.get_string_size(status, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	_words(status, Vector2(safe.get_center().x - long / 2, safe.position.y + BAR + 27.0))
 	_legend()
 
-## Moves a name off the marks, so no beacon is covered.
-func _quiet(at: Vector2, wide: float) -> Vector2:
+## The room a level's name takes with the mark over it. at: the middle of its base line.
+func _name_box(at: Vector2, wide: float) -> Rect2:
+	return Rect2(at - Vector2(wide / 2 + 16, 38), Vector2(wide + 32, 50))
+
+## Moves a name off the marks and off the names already written, so nothing is covered.
+func _quiet(at: Vector2, wide: float, named: Array[Rect2]) -> Vector2:
 	var goal: Dictionary = record.get("target", {})
 	var busy: Array = record.marks.filter(
 		func(mark: Dictionary) -> bool: return mark.kind in ["waypoint", "asleep"]
@@ -318,31 +319,54 @@ func _quiet(at: Vector2, wide: float) -> Vector2:
 		busy.append(spot(goal.at))
 	for shift: Vector2 in [
 		Vector2.ZERO, Vector2(0, 34), Vector2(0, -30), Vector2(0, 56), Vector2(0, -52),
-		Vector2(-wide * 0.6, 20), Vector2(wide * 0.6, 20), Vector2(-wide * 0.7, -16), Vector2(wide * 0.7, -16)
+		Vector2(-wide * 0.6, 20), Vector2(wide * 0.6, 20), Vector2(-wide * 0.7, -16), Vector2(wide * 0.7, -16),
+		Vector2(-44, 0), Vector2(44, 0), Vector2(0, 78), Vector2(0, -74)
 	]:
-		var box := Rect2(at + shift - Vector2(wide / 2 + 8, 32), Vector2(wide + 16, 44))
-		if busy.all(func(at_mark: Vector2) -> bool: return not box.has_point(at_mark)):
+		var box := _name_box(at + shift, wide)
+		if busy.all(func(at_mark: Vector2) -> bool: return not box.has_point(at_mark)) \
+				and named.all(func(other: Rect2) -> bool: return not box.intersects(other)):
 			return shift
 	return Vector2.ZERO
 
-## What the marks mean, on a strip along the bottom. The star says what the next task is.
-func _legend() -> void:
+## What the marks mean, in lines that fit the screen. The star says what the next task is.
+func _key_lines() -> Array:
 	var goal: Dictionary = record.get("target", {})
-	var rows: Array = [
+	var lines: Array = [[]]
+	var wide := 14.0
+	for row: Array in [
 		["waypoint", "Beacon awake"],
 		["asleep", "Beacon asleep"],
 		["checkpoint", "Checkpoint"],
 		["lock", "Locked"],
 		["goal", "Next: " + str(goal.text) if not goal.is_empty() else "Go here next"]
-	]
-	var px := 14
-	var wide := 14.0
-	for row: Array in rows:
-		wide += 44 + FONT.get_string_size(row[1], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-	var strip := Rect2(safe.get_center().x - wide / 2, safe.end.y - 34, wide, 34)
+	]:
+		var need := _key_width(row)
+		if wide + need > safe.size.x and not lines[-1].is_empty():
+			lines.append([])
+			wide = 14.0
+		lines[-1].append(row)
+		wide += need
+	return lines
+
+func _key_width(row: Array) -> float:
+	return 48.0 + FONT.get_string_size(row[1], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+
+## The strip along the bottom with the lines of _key_lines.
+func _legend() -> void:
+	var lines := _key_lines()
+	var widths: Array = lines.map(
+		func(line: Array) -> float: return line.reduce(func(sum: float, row: Array) -> float: return sum + _key_width(row), 14.0)
+	)
+	var wide: float = widths.max()
+	var tall := lines.size() * key_line + 4.0
+	var strip := Rect2(safe.get_center().x - wide / 2, safe.end.y - tall, wide, tall)
 	PIXEL.nine(self, "kit_canvas", "idle", Rect2((strip.position / 2).round() * 2, (strip.size / 2).round() * 2))
-	var at := Vector2(strip.position.x + 24, strip.get_center().y)
-	for row: Array in rows:
-		ICONS.put(self, ICONS.texture(row[0]), at, 1.0)
-		_words(row[1], at + Vector2(15, 5), px, Color("ffd95c") if row[0] == "goal" else PAPER)
-		at.x += 44 + FONT.get_string_size(row[1], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	for i in lines.size():
+		var at := Vector2(
+			safe.get_center().x - widths[i] / 2 + 24,
+			strip.position.y + 2.0 + (i + 0.5) * key_line
+		)
+		for row: Array in lines[i]:
+			ICONS.put(self, ICONS.texture(row[0]), at, 1.0)
+			_words(row[1], at + Vector2(16, 7), Color("ffd95c") if row[0] == "goal" else PAPER)
+			at.x += _key_width(row)

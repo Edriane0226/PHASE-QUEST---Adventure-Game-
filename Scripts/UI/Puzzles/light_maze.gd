@@ -176,7 +176,7 @@ func middle_of(at: Vector2i) -> Vector2:
 func tile_box(change: String) -> Rect2:
 	var k: int = rules.tiles().find(change)
 	var gap := 8.0 * unit
-	var top := font_size(17) * 1.8
+	var top := font_size(SMALL) * 1.8
 	var tall := minf((tray.size.y - top) / 4 - gap, 104 * unit + 8)
 	return Rect2(tray.position + Vector2(0, top + k * (tall + gap)), Vector2(tray.size.x, tall))
 
@@ -207,7 +207,7 @@ func tag_box(slot: String) -> Rect2:
 	return Rect2(middle + Vector2(0, up * (state_box("solid").size.y * 0.5 + extent.y * 0.56)) - extent / 2, extent)
 
 func door_box() -> Rect2:
-	var extent := Vector2(maxf(130, 190 * unit), maxf(TARGET, 58 * unit))
+	var extent := Vector2(maxf(130, 220 * unit), maxf(TARGET, 58 * unit))
 	return Rect2(Vector2(size.x / 2, tag_box("liquid_solid").get_center().y) - extent / 2, extent)
 
 func page_talk() -> Rect2:
@@ -631,11 +631,11 @@ func _paint_gate(at: Vector2i) -> void:
 
 ## A name plate along the bottom of a cell; a long name may stand out a little on both sides.
 func _label(words: String, at: Vector2i, colour: Color) -> void:
-	var px := font_size(15)
+	var px := font_size(SMALL)
 	var extent := Vector2(FONT.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 8, px * 1.25)
 	var plate := Rect2(Vector2(middle_of(at).x - extent.x / 2, box_of(at).end.y - extent.y), extent)
 	draw_rect(plate, BACK)
-	text(words, plate.get_center(), 15, colour)
+	text(words, plate.get_center(), SMALL, colour)
 
 func _paint_lamp(at: Vector2i) -> void:
 	var middle := middle_of(at)
@@ -647,7 +647,7 @@ func _paint_lamp(at: Vector2i) -> void:
 	_label(state.capitalize(), at, LIGHT[state] if lit else INK)
 
 func _paint_tray() -> void:
-	text("Changes", Vector2(tray.get_center().x, tray.position.y + font_size(17) * 0.8), 17, GOLD)
+	text("Changes", Vector2(tray.get_center().x, tray.position.y + font_size(SMALL) * 0.8), SMALL, GOLD)
 	for change: String in rules.tiles():
 		var box := tile_box(change)
 		# The first room shows what each change does; after that the name is enough to go on.
@@ -658,11 +658,11 @@ func _paint_tray() -> void:
 
 func _paint_tile(change: String, box: Rect2, chosen: bool, shown: bool) -> void:
 	nine("pz_tile", "chosen" if chosen else "idle", box)
-	text(CONTENT.CHANGE_NAMES[change], box.get_center() - Vector2(0, box.size.y * 0.2 if shown else 0.0), 20)
+	text(CONTENT.CHANGE_NAMES[change], box.get_center() - Vector2(0, box.size.y * 0.2 if shown else 0.0), BODY)
 	if not shown:
 		return
 	var row := RULES.row_of(change)
-	text("%s → %s" % [row.from, row.to], box.get_center() + Vector2(0, box.size.y * 0.22), 15, Color("b5e8f4"))
+	text("%s → %s" % [row.from, row.to], box.get_center() + Vector2(0, box.size.y * 0.22), SMALL, Color("b5e8f4"))
 
 func _paint_side() -> void:
 	bubble(talk())
@@ -670,7 +670,7 @@ func _paint_side() -> void:
 	nine("pz_lens", "idle", glass)
 	var state: String = beam.steps[mini(int(head), beam.steps.size() - 1)].state
 	particles(state, glass.get_center() + Vector2(0, glass.size.y * 0.06), glass.size.y / 225.0)
-	text("The light: " + state, Vector2(glass.get_center().x, glass.position.y + font_size(14) * 0.9), 14, LIGHT[state])
+	text("The light: " + state, Vector2(glass.get_center().x, glass.position.y + font_size(SMALL) * 0.9), SMALL, LIGHT[state])
 
 func _paint_page() -> void:
 	for slot: String in TAG_ORDER:
@@ -683,7 +683,7 @@ func _paint_page() -> void:
 		var a := Vector2(from.get_center().x + way * from.size.x * 0.56, y)
 		var b := Vector2(to.get_center().x - way * to.size.x * 0.56, y)
 		pixel_arrow(a, b, GOLD, 3)
-		text(CONTENT.CHANGE_NAMES[row.change], Vector2((a.x + b.x) / 2, y - way * font_size(19) * 0.95), 19)
+		text(CONTENT.CHANGE_NAMES[row.change], Vector2((a.x + b.x) / 2, y - way * font_size(BODY) * 0.95), BODY)
 		var box := tag_box(slot)
 		var heat: String = tags.get(slot, "")
 		var on: bool = keys_used and mode == "tags" and TAG_ORDER[mini(tag_aim, 3)] == slot and tag_aim != DOOR_AIM
@@ -694,14 +694,14 @@ func _paint_page() -> void:
 		text(
 			"Heat?" if heat.is_empty() else CONTENT.HEAT_NAMES[heat],
 			box.get_center(),
-			20,
+			BODY,
 			DARK if heat.is_empty() else INK
 		)
 	for state: String in CONTENT.STATES:
 		var box := state_box(state)
 		nine("pz_lens", "idle", box)
 		particles(state, box.get_center() - Vector2(0, box.size.y * 0.07), box.size.y / 225.0)
-		text(state.capitalize(), Vector2(box.get_center().x, box.end.y - font_size(18) * 0.7), 18, LIGHT[state])
+		text(state.capitalize(), Vector2(box.get_center().x, box.end.y - font_size(BODY) * 0.9), BODY, LIGHT[state])
 	bubble(page_talk())
 	var door := door_box()
 	if mode == "tags":
@@ -710,9 +710,9 @@ func _paint_page() -> void:
 		var aimed := keys_used and tag_aim == DOOR_AIM
 		if aimed:
 			nine("kit_plate", "focus", door.grow(3 * art_scale()))
-		text("Open the door", door.get_center(), 20, DARK if aimed else (INK if ready else Color("8ba0b5")))
+		text("Open the door", door.get_center(), BODY, DARK if aimed else (INK if ready else Color("8ba0b5")))
 	elif opened >= 1.0:
-		text("Tap to go through", door.get_center(), 19, GOLD)
+		text("Tap to go through", door.get_center(), BODY, GOLD)
 	else:
 		_paint_door()
 

@@ -17,6 +17,12 @@ const FONT := preload("res://assets/fonts/InterfaceSans.tres")
 const WATER_MODEL := preload("res://Scripts/UI/Science/water_molecules.gd")
 const PIXEL := preload("res://Scripts/UI/Theme/pixel_ui.gd")
 
+## The sizes of the words, from text_size.gd: labels, what people say, and titles.
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
+const SMALL: int = TEXT.SMALL
+const BODY: int = TEXT.BODY
+const TASK: int = TEXT.TASK
+
 signal closed
 signal solved
 const BACK := Color("0a1c38")
@@ -233,12 +239,15 @@ func paint_header() -> void:
 	# The leather flap of the kit bag: only its stitched lower edge shows.
 	nine("kit_canvas", "idle", Rect2(Vector2(-6 * k, -6 * k), Vector2(size.x + 12 * k, header.end.y + 10 * k)), k)
 	var middle := header.get_center().y
-	text(heading, Vector2(header.position.x + 8, middle), 26, CREAM, HORIZONTAL_ALIGNMENT_LEFT)
-	text(progress_text, Vector2(size.x / 2, middle), 21, GOLD)
+	text(heading, Vector2(header.position.x + 8, middle), TASK, CREAM, HORIZONTAL_ALIGNMENT_LEFT)
+	# In the middle, or further right when the title reaches that far.
+	var title_end := header.position.x + 8 + FONT.get_string_size(heading, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size(TASK)).x
+	var half := FONT.get_string_size(progress_text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size(BODY)).x / 2
+	text(progress_text, Vector2(maxf(size.x / 2, title_end + 24 * unit + half), middle), BODY, GOLD)
 	for pair in [[help_at, "?"], [close_at, "X"]]:
 		var box: Rect2 = pair[0].grow(-3)
 		nine("kit_plate", "normal", box, k)
-		text(pair[1], box.get_center(), 24, DARK)
+		text(pair[1], box.get_center(), TASK, DARK)
 
 ## The scale the art is drawn at: whole pixels, 2 at 720 high, like the rest of the interface.
 func art_scale() -> float:
@@ -346,9 +355,9 @@ func _gui_input(event: InputEvent) -> void:
 
 # ---------------------------------------------------------------- drawing helpers
 
-## A text size for this screen, never under 14 pixels.
+## A text size for this screen, never under SMALL, and bigger with Large text.
 func font_size(points: float) -> int:
-	return maxi(14, roundi(points * unit))
+	return TEXT.of(maxf(SMALL, points * unit))
 
 ## One line of text, centred on "at" up and down, and across unless told otherwise.
 func text(value: String, at: Vector2, points: float, colour := INK, align := HORIZONTAL_ALIGNMENT_CENTER) -> void:
@@ -373,8 +382,8 @@ func bubble_height(words: String, across: float) -> float:
 		words,
 		HORIZONTAL_ALIGNMENT_LEFT,
 		across - 20,
-		font_size(18)
-	).y + font_size(15) + 28.0
+		font_size(BODY)
+	).y + font_size(SMALL) + 28.0
 
 ## The speaker's bubble: the name, then the words, at the top of "area".
 func bubble(area: Rect2) -> void:
@@ -385,15 +394,15 @@ func bubble(area: Rect2) -> void:
 	nine("kit_bubble", "idle", box, art_scale())
 	text(
 		speaker,
-		box.position + Vector2(pad, pad + font_size(15) / 2.0),
-		15,
+		box.position + Vector2(pad, pad + font_size(SMALL) / 2.0),
+		SMALL,
 		Color("9c3f16"),
 		HORIZONTAL_ALIGNMENT_LEFT
 	)
-	var px := font_size(18)
+	var px := font_size(BODY)
 	draw_multiline_string(
 		FONT,
-		box.position + Vector2(pad, pad + font_size(15) + 6 + FONT.get_ascent(px)),
+		box.position + Vector2(pad, pad + font_size(SMALL) + 6 + FONT.get_ascent(px)),
 		line,
 		HORIZONTAL_ALIGNMENT_LEFT,
 		area.size.x - pad * 2,
@@ -532,8 +541,8 @@ func shown_place(listed: int) -> int:
 
 ## The question and its answers; or, once answered, the reply (the line last said).
 func paint_question(question: String, answers: Array, aimed: int, answered: bool) -> void:
-	text(speaker + " asks", Vector2(size.x / 2, size.y * 0.21), 20, GOLD)
-	text(question, Vector2(size.x / 2, size.y * 0.31), 25)
+	text(speaker + " asks", Vector2(size.x / 2, size.y * 0.21), BODY, GOLD)
+	text(question, Vector2(size.x / 2, size.y * 0.31), TASK)
 	if answered:
 		var wide := safe.size.x * 0.8
 		draw_multiline_string(
@@ -542,17 +551,17 @@ func paint_question(question: String, answers: Array, aimed: int, answered: bool
 			line,
 			HORIZONTAL_ALIGNMENT_CENTER,
 			wide,
-			font_size(24),
+			font_size(TASK),
 			-1,
 			GOLD
 		)
-		text("Tap to go on", Vector2(size.x / 2, size.y * 0.7), 19, Color("b5e8f4"))
+		text("Tap to go on", Vector2(size.x / 2, size.y * 0.7), BODY, Color("b5e8f4"))
 		return
 	for i in answer_boxes.size():
 		var box := answer_boxes[i]
 		var on := keys_used and aimed == i
 		nine("kit_plate", "focus" if on else "normal", box, art_scale())
-		text(answers[i], box.get_center(), 21, DARK)
+		text(answers[i], box.get_center(), BODY, DARK)
 
 # ---------------------------------------------------------------- sound
 

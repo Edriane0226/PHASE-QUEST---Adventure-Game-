@@ -7,6 +7,7 @@ const SESSION = preload("res://Scripts/UI/Title/menu_session.gd")
 const TEACHING = preload("res://Scripts/World/Learning/professor_content.gd")
 const BOOK = preload("res://Scripts/UI/Support/journal_book.gd")
 const STYLE = preload("res://Scripts/UI/Support/support_style.gd")
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
 const REPLAY = preload("res://Scripts/UI/Support/journal_replay.gd")
 const CONTROL_EDITOR = preload("res://Scripts/UI/WorldHUD/control_editor.gd")
 const DEVELOPER = preload("res://Scripts/Dev/developer_mode.gd")
@@ -200,6 +201,8 @@ func _intent(action: String, payload: Dictionary) -> void:
 				preferences.reduced_motion = payload.get("value", true) == true
 				preferences.save_preferences()
 				view._before_modal_reduce = preferences.reduced_motion
+			elif id == "large_text":
+				_set_large_text(payload.get("value", false) == true)
 			elif id in ["music", "sfx"]:
 				get_node("/root/GameAudio").set_enabled(id, payload.get("value", true) == true)
 		"journal":
@@ -258,7 +261,7 @@ func _settings() -> void:
 		"runtime_settings",
 		{
 			"title": "Settings",
-			"body": "Change the sound, the menu, and where the controls are.",
+			"body": "Change the sound, the menu, the text and the controls.",
 			"settings": [
 				{"id": "music", "icon": "music", "label": "Music", "value": audio.music_enabled},
 				{"id": "sfx", "icon": "sfx", "label": "Sound effects", "value": audio.sfx_enabled},
@@ -268,10 +271,20 @@ func _settings() -> void:
 					"label": "Reduced menu motion",
 					"value": preferences.reduced_motion
 				},
+				{"id": "large_text", "icon": "text", "label": "Large text", "value": TEXT.large},
 				{"id": "edit_controls", "icon": "controls", "label": "Edit controls", "action": "edit_controls"}
 			] + ([{"id": "developer", "icon": "controls", "label": "Developer mode", "action": "developer"}] if DEVELOPER.service(get_tree()).unlocked else [])
 		}
 	)
+
+## The window is made again, because every row needs another height.
+func _set_large_text(value: bool) -> void:
+	var kept: bool = get_node("/root/UITheme").set_large_text(value)
+	_settings()
+	view.dialog.focus_setting("large_text")
+	if not kept:
+		view.dialog.status.text = "Large text could not be saved. It lasts until you leave the game."
+		view.dialog.status.show()
 
 ## Hidden: five taps on the title of Settings, then a password. Once open, Settings has a row for it.
 func _developer() -> void:

@@ -134,7 +134,7 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 		_keep_clear("window_" + side, WINDOW_BOX)
 		_keep_clear("door_" + side, DOOR_BOX)
 		var words := _anchor("window_words_" + side, wall + LAYOUT.iso(-16, LAYOUT.WINDOW_V), ground, 3)
-		labels["window_" + side] = _label(words.visuals, Vector2(46, 26) if side == "a" else Vector2(36, 24))
+		labels["window_" + side] = _label(words.visuals, Vector2(52, 26) if side == "a" else Vector2(36, 24))
 	for side in [-LAYOUT.GLASS_V, LAYOUT.GLASS_V]:
 		for u in LAYOUT.PANES.filter(func(place): return LAYOUT.has_pane(side, place)):
 			var id := "glass_%d_%d" % [int(side), int(u)]
@@ -217,10 +217,6 @@ func _label(parent: Node2D, offset: Vector2) -> Label:
 	label.position = Vector2(-80, -4) + offset
 	label.size = Vector2(160, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 10)
-	label.add_theme_color_override("font_color", Color("f2f5e4"))
-	label.add_theme_color_override("font_outline_color", Color("223c43"))
-	label.add_theme_constant_override("outline_size", 3)
 	label.z_index = 3
 	parent.add_child(label)
 	return label

@@ -18,17 +18,6 @@ const BLUEPRINT_ID := "melting_and_freezing:5:boat_blueprint"
 const ITEM := "new_tap"
 const NOTE_SECONDS := 4.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"freeze": "The tap won't close. How do I stop the water before it gets there?",
-	"swap": "The pipe is frozen. Is the water still coming?",
-	"fetch": "No tap, and no water. Finn's bench had a new one.",
-	"fit": "Now the new tap goes on the pipe.",
-	"melt": "The new tap is on. Now let the water through.",
-	"spray": "Water everywhere! I have to put the old tap back on.",
-	"done": "Water again. The way out is through the door.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"freeze": "The tap won't close. Can you stop the water before it reaches the tap?",
@@ -47,8 +36,6 @@ const ALREADY_WATER := "The water is already liquid."
 
 ## The new tap on running water: it will not go on, so the level cannot be finished without freezing the pipe.
 const PUSHED_OFF := "The rushing water pushes the new tap off. Put it back on the bench, put the old tap back on, and freeze the pipe first."
-const HANDS_FULL := "The water is too strong for the new tap. Put it on the bench, then put the old tap back on."
-const OLD_FIRST := "The old tap is still on. Take it off first."
 const PREDICTION := "If the water in the pipe freezes, can it still flow?"
 const PREDICTIONS := {
 	"workshop_predict_yes": "Ice keeps its shape. Can it run along a pipe? Freeze it and watch the drip.",
@@ -601,13 +588,6 @@ func present() -> void:
 			"state": "done" if _state.solved else "active"
 		},
 	]
-	var stage := _stage()
-	chunk.tutorial = THOUGHTS[stage]
-	if _state.items[ITEM] == "player":
-		if stage in ["freeze", "swap"]:
-			chunk.tutorial = OLD_FIRST
-		elif stage == "spray":
-			chunk.tutorial = HANDS_FULL
 
 ## The new tap in the explorer's hands is its own pixel picture, not the kit sprite that holds its place.
 func _pixel_hands() -> void:

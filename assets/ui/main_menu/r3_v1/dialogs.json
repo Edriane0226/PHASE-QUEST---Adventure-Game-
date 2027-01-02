@@ -67,17 +67,17 @@
 			"roll": [
 				{
 					"id": "guides",
-					"text": "What you have learned",
+					"text": "What you learned",
 					"title": "Guides"
 				},
 				{
 					"id": "journal",
-					"text": "You, your trail, badges",
+					"text": "Trail and badges",
 					"title": "Journal"
 				},
 				{
 					"id": "settings",
-					"text": "Sound and controls",
+					"text": "Sound and text",
 					"title": "Settings"
 				}
 			],

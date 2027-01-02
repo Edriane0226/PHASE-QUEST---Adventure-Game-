@@ -413,7 +413,7 @@ func paint() -> void:
 	_paint_lens()
 	bubble(talk)
 	if mode == "core" and core_time > 1.5:
-		text("Tap to go on", Vector2(flanks["in"].get_center().x, hub.y), 22, GOLD)
+		text("Tap to go on", Vector2(flanks["in"].get_center().x, hub.y), BODY, GOLD)
 	paint_cheers()
 
 ## The wheel's scale: the rim of pz_wheel is WHEEL_RIM art pixels out. A whole scale when one is a little smaller
@@ -473,10 +473,10 @@ func _paint_core() -> void:
 	if mode == "core":
 		return
 	var r := radius * 0.46
-	text("The Core", hub - Vector2(0, r * 0.32), 18, INK)
+	text("The Core", hub - Vector2(0, r * 0.32), BODY, INK)
 	text("%d%%" % floori(full * 100), hub + Vector2(0, r * 0.08), 30, GOLD)
 	if rules.streak > 1:
-		text("%d in a row" % rules.streak, hub + Vector2(0, r * 0.5), 15, INK)
+		text("%d in a row" % rules.streak, hub + Vector2(0, r * 0.5), SMALL, INK)
 
 func _paint_station(k: int) -> void:
 	var at := rim(k)
@@ -490,13 +490,13 @@ func _paint_station(k: int) -> void:
 	particles(state, at, r * 0.0085)
 	if not named:
 		return
-	var px := font_size(16)
+	var px := font_size(SMALL)
 	var words := state.capitalize()
 	var plate := Vector2(FONT.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 10, px * 1.25)
 	# Outside the glass, so it hides no particles: under it, but over the lowest one.
 	var middle := at + Vector2(0, (r + plate.y * 0.62) * (-1.0 if k == 0 else 1.0))
 	draw_rect(Rect2(middle - plate / 2, plate), BACK)
-	text(words, middle, 16, STATE_COLOUR[state])
+	text(words, middle, SMALL, STATE_COLOUR[state])
 
 func _paint_gates() -> void:
 	for k in 4:
@@ -542,17 +542,17 @@ func _paint_button(choice: String) -> void:
 		art("pz_shelf_icon", heat, box.position + Vector2(box.size.x / 2, tall * 0.36), grow)
 		text(CONTENT.HEAT_NAMES[heat], box.position + Vector2(box.size.x / 2, tall * 0.62), 28)
 		return
-	text(CONTENT.CHANGE_NAMES[choice], box.get_center() - Vector2(0, tall * 0.08), 25)
+	text(CONTENT.CHANGE_NAMES[choice], box.get_center() - Vector2(0, tall * 0.08), TASK)
 	# The last round leaves the heat out of it: the name is enough.
 	if RULES.ROUNDS[rules.index].named:
 		text(
 			CONTENT.HEAT_NAMES[heat],
 			box.get_center() + Vector2(0, tall * 0.2),
-			16,
+			SMALL,
 			Color("ffdf9a") if heat == "in" else Color("dcefff")
 		)
 	if not shown.is_empty() and not shown.right:
-		text("X", box.position + Vector2(box.size.x * 0.5, tall * 0.18), 26, Color("f08a7c"))
+		text("X", box.position + Vector2(box.size.x * 0.5, tall * 0.18), TASK, Color("f08a7c"))
 
 func _paint_pip(at: Vector2, state: String) -> void:
 	if locked > 0 and not reduced:
@@ -572,7 +572,7 @@ func _paint_lens() -> void:
 	var state := pip_state()
 	particles(state, Vector2(lens.position.x + lens.size.y * 0.5, lens.get_center().y), lens.size.y / 190.0)
 	var x := (lens.position.x + lens.size.y + lens.end.x) / 2 - 4 * unit
-	text("Pip", Vector2(x, lens.get_center().y - font_size(15) * 0.6), 15)
+	text("Pip", Vector2(x, lens.get_center().y - font_size(SMALL) * 0.6), SMALL)
 	# In the last round the player reads Pip's particles.
 	if RULES.ROUNDS[rules.index].named or mode == "core":
-		text(state, Vector2(x, lens.get_center().y + font_size(15) * 0.8), 14, STATE_COLOUR[state])
+		text(state, Vector2(x, lens.get_center().y + font_size(SMALL) * 0.8), SMALL, STATE_COLOUR[state])

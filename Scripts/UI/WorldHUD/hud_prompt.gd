@@ -1,7 +1,7 @@
 class_name HUDPrompt
 extends Control
 ## The words above the object the explorer can use now: what a tap on it will do. The
-## words can be tapped too. The label is dark canvas, so it is never taken for the explorer's own thoughts, which are light.
+## words can be tapped too.
 ## world_hud.gd sizes and places it; it is drawn again only when its words change.
 
 const FONT = preload("res://assets/fonts/InterfaceSans.tres")

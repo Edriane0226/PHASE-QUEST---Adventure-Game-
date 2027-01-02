@@ -9,11 +9,20 @@ extends Control
 
 const STYLE := preload("res://Scripts/UI/Support/support_style.gd")
 const CONTENT := preload("res://Scripts/Content/Learning/heat_particles.gd")
-const MODEL := preload("res://Scripts/UI/Science/water_molecules.gd")
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
+const STAGE := preload("res://Scripts/UI/Science/particle_stage.gd")
 
 signal checked(result: Dictionary, placed: Dictionary)
 signal closed
 const TARGET := 48.0
+
+## The card's width where the screen has room, and the height of the particle clip under the diagram.
+const WIDE := 1120.0
+const CLIP_TALL := 160.0
+
+## The widest change name with its mark, and the widest heat tag.
+const CHANGE_WIDE := 190.0
+const HEAT_WIDE := 124.0
 var placed: Dictionary = {}
 var result: Dictionary = {}
 var chosen := ""
@@ -22,8 +31,8 @@ var shade: ColorRect
 var card: PanelContainer
 var title: Label
 var canvas: Control
+var model_box: STAGE
 var model: Node2D
-var model_box: Control
 var status: Label
 var tray: HFlowContainer
 var check_button: Button
@@ -56,7 +65,7 @@ func _ready() -> void:
 	title = Label.new()
 	title.name = "Title"
 	title.text = "Change-of-state diagram"
-	title.add_theme_font_size_override("font_size", 22)
+	TEXT.apply(title, TEXT.HEADING)
 	title.add_theme_color_override("font_color", STYLE.AMBER)
 	column.add_child(title)
 	canvas = Control.new()
@@ -72,7 +81,7 @@ func _ready() -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.add_theme_font_size_override("font_size", 17)
+		TEXT.apply(label, TEXT.BODY)
 		label.add_theme_color_override("font_color", Color("26382f"))
 		label.add_theme_constant_override("outline_size", 0)
 		canvas.add_child(label)
@@ -84,27 +93,18 @@ func _ready() -> void:
 			button.name = "%s_%s" % [slot, part]
 			button.custom_minimum_size = Vector2(TARGET, TARGET)
 			button.clip_text = true
+			TEXT.apply(button, TEXT.SMALL)
 			button.pressed.connect(_slot_pressed.bind(slot, part))
 			canvas.add_child(button)
 			pair[part] = button
 		slot_buttons[slot] = pair
 	# The particle clip has its own strip under the diagram, shown once an arrow is right.
-	model_box = Control.new()
+	model_box = STAGE.new()
 	model_box.name = "ModelBox"
-	model_box.custom_minimum_size = Vector2(0, 190)
+	model_box.custom_minimum_size = Vector2(0, CLIP_TALL)
 	model_box.visible = false
 	column.add_child(model_box)
-	model = MODEL.new()
-	model.name = "Model"
-	model.scale = Vector2.ONE * 0.58
-	model_box.add_child(model)
-	model_box.resized.connect(func(): model.position = model_box.size / 2 + Vector2(0, -8))
-	status = Label.new()
-	status.name = "Status"
-	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status.add_theme_font_size_override("font_size", 17)
-	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(status)
+	model = model_box.model
 	tray = HFlowContainer.new()
 	tray.name = "Tray"
 	tray.alignment = FlowContainer.ALIGNMENT_CENTER
@@ -117,25 +117,33 @@ func _ready() -> void:
 		tile.text = CONTENT.token_name(token)
 		tile.toggle_mode = true
 		tile.custom_minimum_size = Vector2(96, TARGET)
-		tile.add_theme_font_size_override("font_size", 16)
+		TEXT.apply(tile, TEXT.SMALL)
 		tile.pressed.connect(_tile_pressed.bind(token))
 		tray.add_child(tile)
 		tile_buttons[token] = tile
 	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_END
 	row.add_theme_constant_override("separation", 10)
 	column.add_child(row)
+	status = Label.new()
+	status.name = "Status"
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	TEXT.apply(status, TEXT.BODY)
+	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(status)
 	check_button = Button.new()
 	check_button.name = "Check"
 	check_button.text = "Check"
 	check_button.theme_type_variation = &"MainTag"
 	check_button.custom_minimum_size = Vector2(150, TARGET)
+	check_button.size_flags_vertical = Control.SIZE_SHRINK_END
 	row.add_child(check_button)
 	close_button = Button.new()
 	close_button.name = "Close"
 	close_button.text = "Close"
 	close_button.theme_type_variation = &"Tag"
 	close_button.custom_minimum_size = Vector2(150, TARGET)
+	close_button.size_flags_vertical = Control.SIZE_SHRINK_END
 	row.add_child(close_button)
 	check_button.pressed.connect(check)
 	close_button.pressed.connect(func(): if visible: closed.emit())
@@ -220,7 +228,7 @@ func _show_model(change: String) -> void:
 	model_box.visible = true
 	model.reduced = _reduced()
 	reflow.call_deferred()
-	model.show_change(change, 1.0 if model.reduced else 0.0)
+	model_box.show_change(change, 1.0 if model.reduced else 0.0)
 
 func _reduced() -> bool:
 	var store := get_node_or_null("/root/PlayerSave")
@@ -230,22 +238,7 @@ func _process(delta: float) -> void:
 	if not visible or _model_change.is_empty() or model.reduced:
 		return
 	_model_time += delta
-	model.show_change(_model_change, preload("res://Scripts/UI/Science/particle_view.gd").change_amount(_model_time))
-
-## Sets a button's text and picks the largest font, 16 down to 13 px, at which the text fits without clipping.
-static func fit_text(button: Button, text: String, width: float) -> void:
-	button.text = text
-	var font := button.get_theme_font("font")
-	var pad := 16.0
-	var normal := button.get_theme_stylebox("normal")
-	if normal:
-		pad = normal.get_margin(SIDE_LEFT) + normal.get_margin(SIDE_RIGHT) + 4.0
-	var chosen := 13
-	for px in [16, 15, 14, 13]:
-		if font == null or font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + pad <= width:
-			chosen = px
-			break
-	button.add_theme_font_size_override("font_size", chosen)
+	model_box.show_change(_model_change, preload("res://Scripts/UI/Science/particle_view.gd").change_amount(_model_time))
 
 func _refresh() -> void:
 	for token: String in tile_buttons:
@@ -258,16 +251,8 @@ func _refresh() -> void:
 			mark = "✓ "
 		elif outcome == "wrong":
 			mark = "? "
-		fit_text(
-			slot_buttons[slot].change,
-			mark + (CONTENT.token_name(str(entry.change)) if entry.has("change") else "change"),
-			slot_buttons[slot].change.size.x
-		)
-		fit_text(
-			slot_buttons[slot].heat,
-			CONTENT.token_name(str(entry.heat)) if entry.has("heat") else "heat",
-			slot_buttons[slot].heat.size.x
-		)
+		slot_buttons[slot].change.text = mark + (CONTENT.token_name(str(entry.change)) if entry.has("change") else "change")
+		slot_buttons[slot].heat.text = CONTENT.token_name(str(entry.heat)) if entry.has("heat") else "heat"
 		for part in ["change", "heat"]:
 			slot_buttons[slot][part].modulate = Color(1, 1, 1, 1) if entry.has(part) else Color(1, 1, 1, .7)
 	canvas.queue_redraw()
@@ -278,26 +263,26 @@ func _layout() -> void:
 		return
 	var w := canvas.size.x
 	var h := canvas.size.y
-	var node := Vector2(clampf(w * .2, 100, 150), 64)
+	var node := Vector2(clampf(w * .22 * TEXT.grow(), 100, 270), 64)
+	var change_w := CHANGE_WIDE * TEXT.grow()
+	var heat_w := HEAT_WIDE * TEXT.grow()
 	var xs := [w * .14, w * .5, w * .86]
 	for i in CONTENT.STATES.size():
 		var label: Label = state_labels[CONTENT.STATES[i]]
 		label.size = node
 		label.position = Vector2(xs[i], h * .5) - node / 2
-	var slot_w := clampf(w * .2, TARGET, 150.0)
 	for slot: String in CONTENT.SLOTS:
 		var row: Dictionary = CONTENT.DIAGRAM[slot]
 		var a: int = CONTENT.STATES.find(row.from)
 		var b: int = CONTENT.STATES.find(row.to)
 		var mid_x: float = (xs[a] + xs[b]) / 2
 		var y: float = h * .5 - 80 - TARGET / 2 if b > a else h * .5 + 80 - TARGET / 2
-		var pair_w := slot_w * 1.72 + 8
-		slot_buttons[slot].change.size = Vector2(slot_w, TARGET)
+		var pair_w := change_w + heat_w + 8
+		slot_buttons[slot].change.size = Vector2(change_w, TARGET)
 		slot_buttons[slot].change.position = Vector2(mid_x - pair_w / 2, y)
-		slot_buttons[slot].heat.size = Vector2(slot_w * .72, TARGET)
-		slot_buttons[slot].heat.position = Vector2(mid_x - pair_w / 2 + slot_w + 8, y)
-	# Sizes changed, so the labels are fitted again.
-	_refresh()
+		slot_buttons[slot].heat.size = Vector2(heat_w, TARGET)
+		slot_buttons[slot].heat.position = Vector2(mid_x - pair_w / 2 + change_w + 8, y)
+	canvas.queue_redraw()
 
 func _draw_arrows() -> void:
 	if state_labels.size() < CONTENT.STATES.size():
@@ -352,12 +337,8 @@ func reflow() -> void:
 				inverse * Vector2(display.end) - inverse * Vector2(display.position)
 			)
 		)
-	var width := minf(760.0, safe.size.x)
-	canvas.custom_minimum_size = Vector2(width - 40, clampf(safe.size.y * (.3 if model_box.visible else .42), 210, 320))
-	var panel_style := card.get_theme_stylebox("panel")
-	status.custom_minimum_size.x = width - (
-		panel_style.get_margin(SIDE_LEFT) + panel_style.get_margin(SIDE_RIGHT) if panel_style else 0.0
-	)
+	var width := minf(WIDE, safe.size.x)
+	canvas.custom_minimum_size = Vector2(0, 210.0 if model_box.visible else clampf(safe.size.y * .42, 210, 320))
 	card.size = Vector2(width, 0)
 	card.size = Vector2(width, minf(card.get_combined_minimum_size().y, safe.size.y))
 	card.position = (safe.get_center() - card.size / 2).round()

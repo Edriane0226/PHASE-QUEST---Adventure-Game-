@@ -12,6 +12,7 @@ const PHOTO = preload("res://Scripts/UI/Support/level_photo.gd")
 const BADGE_ICON = preload("res://Scripts/UI/Achievements/achievement_icon.gd")
 const BADGES = preload("res://Scripts/Autoload/achievement_registry.gd")
 const TEACHING = preload("res://Scripts/World/Learning/professor_content.gd")
+const TEXT = preload("res://Scripts/UI/Theme/text_size.gd")
 const RANKS = preload("res://assets/ui/ranks/rank_badges.png")
 
 signal intent_requested(panel_id: String, action: String, payload: Dictionary)
@@ -218,7 +219,6 @@ func _prompt(spec: Dictionary, parent: Node) -> void:
 	prompt = PROMPT.new(true)
 	prompt.name = "Intent_" + str(spec.id).validate_node_name()
 	prompt.reduced = model.get("reduced", false)
-	prompt.font_size = 20 if model.get("large_text", false) else 17
 	prompt.size_flags_horizontal = Control.SIZE_SHRINK_CENTER | Control.SIZE_EXPAND
 	var token := revision
 	var id := str(spec.id)
@@ -248,6 +248,7 @@ func _build_dialogue() -> void:
 	dialogue_box.name = "TextBox"
 	dialogue_box.add_theme_stylebox_override("panel", _dialogue_style())
 	dialogue.add_child(dialogue_box)
+	dialogue_box.minimum_size_changed.connect(_place_dialogue_again)
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation", 10)
 	dialogue_box.add_child(stack)
@@ -272,6 +273,11 @@ func _build_dialogue() -> void:
 	dialogue_plate.add_child(dialogue_name)
 	dialogue.hide()
 
+## Wrapped words know their height only once they are laid out. The box must then grow upwards, not off the screen.
+func _place_dialogue_again() -> void:
+	if dialogue.is_visible_in_tree() and not is_equal_approx(dialogue_box.get_rect().end.y, safe.end.y):
+		reflow.call_deferred()
+
 ## Fills the dialogue presentation from the model. Buttons are the same intents as on the card.
 func _open_dialogue() -> void:
 	for parent in [dialogue_body, dialogue_actions]:
@@ -295,7 +301,6 @@ func _open_dialogue() -> void:
 	var words := label(str(model.get("body", "")), dialogue_body)
 	dialogue_words = words
 	words.add_theme_color_override("font_color", STYLE.INK)
-	words.add_theme_font_size_override("font_size", 17 if not model.get("large_text", false) else 20)
 	for spec: Dictionary in model.get("actions", []):
 		if spec.get("tap", false):
 			_prompt(spec, dialogue_actions)
@@ -304,6 +309,12 @@ func _open_dialogue() -> void:
 		action_buttons[spec.id] = view
 		view.size_flags_horizontal = Control.SIZE_SHRINK_END
 		_as_tag(view, spec.id == _main_action())
+		view.grab_focus.call_deferred()
+
+## Puts the focus back on a switch of Settings, after the window was made again.
+func focus_setting(id: String) -> void:
+	var view := card_body.get_node_or_null("Setting_" + id) as Control
+	if view != null:
 		view.grab_focus.call_deferred()
 
 func _hush() -> void:
@@ -317,10 +328,7 @@ func label(text: String, parent: Node, kind := "body") -> Label:
 	view.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	view.add_theme_font_size_override(
-		"font_size",
-		(22 if kind == "heading" else 16) + (3 if model.get("large_text", false) else 0)
-	)
+	TEXT.apply(view, TEXT.HEADING if kind == "heading" else TEXT.BODY)
 	view.add_theme_color_override("font_color", STYLE.INK)
 	parent.add_child(view)
 	text_views.append(view)
@@ -333,9 +341,9 @@ func _as_tag(view: Button, main: bool) -> void:
 		view.text,
 		HORIZONTAL_ALIGNMENT_LEFT,
 		-1,
-		19 if model.get("large_text", false) else 16
+		TEXT.of(TEXT.SMALL)
 	).x
-	view.custom_minimum_size = Vector2(clampf(words + 64, 170, 300), 48)
+	view.custom_minimum_size = Vector2(clampf(words + 64, 170, 340), 48)
 
 ## A window's gold action: the only one that does more than leave. With two or more (the answers to a question) none is
 ## gold, or the colour would point at an answer.
@@ -355,7 +363,7 @@ func attach_guide_demo(preview: Control) -> void:
 		preview.custom_minimum_size = Vector2(0, maxf(220, preview.custom_minimum_size.y))
 		# The demonstration comes first on the page, above the Professor's words, so it is seen without scrolling.
 		var narration := label("", body)
-		narration.custom_minimum_size.y = 48 # Two lines, so the page does not jump between captions.
+		narration.custom_minimum_size.y = TEXT.of(TEXT.BODY) * 2.8 # Two lines, so the page does not jump between captions.
 		narration.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		preview.narrated.connect(func(words): narration.text = words)
 		body.add_child(preview)
@@ -387,7 +395,7 @@ func attach_guide_demo(preview: Control) -> void:
 		body.add_child(control)
 		control.pressed.connect(func():
 			if visible and revision == token:
-				science.present(process, 0, model.get("large_text", false))
+				science.present(process)
 				status.text = "Step 1 of 3 · demonstration"
 				status.show())
 	button("Previous step", "demo_previous", body)
@@ -454,7 +462,7 @@ func _emit(action: String, payload: Dictionary, token: int) -> void:
 			0,
 			2
 		)
-		science.present(science.process, next, model.get("large_text", false), model.get("reduced_motion", true))
+		science.present(science.process, next, model.get("reduced_motion", true))
 		status.text = "Step %d of 3 · demonstration only" % (next + 1)
 		status.show()
 	payload = payload.duplicate(true)
@@ -474,7 +482,7 @@ func open_panel(id: String, override: Dictionary = {}) -> bool:
 	var contrast: bool = model.get("high_contrast", false)
 	var in_book: bool = model.get("library", false) and not contrast
 	var in_roll: bool = model.has("roll") and not contrast
-	theme = STYLE.theme_for(model.get("large_text", false), contrast)
+	theme = STYLE.theme_for(contrast)
 	card.add_theme_stylebox_override(
 		"panel",
 		STYLE.book() if in_book else (STYLE.leather() if in_roll else STYLE.paper(contrast))
@@ -512,7 +520,7 @@ func open_panel(id: String, override: Dictionary = {}) -> bool:
 	name_field = null
 	title.text = str(model.get("title", ""))
 	title.tooltip_text = title.text
-	title.add_theme_font_size_override("font_size", 24 if not model.get("large_text", false) else 27)
+	TEXT.apply(title, TEXT.HEADING)
 	var as_dialogue: bool = model.get("dialogue", false) and (
 		not str(model.get("speaker", "")).is_empty() or model.get("actions", []).any(
 			func(spec): return spec.get("tap", false)
@@ -604,7 +612,6 @@ func open_panel(id: String, override: Dictionary = {}) -> bool:
 		science.present(
 			diagram,
 			int(model.get("demo_stage", 0)),
-			model.get("large_text", false),
 			model.get("reduced_motion", true)
 		)
 	if model.has("rank_index"):
@@ -651,7 +658,7 @@ func open_panel(id: String, override: Dictionary = {}) -> bool:
 			var on := Label.new()
 			on.text = "›"
 			on.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			on.add_theme_font_size_override("font_size", 30)
+			TEXT.apply(on, TEXT.HEADING)
 			on.add_theme_color_override("font_color", STYLE.AMBER)
 			on.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			on.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -660,6 +667,7 @@ func open_panel(id: String, override: Dictionary = {}) -> bool:
 			on.offset_right = -24
 			continue
 		view.text = setting.label
+		view.name = "Setting_" + str(setting.id)
 		view.set_pressed_no_signal(setting.get("value", false))
 		body.add_child(view)
 		buttons.append(view)
@@ -739,7 +747,7 @@ func _fill_library() -> void:
 		if entry.get("section", false):
 			var section := label(str(entry.get("title", "")), library_list)
 			section.add_theme_color_override("font_color", STYLE.MUTED)
-			section.add_theme_font_size_override("font_size", 14)
+			TEXT.apply(section, TEXT.SMALL)
 			section.set_meta("tab", str(entry.get("tab", "")))
 			continue
 		var id := str(entry.get("id", ""))
@@ -967,18 +975,18 @@ func reflow() -> void:
 		safe = safe.intersection(display_rect)
 	safe = safe.grow(-8)
 	if library_root.visible:
-		card.size = Vector2(minf(1130, safe.size.x), minf(690, safe.size.y))
+		card.size = Vector2(minf(1200 if TEXT.large else 1130, safe.size.x), minf(690, safe.size.y))
 	else:
 		# A sheet of paper as tall as what is written on it, and no wider than it needs.
 		var wide := minf(
-			920.0 if not portrait_views.is_empty() or is_instance_valid(science) or model.get("rows", []).size() + model.get("badges", []).size() > 0 else (
-				820.0 if model.has("roll") else 700.0
+			1120.0 if not portrait_views.is_empty() or is_instance_valid(science) or model.get("rows", []).size() + model.get("badges", []).size() > 0 else (
+				820.0 if model.has("roll") else 860.0
 			),
 			safe.size.x
 		)
 		card.size = Vector2(wide, 0)
 		var tall := card.get_combined_minimum_size().y + card_body.get_combined_minimum_size().y + 8.0
-		card.size = Vector2(wide, clampf(tall, minf(220.0, safe.size.y), minf(640.0, safe.size.y)))
+		card.size = Vector2(wide, clampf(tall, minf(220.0, safe.size.y), minf(690.0, safe.size.y)))
 	card.position = (safe.get_center() - card.size / 2).round()
 	# A window to write in stands at the top, clear of the phone's keyboard.
 	if model.has("field") or model.get("at_top", false):
@@ -1003,9 +1011,7 @@ func reflow() -> void:
 		dialogue_box.position = Vector2(box_x, safe.end.y - need)
 		dialogue_plate.position = dialogue_box.position + Vector2(26, -18)
 		dialogue_plate.size = Vector2.ZERO
-		dialogue_name.add_theme_font_size_override("font_size", 16 if compact else 20)
+		TEXT.apply(dialogue_name, TEXT.SMALL if compact else TEXT.BODY)
 	footer.columns = mini(3, maxi(1, footer.get_child_count()))
 	for view in portrait_views:
 		view.custom_minimum_size = Vector2(76, 95) if safe.size.y < 440 else Vector2(144, 180)
-	for view in buttons:
-		view.add_theme_font_size_override("font_size", 19 if model.get("large_text", false) else 16)

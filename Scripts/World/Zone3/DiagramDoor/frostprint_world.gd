@@ -35,14 +35,6 @@ const SLIDE := 0.6
 const LOOK_REACH := 110.0
 const LOOK_WIDTH := 24.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"start": "Someone dropped drawings of boxes and arrows. They lead up to the light door. I can look into it with the Lens.",
-	"rooms": "More of the diagram is lit. The light has not gone all the way round yet, so I need the Lens again.",
-	"tags": "The light goes all the way round. Where does the heat go, at each arrow?",
-	"solved": "The light door is open.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"start": "Choose the Lens, stand in front of the door and push the Fire stick toward it.",
@@ -412,7 +404,6 @@ func present() -> void:
 	if _state.solved:
 		task = "The light door is open"
 	chunk.quests = [{"at": points.door, "text": task, "state": "done" if _state.solved else "active"}]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
 	world.input_adapter.feedback = line

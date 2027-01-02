@@ -81,7 +81,7 @@ class Dial extends Node2D:
 		_words.size = Vector2.ONE * (RADIUS * 2 + 1)
 		_words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		_words.add_theme_font_size_override("font_size", 10)
+		preload("res://Scripts/UI/Theme/text_size.gd").apply(_words, preload("res://Scripts/UI/Theme/text_size.gd").WORLD)
 		_words.add_theme_color_override("font_color", EDGE)
 		add_child(_words)
 		hide()
@@ -279,10 +279,6 @@ func _label(parent: Node2D, offset: Vector2) -> Label:
 	label.position = Vector2(-70, -4) + offset
 	label.size = Vector2(140, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 10)
-	label.add_theme_color_override("font_color", Color("f2f5e4"))
-	label.add_theme_color_override("font_outline_color", Color("223c43"))
-	label.add_theme_constant_override("outline_size", 3)
 	label.z_index = 3
 	parent.add_child(label)
 	return label

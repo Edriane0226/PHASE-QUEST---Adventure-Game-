@@ -76,8 +76,7 @@ const SCENES := {
 		["professor_z1", "{name}, thank goodness you came. I'm Professor Scaldwell. I look after the Melting Gardens, or I did, until the Core stopped.", "cold"],
 		["professor_z1", "Since that night nothing here melts. The streams are ice, and the fog we call the Hush comes closer to my camp every evening.", "cold"],
 		["professor_z1", "Whoever gets caught in it falls asleep and can't be woken. The miller, the ferryman, the whole canal village are asleep already.", "cold"],
-		["professor_z1", "But the Hush only settles where water has stopped moving. Get the water moving again and the fog has to go.", "explaining"],
-		["professor_z1", "Three walls of ice block the way to the garden gate. Could you start with those?", "explaining"],
+		["professor_z1", "But the Hush only settles where water has stopped moving. Get it moving again and the fog has to go. Three walls of ice block the way to the garden gate. Could you start with those?", "explaining"],
 		["professor_z1", "The heater, the fan and the mirrors are my own tools for keeping this path clear. The fan has come apart and the mirrors have been knocked crooked, so you'll have to set them right.", "explaining"],
 		["professor_z1", "The gate opens when its six lamps are lit, but their crystals are frozen into the snow. Warm them loose and bring them along.", "explaining"]]},
 	"Z1L1.solve": {"title": "A drop wakes up", "lines": [

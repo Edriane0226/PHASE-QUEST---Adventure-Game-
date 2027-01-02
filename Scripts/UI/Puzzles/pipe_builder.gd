@@ -135,7 +135,7 @@ func _begin(index: int) -> void:
 func layout() -> void:
 	var gap := 8.0 * unit
 	var top := header.end.y + gap
-	var tall := maxf(font_size(16) * 2.9, 62 * unit)
+	var tall := maxf(font_size(SMALL) * 2.9, 62 * unit)
 	strip = Rect2(safe.position.x, safe.end.y - tall, safe.size.x, tall)
 	var room := Rect2(safe.position.x, top, safe.size.x, strip.position.y - gap - top)
 	var flank := clampf(room.size.x * 0.215, 172.0, 400.0 * unit)
@@ -571,20 +571,20 @@ func _paint_ends() -> void:
 	var raised := rules.devices.has(rules.from)
 	PIXEL.frame(self, "pz_jar", "heated" if raised else "idle", box_of(rules.from))
 	if not raised:
-		_label("Jar", Vector2(jar.get_center().x, box_of(rules.from).position.y + font_size(14) * 0.6))
+		_label("Jar", Vector2(jar.get_center().x, box_of(rules.from).position.y + font_size(SMALL) * 0.6))
 	var door := box_of(rules.to).grow(-cell * 0.05)
 	var open := mode == "clear"
 	PIXEL.frame(self, "pz_cell_door", "open" if open else "shut", box_of(rules.to))
 	_label(
 		"Open!" if open else "Door B" if rules.index == 2 else "Door",
-		Vector2(door.get_center().x, box_of(rules.to).position.y + font_size(14) * 0.6)
+		Vector2(door.get_center().x, box_of(rules.to).position.y + font_size(SMALL) * 0.6)
 	)
 
 func _label(words: String, at: Vector2) -> void:
-	var px := font_size(14)
+	var px := font_size(SMALL)
 	var extent := Vector2(FONT.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 6, px * 1.2)
 	draw_rect(Rect2(at - extent / 2, extent), BACK)
-	text(words, at, 14)
+	text(words, at, SMALL)
 
 ## A heater (a plate with flames, an arrow in) or a cooler (a plate with a snowflake, an arrow out).
 func _paint_device(kind: String, at: Vector2, across: float, named: bool) -> void:
@@ -594,7 +594,7 @@ func _paint_device(kind: String, at: Vector2, across: float, named: bool) -> voi
 	var place := (at + Vector2(0, 0.05) * across).snapped(Vector2(k, k))
 	art("pz_device", kind, place)
 	if named:
-		text(kind.capitalize(), place + Vector2(0, 8 * k), 14)
+		text(kind.capitalize(), place + Vector2(0, 8 * k), SMALL)
 
 ## The plate under the jar: at the foot of the cell, scaled with the cell like the jar.
 func _paint_under_jar(kind: String) -> void:
@@ -602,7 +602,7 @@ func _paint_under_jar(kind: String) -> void:
 	var k := PIXEL.fit(Vector2(48, 48), box.size)
 	var middle := box.get_center() + Vector2(0, 8 * k)
 	PIXEL.frame(self, "pz_device", kind + "_under", Rect2(middle - Vector2(20, 16) * k, Vector2(40, 32) * k))
-	text(kind.capitalize(), middle + Vector2(0, 8 * k), 14)
+	text(kind.capitalize(), middle + Vector2(0, 8 * k), SMALL)
 
 func _paint_pip() -> void:
 	var state := "solid"
@@ -650,19 +650,19 @@ func _paint_tray() -> void:
 		text(
 			"x %d" % left,
 			box.position + Vector2(box.size.x * 0.76, box.size.y * 0.4),
-			24,
+			TASK,
 			INK if left > 0 else Color("6a7f94")
 		)
 		text(
 			"%s: heat %s" % [kind.capitalize(), RULES.HEAT[kind]],
-			Vector2(box.get_center().x, box.end.y - font_size(17) * 0.75),
-			17,
+			Vector2(box.get_center().x, box.end.y - font_size(SMALL) * 1.05),
+			SMALL,
 			INK if left > 0 else Color("6a7f94")
 		)
 	var valve := valve_box()
 	var ready: bool = rules.joined() and mode in ["draw", "stuck"]
 	nine("pz_button", "ready" if ready else "off", valve)
-	text("Open the valve" if mode != "run" else "Pip is on the way", valve.get_center(), 20)
+	text("Open the valve" if mode != "run" else "Pip is on the way", valve.get_center(), BODY)
 
 func _paint_lens() -> void:
 	var glass := lens()
@@ -671,8 +671,8 @@ func _paint_lens() -> void:
 	particles(state, glass.get_center() + Vector2(0, glass.size.y * 0.06), glass.size.y / 225.0)
 	text(
 		"Pip: " + state,
-		Vector2(glass.get_center().x, glass.position.y + font_size(14) * 0.9),
-		14,
+		Vector2(glass.get_center().x, glass.position.y + font_size(SMALL) * 0.9),
+		SMALL,
 		STATE_COLOUR[state]
 	)
 
@@ -694,9 +694,9 @@ func _paint_chart() -> void:
 		var token := tokens[k]
 		if k % 2 == 0:
 			nine("pz_lens", "idle", box)
-			text(token.capitalize(), box.get_center(), 16, STATE_COLOUR[token])
+			text(token.capitalize(), box.get_center(), SMALL, STATE_COLOUR[token])
 			continue
 		var heat := CONTENT.change_heat(token)
 		nine("pz_shelf_" + heat, "lit", box)
-		text(CONTENT.CHANGE_NAMES[token], box.get_center() - Vector2(0, box.size.y * 0.22), 16)
-		text(CONTENT.HEAT_NAMES[heat], box.get_center() + Vector2(0, box.size.y * 0.24), 14)
+		text(CONTENT.CHANGE_NAMES[token], box.get_center() - Vector2(0, box.size.y * 0.22), SMALL)
+		text(CONTENT.HEAT_NAMES[heat], box.get_center() + Vector2(0, box.size.y * 0.24), SMALL)

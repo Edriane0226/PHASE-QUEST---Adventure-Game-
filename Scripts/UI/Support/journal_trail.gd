@@ -35,7 +35,8 @@ const STOPS := {
 	]
 }
 const AREA := Vector2(248, 236)
-const STOP := Vector2(116, 92)
+const STOP := Vector2(140, 108)
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
 var land := ""
 var chosen: Button
 
@@ -74,28 +75,30 @@ func _draw_stop(stop: Button, words: String, state: String) -> void:
 	PIXEL.frame(stop, "kit_stop", state, Rect2(STOP.x / 2 - 28, 0, 56, 56))
 	if state == "locked":
 		return
+	var px := TEXT.of(TEXT.SMALL)
+	var tall := px + 4 # from one line of a name to the next
 	# The name, on at most two lines, on a slip of paper so the drawing never runs through it.
 	var lines: Array[String] = [""]
 	for word in words.trim_prefix("The ").split(" "):
 		var longer := (lines[-1] + " " + word).strip_edges()
-		if FONT.get_string_size(longer, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x <= STOP.x - 6 or lines[-1].is_empty():
+		if FONT.get_string_size(longer, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x <= STOP.x - 6 or lines[-1].is_empty():
 			lines[-1] = longer
 		else:
 			lines.append(word)
 	for i in mini(2, lines.size()):
-		var wide := FONT.get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-		var at := Vector2((STOP.x - wide) / 2, 58 + i * 17)
+		var wide := FONT.get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+		var at := Vector2((STOP.x - wide) / 2, 58 + i * tall)
 		stop.draw_rect(
-			Rect2(at - Vector2(4, 0), Vector2(wide + 8, 17)),
+			Rect2(at - Vector2(4, 0), Vector2(wide + 8, tall)),
 			Color("fff0a3") if stop == chosen else Color("e9e7db")
 		)
 		stop.draw_string(
 			FONT,
-			at + Vector2(0, 13),
+			at + Vector2(0, px - 1),
 			lines[i],
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
-			14,
+			px,
 			Color("9c3f16") if stop == chosen else PIXEL.SEPIA
 		)
 	if stop.has_focus() or stop.is_hovered():

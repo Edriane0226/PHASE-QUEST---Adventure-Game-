@@ -4,6 +4,7 @@ extends Control
 ## is taught as evaporation throughout the water.
 
 const FONT = preload("res://assets/fonts/InterfaceSans.tres")
+const TEXT = preload("res://Scripts/UI/Theme/text_size.gd")
 const RULES = preload("res://Scripts/Content/Save/phase_transition_rules.gd")
 
 const TITLES = {
@@ -15,25 +16,23 @@ const TITLES = {
 }
 var process := "melting"
 var stage := 0
-var large_text := false
 var reduced_motion := true
 var sample_points := 12
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	custom_minimum_size = Vector2(0, 254)
+	custom_minimum_size = Vector2(0, 290)
 	resized.connect(queue_redraw)
 
 ## Shows this screen or picture with the given content.
-func present(key: String, step := 0, large := false, reduce := true) -> void:
+func present(key: String, step := 0, reduce := true) -> void:
 	process = key if RULES.PROCESSES.has(key) else "melting"
 	stage = clampi(step, 0, 2)
-	large_text = large
 	reduced_motion = reduce
-	custom_minimum_size.y = 302 if large else 266
+	custom_minimum_size.y = 322 if TEXT.large else 290
 	queue_redraw()
 
-func words(text: String, at: Vector2, font_size := 15, color := Color("26382f")) -> void:
+func words(text: String, at: Vector2, font_size := TEXT.SMALL, color := Color("26382f")) -> void:
 	draw_string(FONT, at, text, HORIZONTAL_ALIGNMENT_CENTER, -1, font_size, color)
 
 func arrow(a: Vector2, b: Vector2, color: Color) -> void:
@@ -103,33 +102,33 @@ func particles(state: String, area: Rect2) -> void:
 
 func _draw() -> void:
 	var rule: Dictionary = RULES.PROCESSES[process]
-	var px := 19 if large_text else 16
+	var px := TEXT.of(TEXT.SMALL)
 	var width := minf((size.x - 82) / 2, 190)
 	var height := 84.0
-	var left := Rect2(12, 66, width, height)
-	var right := Rect2(size.x - 12 - width, 66, width, height)
-	words(TITLES[process], Vector2(12, 24), px + 1)
+	var left := Rect2(12, 72, width, height)
+	var right := Rect2(size.x - 12 - width, 72, width, height)
+	words(TITLES[process], Vector2(12, 26), px + 1)
 	words(
 		"HEAT IN" if rule.heat == "in" else "HEAT OUT",
-		Vector2(12, 49),
+		Vector2(12, 56),
 		px,
 		Color("875229") if rule.heat == "in" else Color("315e7c")
 	)
 	arrow(
-		Vector2(128 if rule.heat == "in" else 196, 42),
-		Vector2(196 if rule.heat == "in" else 128, 42),
+		Vector2(152 if rule.heat == "in" else 220, 48),
+		Vector2(220 if rule.heat == "in" else 152, 48),
 		Color("875229") if rule.heat == "in" else Color("315e7c")
 	)
 	particles(rule.from, left)
 	particles(rule.to, right)
-	var center := Vector2(size.x / 2, 108)
+	var center := Vector2(size.x / 2, 114)
 	arrow(center - Vector2(22, 0), center + Vector2(22, 0), Color("3e5a44"))
-	words(str(rule.from).to_upper(), Vector2(left.position.x, 174), px)
-	words(str(rule.to).to_upper(), Vector2(right.position.x, 174), px)
+	words(str(rule.from).to_upper(), Vector2(left.position.x, 188), px)
+	words(str(rule.to).to_upper(), Vector2(right.position.x, 188), px)
 	var legend := "Same substance · particles shown as a model"
 	if "gas" in [rule.from, rule.to]:
 		legend = "Water vapor is invisible · dots are a model"
-	words(legend, Vector2(12, 201 if not large_text else 204), px)
+	words(legend, Vector2(12, 222 if not TEXT.large else 226), px)
 	var note := "Step %d / 3 · Before / heat transfer / after" % (stage + 1)
 	if process == "evaporation":
 		note = "Escape at surface · not bubbles throughout"
@@ -137,6 +136,6 @@ func _draw() -> void:
 		note = "Vapor bubbles form throughout the liquid"
 	elif process == "condensation":
 		note = "Cooling produces liquid droplets"
-	words(note, Vector2(12, 227 if not large_text else 236), px)
+	words(note, Vector2(12, 254 if not TEXT.large else 262), px)
 	var x := left.position.x if stage == 0 else center.x - 14 if stage == 1 else right.position.x
-	draw_line(Vector2(x, 155), Vector2(x + (width if stage != 1 else 28), 155), Color("aa7738"), 3, true)
+	draw_line(Vector2(x, 161), Vector2(x + (width if stage != 1 else 28), 161), Color("aa7738"), 3, true)

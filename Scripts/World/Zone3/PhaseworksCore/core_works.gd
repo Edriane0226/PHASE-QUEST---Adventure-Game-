@@ -9,6 +9,7 @@ extends Node
 ## nothing.
 
 const ANCHOR = preload("res://Scripts/World/Runtime/grounded_visual.gd")
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
 const PROP = preload("res://Scripts/World/Art/sheet_prop.gd")
 const CAST = preload("res://Actors/Characters/CastActor.tscn")
 const LAYOUT = preload("res://Scripts/World/Zone3/PhaseworksCore/core_layout.gd")
@@ -166,7 +167,8 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	caption.offset_right = 420
 	caption.offset_top = -132
 	caption.offset_bottom = -72
-	caption.add_theme_font_size_override("font_size", 26)
+	TEXT.apply(caption, 26)
+	caption.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	caption.add_theme_color_override("font_color", Color(1, 0.97, 0.88))
 	caption.add_theme_color_override("font_outline_color", Color(0.1, 0.09, 0.08))
 	caption.add_theme_constant_override("outline_size", 8)
@@ -302,10 +304,6 @@ func _label(parent: Node2D, offset: Vector2) -> Label:
 	label.position = Vector2(-80, -4) + offset
 	label.size = Vector2(160, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 10)
-	label.add_theme_color_override("font_color", Color("f2f5e4"))
-	label.add_theme_color_override("font_outline_color", Color("223c43"))
-	label.add_theme_constant_override("outline_size", 3)
 	label.z_index = 3
 	parent.add_child(label)
 	return label

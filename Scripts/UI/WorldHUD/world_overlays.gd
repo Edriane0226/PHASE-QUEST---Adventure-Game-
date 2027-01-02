@@ -5,6 +5,7 @@ extends Control
 ## level (its name and story goal, which dissolve away). Presentation only: choices are signals, nothing is saved here.
 
 const ACTION = preload("res://Scripts/UI/Title/title_action.gd")
+const TEXT_SIZE := preload("res://Scripts/UI/Theme/text_size.gd")
 const FONT = preload("res://assets/fonts/InterfaceSans.tres")
 const DISSOLVE = preload("res://assets/shaders/ui/dissolve_text.gdshader")
 
@@ -92,7 +93,7 @@ static func words(text: String, size_px: int, colour := TEXT, outline := 3) -> L
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	view.add_theme_font_override("font", FONT)
-	view.add_theme_font_size_override("font_size", size_px)
+	TEXT_SIZE.apply(view, size_px)
 	view.add_theme_color_override("font_color", colour)
 	view.add_theme_color_override("font_outline_color", OUTLINE)
 	view.add_theme_constant_override("outline_size", outline)
@@ -138,11 +139,11 @@ func _ready() -> void:
 	death_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	death_heading = words("YOU DIED", 56, Color("ffb8c6"), 4)
 	death_layer.add_child(death_heading)
-	death_line = words("Back to the last checkpoint.", 20, TEXT, 2)
+	death_line = words("Back to the last checkpoint.", TEXT_SIZE.BODY, TEXT, 2)
 	death_layer.add_child(death_line)
 	death_count = words("", 30, TEXT, 3)
 	death_layer.add_child(death_count)
-	death_skip = words("Tap to skip", 18, Color("fff0a3"), 2)
+	death_skip = words("Tap to skip", TEXT_SIZE.SMALL, Color("fff0a3"), 2)
 	death_layer.add_child(death_skip)
 	death_skip.hide()
 	death_layer.hide()
@@ -163,7 +164,7 @@ func _ready() -> void:
 	arrival.add_theme_constant_override("separation", 2)
 	add_child(arrival)
 	arrival_name = words("", 34, TEXT, 4)
-	arrival_goal = words("", 18, Color("fff0a3"), 3)
+	arrival_goal = words("", TEXT_SIZE.BODY, Color("fff0a3"), 5)
 	for view in [arrival_name, arrival_goal]:
 		view.material = _dissolve
 		arrival.add_child(view)
@@ -185,31 +186,33 @@ func reflow() -> void:
 		return
 	var compact := area.size.y < 440
 	var height := 44 if compact else 56
-	pause_heading.add_theme_font_size_override("font_size", 38 if compact else 52)
+	TEXT_SIZE.apply(pause_heading, 38 if compact else 52)
 	pause_heading.position = Vector2(area.position.x, area.position.y + area.size.y * .22)
 	pause_heading.size = Vector2(area.size.x, 70)
 	pause_menu.size = Vector2(minf(296, area.size.x * .62), 3 * height)
 	pause_menu.position = Vector2(area.get_center().x - pause_menu.size.x / 2, area.position.y + area.size.y * .42)
 	for button in pause_buttons.values():
 		button.custom_minimum_size.y = height
-		button.add_theme_font_size_override("font_size", 18 if compact else 24)
-	death_heading.add_theme_font_size_override("font_size", 40 if compact else 56)
+		TEXT_SIZE.apply(button, TEXT_SIZE.BODY)
+	TEXT_SIZE.apply(death_heading, 40 if compact else 56)
 	death_heading.position = Vector2(area.position.x, area.get_center().y - 60)
 	death_heading.size = Vector2(area.size.x, 72)
-	death_line.position = Vector2(area.position.x, area.get_center().y + 16)
-	death_line.size = Vector2(area.size.x, 30)
+	death_line.position = Vector2(area.position.x, area.get_center().y + 14)
+	death_line.size = Vector2(area.size.x, 36)
 	death_count.position = Vector2(area.position.x, area.get_center().y + (56 if compact else 64))
 	death_count.size = Vector2(area.size.x, 40)
 	death_skip.position = Vector2(area.position.x, area.end.y - (44 if compact else 64))
 	death_skip.size = Vector2(area.size.x, 30)
-	arrival_name.add_theme_font_size_override("font_size", 26 if compact else 34)
-	arrival_goal.add_theme_font_size_override("font_size", 15 if compact else 18)
+	TEXT_SIZE.apply(arrival_name, 26 if compact else 34)
+	TEXT_SIZE.apply(arrival_goal, TEXT_SIZE.BODY)
 	arrival.size = Vector2(area.size.x * .7, 0)
-	arrival.position = Vector2(area.get_center().x - arrival.size.x / 2, area.position.y + (56 if compact else 72))
+	arrival.position = Vector2(area.get_center().x - arrival.size.x / 2, area.position.y + (56.0 if compact else 72.0 + 26.0 * TEXT_SIZE.grow()))
 
 # ---------------------------------------------------------------- pause
 
 func show_pause() -> void:
+	# A level name that is still on the screen would stand in the way. It comes back when play goes on.
+	hold_arrival()
 	pause_layer.show()
 	reflow()
 	pause_buttons["continue"].grab_focus()

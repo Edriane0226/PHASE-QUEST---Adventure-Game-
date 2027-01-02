@@ -28,15 +28,6 @@ const SHED_COLD := 8.0
 const PIP_SECONDS := 4.0
 const FILL_OF := {"empty": 0.0, "half": LAYOUT.HALF, "full": 1.0}
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"cool": "Warm, damp air, but the plants are dry. The window has a thermometer.",
-	"wait": "The window is cool. Watch the glass.",
-	"lift": "The can is full.",
-	"pour": "Pour it on the plants.",
-	"through": "The plants are watered. The way on is round the pond.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"cool": "The air holds water vapor, a gas you can't see. Something cold might turn it back into drops. Try Cryo on the window.",
@@ -556,7 +547,6 @@ func present() -> void:
 		},
 		{"at": points.exit, "text": "Find Pip", "state": "done" if _state.solved else "active"},
 	]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 ## The can in the explorer's hands is its own pixel picture, not the kit sprite.
 func _pixel_hands() -> void:

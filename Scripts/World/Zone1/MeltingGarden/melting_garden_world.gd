@@ -562,7 +562,7 @@ func present() -> void:
 	chunk.quests = [
 		{
 			"at": _task_place(0),
-			"text": "First thaw · select Thermal, push the Fire stick",
+			"text": "First thaw · pick Thermal, push the Fire stick",
 			"state": "done" if s.melted[0] >= 1 else "active"
 		},
 		{"at": _task_place(1), "text": "Fuel heater and repair fan", "state": "done" if s.melted[1] >= 1 else "active"},
@@ -580,21 +580,6 @@ func present() -> void:
 			"state": "done" if _placed(s) == 6 else "active"
 		}
 	]
-	# The explorer's thoughts, one per step: a nudge, never the full steps (those are in Guides).
-	if s.melted[0] < 1:
-		chunk.tutorial = "That ice is blocking the path. Maybe Thermal can melt it."
-	elif s.melted[1] < 1:
-		chunk.tutorial = "That heater is cold and its fan is broken. Maybe I should find fuel and the fan blades."
-	elif s.melted[2] < 1:
-		chunk.tutorial = "Those mirrors could pass the lamp's light along, if they all faced the right way."
-	elif s.collected.size() < 6:
-		chunk.tutorial = "The paths are clear. What else is frozen here?"
-	else:
-		chunk.tutorial = "I have all six crystals. They belong in the lamp holders on the garden gate."
-	if store.is_level_complete("melting_and_freezing", 1):
-		chunk.tutorial = "The trail goes on to the Mill. I can hear the brook again."
-	elif _solved(s):
-		chunk.tutorial = "All six lamps are lit. The gate can open now."
 
 ## Called when levels open or close: binds the save if the explorer is here, else shows the level from afar.
 func sync_world_permissions() -> void:
@@ -1111,8 +1096,6 @@ func finish() -> bool:
 	var okay := super.finish()
 	if not okay:
 		world.input_adapter.feedback = store.last_error
-	else:
-		chunk.tutorial = "Follow the trail to Frozen Mill."
 	return okay
 
 func _landed(origin: Vector2, destination: Vector2) -> void:

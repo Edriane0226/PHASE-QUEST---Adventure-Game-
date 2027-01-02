@@ -24,17 +24,6 @@ const NOTE_SECONDS := 4.0
 ## Cryo on the wet belt: it stays frozen this long, then thaws back to wet.
 const FROST_SECONDS := 3.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"take": "The windmill turns, but its belt is soaking in the trough.",
-	"hang": "A wet belt slips. Where will it dry fastest?",
-	"drying": "Watch the belt. Is it drying quickly here?",
-	"fit": "The belt is dry. Fit it to the windmill's pulley.",
-	"slipping": "It slips. It is still wet.",
-	"stiff": "The belt went stiff. It needs to soak in the trough again.",
-	"through": "The gate is open. Is Pip among the apple trees?",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"take": "Wet things dry when their water evaporates. Take the belt out of the trough.",
@@ -585,7 +574,6 @@ func present() -> void:
 			{"at": points.get(spot, points.trough), "text": "Take the belt down", "state": "done" if down else "active"},
 			{"at": points.trough, "text": "Soak the belt again", "state": "active"},
 		]
-		chunk.tutorial = THOUGHTS.stiff
 		return
 	chunk.quests = [
 		{
@@ -606,7 +594,6 @@ func present() -> void:
 		},
 		{"at": points.exit, "text": "Find Pip", "state": "active"},
 	]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 ## The belt in the explorer's hands is its own pixel picture (wet, damp or dry), not the kit sprite.
 func _pixel_hands() -> void:

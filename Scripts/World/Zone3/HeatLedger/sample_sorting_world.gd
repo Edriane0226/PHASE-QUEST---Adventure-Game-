@@ -31,13 +31,6 @@ const NOTE_SECONDS := 4.0
 const LOOK_REACH := 110.0
 const LOOK_WIDTH := 24.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"start": "Sample cards, all mixed up. Each one shows water changing. Which shelf is each one for? I can look at them with the Lens.",
-	"sorting": "Some cards are on their shelves. The Lens can show me the rest on the bench.",
-	"solved": "Both lamps are lit.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"start": "Choose the Lens, stand at the bench and push the Fire stick toward the cards.",
@@ -409,7 +402,6 @@ func present() -> void:
 			"state": "done" if _state.solved else "active"
 		}
 	]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
 	world.input_adapter.feedback = line

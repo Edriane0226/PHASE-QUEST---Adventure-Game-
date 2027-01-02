@@ -3,6 +3,7 @@ extends SubViewportContainer
 ## A small acted-out example inside a lesson. It has its own viewport, and its controls do nothing in the real game.
 
 const REGISTRY = preload("res://Scripts/Content/Campaign/world_subregions.gd")
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
 const FRAMES = preload("res://assets/pixel_v1/cast/explorer_frames.tres")
 const HEATER_OFF = preload("res://assets/zones/zone_1/flat_v1/props/heater_off.tres")
 const HEATER_ON = preload("res://assets/zones/zone_1/flat_v1/props/heater_on.tres")
@@ -246,7 +247,7 @@ func _draw_map(area: Vector2) -> void:
 		"Checkpoint map · example route",
 		HORIZONTAL_ALIGNMENT_LEFT,
 		-1,
-		20,
+		TEXT.of(TEXT.SMALL),
 		Color("263c40")
 	)
 	var route := PackedVector2Array()
@@ -263,7 +264,7 @@ func _draw_map(area: Vector2) -> void:
 			checkpoint_ids[index],
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
-			17,
+			TEXT.of(TEXT.SMALL),
 			Color("263c40")
 		)
 	var arrival := 1 if phase >= 2 else 0
@@ -274,6 +275,6 @@ func _draw_map(area: Vector2) -> void:
 		"Attuned pins can be selected",
 		HORIZONTAL_ALIGNMENT_LEFT,
 		-1,
-		17,
+		TEXT.of(TEXT.SMALL),
 		Color("263c40")
 	)

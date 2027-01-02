@@ -148,7 +148,7 @@ func layout() -> void:
 	var wide := minf(main.size.x - side * 2 - gap * 6, tall * 1.36)
 	rest = Rect2(main.get_center() - Vector2(wide, tall) / 2, Vector2(wide, tall))
 	var across := minf(room.size.x, 1080.0 * unit)
-	lens = Rect2(size.x / 2 - across / 2, room.end.y - strip, strip * 1.5, strip)
+	lens = Rect2(size.x / 2 - across / 2, room.end.y - strip, strip * 1.9, strip)
 	talk = Rect2(lens.end.x + gap, lens.position.y, across - lens.size.x - gap, strip)
 	place_answers(ANSWERS.size())
 
@@ -406,7 +406,7 @@ func _paint_shelf(shelf: String) -> void:
 	text(
 		"swipe right" if shelf == "in" else "swipe left",
 		Vector2(middle, box.position.y + box.size.y * 0.5),
-		16,
+		SMALL,
 		Color("cfe4f2")
 	)
 	# One small card for each one sorted here.
@@ -418,7 +418,7 @@ func _paint_shelf(shelf: String) -> void:
 			box.position.y + box.size.y * 0.64 + (k / 4) * w * 0.95
 		)
 		nine("pz_card", "idle", Rect2((place - Vector2(w, w * 0.75) / 2).round(), Vector2(w, w * 0.75).round()))
-		text(CONTENT.CHANGE_NAMES[RULES.change_of(cards[k])].left(1), place, 17, LEDGER_INK)
+		text(CONTENT.CHANGE_NAMES[RULES.change_of(cards[k])].left(1), place, SMALL, LEDGER_INK)
 
 ## The name of the shelf a dragged card will fall on, since the card covers the shelf's own.
 func _paint_stamp(shelf: String, at: Vector2) -> void:
@@ -442,14 +442,14 @@ func _paint_card(id: String, at: Vector2, turn: float, grow: float, clock: float
 	draw_set_transform_matrix(_card_pose)
 	var pad := 12.0 * unit
 	var named: bool = RULES.ROUNDS[rules.index].named
-	var below := font_size(21) * 1.5 + (font_size(19) * 1.4 if named else 0.0) + (
-		font_size(13) * 1.4 if PICTURES.VAPOUR.has(id) else 0.0
+	var below := font_size(BODY) * 1.5 + (font_size(BODY) * 1.4 if named else 0.0) + (
+		font_size(SMALL) * 1.6 if PICTURES.VAPOUR.has(id) else 0.0
 	)
 	var picture := Rect2(box.position + Vector2(pad, pad), Vector2(box.size.x - pad * 2, box.size.y - pad * 2 - below))
 	if reduced:
 		# No motion: the start and the end side by side, each named under it, close together so both pictures can be
 		# drawn at a whole scale big enough to read.
-		var label := font_size(16) * 1.6
+		var label := font_size(SMALL) * 1.6
 		var half := Vector2((picture.size.x - pad) / 2, 0)
 		# The scenes are drawn for a wide picture; a tall narrow one would cut them off.
 		half.y = minf(picture.size.y - label, half.x / 1.5)
@@ -458,9 +458,13 @@ func _paint_card(id: String, at: Vector2, turn: float, grow: float, clock: float
 		var after := Rect2(before.position + Vector2(half.x + pad, 0), half)
 		_paint_scene(id, before, 0.0, 0.0)
 		_paint_scene(id, after, 1.0, 0.0)
-		var under := PICTURES.area(before).end.y + label * 0.55
-		text("Before", Vector2(PICTURES.area(before).get_center().x, under), 16, LEDGER_INK)
-		text("After", Vector2(PICTURES.area(after).get_center().x, under), 16, LEDGER_INK)
+		# The Lens fills its whole box; a picture may be smaller than its box.
+		var whole := id.begins_with("lens_")
+		var left := before if whole else PICTURES.area(before)
+		var right := after if whole else PICTURES.area(after)
+		var under := left.end.y + label * 0.55
+		text("Before", Vector2(left.get_center().x, under), SMALL, LEDGER_INK)
+		text("After", Vector2(right.get_center().x, under), SMALL, LEDGER_INK)
 		arrow(
 			Vector2(picture.get_center().x - pad * 1.4, under),
 			Vector2(picture.get_center().x + pad * 1.4, under),
@@ -469,13 +473,13 @@ func _paint_card(id: String, at: Vector2, turn: float, grow: float, clock: float
 		)
 	else:
 		_paint_scene(id, picture, amount(clock), clock)
-	var y := picture.end.y + font_size(21) * 0.85
-	text(RULES.CARDS[id].words, Vector2(0, y), 21, LEDGER_INK)
+	var y := picture.end.y + font_size(BODY) * 0.85
+	text(RULES.CARDS[id].words, Vector2(0, y), BODY, LEDGER_INK)
 	if named:
-		y += font_size(21) * 0.5 + font_size(19) * 0.8
-		text(CONTENT.CHANGE_NAMES[RULES.change_of(id)], Vector2(0, y), 19, Color("8a4a2a"))
+		y += font_size(BODY) * 0.5 + font_size(BODY) * 0.8
+		text(CONTENT.CHANGE_NAMES[RULES.change_of(id)], Vector2(0, y), BODY, Color("8a4a2a"))
 	if PICTURES.VAPOUR.has(id):
-		text("Dots: vapor you cannot see", Vector2(0, box.end.y - pad * 0.7 - font_size(13) * 0.4), 13, Color("5a5668"))
+		text("Dots: vapor you cannot see", Vector2(0, box.end.y - pad * 1.5 - font_size(SMALL) * 0.5), SMALL, Color("5a5668"))
 	draw_set_transform(shake_offset)
 
 func _paint_scene(id: String, box: Rect2, t: float, clock: float) -> void:
@@ -498,10 +502,10 @@ func _particles(change: String, at: Vector2, grow: float, t: float, clock: float
 
 func _paint_lens() -> void:
 	nine("pz_lens", "idle", lens)
-	var label := font_size(14)
+	var label := font_size(SMALL)
 	if seen.is_empty():
-		text("Lens", lens.get_center() - Vector2(0, label * 0.7), 18, Color("b5e8f4"))
-		text("shows the particles", lens.get_center() + Vector2(0, label * 0.9), 14, Color("b5e8f4"))
+		text("Lens", lens.get_center() - Vector2(0, label * 0.7), BODY, Color("b5e8f4"))
+		text("shows the particles", lens.get_center() + Vector2(0, label * 0.9), SMALL, Color("b5e8f4"))
 		return
 	var clock := 0.0 if reduced else time
 	var t := 1.0 if reduced else amount(seen_time)
@@ -512,7 +516,7 @@ func _paint_lens() -> void:
 		# The way heat went, shown only once the card is sorted right.
 		var into: bool = MODEL.CHANGES[seen.change].heat == "in"
 		art("pz_arrow", "in_l" if into else "out_r", side - Vector2(0, label * 0.4))
-		text("Heat in" if into else "Heat out", side + Vector2(0, label * 1.6), 14)
+		text("Heat in" if into else "Heat out", side + Vector2(0, label * 1.6), SMALL)
 	else:
 		text("?", side, 44, GOLD)
 
@@ -537,10 +541,10 @@ func _paint_ledger() -> void:
 		text(
 			"Heat in" if column[0] == "in" else "Heat out",
 			Vector2(x, page.position.y + page.size.y * 0.19),
-			26,
+			TASK,
 			IN_COLOUR if column[0] == "in" else OUT_COLOUR
 		)
-		text(column[3], Vector2(x, page.position.y + page.size.y * 0.26), 18, LEDGER_INK)
+		text(column[3], Vector2(x, page.position.y + page.size.y * 0.26), BODY, LEDGER_INK)
 		for k in 2:
 			var change: String = column[2][k]
 			var row: Dictionary = MODEL.CHANGES[change]
@@ -557,22 +561,22 @@ func _paint_ledger() -> void:
 			)
 			text(
 				row.name,
-				Vector2(glass.end.x + 14 * unit, y - font_size(22) * 0.6),
-				22,
+				Vector2(glass.end.x + 14 * unit, y - font_size(BODY) * 0.6),
+				BODY,
 				LEDGER_INK,
 				HORIZONTAL_ALIGNMENT_LEFT
 			)
 			text(
 				"%s → %s" % [row.from, row.to],
-				Vector2(glass.end.x + 14 * unit, y + font_size(18) * 0.8),
-				18,
+				Vector2(glass.end.x + 14 * unit, y + font_size(BODY) * 0.8),
+				BODY,
 				Color("5a5668"),
 				HORIZONTAL_ALIGNMENT_LEFT
 			)
 	text(
 		"Longest run: %d in a row" % rules.best,
 		Vector2(page.get_center().x, page.position.y + page.size.y * 0.81),
-		22,
+		BODY,
 		Color("8a4a2a")
 	)
-	text("Tap to close the ledger", Vector2(page.get_center().x, page.position.y + page.size.y * 0.92), 19, LEDGER_INK)
+	text("Tap to close the ledger", Vector2(page.get_center().x, page.position.y + page.size.y * 0.92), BODY, LEDGER_INK)

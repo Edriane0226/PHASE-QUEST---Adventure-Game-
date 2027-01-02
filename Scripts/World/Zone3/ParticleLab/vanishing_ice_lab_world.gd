@@ -31,14 +31,6 @@ const NOTE_SECONDS := 4.0
 const LOOK_REACH := 110.0
 const LOOK_WIDTH := 24.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"lesson": "A speaker crackles by the airlock door. Someone is talking.",
-	"start": "Ice fills the lab door, with Pip frozen in it. No water may reach the floor. I can look into it with the Lens.",
-	"melting": "The ice is smaller, and the floor is dry. There is more to melt, so I need the Lens again.",
-	"through": "The lab door is clear.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"lesson": "Speak to Aster at the speaker by the door.",
@@ -417,7 +409,6 @@ func present() -> void:
 			"state": "done" if _state.solved else "active"
 		},
 	]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
 	world.input_adapter.feedback = line

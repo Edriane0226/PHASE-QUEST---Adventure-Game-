@@ -8,6 +8,7 @@ extends Control
 
 const SHEET := preload("res://Scripts/World/Art/prop_sheet.gd")
 const FONT := preload("res://assets/fonts/InterfaceSans.tres")
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
 
 const ROOT := "res://assets/pixel_v1/"
 const NIGHT := Color("08183f")
@@ -334,9 +335,9 @@ func _snow() -> void:
 
 # ---------------------------------------------------------------- words
 
-## The words shrink on a screen lower than 720, as the road does.
+## The words are in proportion on a screen lower than 720, as the road is, and bigger with Large text.
 func text_scale() -> float:
-	return minf(1.0, size.y / 720.0)
+	return minf(1.0, size.y / 720.0) * TEXT.grow()
 
 ## The words stand in the empty corner under the road. Measured from the bottom, inside the phone's safe area.
 func text_box() -> Rect2:
@@ -350,21 +351,23 @@ func text_box() -> Rect2:
 				inverse * Vector2(display.end) - inverse * Vector2(display.position)
 			)
 		)
+	# Large text keeps its corner: the margins and the column stay, or the longer facts would reach the road.
 	var k := text_scale()
+	var place := minf(1.0, size.y / 720.0)
 	var tall := 70.0 * k + FONT.get_multiline_string_size(
 		PAGES[page][1],
 		HORIZONTAL_ALIGNMENT_LEFT,
-		COLUMN * k,
-		roundi(24 * k)
+		COLUMN * place,
+		roundi(TEXT.BODY * k)
 	).y
-	return Rect2(safe.position.x + MARGIN * k, safe.end.y - 40.0 * k - tall, COLUMN * k, tall)
+	return Rect2(safe.position.x + MARGIN * place, safe.end.y - 40.0 * place - tall, COLUMN * place, tall)
 
 func _draw_words() -> void:
 	if not learning:
 		return
 	var box := text_box()
 	var k := text_scale()
-	var small := roundi(24 * k)
+	var small := roundi(TEXT.BODY * k)
 	words.draw_string(
 		FONT,
 		box.position + Vector2(0, 30 * k),

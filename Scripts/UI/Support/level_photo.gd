@@ -7,6 +7,7 @@ extends Control
 const PIXEL := preload("res://Scripts/UI/Theme/pixel_ui.gd")
 const SHEET := preload("res://Scripts/World/Art/prop_sheet.gd")
 const FONT := preload("res://assets/fonts/InterfaceSans.tres")
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
 
 const FOLDER := "res://assets/ui/journal/"
 const EDGE := 8.0
@@ -47,7 +48,7 @@ func _draw() -> void:
 			words,
 			HORIZONTAL_ALIGNMENT_CENTER,
 			box.size.x,
-			17,
+			TEXT.of(TEXT.SMALL),
 			Color("1b5c7a")
 		)
 		return

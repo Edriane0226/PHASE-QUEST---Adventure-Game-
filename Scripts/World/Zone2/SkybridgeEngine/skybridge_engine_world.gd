@@ -28,18 +28,6 @@ const CHECKPOINTS := ["C0", "C1", "C2"]
 const ITEM := PARTS.ITEM
 const NOTE_SECONDS := 4.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"start": "Finn's rain tower. A copper pan of water sits on unlit wood at the bottom.",
-	"heating": "The fire is burning under the pan. Watch the slot in the tower.",
-	"wisp": "The vapor reaches the top and drifts away. Nothing comes of it.",
-	"cold_only": "The top is cold, but nothing is rising inside the tower.",
-	"carry": "Snow in a basket. The rope hoist goes to the top of the tower.",
-	"cloud": "A cloud is growing over the tower.",
-	"questions": "It's raining. Finn wants to talk.",
-	"through": "The rain has come. The lift across the gorge goes on to the Laboratory.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"start": "Rain starts as water vapor. What makes water leave the pan as vapor?",
@@ -787,7 +775,6 @@ func present() -> void:
 			"state": "done" if finn.passed(_state.finn) else "active"
 		},
 	]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 ## The basket in the explorer's hands: its own pixel picture in place of the kit's place holder.
 func _pixel_hands() -> void:

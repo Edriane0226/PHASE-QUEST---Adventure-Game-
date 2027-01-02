@@ -95,7 +95,7 @@ func _ready() -> void:
 	words.name = "Line"
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	words.add_theme_font_size_override("font_size", 24)
+	STYLE.TEXT.apply(words, STYLE.TEXT.BODY)
 	words.add_theme_color_override("font_color", PALE)
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -245,7 +245,8 @@ func reflow() -> void:
 	_scale = maxi(1, mini(floori(size.x / MIDDLE), floori((size.y - 150.0) / ART.y)))
 	var width := minf(size.x, ART.x * _scale)
 	var tall := ART.y * _scale
-	var low := maxf(140.0, (size.y - tall) * 0.72)
+	# Large text takes more of the room under the picture, and longer lines.
+	var low := minf(maxf(140.0, (size.y - tall) * 0.72) * STYLE.TEXT.grow(), size.y - tall)
 	stage.size = Vector2(width, tall)
 	stage.position = Vector2((size.x - width) / 2.0, maxf(0.0, size.y - low - tall)).round()
 	var safe := safe_area()
@@ -253,7 +254,7 @@ func reflow() -> void:
 	var band := Rect2(safe.position.x + MARGIN, top, safe.size.x - MARGIN * 2.0, minf(size.y, safe.end.y) - top)
 	next.size = next.get_combined_minimum_size()
 	next.position = Vector2(band.get_center().x - next.size.x / 2.0, band.end.y - next.size.y - 4.0).round()
-	var wide := minf(band.size.x, 1000.0)
+	var wide := minf(band.size.x, 1000.0 * STYLE.TEXT.grow())
 	words.position = Vector2(band.get_center().x - wide / 2.0, top + 20.0).round()
 	words.size = Vector2(wide, next.position.y - words.position.y)
 	marks.position = Vector2(size.x / 2.0, top + 14.0).round()

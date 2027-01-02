@@ -6,6 +6,7 @@ extends Control
 const PROGRESS = preload("res://Scripts/Content/Save/phase_device_progress.gd")
 const BUTTON = preload("res://Scripts/UI/WorldHUD/hud_action.gd")
 const MINIMAP = preload("res://Scripts/UI/WorldHUD/hud_minimap.gd")
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
 const FONT = preload("res://assets/fonts/InterfaceSans.tres")
 const PIXEL = preload("res://Scripts/UI/Theme/pixel_ui.gd")
 const PROMPT = preload("res://Scripts/UI/WorldHUD/hud_prompt.gd")
@@ -70,6 +71,8 @@ var _context_token := ""
 ## button for it: the object and its words are what the player taps. The control "context" lies on the words and draws
 ## nothing.
 var prompt: Control
+## The level's name and goal on arrival (world_overlays.gd). World words wait for it too.
+var arrival: Control
 var pointed := Rect2()
 var _has_focus := true
 var _suspended := false
@@ -80,6 +83,8 @@ var visible_quest_count := 0
 const FEEDBACK_SHEET = preload("res://Scripts/World/Art/prop_sheet.gd")
 const FEEDBACK_TINT = {"right": Color("d6e489"), "wrong": Color("ffb8c6")}
 var feedback_mark: TextureRect
+var _message := []
+var _message_extent := Vector2.ZERO
 var feedback_marks: Dictionary = {}
 var _layout_signature := 0
 
@@ -91,12 +96,6 @@ var custom: Dictionary = {}
 const EDGE_SIDE := 56.0
 const EDGE_BOTTOM := 48.0
 const EDGE_MIDDLE := 28.0
-
-## A thought shows for THOUGHT_TIME seconds when it changes, and again after IDLE_TIME seconds of standing still.
-const THOUGHT_TIME := 7.0
-const IDLE_TIME := 10.0
-var _thought_age := 0.0
-var _idle := 0.0
 
 ## Tracker: the part shown, how many steps glow, and a glow fading away after a wrong step.
 const LOSS_TIME := 0.8
@@ -144,7 +143,7 @@ func _ready() -> void:
 			view.glyph = PIXEL.kit_icon(ICONS[id])
 		add_child(view)
 		controls[id] = view
-	for id in ["quest_title", "goal", "quest_0", "quest_1", "quest_2", "tutorial", "rotate", "feedback"]:
+	for id in ["quest_title", "goal", "quest_0", "quest_1", "quest_2", "rotate", "feedback"]:
 		var label := Label.new()
 		label.name = id.capitalize()
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -155,14 +154,16 @@ func _ready() -> void:
 		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		add_child(label)
 		labels[id] = label
+	labels.feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	labels.feedback.max_lines_visible = 2
+	labels.feedback.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	# A heavy dark edge: these words lie on snow as often as on earth.
+	labels.feedback.add_theme_constant_override("outline_size", 8)
 	for id in ["rotate", "feedback"]:
 		labels[id].horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	for id in ["quest_0", "quest_1", "quest_2", "tutorial"]:
+	for id in ["quest_0", "quest_1", "quest_2"]:
 		labels[id].autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		labels[id].max_lines_visible = 2
-	labels.tutorial.add_theme_color_override("font_color", PIXEL.SEPIA)
-	labels.tutorial.add_theme_constant_override("outline_size", 0)
-	labels.tutorial.max_lines_visible = 4
 	# The objective sits on the scene: centred, one line, a heavier outline so it reads over snow and earth.
 	labels.quest_0.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	labels.quest_0.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -291,10 +292,11 @@ func reflow() -> void:
 	minimap.position = rects.minimap.position
 	minimap.size = rects.minimap.size
 	# A thing with its name under it.
-	var thing := Vector2(square, square + maxf(12, 18 * unit))
-	place("pause", Vector2(right - map_d - 10 - square, top), thing)
-	place("guides", Vector2(rects.pause.position.x - 10 - square, top), thing)
-	place("journal", Vector2(rects.guides.position.x - 10 - square, top), thing)
+	var words := TEXT.grow()
+	var thing := Vector2(square, square + maxf(14, 24 * unit * words))
+	place("pause", Vector2(right - map_d - 16 - square, top), thing)
+	place("guides", Vector2(rects.pause.position.x - 20 - square, top), thing)
+	place("journal", Vector2(rects.guides.position.x - 20 - square, top), thing)
 	var side := EDGE_SIDE * unit
 	var low := bottom - EDGE_BOTTOM * unit
 	var stick_d := maxf(100, 210 * unit)
@@ -323,10 +325,10 @@ func reflow() -> void:
 	visible_quest_count = 1 if not str(labels.quest_0.text).is_empty() else 0
 	var icon_h := maxf(30, 42 * unit) if not tracker.is_empty() else 0.0
 	var steps: int = tracker.get("steps", []).size()
-	var objective_w := maxf(width + 120, 460 * unit)
-	var objective_h := maxf(26, 34 * unit)
+	var objective_w := maxf(width + 120, 620 * unit * words)
+	var objective_h := maxf(28, 38 * unit * words)
 	var icons_w := maxf(0.0, steps * (icon_h + 8) - 8.0)
-	var goal_h := maxf(18, 22 * unit) if visible_quest_count > 0 and not str(labels.goal.text).is_empty() else 0.0
+	var goal_h := maxf(20, 27 * unit * words) if visible_quest_count > 0 and not str(labels.goal.text).is_empty() else 0.0
 	var foot := cluster.y - 4
 	if supported and not custom.is_empty():
 		foot = _above_controls(foot, Vector2(objective_w, (icon_h if icon_h > 0 else 0.0) + objective_h + goal_h + 28))
@@ -345,12 +347,24 @@ func reflow() -> void:
 		Vector2(rects.quest_0.position.x, rects.quest_0.position.y - goal_h),
 		Vector2(rects.quest_0.size.x, goal_h)
 	)
-	# Messages sit above the story goal, never on it, and are as wide as the task line, so a spoken line is not cut.
+	# Messages sit above the story goal, never on it: one line, or two when the words need it. Large text may take three.
 	var feedback_w := maxf(maxf(width + 40, objective_w), safe.size.x * 0.62)
+	var feedback_lines := 3 if TEXT.large else 2
+	if labels.feedback.max_lines_visible != feedback_lines:
+		labels.feedback.max_lines_visible = feedback_lines
+	var feedback_h := ceilf(FONT.get_height(maxi(12, TEXT.of(TEXT.BODY * unit)))) * feedback_lines + 4
+	var message_foot: float = rects.goal.position.y - 2
+	# Long messages reach over the thumb controls: there they stand a little higher. Only a little, because a control the
+	# player has moved may be anywhere.
+	for id in ["joystick", "run", "jump", "fire"]:
+		var control: Rect2 = rects[id]
+		if absf(control.get_center().x - safe.get_center().x) < (feedback_w + control.size.x) / 2 \
+				and control.position.y < message_foot and control.position.y > message_foot - 60 * unit:
+			message_foot = control.position.y - 2
 	place(
 		"feedback",
-		Vector2(safe.get_center().x - feedback_w / 2, rects.goal.position.y - 24),
-		Vector2(feedback_w, 22)
+		Vector2(safe.get_center().x - feedback_w / 2, message_foot - feedback_h),
+		Vector2(feedback_w, feedback_h)
 	)
 	rects.quest = rects.quest_0.merge(rects.tracker_icons).merge(rects.goal) if visible_quest_count > 0 else Rect2()
 	for id in ["quest_title", "quest_1", "quest_2"]:
@@ -359,7 +373,7 @@ func reflow() -> void:
 	for id in labels:
 		var font_size := maxi(
 			12,
-			roundi((18 if id == "quest_title" else (26 if id == "quest_0" else (17 if id == "goal" else 15))) * unit)
+			TEXT.of((TEXT.TASK if id == "quest_0" else (TEXT.SMALL if id == "goal" else TEXT.BODY)) * unit)
 		)
 		if not labels[id].has_theme_font_size_override("font_size") \
 				or labels[id].get_theme_font_size("font_size") != font_size:
@@ -367,30 +381,11 @@ func reflow() -> void:
 	for id in controls:
 		controls[id].label_size = maxi(
 			11,
-			roundi(16 * unit * (clampf(LAYOUT.scale_of(custom[id].step), .8, 1.4) if custom.has(id) else 1.0))
+			TEXT.of(TEXT.SMALL * unit * (clampf(LAYOUT.scale_of(custom[id].step), .8, 1.4) if custom.has(id) else 1.0))
 		)
 	controls.fire.fire_at = FIRE_AT
 	controls.fire.reach = AIM_REACH
 	_place_prompt()
-	# The hint is the explorer's thought: a bubble over their head, clear of the HUD. Sized to its words: up to four
-	# lines.
-	var bubble_w := maxf(166, 280 * unit)
-	var font_px := maxi(12, roundi(15 * unit))
-	# Measured a little narrower than it is: the label breaks a full line sooner, and its last word fell out of the
-	# bubble.
-	var text_h := FONT.get_multiline_string_size(
-		labels.tutorial.text,
-		HORIZONTAL_ALIGNMENT_LEFT,
-		bubble_w - 32,
-		font_px,
-		4
-	).y
-	var bubble_size := Vector2(bubble_w, maxf(44, text_h + 18))
-	var head: Vector2 = model.get("player_head", safe.get_center())
-	var crown: Vector2 = model.get("player_crown", head)
-	var over_head := crown - Vector2(bubble_size.x / 2, bubble_size.y + 26)
-	place("bubble", _thought_position(bubble_size, over_head, crown), bubble_size)
-	place("tutorial", rects.bubble.position + Vector2(12, 8), rects.bubble.size - Vector2(24, 16))
 	place("rotate", safe.position, Vector2(maxf(0, safe.size.x), maxf(0, safe.size.y)))
 	_refresh_visibility()
 	queue_redraw()
@@ -422,8 +417,8 @@ func _place_prompt() -> void:
 	if not prompt.visible:
 		rects.prompt = Rect2()
 		return
-	prompt.write(words, not controls.context.disabled, maxi(13, roundi(18 * unit)))
-	var extent: Vector2 = prompt.extent(safe.size.x * .4)
+	prompt.write(words, not controls.context.disabled, maxi(13, TEXT.of(TEXT.TAG * unit)))
+	var extent: Vector2 = prompt.extent(safe.size.x * .5)
 	var box := pointed if pointed.has_area() else Rect2(model.get("context_at", safe.get_center()), Vector2.ZERO)
 	var middle := box.get_center()
 	var blocked := occupied()
@@ -487,49 +482,9 @@ func _over(id: String, point: Vector2, slack := 0.0) -> bool:
 	var room := (Vector2(least, least) - pointed.size).max(Vector2.ZERO) / 2
 	return pointed.grow_individual(room.x + slack, room.y + slack, room.x + slack, room.y + slack).has_point(point)
 
-## Over the explorer's head. Where that would cover a puzzle piece (model.keep_clear), the thought slides sideways past it,
-## as little as it can and still near the head. With no such room it stays over the head: words over a piece are better
-## than words over the explorer or none.
-func _thought_position(extent: Vector2, over_head: Vector2, head: Vector2) -> Vector2:
-	var pieces: Array = model.get("keep_clear", [])
-	var usual := free_position(extent, over_head, true)
-	if pieces.is_empty() or not usual.is_finite():
-		return usual
-	var taken: Array[Rect2] = []
-	taken.assign(pieces)
-	if _free_at(usual, extent, taken):
-		return usual
+## A free place on the HUD, as near as possible to where it wants to be.
+func free_position(extent: Vector2, preferred: Vector2) -> Vector2:
 	var blocked := occupied()
-	blocked.append_array(taken)
-	if rects.get("prompt", Rect2()).has_area():
-		blocked.append(rects.prompt)
-	var body := Rect2(head - Vector2(24, 0) * unit, Vector2(48, 92) * unit)
-	blocked.append(body)
-	var best := usual
-	var least := extent.x
-	for box: Rect2 in taken:
-		for x: float in [box.position.x - extent.x - 8, box.end.x + 8]:
-			var at := Vector2(x, over_head.y).round()
-			var away := absf(x - over_head.x)
-			if away < least and at == at.clamp(safe.position, safe.end - extent) and _free_at(at, extent, blocked):
-				best = at
-				least = away
-	# The usual place can itself lie over the explorer, when a control or the object's words push it down: any free
-	# place then.
-	if best == usual and Rect2(usual, extent).intersects(body):
-		var elsewhere := _free_search(extent, over_head, blocked)
-		if elsewhere.is_finite():
-			return elsewhere
-	return best
-
-## A free place for a bubble, as near as possible to where it wants to be.
-func free_position(extent: Vector2, preferred: Vector2, avoid_prompt := false) -> Vector2:
-	var blocked := occupied()
-	# On an 8-unit grid, so a camera that glides does not ask for a new search each time.
-	if avoid_prompt and rects.get("prompt", Rect2()).has_area():
-		blocked.append(
-			Rect2((rects.prompt.position / 8).floor() * 8, (rects.prompt.size / 8).ceil() * 8 + Vector2(8, 8))
-		)
 	# The answer depends only on these inputs, and the HUD asks again every refresh (12 times a second) with the same
 	# ones while the explorer stands still. The search below tries one candidate at a time with plain loops, because
 	# there can be up to 15,000 of them.
@@ -550,28 +505,30 @@ func _free_at(at: Vector2, extent: Vector2, blocked: Array[Rect2]) -> bool:
 	return true
 
 func _free_search(extent: Vector2, preferred: Vector2, blocked: Array[Rect2]) -> Vector2:
-	for at: Vector2 in [
-		preferred,
-		Vector2(safe.get_center().x - extent.x / 2, safe.position.y + 92),
-		safe.get_center() - extent / 2
-	]:
-		if _free_at(at, extent, blocked):
-			return at.clamp(safe.position, safe.end - extent)
+	if _free_at(preferred, extent, blocked):
+		return preferred.clamp(safe.position, safe.end - extent)
 	# Exact obstacle edges preserve narrow usable bands that an8pxgrid can miss.
 	var xs: Array[float] = [safe.position.x, safe.end.x - extent.x, preferred.x]
 	var ys: Array[float] = [safe.position.y, safe.end.y - extent.y, preferred.y]
 	for obstacle: Rect2 in blocked:
 		xs.append_array([obstacle.position.x - extent.x - 4, obstacle.end.x + 4])
 		ys.append_array([obstacle.position.y - extent.y - 4, obstacle.end.y + 4])
+	var nearest := Vector2(INF, INF)
+	var least := INF
 	for y: float in ys:
 		for x: float in xs:
-			if _free_at(Vector2(x, y), extent, blocked):
-				return Vector2(x, y).clamp(safe.position, safe.end - extent)
+			var at := Vector2(x, y).clamp(safe.position, safe.end - extent)
+			var away := at.distance_squared_to(preferred)
+			if away < least and _free_at(at, extent, blocked):
+				nearest = at
+				least = away
+	if nearest.is_finite():
+		return nearest
 	for y in range(int(safe.position.y), int(safe.end.y - extent.y) + 1, 8):
 		for x in range(int(safe.position.x), int(safe.end.x - extent.x) + 1, 8):
 			if _free_at(Vector2(x, y), extent, blocked):
 				return Vector2(x, y).clamp(safe.position, safe.end - extent)
-	return Vector2(INF, INF) # Visibility hides unplaceable optional content; caller can defer tutorial.
+	return Vector2(INF, INF)
 
 static func _same_words(a: String, b: String) -> bool:
 	return a.strip_edges().trim_suffix(".").to_lower() == b.strip_edges().trim_suffix(".").to_lower()
@@ -601,11 +558,6 @@ func present(value: Dictionary) -> void:
 		labels["quest_" + str(i)].text = current if i == 0 else ""
 		labels["quest_" + str(i)].tooltip_text = labels["quest_" + str(i)].text
 	_track(tracker)
-	var thought := str(value.get("tutorial", ""))
-	if thought != labels.tutorial.text:
-		labels.tutorial.text = thought
-		_thought_age = 0.0
-		_idle = 0.0
 	labels.feedback.text = str(value.get("feedback", ""))
 	_mark_feedback(str(value.get("feedback_kind", "")))
 	for mode: String in NAMES:
@@ -664,7 +616,6 @@ func _refresh_visibility() -> void:
 	labels.quest_title.visible = false
 	labels.goal.visible = active and visible_quest_count > 0 and not labels.goal.text.is_empty()
 	controls.context.visible = active and not str(model.get("context", "")).is_empty()
-	labels.tutorial.visible = active and not labels.tutorial.text.is_empty() and rects.bubble.position.is_finite() and _thought_age < THOUGHT_TIME
 
 ## Lets go of every touch.
 func reset_preview() -> void:
@@ -867,21 +818,13 @@ func _process(delta: float) -> void:
 	if get_tree().paused:
 		return
 	_clock += delta
-	var was_shown := _thought_age < THOUGHT_TIME
-	_thought_age += delta
-	_idle = 0.0 if bool(model.get("moving", false)) else _idle + delta
-	if _idle >= IDLE_TIME and _thought_age >= THOUGHT_TIME:
-		_thought_age = 0.0
-		_idle = 0.0
-	if was_shown != (_thought_age < THOUGHT_TIME):
-		_refresh_visibility()
 	if _loss_age >= 0:
 		_loss_age += delta
 		if _loss_age >= LOSS_TIME:
 			_loss_age = -1.0
 			_lost.clear()
 	# The glow breathes and the lost glow fades, so the tracker redraws while it is shown.
-	if not model.get("tracker", {}).is_empty() or labels.tutorial.visible:
+	if not model.get("tracker", {}).is_empty():
 		queue_redraw()
 
 ## A wrong step lowers the count: the glows that are lost fade and break up instead of vanishing.
@@ -1011,19 +954,37 @@ func _draw() -> void:
 		"pressed" if not joystick_value.is_zero_approx() else "normal",
 		Rect2(knob - Vector2.ONE * grip * .5 * k, Vector2.ONE * grip * k)
 	)
-	if labels.tutorial.visible:
-		# A thought bubble: rounded cloud, then three small puffs down to the explorer's head.
-		var bubble := Rect2((rects.bubble.position / 2).round() * 2, (rects.bubble.size / 2).round() * 2)
-		PIXEL.nine(self, "kit_bubble", "idle", bubble)
-		var head: Vector2 = model.get("player_crown", Vector2(bubble.get_center().x, bubble.end.y + 30))
-		var from := Vector2(clampf(head.x, bubble.position.x + 16, bubble.end.x - 16), bubble.end.y)
-		# Three square puffs, big to small, down to the explorer's head.
-		for n in 3:
-			var t := (n + 1) / 4.0
-			var puff := (from.lerp(head, t) / 2).round() * 2
-			var r := 6.0 - n * 2.0
-			draw_rect(Rect2(puff - Vector2.ONE * (r + 2), Vector2.ONE * (r + 2) * 2), PIXEL.SEPIA)
-			draw_rect(Rect2(puff - Vector2.ONE * r, Vector2.ONE * r * 2), PIXEL.CREAM)
+
+## Where the words of the message are on the screen: as wide as their widest line, on the foot of their place. Empty with
+## no message.
+func message_box() -> Rect2:
+	var label: Label = labels.feedback
+	if label.text.is_empty() or not rects.has("feedback"):
+		return Rect2()
+	var area: Rect2 = rects.feedback
+	var key := [label.text, area.size, label.get_theme_font_size("font_size")]
+	if key != _message:
+		_message = key
+		_message_extent = FONT.get_multiline_string_size(key[0], HORIZONTAL_ALIGNMENT_CENTER, area.size.x, key[2], label.max_lines_visible)
+	return Rect2(Vector2(area.get_center().x - _message_extent.x / 2, area.end.y - _message_extent.y), _message_extent)
+
+## Whether the message, the story goal or the task lies over a place on the screen. Only their letters count.
+func words_cover(box: Rect2) -> bool:
+	if rects.is_empty():
+		return false
+	if message_box().intersects(box):
+		return true
+	if is_instance_valid(arrival) and arrival.is_visible_in_tree() and arrival.get_global_rect().intersects(box):
+		return true
+	for id: String in ["quest_0", "goal"]:
+		var label: Label = labels[id]
+		if not label.visible or label.text.is_empty() or not rects[id].intersects(box):
+			continue
+		var wide := FONT.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
+		var middle: float = rects[id].get_center().x
+		if box.end.x > middle - wide / 2 and box.position.x < middle + wide / 2:
+			return true
+	return false
 
 ## Tint the feedback line by its kind and set the mark just left of its centred text, at a whole-pixel scale.
 func _mark_feedback(kind: String) -> void:
@@ -1038,10 +999,8 @@ func _mark_feedback(kind: String) -> void:
 	feedback_mark.texture = feedback_marks[kind]
 	var px := float(maxi(1, roundi(unit)))
 	var side := 24.0 * px
-	var font_px: int = label.get_theme_font_size("font_size")
-	var text_w := minf(FONT.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_px).x, label.size.x)
-	var area: Rect2 = rects.feedback
+	var words := message_box()
 	feedback_mark.size = Vector2.ONE * side
 	feedback_mark.position = (
-		Vector2(area.get_center().x - text_w / 2 - side - 2, area.get_center().y - side * 0.55)
+		Vector2(words.position.x - side - 2, words.get_center().y - side * 0.55)
 	).round()

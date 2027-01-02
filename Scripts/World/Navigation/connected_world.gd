@@ -118,7 +118,6 @@ func _compose_zone(number: int) -> void:
 			last_error = "Cannot mount " + chunk.subregion_id
 			chunk.free()
 			return
-		chunk.tutorial = ""
 		chunk.quests = [
 			{"text": str(REGISTRY.definition(chunk.subregion_id).name), "state": "active"},
 			{"text": "Terrain review · learning integration pending", "state": "blocked"}

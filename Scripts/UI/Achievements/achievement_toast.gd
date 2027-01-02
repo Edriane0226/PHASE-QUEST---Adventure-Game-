@@ -31,14 +31,18 @@ func _ready() -> void:
 	$Banner.theme = PANEL_STYLE.theme_for()
 	$Banner.add_theme_stylebox_override("panel", PANEL_STYLE.card())
 	$Banner/Content/Words/Title.add_theme_color_override("font_color", PANEL_STYLE.AMBER)
+	for words in ["Caption", "Title"]:
+		PANEL_STYLE.TEXT.apply(get_node("Banner/Content/Words/" + words), PANEL_STYLE.TEXT.SMALL if words == "Caption" else PANEL_STYLE.TEXT.BODY)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	$Banner.hide()
 
 func _layout() -> void:
-	var width := minf(470, get_viewport().get_visible_rect().size.x - 32)
-	$Banner.offset_left = -width / 2
-	$Banner.offset_right = width / 2
+	var width := minf(470 * PANEL_STYLE.TEXT.grow(), get_viewport().get_visible_rect().size.x - 32)
+	# A little left of the middle, so it does not cover the Journal button. A wider slip moves further.
+	var aside := clampf((get_viewport().get_visible_rect().size.x - width) / 2 - 16, 0, 30 + maxf(0, width - 470) / 2)
+	$Banner.offset_left = -width / 2 - aside
+	$Banner.offset_right = width / 2 - aside
 
 func _blocked(store: Node) -> bool:
 	if get_tree().paused or not focused or suspended:

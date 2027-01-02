@@ -52,7 +52,7 @@ func _ready() -> void:
 	card.add_child(column)
 	title = Label.new()
 	title.name = "Title"
-	title.add_theme_font_size_override("font_size", 22)
+	STYLE.TEXT.apply(title, STYLE.TEXT.HEADING)
 	title.add_theme_color_override("font_color", STYLE.AMBER)
 	column.add_child(title)
 	stage = STAGE.new()
@@ -64,7 +64,7 @@ func _ready() -> void:
 	words = Label.new()
 	words.name = "Line"
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	words.add_theme_font_size_override("font_size", 18)
+	STYLE.TEXT.apply(words, STYLE.TEXT.BODY)
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(words)
 	var row := HBoxContainer.new()
@@ -145,7 +145,7 @@ func reflow() -> void:
 				inverse * Vector2(display.end) - inverse * Vector2(display.position)
 			)
 		)
-	var width := minf(640.0, safe.size.x)
+	var width := minf(760.0, safe.size.x)
 	# The stage keeps a whole-number scale of the clip and never stretches. It takes at most 55% of the height, so
 	# the line and the button stay on a phone screen.
 	var art := Vector2(clip.get("size", [176, 112])[0], clip.get("size", [176, 112])[1])

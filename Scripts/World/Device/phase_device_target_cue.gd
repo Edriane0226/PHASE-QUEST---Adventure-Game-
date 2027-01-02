@@ -2,6 +2,7 @@ class_name PhaseDeviceTargetCue
 extends Node2D
 ## The marks around a target: reach, progress and a short caption. It is not the beam, and it decides nothing.
 
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
 const FONT = preload("res://assets/fonts/InterfaceSans.tres")
 
 ## Each mode's badge, the last cell of its effect sheet (tools/art/pixel_v1/build_effects.lua).
@@ -21,10 +22,14 @@ func present(value: Dictionary) -> void:
 	model = value
 	queue_redraw()
 
+## The world is shown at twice its size, so this reads as SMALL.
+func _px() -> int:
+	return TEXT.of(TEXT.SMALL / 2.0)
+
 func _caption(value: String, at: Vector2, color: Color) -> void:
 	if value.is_empty():
 		return
-	var extent := FONT.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, 10)
+	var extent := FONT.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, _px())
 	var baseline := at - Vector2(extent.x / 2, 0)
 	if caption_layout.is_valid():
 		var canvas := get_global_transform_with_canvas()
@@ -38,9 +43,9 @@ func _caption(value: String, at: Vector2, color: Color) -> void:
 			)
 		var position: Vector2 = caption_layout.call(canvas * at, extent * scale, caption_exclusions)
 		caption_rect = Rect2(position, extent * scale)
-		baseline = canvas.affine_inverse() * (position + Vector2(0, FONT.get_ascent(10) * scale.y))
-	draw_string_outline(FONT, baseline, value, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color("172b3b"))
-	draw_string(FONT, baseline, value, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, color)
+		baseline = canvas.affine_inverse() * (position + Vector2(0, FONT.get_ascent(_px()) * scale.y))
+	draw_string_outline(FONT, baseline, value, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(), 3, Color("172b3b"))
+	draw_string(FONT, baseline, value, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(), color)
 
 ## One art pixel, snapped to the world grid: the cue is drawn in hard pixels, never smoothed.
 func _dot(at: Vector2, color: Color, size := 1.0) -> void:

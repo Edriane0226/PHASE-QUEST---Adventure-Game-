@@ -9,10 +9,11 @@ signal rename
 ## The Profile pages of the Journal. The left one is the explorer: the picture taped in, the name, the rank and a row of
 ## stars for each land. The right one shows the three rank medals. The data comes from journal_book.gd.
 const STYLE := preload("res://Scripts/UI/Support/support_style.gd")
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
 const PICTURE := 110.0 # kit_portrait at 2x
 
 func explorer(data: Dictionary) -> Control:
-	_start(14)
+	_start(10)
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 22)
 	add_child(top)
@@ -22,19 +23,20 @@ func explorer(data: Dictionary) -> Control:
 	words.size_flags_horizontal = SIZE_EXPAND_FILL
 	words.add_theme_constant_override("separation", 2)
 	top.add_child(words)
-	# A long name is written smaller, so all of it shows.
-	var tall := 28
-	while tall > 16 and STYLE.FONT.get_string_size(str(data.name), HORIZONTAL_ALIGNMENT_LEFT, -1, tall).x > 330:
-		tall -= 1
-	_text(str(data.name), words, tall, STYLE.AMBER)
-	_text(str(data.rank), words, 20, STYLE.INK)
-	_text("%d of 18 stars" % int(data.stars), words, 16, STYLE.MUTED)
+	# A long name takes two lines, so all of it shows.
+	var name_view := _text(str(data.name), words, TEXT.HEADING, STYLE.AMBER)
+	name_view.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	name_view.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	_text(str(data.rank), words, TEXT.BODY, STYLE.INK)
+	_text("%d of 18 stars" % int(data.stars), words, TEXT.SMALL, STYLE.MUTED)
 	add_child(HSeparator.new())
 	for land: Dictionary in data.lands:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
 		add_child(row)
-		_text(str(land.title), row, 16, STYLE.INK)
+		var land_view := _text(str(land.title), row, TEXT.SMALL, STYLE.INK)
+		land_view.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		land_view.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 		var stars := HBoxContainer.new()
 		stars.add_theme_constant_override("separation", 4)
 		stars.size_flags_vertical = SIZE_SHRINK_CENTER
@@ -48,8 +50,8 @@ func explorer(data: Dictionary) -> Control:
 		add_child(row)
 		var pair := HBoxContainer.new()
 		row.add_child(pair)
-		_text(str(line[0]), pair, 16, STYLE.INK)
-		var count := _text(str(line[1]), pair, 18, STYLE.AMBER)
+		_text(str(line[0]), pair, TEXT.BODY, STYLE.INK)
+		var count := _text(str(line[1]), pair, TEXT.BODY, STYLE.AMBER)
 		count.size_flags_horizontal = SIZE_SHRINK_END
 		count.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	if data.rename:
@@ -65,9 +67,9 @@ func explorer(data: Dictionary) -> Control:
 
 func medals(data: Dictionary) -> Control:
 	_start(12)
-	_text("Ranks", self, 22, STYLE.AMBER)
+	_text("Ranks", self, TEXT.HEADING, STYLE.AMBER)
 	add_child(HSeparator.new())
-	_text("Finish a level to earn a star. Stars raise your rank.", self, 16, STYLE.MUTED)
+	_text("Finish a level to earn a star. Stars raise your rank.", self, TEXT.BODY, STYLE.MUTED)
 	for rank: Dictionary in data.ranks:
 		var row := PanelContainer.new()
 		row.add_theme_stylebox_override("panel", STYLE.inset(bool(rank.now)))
@@ -80,8 +82,8 @@ func medals(data: Dictionary) -> Control:
 		words.alignment = BoxContainer.ALIGNMENT_CENTER
 		words.size_flags_horizontal = SIZE_EXPAND_FILL
 		pair.add_child(words)
-		_text(str(rank.title), words, 20, STYLE.AMBER if rank.now else STYLE.INK)
-		_text(str(rank.text), words, 16, STYLE.INK if rank.now else STYLE.MUTED)
+		_text(str(rank.title), words, TEXT.BODY, STYLE.AMBER if rank.now else STYLE.INK)
+		_text(str(rank.text), words, TEXT.SMALL, STYLE.INK if rank.now else STYLE.MUTED)
 	return self
 
 func _start(gap: int) -> void:
@@ -105,7 +107,7 @@ func _text(words: String, parent: Node, size: int, colour: Color) -> Label:
 	view.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if parent == self else TextServer.AUTOWRAP_OFF
 	if parent != self:
 		view.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	view.add_theme_font_size_override("font_size", size)
+	TEXT.apply(view, size)
 	view.add_theme_color_override("font_color", colour)
 	parent.add_child(view)
 	return view

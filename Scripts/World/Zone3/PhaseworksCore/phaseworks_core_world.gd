@@ -43,14 +43,6 @@ const ACTIONS := ["cradle", "cartridge", "finn"]
 const LOOK_REACH := 110.0
 const LOOK_WIDTH := 24.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"start": "The Core is dark. Its cartridge holds only water. I can look into it with the Lens.",
-	"wheel": "The cable is waking. The wheel has more rounds to turn, so I need the Lens again.",
-	"questions": "Finn has a question about the wheel. I need to look at the Core with the Lens.",
-	"running": "The Core is running. The circle turns again.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"start": "Choose the Lens, stand in front of the Core and push the Fire stick toward it.",
@@ -702,16 +694,15 @@ func present() -> void:
 		works.still = _reduced()
 		works.present(_view())
 	_place_aster()
-	var task := "Aim the Lens at the Core (round %d of %d)" % [
+	var task := "Aim the Lens at the Core (%d of %d)" % [
 		mini(_state.rounds + 1, WHEEL.ROUNDS.size()),
 		WHEEL.ROUNDS.size()
 	]
 	if _stage() == "questions":
-		task = "Aim the Lens at the Core and answer Finn (%d of %d)" % [_state.asked + 1, WHEEL.QUESTIONS.size()]
+		task = "Aim the Lens to answer Finn (%d of %d)" % [_state.asked + 1, WHEEL.QUESTIONS.size()]
 	if _state.solved:
 		task = "The Core is running"
 	chunk.quests = [{"at": points.cradle, "text": task, "state": "done" if _state.solved else "active"}]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
 	world.input_adapter.feedback = line

@@ -12,7 +12,6 @@ var runtime_provider: Node
 var context_provider: Node
 var checkpoint_provider: Node
 var quests: Array = []
-var tutorial := ""
 
 func _ready() -> void:
 	position = ground_origin

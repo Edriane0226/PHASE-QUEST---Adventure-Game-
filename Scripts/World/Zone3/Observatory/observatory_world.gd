@@ -34,15 +34,6 @@ const ACTIONS := ["mirror", "desk", "chart", "page1", "page2", "page3"]
 const LOOK_REACH := 110.0
 const LOOK_WIDTH := 24.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"start": "The dome is snowed shut, and the telescope's mirror is fogged. I can look at it with the Lens.",
-	"mirror": "The slit is open. The mirror is still fogged, so I need the Lens again.",
-	"jobs": "There is writing on the mirror's last page. And more jobs to do.",
-	"question": "The old page says ice is broken water. Is it?",
-	"solved": "The telescope looks out through the slit.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"start": "Choose the Lens, stand at the telescope and push the Fire stick toward it.",
@@ -526,11 +517,10 @@ func present() -> void:
 	_place_aster()
 	var task := "Aim the Lens at the telescope (%d of %d)" % [_state.rooms + 1, ROOMS]
 	if _state.rooms == ROOMS:
-		task = "Aim the Lens at the telescope and answer Aster"
+		task = "Aim the Lens at the telescope for Aster"
 	if _state.solved:
 		task = "The telescope looks at the stars"
 	chunk.quests = [{"at": points.mirror, "text": task, "state": "done" if _state.solved else "active"}]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
 	world.input_adapter.feedback = line

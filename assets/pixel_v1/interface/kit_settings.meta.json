@@ -11,6 +11,7 @@
     "idle_sfx": {},
     "idle_motion": {},
     "idle_effects": {},
-    "idle_controls": {}
+    "idle_controls": {},
+    "idle_text": {}
   }
 }

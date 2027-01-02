@@ -10,6 +10,7 @@ extends RefCounted
 const FONT = preload("res://assets/fonts/InterfaceSans.tres")
 const FRAME = preload("res://Scripts/UI/Theme/quest_frame.gd")
 const PIXEL = preload("res://Scripts/UI/Theme/pixel_ui.gd")
+const TEXT = preload("res://Scripts/UI/Theme/text_size.gd")
 
 ## Ink on paper. INK is the main text, MUTED the quiet text, AMBER the headings and the chosen row (rust ink).
 const INK = Color("08183f")
@@ -28,10 +29,31 @@ const OUTLINE = Color("08183f")
 const OFF = Color("574b62")
 const STATES = ["normal", "hover", "pressed", "disabled", "focus"]
 
-static func theme_for(large := false, contrast := false) -> Theme:
+## Buttons with smaller words than BODY.
+const TAGS := ["Tag", "MainTag", "PageTab"]
+
+## One theme for every window, so that Large text reaches the open ones too.
+static func theme_for(contrast := false) -> Theme:
+	var themes := _themes()
+	if not themes.has(contrast):
+		themes[contrast] = _build_theme(contrast)
+	return themes[contrast]
+
+## Kept on the root window, not in a static variable: see _cache() in pixel_ui.gd.
+static func _themes() -> Dictionary:
+	return PIXEL._cache("themes")
+
+## Sets the text sizes of the shared themes, and of another one that was made from them.
+static func resize_text(other: Theme = null) -> void:
+	for theme: Theme in _themes().values() + ([other] if other != null else []):
+		theme.default_font_size = TEXT.of(TEXT.BODY)
+		for name in TAGS:
+			theme.set_font_size("font_size", name, TEXT.of(TEXT.SMALL))
+
+static func _build_theme(contrast: bool) -> Theme:
 	var theme := Theme.new()
 	theme.default_font = FONT
-	theme.default_font_size = 19 if large else 16
+	theme.default_font_size = TEXT.of(TEXT.BODY)
 	var text := Color("17251d") if contrast else INK
 	for type in ["Label", "Button", "CheckButton", "LineEdit"]:
 		theme.set_color("font_color", type, text)
@@ -43,8 +65,9 @@ static func theme_for(large := false, contrast := false) -> Theme:
 	theme.set_color("font_placeholder_color", "LineEdit", Color("546255") if contrast else MUTED)
 	theme.set_color("caret_color", "LineEdit", text)
 	theme.set_color("default_color", "RichTextLabel", text)
-	for name in ["Tag", "MainTag", "PageTab"]:
+	for name in TAGS:
 		theme.set_type_variation(name, "Button")
+		theme.set_font_size("font_size", name, TEXT.of(TEXT.SMALL))
 	for state in STATES:
 		if contrast:
 			var style := StyleBoxFlat.new()

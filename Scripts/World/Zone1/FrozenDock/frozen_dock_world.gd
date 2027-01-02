@@ -20,17 +20,6 @@ const VERSION := 2
 const CHECKPOINTS := ["C0", "C1", "C2"]
 const NOTE_SECONDS := 4.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"melt": "The gate opens onto ice. Can ice come through a gate?",
-	"gate_ice": "The gate is open, but nothing comes in. What is in the way?",
-	"gate": "Open water by the gate now. What if I open it?",
-	"frozen": "The boat is stuck in ice. How do I free it?",
-	"finn": "The boat floats. The hooded figure is waiting on the dock.",
-	"board": "Time to go. Board the boat by the gate.",
-	"shut": "The gate is shut, and the boat has to go out through it. The wheel opens it.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"melt": "The gate is shut against ice. What can get through a gate?",
@@ -834,7 +823,6 @@ func present() -> void:
 			"state": "done" if boat_earned() else ("active" if _state.solved else "blocked")
 		},
 	]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
 	world.input_adapter.feedback = line

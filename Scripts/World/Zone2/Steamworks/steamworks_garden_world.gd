@@ -38,18 +38,6 @@ const TAP_SECONDS := 1.5
 ## A rider who stays on the platform at the top this long rides down again.
 const TOP_STAY := 4.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"start": "Finn's boiler is empty. A garden tap stands beside it.",
-	"dry_fire": "The fire is burning, but the water glass shows empty.",
-	"full": "The boiler is full of water. The firebox is cold.",
-	"heating": "The fire burns under the full boiler. Watch the water glass.",
-	"boiling": "The water is boiling. Steam goes up the pipe to the lift.",
-	"lost": "The boiler is low. The steam blew out of the vent.",
-	"loop": "The valve is open. Steam goes to the cold coil, and water comes back.",
-	"through": "The engine plan is yours. Ride the lift down. The way on is to the north-east.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"start": "Steam is made from water. What does the boiler need first?",
@@ -636,7 +624,6 @@ func present() -> void:
 		},
 		{"at": points.desk, "text": "Take the engine plan", "state": "done" if _state.solved else "active"},
 	]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
 	world.input_adapter.feedback = line

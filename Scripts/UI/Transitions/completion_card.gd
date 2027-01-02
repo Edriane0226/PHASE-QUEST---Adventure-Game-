@@ -15,7 +15,7 @@ const AUTO_GO := 10.0
 
 ## The stamp, 72x56 art pixels at 2x.
 const STAMP := Vector2(144, 112)
-const WIDTH := 860.0
+const WIDTH := 1130.0
 const GAP := 20.0
 
 var can_go := false
@@ -71,34 +71,33 @@ func _ready() -> void:
 	top.add_child(star)
 	title = Label.new()
 	title.name = "Title"
-	title.add_theme_font_size_override("font_size", 24)
+	STYLE.TEXT.apply(title, STYLE.TEXT.HEADING)
 	title.add_theme_color_override("font_color", STYLE.AMBER)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	heading.add_child(title)
 	stars_label = Label.new()
 	stars_label.name = "Stars"
-	stars_label.add_theme_font_size_override("font_size", 17)
+	STYLE.TEXT.apply(stars_label, STYLE.TEXT.SMALL)
 	stars_label.add_theme_color_override("font_color", STYLE.MUTED)
 	heading.add_child(stars_label)
 	column.add_child(HSeparator.new())
 	learned = Label.new()
 	learned.name = "Learned"
 	learned.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	learned.add_theme_font_size_override("font_size", 19)
+	STYLE.TEXT.apply(learned, STYLE.TEXT.BODY)
 	column.add_child(learned)
 	column.add_child(HSeparator.new())
 	line = Label.new()
 	line.name = "Line"
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	line.add_theme_font_size_override("font_size", 18)
+	STYLE.TEXT.apply(line, STYLE.TEXT.BODY)
 	line.add_theme_color_override("font_color", STYLE.AMBER)
 	column.add_child(line)
 	next_label = Label.new()
 	next_label.name = "Next"
 	next_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	next_label.add_theme_font_size_override("font_size", 17)
+	STYLE.TEXT.apply(next_label, STYLE.TEXT.SMALL)
 	next_label.add_theme_color_override("font_color", STYLE.MUTED)
-	column.add_child(next_label)
 	var space := Control.new()
 	space.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(space)
@@ -106,6 +105,9 @@ func _ready() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_END
 	row.add_theme_constant_override("separation", 10)
 	column.add_child(row)
+	next_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	next_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(next_label)
 	secondary = Button.new()
 	secondary.name = "Stay"
 	secondary.text = "Stay here"
@@ -185,12 +187,10 @@ func reflow() -> void:
 		)
 	# A canvas too small for the whole postcard keeps the words and leaves out the photo.
 	photo.visible = photo.picture != null and safe.size.x >= 780.0 and safe.size.y >= 400.0
-	# A very low one also leaves out the stamp and sets the words smaller and closer.
+	# A very low one also leaves out the stamp and sets the words closer.
 	var low := safe.size.y < 400.0
 	star.visible = not low
 	title.get_parent().get_parent().get_parent().add_theme_constant_override("separation", 5 if low else 10)
-	for pair: Array in [[title, 24], [stars_label, 17], [learned, 19], [line, 18], [next_label, 17]]:
-		pair[0].add_theme_font_size_override("font_size", pair[1] - (3 if low else 0))
 	var width := minf(WIDTH if photo.visible else (640.0 if low else 600.0), safe.size.x)
 	# Wrapped words know their height only at a width: give them the card's inner width first, or the first open
 	# measures them one letter wide and the card runs off the screen.
@@ -204,6 +204,17 @@ func reflow() -> void:
 		# A label in the column takes its whole width; the title, beside the stamp, the width less the stamp and gap.
 		if view.autowrap_mode != TextServer.AUTOWRAP_OFF:
 			view.custom_minimum_size.x = inner if view != title or not star.visible else inner - STAMP.x - 14.0
+	# The next level's name stands beside the buttons.
+	next_label.custom_minimum_size.x = inner - primary.get_combined_minimum_size().x - 10.0 - (
+		secondary.get_combined_minimum_size().x + 10.0 if secondary.visible else 0.0
+	)
 	card.size = Vector2(width, 0)
+	# A long card on a low screen sets its parts closer.
+	if card.get_combined_minimum_size().y > safe.size.y:
+		title.get_parent().get_parent().get_parent().add_theme_constant_override("separation", 5)
+	# With Large text the longest one also needs the stamp's room for its title.
+	if star.visible and card.get_combined_minimum_size().y > safe.size.y:
+		star.visible = false
+		title.custom_minimum_size.x = inner
 	card.size = Vector2(width, minf(card.get_combined_minimum_size().y, safe.size.y))
 	card.position = (safe.get_center() - card.size / 2).round()

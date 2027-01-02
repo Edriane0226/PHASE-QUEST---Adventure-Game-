@@ -131,7 +131,7 @@ func _begin(index: int) -> void:
 func layout() -> void:
 	var gap := 10.0 * unit
 	var tray_tall := maxf(50.0, 78.0 * unit)
-	var label_tall := font_size(20) + 8.0
+	var label_tall := font_size(BODY) + 8.0
 	var top := header.end.y + gap * 1.6
 	var room := Rect2(safe.position.x, top, safe.size.x, safe.end.y - top)
 	var side := clampf(room.size.x * 0.24, 190.0, 420.0 * unit)
@@ -463,11 +463,11 @@ func paint() -> void:
 				"Model, not actual size",
 				HORIZONTAL_ALIGNMENT_LEFT,
 				-1,
-				font_size(15)
+				font_size(SMALL)
 			).x,
 			header.get_center().y
 		),
-		15,
+		SMALL,
 		Color("b5e8f4"),
 		HORIZONTAL_ALIGNMENT_LEFT
 	)
@@ -475,8 +475,8 @@ func paint() -> void:
 func _paint_speed() -> void:
 	text(
 		"Speed",
-		Vector2(speed_bar.position.x, speed_bar.position.y - font_size(18) * 0.7),
-		18,
+		Vector2(speed_bar.position.x, speed_bar.position.y - font_size(BODY) * 0.7),
+		BODY,
 		INK,
 		HORIZONTAL_ALIGNMENT_LEFT
 	)
@@ -489,9 +489,9 @@ func _paint_speed() -> void:
 	if fill > 0:
 		draw_rect(Rect2(inside.position.x, inside.end.y - fill, inside.size.x, fill), AMBER)
 		draw_rect(Rect2(inside.position.x, inside.end.y - fill, inside.size.x, minf(k, fill)), AMBER_TOP)
-	var beside := Vector2(speed_bar.end.x + 14 * unit, speed_bar.position.y + font_size(18))
-	text("Heat used: %d" % rules.used, beside, 18, INK, HORIZONTAL_ALIGNMENT_LEFT)
-	text("Goal: %d" % rules.target, beside + Vector2(0, font_size(26)), 18, GOLD, HORIZONTAL_ALIGNMENT_LEFT)
+	var beside := Vector2(speed_bar.end.x + 14 * unit, speed_bar.position.y + font_size(BODY))
+	text("Heat used: %d" % rules.used, beside, BODY, INK, HORIZONTAL_ALIGNMENT_LEFT)
+	text("Goal: %d" % rules.target, beside + Vector2(0, font_size(TASK)), BODY, GOLD, HORIZONTAL_ALIGNMENT_LEFT)
 
 func _paint_board() -> void:
 	nine("pz_tank", "idle", board.grow(3 * art_scale()), art_scale())
@@ -572,11 +572,11 @@ func _paint_tray() -> void:
 				drift
 			)
 	var near := rules.tray >= RULES.TRAY_SIZE - 2
-	var below := tray_box.end.y + font_size(19) * 0.8
+	var below := tray_box.end.y + font_size(BODY) * 0.8
 	text(
 		"Tray %d of %d%s" % [rules.tray, RULES.TRAY_SIZE, "  nearly full!" if near else ""],
 		Vector2(tray_box.get_center().x, below),
-		19,
+		BODY,
 		GOLD if near else INK
 	)
 	var middle := wheel.get_center()
@@ -588,7 +588,7 @@ func _paint_tray() -> void:
 		"%s%d" % ["lit" if blink else "turn", posmod(roundi(wheel_turn / (PI / 8)), 4)],
 		wheel
 	)
-	text("Drain", Vector2(middle.x, maxf(below, wheel.end.y + font_size(19) * 0.5)), 19)
+	text("Drain", Vector2(middle.x, maxf(below, wheel.end.y + font_size(BODY) * 0.5)), BODY)
 	if keys_used and focus == DRAIN:
 		draw_rect(wheel.grow(4), INK, false, 4)
 
@@ -598,11 +598,11 @@ func _paint_tools() -> void:
 		# Different in shape as well as colour: Heat is round with a burner flame, Cold is square with a cold pack.
 		var look := "_down" if dragging == id else ("_on" if chosen == id else "")
 		PIXEL.frame(self, "pz_tools", ("heat" if id == HEAT else "cold") + look, box)
-		text("Heat" if id == HEAT else "Cold", box.get_center() + Vector2(0, box.size.y * 0.25), 22)
+		text("Heat" if id == HEAT else "Cold", box.get_center() + Vector2(0, box.size.y * 0.25), BODY)
 		text(
 			"heat in" if id == HEAT else "heat out",
-			Vector2(box.get_center().x, box.end.y + font_size(16) * 0.7),
-			16,
+			Vector2(box.get_center().x, box.end.y + font_size(SMALL) * 0.7),
+			SMALL,
 			Color("b5e8f4")
 		)
 		if keys_used and focus == id:

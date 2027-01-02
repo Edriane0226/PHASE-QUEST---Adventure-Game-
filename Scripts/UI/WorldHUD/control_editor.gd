@@ -83,13 +83,13 @@ func _build_panel() -> void:
 	panel.add_child(column)
 	title = Label.new()
 	title.text = "Edit controls"
-	title.add_theme_font_size_override("font_size", 22)
+	STYLE.TEXT.apply(title, STYLE.TEXT.HEADING)
 	title.add_theme_color_override("font_color", STYLE.AMBER)
 	column.add_child(title)
 	hint = Label.new()
 	hint.name = "Hint"
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.custom_minimum_size = Vector2(400, 46)
+	hint.custom_minimum_size = Vector2(480, 68) * STYLE.TEXT.grow()
 	hint.text = HINT
 	column.add_child(hint)
 	var row := HBoxContainer.new()
@@ -100,7 +100,7 @@ func _build_panel() -> void:
 	chosen_name.name = "Chosen"
 	chosen_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	chosen_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	chosen_name.add_theme_font_size_override("font_size", 18)
+	STYLE.TEXT.apply(chosen_name, STYLE.TEXT.BODY)
 	row.add_child(chosen_name)
 	bigger = _button(row, "+", resize.bind(1))
 	smaller.name = "Smaller"
@@ -109,7 +109,7 @@ func _build_panel() -> void:
 	bigger.tooltip_text = "Bigger"
 	for view in [smaller, bigger]:
 		view.custom_minimum_size = Vector2(72, 52)
-		view.add_theme_font_size_override("font_size", 26)
+		STYLE.TEXT.apply(view, STYLE.TEXT.HEADING)
 	var foot := HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 10)
 	column.add_child(foot)
@@ -305,7 +305,7 @@ func _draw_marks() -> void:
 	marks.draw_dashed_line(Vector2(size.x - side, 0), Vector2(size.x - side, size.y - low), line, 2, 10)
 	marks.draw_dashed_line(Vector2(0, size.y - low), Vector2(size.x, size.y - low), line, 2, 10)
 	var words := "Phone swipe area"
-	var px := maxi(12, roundi(15 * k))
+	var px := STYLE.TEXT.of(maxf(STYLE.TEXT.SMALL, STYLE.TEXT.SMALL * k))
 	marks.draw_string_outline(
 		STYLE.FONT,
 		Vector2(side + 10, size.y - low / 2 + px * .35),

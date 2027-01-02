@@ -6,6 +6,8 @@ extends HBoxContainer
 const PIXEL := preload("res://Scripts/UI/Theme/pixel_ui.gd")
 const FONT := preload("res://assets/fonts/InterfaceSans.tres")
 
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
+
 signal chosen(action: String)
 const POCKET := Vector2(240, 248) # kit_pocket at 2x
 var buttons: Dictionary = {}
@@ -40,7 +42,7 @@ func _draw_thing(view: Button, thing: Dictionary) -> void:
 	var state := "pressed" if view.button_pressed else ("focus" if view.has_focus() or view.is_hovered() else "normal")
 	PIXEL.frame(view, "kit_pocket", str(thing.id) + "_" + state, Rect2(Vector2.ZERO, POCKET), Color.WHITE, 2.0)
 	var title := str(thing.title)
-	var wide := ceilf((FONT.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 36) / 4) * 4
+	var wide := ceilf((FONT.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, TEXT.of(TEXT.BODY)).x + 36) / 4) * 4
 	PIXEL.nine(view, "kit_tape", "idle", Rect2((POCKET.x - wide) / 2, 172, wide, 32))
-	view.draw_string(FONT, Vector2(0, 195), title, HORIZONTAL_ALIGNMENT_CENTER, POCKET.x, 20, PIXEL.SEPIA)
-	view.draw_string(FONT, Vector2(0, 226), str(thing.text), HORIZONTAL_ALIGNMENT_CENTER, POCKET.x, 15, Color("fcfdf5"))
+	view.draw_string(FONT, Vector2(0, 195), title, HORIZONTAL_ALIGNMENT_CENTER, POCKET.x, TEXT.of(TEXT.BODY), PIXEL.SEPIA)
+	view.draw_string(FONT, Vector2(0, 226), str(thing.text), HORIZONTAL_ALIGNMENT_CENTER, POCKET.x, TEXT.of(TEXT.SMALL), Color("fcfdf5"))

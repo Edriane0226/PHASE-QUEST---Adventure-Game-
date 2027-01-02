@@ -31,16 +31,6 @@ const FINN_WALK := 3.0
 ## Cryo on the glass alone: after this long running, Reed asks what could keep it cool all the time.
 const HELD_SAY := 2.0
 
-## The explorer's thought at each stage: the next question, never the answer.
-const THOUGHTS := {
-	"start": "The stream bed is dry. The still's pond is in the shade, and its spring tap is off.",
-	"sun": "The pond is warm in the sun. The glass over it is warm too.",
-	"cold": "Cold water runs over the glass. The pond lies in the shade.",
-	"both": "Warm pond, cool glass. Watch under the glass.",
-	"running": "Fresh water runs down the trough into the bed.",
-	"through": "The stream is back. The way on is past the stream's head, to the east.",
-}
-
 ## Free help in three steps: a nudge, then the principle, then the lesson's full steps.
 const NUDGES := {
 	"start": "Water can leave a pond and come back as drops somewhere else. What would make it leave, and what would bring it back?",
@@ -580,7 +570,6 @@ func present() -> void:
 			"state": "done" if _state.solved else "active"
 		},
 	]
-	chunk.tutorial = THOUGHTS[_stage()]
 
 func _think(line: String) -> void:
 	world.input_adapter.feedback = line

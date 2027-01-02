@@ -6,6 +6,7 @@ const BACKDROP = preload("res://Scripts/UI/Title/menu_backdrop.gd")
 const ACTION = preload("res://Scripts/UI/Title/title_action.gd")
 const SUPPORT = preload("res://UI/Support/SupportPanels.tscn")
 const FONT = preload("res://assets/fonts/InterfaceSans.tres")
+const TEXT := preload("res://Scripts/UI/Theme/text_size.gd")
 const LOGO = preload("res://assets/ui/main_menu/r3_v1/title_logo.png")
 
 signal action_requested(action: String, payload: Dictionary)
@@ -142,16 +143,17 @@ func reflow() -> void:
 	menu.position = Vector2(safe.get_center().x - menu.size.x / 2, top)
 	for button in buttons.values():
 		button.custom_minimum_size.y = height
-		button.add_theme_font_size_override("font_size", 18 if compact else 24)
+		TEXT.apply(button, TEXT.BODY)
 	version.position = safe.position
 	version.size = Vector2(minf(170, safe.size.x * .32), 20)
+	# The one text under SMALL: nobody needs it to play.
 	version.add_theme_font_size_override("font_size", 12)
-	region_label.position = Vector2(safe.position.x, safe.end.y - 22)
-	region_label.size = Vector2(safe.size.x * .42, 22)
-	region_label.add_theme_font_size_override("font_size", 12 if compact else 15)
+	TEXT.apply(region_label, TEXT.SMALL)
+	region_label.size = Vector2(safe.size.x * .42, 0)
+	region_label.position = Vector2(safe.position.x, safe.end.y - region_label.get_combined_minimum_size().y)
 	orientation.position = safe.position
 	orientation.size = safe.size
-	orientation.add_theme_font_size_override("font_size", 18)
+	TEXT.apply(orientation, TEXT.BODY)
 	orientation.visible = not supported
 	logo.visible = supported
 	menu.visible = supported and dialog_id.is_empty()
@@ -192,7 +194,6 @@ func open_dialog(key: String) -> bool:
 	backdrop.reduced_motion = true
 	backdrop.queue_redraw()
 	var spec: Dictionary = dialog_specs[key].duplicate(true)
-	spec.large_text = model.get("large_text", false)
 	spec.high_contrast = model.get("high_contrast", false)
 	spec.context_key = model.get("context_key", "")
 	if not trail.is_empty():

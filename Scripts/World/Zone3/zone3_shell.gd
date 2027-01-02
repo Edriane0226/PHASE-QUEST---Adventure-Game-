@@ -59,7 +59,6 @@ func _ready() -> void:
 		{"text": str(geometry.data.regions[shell_number - 1].name), "state": "active"},
 		{"text": "Terrain shell · puzzles await integration", "state": "blocked"}
 	]
-	tutorial = "Developer traversal fixture. Geometry permissions do not grant campaign progress."
 
 ## The highest ground at a point, as a record with its height and body. {} where there is none.
 func height_record(local: Vector2, _margin := 0.0) -> Dictionary:

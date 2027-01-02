@@ -612,18 +612,6 @@ func present() -> void:
 		)
 	else:
 		chunk.set_meta("tracker", {"title": "The Mill is Running", "steps": ["bell", "ice", "crank"], "lit": 3})
-	if not s.clear:
-		chunk.tutorial = "Three bells: low, middle, high. Their sound might shake the ice off the crossing."
-	elif not s.latch_thawed:
-		chunk.tutorial = "Ice fills the race, the channel to the wheel. If I melt some, where will the water go?"
-	elif s.hinges != [true, true]:
-		chunk.tutorial = "The race is clear, but the river can't get in. What's holding the sluice gate shut?"
-	elif not s.sluice_open:
-		chunk.tutorial = "The hinges are free of ice. Now turn the crank."
-	else:
-		chunk.tutorial = "The mill is running. The bridge is down and the lift is up."
-	if store.is_level_complete("melting_and_freezing", 2):
-		chunk.tutorial = "Follow the trail to Stillwater Crossing."
 
 ## Nothing is carried in the Mill any more. An old held part or pin is dropped when the save is upgraded.
 func _carry() -> void:
@@ -956,8 +944,6 @@ func finish() -> bool:
 	_pending_finish = false
 	if not okay:
 		store.data.active_run.state = original
-	else:
-		chunk.tutorial = "Follow the trail to Stillwater Crossing."
 	return okay
 
 func explanation() -> Dictionary:

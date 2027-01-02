@@ -525,8 +525,8 @@ func _paint_patch(id: String) -> void:
 	draw_texture_rect(covers[id].sharp, box, false)
 	if id == "words":
 		# The words are in the colour of the bare glass: nothing to see until mist settles round them.
-		text("Ice is still water.", box.get_center() - Vector2(0, box.size.y * 0.04), 27, MIRROR)
-		text("F.", box.get_center() + Vector2(box.size.x * 0.3, box.size.y * 0.2), 24, MIRROR)
+		text("Ice is still water.", box.get_center() - Vector2(0, box.size.y * 0.04), TASK, MIRROR)
+		text("F.", box.get_center() + Vector2(box.size.x * 0.3, box.size.y * 0.2), TASK, MIRROR)
 		_paint_vapour(box, not rules.patches[id].done)
 	var done: bool = rules.patches[id].done
 	var k := art_scale()
@@ -539,13 +539,13 @@ func _paint_patch(id: String) -> void:
 		draw_rect(side, FRAME_DONE if done else FRAME)
 	if JOBS.has(id):
 		var words: String = JOBS[id] + (": done" if done else "")
-		var px := font_size(15)
+		var px := font_size(SMALL)
 		var plate := Rect2(
 			box.position,
 			Vector2(FONT.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 14, px * 1.5)
 		)
 		draw_rect(plate, BACK)
-		text(words, plate.get_center(), 15, GOLD if done else INK)
+		text(words, plate.get_center(), SMALL, GOLD if done else INK)
 
 func _place(box: Rect2, x: float, y: float) -> Vector2:
 	return box.position + Vector2(x, y) * box.size
@@ -578,10 +578,10 @@ func _paint_sky(box: Rect2) -> void:
 func _paint_page(box: Rect2) -> void:
 	_picture("mirror", "pz_wipe_big", "page", box)
 	var page := Rect2(_place(box, 0.16, 0.1), box.size * Vector2(0.68, 0.8))
-	text("Finn's log: the last page", _place(page, 0.5, 0.13), 22, PAPER_INK)
-	text("Old lesson, in another hand:", _place(page, 0.5, 0.31), 18, PAPER_INK)
+	text("Finn's log: the last page", _place(page, 0.5, 0.13), BODY, PAPER_INK)
+	text("Old lesson, in another hand:", _place(page, 0.5, 0.31), BODY, PAPER_INK)
 	text("Ice is broken water.", _place(page, 0.5, 0.56), 32, Color("7a2f22"))
-	text("S.", _place(page, 0.8, 0.8), 26, Color("7a2f22"))
+	text("S.", _place(page, 0.8, 0.8), TASK, Color("7a2f22"))
 
 func _paint_window(box: Rect2) -> void:
 	_picture("snow", "pz_wipe_small", "window", box)
@@ -625,13 +625,13 @@ func _paint_vapour(box: Rect2, shown: bool) -> void:
 		)
 		var bit := art_scale()
 		draw_rect(Rect2(at.snapped(Vector2(bit, bit)), Vector2(2 * bit, 2 * bit)), Color(SNOW, 0.85))
-	var px := font_size(14)
+	var px := font_size(SMALL)
 	var plate := Rect2(
 		Vector2(box.position.x, box.end.y - px * 1.5),
 		Vector2(FONT.get_string_size("Dots: unseen vapor", HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 12, px * 1.5)
 	)
 	draw_rect(plate, BACK)
-	text("Dots: unseen vapor", plate.get_center(), 14, Color("b5e8f4"))
+	text("Dots: unseen vapor", plate.get_center(), SMALL, Color("b5e8f4"))
 
 func _paint_telescope(box: Rect2) -> void:
 	_picture("lens", "pz_wipe_small", "lens", box)
@@ -669,14 +669,14 @@ func _paint_hands() -> void:
 		)
 		text(
 			"Warm hand: heat in" if which == "in" else "Cold hand: heat out",
-			Vector2(box.get_center().x, box.end.y - font_size(17) * 0.85),
-			17
+			Vector2(box.get_center().x, box.end.y - font_size(SMALL) * 1.1),
+			SMALL
 		)
 	var box := meter_box()
 	var full := 0.0
 	for id: String in rules.patches:
 		full += rules.share(id) / rules.patches.size()
-	text("Done: %d%%" % floori(full * 100), Vector2(box.get_center().x, box.position.y + box.size.y * 0.3), 17, GOLD)
+	text("Done: %d%%" % floori(full * 100), Vector2(box.get_center().x, box.position.y + box.size.y * 0.3), SMALL, GOLD)
 	var bar := Rect2(box.position + Vector2(0, box.size.y * 0.58), Vector2(box.size.x, box.size.y * 0.3))
 	var k := art_scale()
 	bar = Rect2(bar.position.snapped(Vector2(k, k)), bar.size.snapped(Vector2(k, k)))
@@ -702,4 +702,4 @@ func _paint_lens() -> void:
 			sin(clock * 0.6 + i) * 0.5
 		)
 	var words: String = seen.to.capitalize() if seen.from == seen.to else "%s to %s" % [seen.from.capitalize(), seen.to]
-	text(words, Vector2(glass.get_center().x, glass.position.y + font_size(14) * 0.9), 14, STATE_COLOUR[seen.to])
+	text(words, Vector2(glass.get_center().x, glass.position.y + font_size(SMALL) * 0.9), SMALL, STATE_COLOUR[seen.to])

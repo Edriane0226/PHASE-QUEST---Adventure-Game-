@@ -145,7 +145,7 @@ func install(host: Node2D, owner_chunk: Node2D) -> bool:
 	finn.facing = "north_east"
 	place.visuals.add_child(finn)
 	labels.boiler = _label(_anchor("boiler_words", LAYOUT.BOILER + Vector2(0, 1), ground, 3).visuals, Vector2(0, -116))
-	labels.fire = _label(_anchor("fire_words", at.firebox + Vector2(0, 1), ground, 3).visuals, Vector2(22, 34))
+	labels.fire = _label(_anchor("fire_words", at.firebox + Vector2(0, 1), ground, 3).visuals, Vector2(12, 34))
 	labels.gauge = _label(_anchor("gauge_words", at.lift + Vector2(0, 1), ground, 3).visuals, Vector2(112, -52))
 	labels.valve = _label(_anchor("valve_words", at.valve + Vector2(0, 1), ground, 3).visuals, Vector2(0, 40))
 	labels.coil = _label(_anchor("coil_words", at.coil + Vector2(0, 1), ground, 3).visuals, Vector2(64, 8))
@@ -289,10 +289,6 @@ func _label(parent: Node2D, offset: Vector2) -> Label:
 	label.position = Vector2(-80, -4) + offset
 	label.size = Vector2(160, 16)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 10)
-	label.add_theme_color_override("font_color", Color("f2f5e4"))
-	label.add_theme_color_override("font_outline_color", Color("223c43"))
-	label.add_theme_constant_override("outline_size", 3)
 	label.z_index = 3
 	parent.add_child(label)
 	return label

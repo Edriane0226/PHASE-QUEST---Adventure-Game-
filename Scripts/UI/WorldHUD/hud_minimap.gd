@@ -3,6 +3,7 @@ extends Control
 ## Draws the minimap: level states, marks, and the player in the middle. It cannot unlock or travel.
 
 const FONT := preload("res://assets/fonts/InterfaceSans.tres")
+const TEXT_SIZE := preload("res://Scripts/UI/Theme/text_size.gd")
 const SHADER := preload("res://assets/shaders/world/world_map_view.gdshader")
 const ICONS := preload("res://Scripts/UI/WorldHUD/map_icons.gd")
 const MAP := preload("res://Scripts/World/Navigation/world_map.gd")
@@ -71,11 +72,11 @@ func _draw() -> void:
 		var caption := "Uncharted"
 		draw_string(
 			FONT,
-			center + Vector2(-FONT.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x / 2, 18),
+			center + Vector2(-FONT.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, TEXT_SIZE.of(TEXT_SIZE.SMALL)).x / 2, 30),
 			caption,
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
-			12,
+			TEXT_SIZE.of(TEXT_SIZE.SMALL),
 			PIXEL.SEPIA
 		)
 	# A brass compass at 2x. Its red point is north.
